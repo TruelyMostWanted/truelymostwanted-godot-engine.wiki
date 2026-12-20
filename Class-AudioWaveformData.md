@@ -15,7 +15,8 @@ Min/max and RMS peaks of an `AudioStream` per channel, generated in the backgrou
 
 1\. [Methods](#methods)<br>
 2\. [Signals](#signals)<br>
-3\. [Descriptions](#descriptions)
+3\. [Descriptions](#descriptions)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Methods
@@ -41,3 +42,7 @@ Min/max and RMS peaks of an `AudioStream` per channel, generated in the backgrou
 - Threads: a `WorkerThreadPool` task; without threads (Web) about 4 ms per frame on the main thread.
 
 C++ header: `scene/audio/audio_waveform_data.h`.
+
+## Guides
+
+- [Audio Waveform](Audio-Waveform)

@@ -16,31 +16,32 @@ Singleton that finds and controls all audio players of the running game.
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
 &emsp;2.1\. [Patterns](#patterns)<br>
-3\. [Planned changes](#planned-changes)<br>
-&emsp;3.1\. [Next and previous track](#next-and-previous-track)<br>
-&emsp;3.2\. [Audio commands for playlists](#audio-commands-for-playlists)<br>
-4\. [Tutorials](#tutorials)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [playing_changed(player: `Node`, playing: `bool`)](#playing_changedplayer-node-playing-bool)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [execute](#execute)<br>
-&emsp;7.2\. [execute_commands](#execute_commands)<br>
-&emsp;7.3\. [find_player](#find_player)<br>
-&emsp;7.4\. [find_players](#find_players)<br>
-&emsp;7.5\. [finish_track](#finish_track)<br>
-&emsp;7.6\. [get_or_add_global_player](#get_or_add_global_player)<br>
-&emsp;7.7\. [get_players](#get_players)<br>
-&emsp;7.8\. [get_playing_players](#get_playing_players)<br>
-&emsp;7.9\. [pause](#pause)<br>
-&emsp;7.10\. [play](#play)<br>
-&emsp;7.11\. [play_next_track](#play_next_track)<br>
-&emsp;7.12\. [play_previous_track](#play_previous_track)<br>
-&emsp;7.13\. [play_track](#play_track)<br>
-&emsp;7.14\. [restart_track](#restart_track)<br>
-&emsp;7.15\. [resume](#resume)<br>
-&emsp;7.16\. [stop](#stop)<br>
-8\. [Decisions](#decisions)
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [playing_changed(player: `Node`, playing: `bool`)](#playing_changedplayer-node-playing-bool)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [execute](#execute)<br>
+&emsp;5.2\. [execute_commands](#execute_commands)<br>
+&emsp;5.3\. [find_player](#find_player)<br>
+&emsp;5.4\. [find_players](#find_players)<br>
+&emsp;5.5\. [finish_track](#finish_track)<br>
+&emsp;5.6\. [get_or_add_global_player](#get_or_add_global_player)<br>
+&emsp;5.7\. [get_players](#get_players)<br>
+&emsp;5.8\. [get_playing_players](#get_playing_players)<br>
+&emsp;5.9\. [pause](#pause)<br>
+&emsp;5.10\. [play](#play)<br>
+&emsp;5.11\. [play_next_track](#play_next_track)<br>
+&emsp;5.12\. [play_previous_track](#play_previous_track)<br>
+&emsp;5.13\. [play_track](#play_track)<br>
+&emsp;5.14\. [restart_track](#restart_track)<br>
+&emsp;5.15\. [resume](#resume)<br>
+&emsp;5.16\. [stop](#stop)<br>
+6\. [Decisions](#decisions)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)<br>
+9\. [Planned Changes](#planned-changes)<br>
+&emsp;9.1\. [Next and previous track](#next-and-previous-track)<br>
+&emsp;9.2\. [Audio commands for playlists](#audio-commands-for-playlists)
 <!-- /toc -->
 
 ## Responsibility
@@ -61,30 +62,6 @@ Use `AudioStreamPlayerServer` if one place has to reach many players, such as a 
 
 Call it from the main thread only. From another thread, every method gives an error and returns 0, an empty list, `null` or `ERR_UNAVAILABLE`. It works the same on all platforms and on the web. In the editor the list is empty, also for `@tool` scripts.
 
-**GDScript**
-```gdscript
-func start_cutscene() -> void:
-	AudioStreamPlayerServer.stop("Steps", 0.5)
-	AudioStreamPlayerServer.pause("/root/Level/House/Radio")
-
-func end_cutscene() -> void:
-	AudioStreamPlayerServer.resume("/root/Level/House/Radio")
-```
-
-**C#**
-```csharp
-public void StartCutscene()
-{
-    AudioStreamPlayerServer.Stop(pattern: "Steps", fadeTime: 0.5f);
-    AudioStreamPlayerServer.Pause(pattern: "/root/Level/House/Radio");
-}
-
-public void EndCutscene()
-{
-    AudioStreamPlayerServer.Resume(pattern: "/root/Level/House/Radio");
-}
-```
-
 ### Patterns
 
 A pattern says which players you mean. Upper and lower case matter, and the whole name or path has to fit.
@@ -101,73 +78,6 @@ A pattern says which players you mean. Upper and lower case matter, and the whol
 - `*` also fits players that are internal children of another node, as `Node.find_children()` does, so `stop("*")` also stops the sound of a pad.
 - With a `/`, the pattern is compared with the whole path. Such a pattern starts with `/`, `*` or `?`. `House/Radio` can never fit and gives an error. Write `*/House/Radio`.
 - A `NodePath` works too, if it is absolute: `find_player(radio.get_path())`.
-
-## Planned changes
-
-### Next and previous track
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
-
-The five playlist calls of the players, for every player that fits a [pattern](#patterns). A radio in every room goes to the next song with one call. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
-
-- **Does:** finds the players and passes the call on, as `play()` and `stop()` do.
-- **Does not:** go through a list itself. That is the [player](Class-AudioStreamPlayer#next-and-previous-track), each one at its own place in its own list.
-
-Members: [finish_track](#finish_track), [play_next_track](#play_next_track), [play_previous_track](#play_previous_track), [play_track](#play_track), [restart_track](#restart_track).
-
-Each one calls the method of the same name on every player that fits, in the order of [`get_players()`](#get_players), and returns on how many it worked. A player that plays nothing starts its playlist, as with its own call. A paused one counts, and its change comes when it goes on.
-
-On invalid input, nothing changes:
-
-| Input | Result |
-|---|---|
-| An empty pattern or one that can never fit | error, 0 |
-| A negative `amount` | error, 0 |
-| `amount` is 0 | 0, no error |
-| No player fits | 0, no error |
-| A player without a playlist as `stream` | passed over without an error, not counted, as a player without a stream at `play()` |
-| `index` outside the list of one player | the error of that player, it is not counted, the others change |
-
-Call them from the main thread only, as all methods of the server. They work the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-# Every radio in the house goes to the next song.
-AudioStreamPlayerServer.play_next_track("*/House/Radio*")
-# The music starts its song again.
-AudioStreamPlayerServer.restart_track("Music")
-```
-
-**C#**
-```csharp
-// Every radio in the house goes to the next song.
-AudioStreamPlayerServer.PlayNextTrack(pattern: "*/House/Radio*");
-// The music starts its song again.
-AudioStreamPlayerServer.RestartTrack(pattern: "Music");
-```
-
-| Question | Decision | Example |
-|---|---|---|
-| The calls of the players at the server too? | Yes, all five, by name, path or pattern. (decided by me, 2026-12-20) | `play_next_track("Radio*")` |
-| A server for speakers, or one for all? | No. Players stay here, speakers have none. (decided by me, 2026-12-20) | `find_players("*")` |
-| Why does "nothing found" give 0 and no error? | As for `play()`: all radios may be gone. (decided by the agent, 2026-12-20) | `if AudioStreamPlayerServer.finish_track("Radio*") == 0:` |
-| Why is a player without a list passed over? | `*` finds every player, also steps without a list. One error each would flood the log. (decided by the agent, 2026-12-20) | `AudioStreamPlayerServer.play_next_track("*")` |
-
-### Audio commands for playlists
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
-`execute()` runs the playlist moves on every player that fits: "Play Next", "Play Previous", "Set Queue Index", and the new "Restart Track" and "Finish Track" of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers). They call the five methods above with one track. Players without a playlist are passed over; if none fits, an error that says "needs a playlist" and `ERR_UNAVAILABLE`. "Enqueue", "Dequeue", "Clear" and "Play One Shot" still give an error that names `AudioMixerServer`. This replaces the error of these three moves in the table above. A single player node runs the same with its own [`execute()`](Class-AudioStreamPlayer#audio-commands).
-
-## Tutorials
-
-- [Controlling all audio players](Controlling-All-Audio-Players)
 
 ## Methods
 
@@ -338,3 +248,96 @@ On invalid input: an empty pattern or one that can never fit gives an error and 
 | Where are commands by name and by group? | `AudioMixerServer` registers them for its channels. Here, take the command from the list. (decided by the agent, 2026-12-19) | `execute(sounds.find_command(&"radio_off"))` |
 | Why `get_or_add_global_player()`? | As `Dictionary.get_or_add()`: it creates the player at first use and returns the same one later. (decided by the agent, 2026-12-19) | `AudioStreamPlayerServer.get_or_add_global_player("Music")` |
 | What is the node above the global players called? | `GlobalPlayers`. (decided by the agent, 2026-12-19) | `/root/GlobalPlayers/Music` |
+
+## Example
+
+**GDScript**
+```gdscript
+func start_cutscene() -> void:
+	AudioStreamPlayerServer.stop("Steps", 0.5)
+	AudioStreamPlayerServer.pause("/root/Level/House/Radio")
+
+func end_cutscene() -> void:
+	AudioStreamPlayerServer.resume("/root/Level/House/Radio")
+```
+
+**C#**
+```csharp
+public void StartCutscene()
+{
+    AudioStreamPlayerServer.Stop(pattern: "Steps", fadeTime: 0.5f);
+    AudioStreamPlayerServer.Pause(pattern: "/root/Level/House/Radio");
+}
+
+public void EndCutscene()
+{
+    AudioStreamPlayerServer.Resume(pattern: "/root/Level/House/Radio");
+}
+```
+
+## Guides
+
+- [Controlling all audio players](Controlling-All-Audio-Players)
+
+## Planned Changes
+
+### Next and previous track
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
+
+The five playlist calls of the players, for every player that fits a [pattern](#patterns). A radio in every room goes to the next song with one call. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
+
+- **Does:** finds the players and passes the call on, as `play()` and `stop()` do.
+- **Does not:** go through a list itself. That is the [player](Class-AudioStreamPlayer#next-and-previous-track), each one at its own place in its own list.
+
+Members: [finish_track](#finish_track), [play_next_track](#play_next_track), [play_previous_track](#play_previous_track), [play_track](#play_track), [restart_track](#restart_track).
+
+Each one calls the method of the same name on every player that fits, in the order of [`get_players()`](#get_players), and returns on how many it worked. A player that plays nothing starts its playlist, as with its own call. A paused one counts, and its change comes when it goes on.
+
+On invalid input, nothing changes:
+
+| Input | Result |
+|---|---|
+| An empty pattern or one that can never fit | error, 0 |
+| A negative `amount` | error, 0 |
+| `amount` is 0 | 0, no error |
+| No player fits | 0, no error |
+| A player without a playlist as `stream` | passed over without an error, not counted, as a player without a stream at `play()` |
+| `index` outside the list of one player | the error of that player, it is not counted, the others change |
+
+Call them from the main thread only, as all methods of the server. They work the same on all platforms and on the web.
+
+**GDScript**
+```gdscript
+# Every radio in the house goes to the next song.
+AudioStreamPlayerServer.play_next_track("*/House/Radio*")
+# The music starts its song again.
+AudioStreamPlayerServer.restart_track("Music")
+```
+
+**C#**
+```csharp
+// Every radio in the house goes to the next song.
+AudioStreamPlayerServer.PlayNextTrack(pattern: "*/House/Radio*");
+// The music starts its song again.
+AudioStreamPlayerServer.RestartTrack(pattern: "Music");
+```
+
+| Question | Decision | Example |
+|---|---|---|
+| The calls of the players at the server too? | Yes, all five, by name, path or pattern. (decided by me, 2026-12-20) | `play_next_track("Radio*")` |
+| A server for speakers, or one for all? | No. Players stay here, speakers have none. (decided by me, 2026-12-20) | `find_players("*")` |
+| Why does "nothing found" give 0 and no error? | As for `play()`: all radios may be gone. (decided by the agent, 2026-12-20) | `if AudioStreamPlayerServer.finish_track("Radio*") == 0:` |
+| Why is a player without a list passed over? | `*` finds every player, also steps without a list. One error each would flood the log. (decided by the agent, 2026-12-20) | `AudioStreamPlayerServer.play_next_track("*")` |
+
+### Audio commands for playlists
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
+
+`execute()` runs the playlist moves on every player that fits: "Play Next", "Play Previous", "Set Queue Index", and the new "Restart Track" and "Finish Track" of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers). They call the five methods above with one track. Players without a playlist are passed over; if none fits, an error that says "needs a playlist" and `ERR_UNAVAILABLE`. "Enqueue", "Dequeue", "Clear" and "Play One Shot" still give an error that names `AudioMixerServer`. This replaces the error of these three moves in the table above. A single player node runs the same with its own [`execute()`](Class-AudioStreamPlayer#audio-commands).

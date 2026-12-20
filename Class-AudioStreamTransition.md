@@ -15,16 +15,17 @@ Describes how an audio player changes from one stream to the next.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Mode](#enum-mode)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [curve](#curve)<br>
-&emsp;6.2\. [fade_in_duration](#fade_in_duration)<br>
-&emsp;6.3\. [fade_out_duration](#fade_out_duration)<br>
-&emsp;6.4\. [mode](#mode)<br>
-7\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum Mode](#enum-mode)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [curve](#curve)<br>
+&emsp;5.2\. [fade_in_duration](#fade_in_duration)<br>
+&emsp;5.3\. [fade_out_duration](#fade_out_duration)<br>
+&emsp;5.4\. [mode](#mode)<br>
+6\. [Decisions](#decisions)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -45,35 +46,6 @@ Use it if music or ambience changes with the game, such as calm music that turns
 - **Loudness:** two different pieces stay equally loud in the middle of a crossfade with equal power, if both times are the same.
 
 Use it on the main thread. It works the same on all platforms. On the web, sounds played as samples get one volume step per frame, so times below 0.05 seconds can sound stepped.
-
-**GDScript**
-```gdscript
-func start_fight() -> void:
-	var to_fight := AudioStreamTransition.new()
-	to_fight.mode = AudioStreamTransition.MODE_FADE_OUT_IN
-	to_fight.fade_out_duration = 1.5
-	to_fight.fade_in_duration = 0.0
-	$Music.transition_to(preload("res://music/fight.ogg"), to_fight)
-```
-
-**C#**
-```csharp
-public void StartFight()
-{
-    var toFight = new AudioStreamTransition
-    {
-        Mode = AudioStreamTransition.ModeEnum.FadeOutIn,
-        FadeOutDuration = 1.5f,
-        FadeInDuration = 0.0f,
-    };
-    var fight = GD.Load<AudioStream>(path: "res://music/fight.ogg");
-    GetNode<AudioStreamPlayer>(path: "Music").TransitionTo(stream: fight, transition: toFight);
-}
-```
-
-## Tutorials
-
-- [Stream transitions](Stream-Transitions)
 
 ## Properties
 
@@ -136,3 +108,34 @@ What happens to the two streams. On invalid input: an unknown number gives an er
 | Why not beats? | Most ambience has no beats. `AudioStreamInteractive` has them. (decided by the agent, 2026-12-20) | `add_transition()` of `AudioStreamInteractive` |
 | Why the curves of `AudioMixerServer`? | The players and the mixer use them already. (decided by the agent, 2026-12-20) | `AudioMixerServer.FADE_CURVE_LINEAR` |
 | Why not the name `AudioTransition`? | It changes streams. A change between buses or mixer states would be something else. (decided by the agent, 2026-12-20) | `transition_to(stream, transition)` |
+
+## Example
+
+**GDScript**
+```gdscript
+func start_fight() -> void:
+	var to_fight := AudioStreamTransition.new()
+	to_fight.mode = AudioStreamTransition.MODE_FADE_OUT_IN
+	to_fight.fade_out_duration = 1.5
+	to_fight.fade_in_duration = 0.0
+	$Music.transition_to(preload("res://music/fight.ogg"), to_fight)
+```
+
+**C#**
+```csharp
+public void StartFight()
+{
+    var toFight = new AudioStreamTransition
+    {
+        Mode = AudioStreamTransition.ModeEnum.FadeOutIn,
+        FadeOutDuration = 1.5f,
+        FadeInDuration = 0.0f,
+    };
+    var fight = GD.Load<AudioStream>(path: "res://music/fight.ogg");
+    GetNode<AudioStreamPlayer>(path: "Music").TransitionTo(stream: fight, transition: toFight);
+}
+```
+
+## Guides
+
+- [Stream transitions](Stream-Transitions)

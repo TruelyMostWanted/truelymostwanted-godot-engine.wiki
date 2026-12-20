@@ -34,11 +34,11 @@ Describes the bytes of one record of a binary file.
 &emsp;4.15\. [FIELD_COLOR](#field_color)<br>
 &emsp;4.16\. [FIELD_OBJECT](#field_object)<br>
 &emsp;4.17\. [DEFAULT_TEXT_SIZE](#default_text_size)<br>
-5\. [Property descriptions](#property-descriptions)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
 &emsp;5.1\. [field_count](#field_count)<br>
 &emsp;5.2\. [inner_layouts](#inner_layouts)<br>
 &emsp;5.3\. [truncate](#truncate)<br>
-6\. [Method descriptions](#method-descriptions)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [add_field](#add_field)<br>
 &emsp;6.2\. [clear](#clear)<br>
 &emsp;6.3\. [create_from_class](#create_from_class)<br>
@@ -53,8 +53,10 @@ Describes the bytes of one record of a binary file.
 &emsp;6.12\. [set_field_kind](#set_field_kind)<br>
 &emsp;6.13\. [set_field_size](#set_field_size)<br>
 &emsp;6.14\. [set_text_size](#set_text_size)<br>
-7\. [Planned Changes](#planned-changes)<br>
-&emsp;7.1\. [Version 0.4.0](#version-040)
+7\. [Example](#example)<br>
+8\. [Guides](#guides)<br>
+9\. [Planned Changes](#planned-changes)<br>
+&emsp;9.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -66,24 +68,6 @@ The bytes are little-endian on every platform. A text is UTF-8 and is filled wit
 One object inside a record is a `FIELD_OBJECT` field (one presence byte) followed by its fields with dotted names, such as `reward` and `reward.gold`; the fields of an object that is not there are zero bytes. A list of objects is its own file with its own layout in `inner_layouts`, linked to the records of the outer file by the fields `index` and `parent`. A list of simple values is one text field.
 
 Field names are written in `snake_case`; `MaxHp`, `maxHp` and `max_hp` name the same field, and a second field of the same name fails with `ERR_DUPLICATE_SYMBOL`. The layout is saved as one `.tres` file next to the data, with the inner layouts as sub-resources. The numbers of `FieldKind` are fixed and only new ones are added, so a saved layout keeps its meaning.
-
-**GDScript**
-```gdscript
-var layout = BinaryLayout.create_from_class(Statistic)
-layout.set_text_size("id", 16) # bytes
-var index = layout.find_field("score")
-layout.set_field_kind(index, BinaryLayout.FIELD_INT32)
-print(layout.get_record_size()) # 16 + 4 = 20
-```
-
-**C#**
-```csharp
-var layout = BinaryLayout.CreateFromClass(type: "Statistic");
-layout.SetTextSize(name: "id", bytes: 16); // bytes
-int index = layout.FindField(name: "score");
-layout.SetFieldKind(index: index, kind: BinaryLayout.FieldKind.Int32);
-GD.Print(layout.GetRecordSize()); // 16 + 4 = 20
-```
 
 ## Properties
 
@@ -216,7 +200,7 @@ The presence byte of one object inside the record (1 byte): `0` for no object, `
 
 The size in bytes of a text that a constructor or `add_field` creates without a size.
 
-## Property descriptions
+## Property Descriptions
 
 ### field_count
 The number of fields. The inspector shows them as `field_0/name`, `field_0/kind` and `field_0/size` and so on. A field that is added by raising the count has no name and the kind `FIELD_INT64`.
@@ -227,7 +211,7 @@ The layouts of the lists of objects, by variable name. A list is its own file, `
 ### truncate
 If `false`, a text that is longer than its field stops the call with `ERR_INVALID_DATA`. If `true`, it is cut at the last full UTF-8 character that fits.
 
-## Method descriptions
+## Method Descriptions
 
 ### add_field
 Adds a field at the end. `size` is the size in bytes of a `FIELD_TEXT` (1 to 65535, `0` for `DEFAULT_TEXT_SIZE`); the other kinds have a fixed size and ignore it. Returns `ERR_INVALID_PARAMETER` for an empty name, `ERR_DUPLICATE_SYMBOL` if the layout has a field of that name, and `ERR_PARAMETER_RANGE_ERROR` for a text size out of range.
@@ -270,6 +254,31 @@ Sets the size of the text at `index` (1 to 65535 bytes). A field of another kind
 
 ### set_text_size
 Sets the size of the text field `name` in bytes. Returns `ERR_DOES_NOT_EXIST` if the layout has no such field and `ERR_INVALID_PARAMETER` if it is not a text.
+
+## Example
+
+**GDScript**
+```gdscript
+var layout = BinaryLayout.create_from_class(Statistic)
+layout.set_text_size("id", 16) # bytes
+var index = layout.find_field("score")
+layout.set_field_kind(index, BinaryLayout.FIELD_INT32)
+print(layout.get_record_size()) # 16 + 4 = 20
+```
+
+**C#**
+```csharp
+var layout = BinaryLayout.CreateFromClass(type: "Statistic");
+layout.SetTextSize(name: "id", bytes: 16); // bytes
+int index = layout.FindField(name: "score");
+layout.SetFieldKind(index: index, kind: BinaryLayout.FieldKind.Int32);
+GD.Print(layout.GetRecordSize()); // 16 + 4 = 20
+```
+
+## Guides
+
+- [Binary table format](Binary-Table-Format)
+- [Compact table files](Compact-Table-Files)
 
 ## Planned Changes
 

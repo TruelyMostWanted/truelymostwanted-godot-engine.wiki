@@ -14,12 +14,15 @@ Playback class used for [AudioStreamOpus](Class-AudioStreamOpus).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)
+2\. [Example](#example)<br>
+3\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 Playback component of [AudioStreamOpus](Class-AudioStreamOpus).
+
+## Example
 
 **GDScript**
 ```gdscript
@@ -42,6 +45,6 @@ playback->start(0.0);
 UtilityFunctions::print(playback->is_playing());
 ```
 
-## Tutorials
+## Guides
 
 - [Guide: 195-feature-opus-audio](Opus-Audio)

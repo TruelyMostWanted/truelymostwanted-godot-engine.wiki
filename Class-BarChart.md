@@ -15,15 +15,16 @@ A chart that draws data as bars, side by side or stacked.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Theme Properties](#theme-properties)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [stacked](#stacked)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [get_bar_rect](#get_bar_rect)<br>
-9\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Theme Properties](#theme-properties)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [stacked](#stacked)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [get_bar_rect](#get_bar_rect)<br>
+8\. [Decisions](#decisions)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -50,38 +51,6 @@ Use `BarChart` to compare single things, such as what each item earned. It has e
 - **Not used:** `line_shape` and `curve` of a series. If a series has a [Curve](https://docs.godotengine.org/en/stable/classes/class_curve.html), its points are drawn, and the scene dock shows a warning.
 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-@onready var chart: BarChart = $TradeChart
-const ITEMS = ["Iron", "Wood", "Wheat"]
-
-func _ready() -> void:
-	var earned := ChartSeries.new()
-	earned.title = "Earned"
-	earned.values = [120, -40, 65]
-	chart.add_series(earned)
-	chart.x_axis.label_callback = func(x: float) -> String: return ITEMS[int(x)]
-```
-
-**C#**
-```csharp
-private static readonly string[] Items = { "Iron", "Wood", "Wheat" };
-
-public override void _Ready()
-{
-    var chart = GetNode<BarChart>(path: "TradeChart");
-    var earned = new ChartSeries();
-    earned.Title = "Earned";
-    earned.Values = new double[] { 120, -40, 65 };
-    chart.AddSeries(series: earned);
-    chart.XAxis.LabelCallback = Callable.From<double, string>((x) => Items[(int)x]);
-}
-```
-
-## Tutorials
-
-- [Charts](Charts)
 
 ## Properties
 
@@ -130,3 +99,37 @@ Returns place and size of one bar in the control, in pixels. `index` is the plac
 | Why the same data class as a line? | You can change your mind. "Change Type" in the scene dock keeps the data. (decided by the agent, 2026-12-20) | `bar_chart.series = line_chart.series` |
 | Can the player change bars? | No, only lines, with [LineChartEdit](Class-LineChartEdit). Nobody needs it yet. (decided by the agent, 2026-12-20) | `LineChartEdit` for waves, `BarChart` for the result. |
 | Why is the gap a theme item and not a property? | It is part of the look, as `h_separation` elsewhere. (decided by the agent, 2026-12-20) | `chart.add_theme_constant_override("group_separation", 24)` |
+
+## Example
+
+**GDScript**
+```gdscript
+@onready var chart: BarChart = $TradeChart
+const ITEMS = ["Iron", "Wood", "Wheat"]
+
+func _ready() -> void:
+	var earned := ChartSeries.new()
+	earned.title = "Earned"
+	earned.values = [120, -40, 65]
+	chart.add_series(earned)
+	chart.x_axis.label_callback = func(x: float) -> String: return ITEMS[int(x)]
+```
+
+**C#**
+```csharp
+private static readonly string[] Items = { "Iron", "Wood", "Wheat" };
+
+public override void _Ready()
+{
+    var chart = GetNode<BarChart>(path: "TradeChart");
+    var earned = new ChartSeries();
+    earned.Title = "Earned";
+    earned.Values = new double[] { 120, -40, 65 };
+    chart.AddSeries(series: earned);
+    chart.XAxis.LabelCallback = Callable.From<double, string>((x) => Items[(int)x]);
+}
+```
+
+## Guides
+
+- [Charts](Charts)

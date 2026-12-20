@@ -15,7 +15,7 @@ Reads binary layout bytes and files into objects and values.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [deserialize](#deserialize)<br>
 &emsp;3.2\. [deserialize_from_file](#deserialize_from_file)<br>
 &emsp;3.3\. [deserialize_from_file_into](#deserialize_from_file_into)<br>
@@ -26,7 +26,9 @@ Reads binary layout bytes and files into objects and values.
 &emsp;3.8\. [try_deserialize_from_file](#try_deserialize_from_file)<br>
 &emsp;3.9\. [try_deserialize_from_file_into](#try_deserialize_from_file_into)<br>
 &emsp;3.10\. [try_deserialize_into](#try_deserialize_into)<br>
-&emsp;3.11\. [try_deserialize_tables_into](#try_deserialize_tables_into)
+&emsp;3.11\. [try_deserialize_tables_into](#try_deserialize_tables_into)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -36,20 +38,6 @@ Reads binary layout bytes and files into objects and values.
 A layout with `BinaryLayout.inner_layouts` needs several tables. `deserialize` and `deserialize_into` refuse it with `ERR_INVALID_PARAMETER` and fill nothing; `deserialize_from_file` reads `items.effects.bin` next to `items.bin`, and `deserialize_tables_into` takes the tables as a `Dictionary` of name to `PackedByteArray`: the shortest name is the main table, the others start with its name and a dot, and the rest is the key of `BinaryLayout.inner_layouts`. A missing inner table fails with `ERR_FILE_NOT_FOUND`. The line of an error is the number of the record (1-based) and the column is the offset of the field plus one.
 
 The `try_` calls return a `DataResult` and print nothing. The `request_` call reads on a worker thread (in slices of the main thread on the Web); objects are built on the main thread unless `BinaryRecordOptions.build_on_worker` is set and the target is an `Array` or `Dictionary`. The request keeps its own copy of the layout.
-
-**GDScript**
-```gdscript
-var layout = BinaryLayout.create_from_class(Statistic)
-var statistics: Array[Statistic] = []
-BinaryRecordDeserializer.deserialize_from_file_into("user://statistics.bin", statistics, layout)
-```
-
-**C#**
-```csharp
-var layout = BinaryLayout.CreateFromClass("Statistic");
-var statistics = new Godot.Collections.Array<Statistic>();
-BinaryRecordDeserializer.DeserializeFromFileInto("user://statistics.bin", Variant.From(statistics), layout);
-```
 
 ## Methods
 
@@ -67,7 +55,7 @@ BinaryRecordDeserializer.DeserializeFromFileInto("user://statistics.bin", Varian
 | 0.3.3 | `DataResult` | [try_deserialize_into](#try_deserialize_into)(bytes: PackedByteArray, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
 | 0.3.3 | `DataResult` | [try_deserialize_tables_into](#try_deserialize_tables_into)(tables: Dictionary, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
 
-## Method descriptions
+## Method Descriptions
 
 ### deserialize
 Reads `bytes` into a new value of `type`. Prints the error and returns `null` on failure.
@@ -101,3 +89,23 @@ Like `deserialize_into`, and returns a `DataResult`. Prints nothing.
 
 ### try_deserialize_tables_into
 Like `deserialize_tables_into`, and returns a `DataResult`. Prints nothing.
+
+## Example
+
+**GDScript**
+```gdscript
+var layout = BinaryLayout.create_from_class(Statistic)
+var statistics: Array[Statistic] = []
+BinaryRecordDeserializer.deserialize_from_file_into("user://statistics.bin", statistics, layout)
+```
+
+**C#**
+```csharp
+var layout = BinaryLayout.CreateFromClass("Statistic");
+var statistics = new Godot.Collections.Array<Statistic>();
+BinaryRecordDeserializer.DeserializeFromFileInto("user://statistics.bin", Variant.From(statistics), layout);
+```
+
+## Guides
+
+- [Binary table format](Binary-Table-Format)

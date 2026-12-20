@@ -16,13 +16,22 @@ Stores audio data loaded from WAV files.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Runtime loading and saving](#runtime-loading-and-saving)
+2\. [Runtime loading and saving](#runtime-loading-and-saving)<br>
+3\. [Example](#example)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 This engine adds no new methods or properties to `AudioStreamWAV`. It registers a runtime `ResourceFormatLoader` and `ResourceFormatSaver` for `.wav` files, so that `ResourceLoader` and `ResourceSaver` handle WAV files that are not imported, with the resource cache, `load_threaded_request()` and `exists()`.
+
+## Runtime loading and saving
+
+- **Loading:** `.wav` files without an import (for example in `user://`, in a mod folder, at an absolute path or in a PCK as raw files) load as `AudioStreamWAV` with the default import options (no compression, loop points from the file). Use `load_from_file(path, options)` to pass other options.
+- **Importer precedence:** `.wav` files under `res://` with a `.import` file still load through the importer, unless the import mode is "Keep File" or "Skip File".
+- **Saving:** `ResourceSaver.save()` writes a stream with `FORMAT_8_BITS` or `FORMAT_16_BITS` data to a `.wav` file, like `save_to_wav()`. `FORMAT_IMA_ADPCM` and `FORMAT_QOA` return `ERR_UNAVAILABLE`. Loop points and `tags` are not written.
+
+## Example
 
 **GDScript**
 ```gdscript
@@ -48,12 +57,7 @@ Ref<AudioStreamWAV> stream = ResourceLoader::get_singleton()->load("user://sound
 ResourceSaver::get_singleton()->save(stream, "user://sounds/click_copy.wav");
 ```
 
-## Tutorials
+## Guides
 
 - [Guide: Audio-Files](Audio-Files)
-
-## Runtime loading and saving
-
-- **Loading:** `.wav` files without an import (for example in `user://`, in a mod folder, at an absolute path or in a PCK as raw files) load as `AudioStreamWAV` with the default import options (no compression, loop points from the file). Use `load_from_file(path, options)` to pass other options.
-- **Importer precedence:** `.wav` files under `res://` with a `.import` file still load through the importer, unless the import mode is "Keep File" or "Skip File".
-- **Saving:** `ResourceSaver.save()` writes a stream with `FORMAT_8_BITS` or `FORMAT_16_BITS` data to a `.wav` file, like `save_to_wav()`. `FORMAT_IMA_ADPCM` and `FORMAT_QOA` return `ERR_UNAVAILABLE`. Loop points and `tags` are not written.
+- [Audio Stream Track Info](Audio-Track-Information)

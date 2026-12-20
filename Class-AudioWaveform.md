@@ -16,7 +16,8 @@ A control that draws the waveform of an `AudioStream` or of an audio player. Gui
 1\. [Properties](#properties)<br>
 2\. [Signals](#signals)<br>
 3\. [Theme items](#theme-items)<br>
-4\. [Descriptions](#descriptions)
+4\. [Descriptions](#descriptions)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Properties
@@ -57,3 +58,7 @@ A control that draws the waveform of an `AudioStream` or of an audio player. Gui
 - `stream`: drawn when no player is set.
 
 C++ header: `scene/gui/audio_waveform.h`.
+
+## Guides
+
+- [Audio Waveform](Audio-Waveform)

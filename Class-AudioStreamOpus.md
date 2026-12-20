@@ -14,20 +14,21 @@ A class representing an Opus audio stream.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [bar_beats](#bar_beats)<br>
-&emsp;5.2\. [beat_count](#beat_count)<br>
-&emsp;5.3\. [bpm](#bpm)<br>
-&emsp;5.4\. [data](#data)<br>
-&emsp;5.5\. [loop](#loop)<br>
-&emsp;5.6\. [loop_offset](#loop_offset)<br>
-&emsp;5.7\. [tags](#tags)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [load_from_buffer](#load_from_buffer)<br>
-&emsp;6.2\. [load_from_file](#load_from_file)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [bar_beats](#bar_beats)<br>
+&emsp;4.2\. [beat_count](#beat_count)<br>
+&emsp;4.3\. [bpm](#bpm)<br>
+&emsp;4.4\. [data](#data)<br>
+&emsp;4.5\. [loop](#loop)<br>
+&emsp;4.6\. [loop_offset](#loop_offset)<br>
+&emsp;4.7\. [tags](#tags)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [load_from_buffer](#load_from_buffer)<br>
+&emsp;5.2\. [load_from_file](#load_from_file)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -37,40 +38,6 @@ The AudioStreamOpus class is a specialized [AudioStream](https://docs.godotengin
 **Runtime loading:** Opus files without an import (for example in `user://`, in a mod folder, at an absolute path or in a PCK as raw files) are loaded with [`ResourceLoader.load()`](Class-ResourceLoader#load) as `AudioStreamOpus`, with the resource cache, [`ResourceLoader.load_threaded_request()`](Class-ResourceLoader#load_threaded_request) and [`ResourceLoader.exists()`](https://docs.godotengine.org/en/latest/classes/class_resourceloader.html#class-resourceloader-method-exists). They use the default import options (`loop` off, no `bpm`); set the properties after loading if needed. The data stays compressed and is decoded while playing. Files that are not valid Ogg Opus data fail to load with `ERR_FILE_CORRUPT`. Opus files under `res://` that have a `.import` file are still loaded through their importer, unless the import mode is "Keep File" or "Skip File".
 
 **Note:** [`ResourceSaver.save()`](Class-ResourceSaver#save) cannot write `.opus` files, because the engine has no Opus encoder. Save the stream as `.tres` or `.res` instead.
-
-**GDScript**
-```gdscript
-var voice = ResourceLoader.load("user://voices/greeting.opus") as AudioStreamOpus
-voice.loop = false
-$AudioStreamPlayer.stream = voice
-$AudioStreamPlayer.play()
-```
-
-**C#**
-```csharp
-var voice = ResourceLoader.Load<AudioStreamOpus>("user://voices/greeting.opus");
-voice.Loop = false;
-GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = voice;
-GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/audio_stream_opus.hpp>
-#include <godot_cpp/classes/resource_loader.hpp>
-
-using namespace godot;
-
-Ref<AudioStreamOpus> stream = ResourceLoader::get_singleton()->load("user://voice.opus");
-stream->set_loop(true);
-player->set_stream(stream);
-player->play();
-```
-
-## Tutorials
-
-- [Guide: 195-feature-opus-audio](Opus-Audio)
-- [Guide: Opus Audio](Opus-Audio#load-at-runtime)
 
 ## Properties
 
@@ -157,3 +124,41 @@ Creates a new `AudioStreamOpus` instance from the given buffer. The buffer must 
 `AudioStreamOpus` **load_from_file**(path: `String`) static
 
 Creates a new `AudioStreamOpus` instance from the given file path. The file must be in Opus format.
+
+## Example
+
+**GDScript**
+```gdscript
+var voice = ResourceLoader.load("user://voices/greeting.opus") as AudioStreamOpus
+voice.loop = false
+$AudioStreamPlayer.stream = voice
+$AudioStreamPlayer.play()
+```
+
+**C#**
+```csharp
+var voice = ResourceLoader.Load<AudioStreamOpus>("user://voices/greeting.opus");
+voice.Loop = false;
+GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = voice;
+GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_stream_opus.hpp>
+#include <godot_cpp/classes/resource_loader.hpp>
+
+using namespace godot;
+
+Ref<AudioStreamOpus> stream = ResourceLoader::get_singleton()->load("user://voice.opus");
+stream->set_loop(true);
+player->set_stream(stream);
+player->play();
+```
+
+## Guides
+
+- [Audio files](Audio-Files)
+- [Audio Stream Track Info](Audio-Track-Information)
+- [Guide: 195-feature-opus-audio](Opus-Audio)
+- [Guide: Opus Audio](Opus-Audio#load-at-runtime)

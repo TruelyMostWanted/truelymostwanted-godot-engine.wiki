@@ -15,17 +15,18 @@ All transitions of a game or of one player, in one file.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [default_transition](#default_transition)<br>
-&emsp;6.2\. [rules](#rules)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_rule](#add_rule)<br>
-&emsp;7.2\. [find_rule](#find_rule)<br>
-&emsp;7.3\. [remove_rule](#remove_rule)<br>
-8\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [default_transition](#default_transition)<br>
+&emsp;5.2\. [rules](#rules)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_rule](#add_rule)<br>
+&emsp;6.2\. [find_rule](#find_rule)<br>
+&emsp;6.3\. [remove_rule](#remove_rule)<br>
+7\. [Decisions](#decisions)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -46,42 +47,6 @@ Make one list for your game and name it in the project setting `audio/transition
 - **Project setting:** a `.tres` or `.res` file, empty at first. The list is loaded when the first change or playlist needs it, without the music that it names. Each export contains it. If the file is missing or is no `AudioStreamTransitions`, there is one error, and everything works as without a list.
 
 Use it on the main thread. It works the same on all platforms.
-
-**GDScript**
-```gdscript
-func _ready() -> void:
-	var rule := AudioStreamTransitionRule.new()
-	rule.to_path = "res://music/victory.ogg"
-	rule.transition = preload("res://music/cut.tres")
-
-	var radio_transitions := AudioStreamTransitions.new()
-	radio_transitions.default_transition = preload("res://music/gentle.tres")
-	radio_transitions.add_rule(rule)
-	$Radio.transitions = radio_transitions
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var rule = new AudioStreamTransitionRule
-    {
-        ToPath = "res://music/victory.ogg",
-        Transition = GD.Load<AudioStreamTransition>(path: "res://music/cut.tres"),
-    };
-
-    var radioTransitions = new AudioStreamTransitions
-    {
-        DefaultTransition = GD.Load<AudioStreamTransition>(path: "res://music/gentle.tres"),
-    };
-    radioTransitions.AddRule(rule: rule);
-    GetNode<AudioStreamPlayer>(path: "Radio").Transitions = radioTransitions;
-}
-```
-
-## Tutorials
-
-- [Stream transitions](Stream-Transitions)
 
 ## Properties
 
@@ -139,3 +104,41 @@ Removes the rule at `index`. On invalid input: an index outside the list gives a
 | Two songs have no rule. What is used? | The general transition. (decided by me, 2026-12-20) | `default_transition` |
 | Why does "from boss to any" win over "from any to victory"? | `AudioStreamInteractive` has the same order. For another result, add the rule from boss to victory. (decided by the agent, 2026-12-20) | `from_path = "res://music/boss.ogg"` |
 | Do videos use the same list? | No. They get their own classes. (decided by me, 2026-12-20) | `AudioStreamTransitions` names only sounds |
+
+## Example
+
+**GDScript**
+```gdscript
+func _ready() -> void:
+	var rule := AudioStreamTransitionRule.new()
+	rule.to_path = "res://music/victory.ogg"
+	rule.transition = preload("res://music/cut.tres")
+
+	var radio_transitions := AudioStreamTransitions.new()
+	radio_transitions.default_transition = preload("res://music/gentle.tres")
+	radio_transitions.add_rule(rule)
+	$Radio.transitions = radio_transitions
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var rule = new AudioStreamTransitionRule
+    {
+        ToPath = "res://music/victory.ogg",
+        Transition = GD.Load<AudioStreamTransition>(path: "res://music/cut.tres"),
+    };
+
+    var radioTransitions = new AudioStreamTransitions
+    {
+        DefaultTransition = GD.Load<AudioStreamTransition>(path: "res://music/gentle.tres"),
+    };
+    radioTransitions.AddRule(rule: rule);
+    GetNode<AudioStreamPlayer>(path: "Radio").Transitions = radioTransitions;
+}
+```
+
+## Guides
+
+- [Stream transitions](Stream-Transitions)

@@ -16,51 +16,52 @@ Plays positional sound in 2D space.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [fade_finished()](#fade_finished)<br>
-&emsp;5.2\. [finished()](#finished)<br>
-&emsp;5.3\. [playing_changed(playing: `bool`)](#playing_changedplaying-bool)<br>
-&emsp;5.4\. [position_changed(position: `float`)](#position_changedposition-float)<br>
-&emsp;5.5\. [stream_changed(stream: `AudioStream`)](#stream_changedstream-audiostream)<br>
-&emsp;5.6\. [track_changed(index: `int`, stream: `AudioStream`)](#track_changedindex-int-stream-audiostream)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [area_mask](#area_mask)<br>
-&emsp;6.2\. [attenuation](#attenuation)<br>
-&emsp;6.3\. [autoplay](#autoplay)<br>
-&emsp;6.4\. [bus](#bus)<br>
-&emsp;6.5\. [max_distance](#max_distance)<br>
-&emsp;6.6\. [max_polyphony](#max_polyphony)<br>
-&emsp;6.7\. [panning_strength](#panning_strength)<br>
-&emsp;6.8\. [pitch_scale](#pitch_scale)<br>
-&emsp;6.9\. [playback_type](#playback_type)<br>
-&emsp;6.10\. [playing](#playing)<br>
-&emsp;6.11\. [position_signal_interval](#position_signal_interval)<br>
-&emsp;6.12\. [stream](#stream)<br>
-&emsp;6.13\. [stream_paused](#stream_paused)<br>
-&emsp;6.14\. [subtitle_path](#subtitle_path)<br>
-&emsp;6.15\. [volume_db](#volume_db)<br>
-&emsp;6.16\. [volume_linear](#volume_linear)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [crossfade_to](#crossfade_to)<br>
-&emsp;7.2\. [fade_in](#fade_in)<br>
-&emsp;7.3\. [fade_out](#fade_out)<br>
-&emsp;7.4\. [get_current_track_index](#get_current_track_index)<br>
-&emsp;7.5\. [get_current_track_stream](#get_current_track_stream)<br>
-&emsp;7.6\. [get_fade_gain](#get_fade_gain)<br>
-&emsp;7.7\. [get_playback_position](#get_playback_position)<br>
-&emsp;7.8\. [get_position_in_playlist](#get_position_in_playlist)<br>
-&emsp;7.9\. [get_stream_playback](#get_stream_playback)<br>
-&emsp;7.10\. [get_track_position](#get_track_position)<br>
-&emsp;7.11\. [has_stream_playback](#has_stream_playback)<br>
-&emsp;7.12\. [is_fading](#is_fading)<br>
-&emsp;7.13\. [play](#play)<br>
-&emsp;7.14\. [seek](#seek)<br>
-&emsp;7.15\. [stop](#stop)<br>
-8\. [Planned Changes](#planned-changes)<br>
-&emsp;8.1\. [Version 0.4.0](#version-040)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [fade_finished()](#fade_finished)<br>
+&emsp;4.2\. [finished()](#finished)<br>
+&emsp;4.3\. [playing_changed(playing: `bool`)](#playing_changedplaying-bool)<br>
+&emsp;4.4\. [position_changed(position: `float`)](#position_changedposition-float)<br>
+&emsp;4.5\. [stream_changed(stream: `AudioStream`)](#stream_changedstream-audiostream)<br>
+&emsp;4.6\. [track_changed(index: `int`, stream: `AudioStream`)](#track_changedindex-int-stream-audiostream)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [area_mask](#area_mask)<br>
+&emsp;5.2\. [attenuation](#attenuation)<br>
+&emsp;5.3\. [autoplay](#autoplay)<br>
+&emsp;5.4\. [bus](#bus)<br>
+&emsp;5.5\. [max_distance](#max_distance)<br>
+&emsp;5.6\. [max_polyphony](#max_polyphony)<br>
+&emsp;5.7\. [panning_strength](#panning_strength)<br>
+&emsp;5.8\. [pitch_scale](#pitch_scale)<br>
+&emsp;5.9\. [playback_type](#playback_type)<br>
+&emsp;5.10\. [playing](#playing)<br>
+&emsp;5.11\. [position_signal_interval](#position_signal_interval)<br>
+&emsp;5.12\. [stream](#stream)<br>
+&emsp;5.13\. [stream_paused](#stream_paused)<br>
+&emsp;5.14\. [subtitle_path](#subtitle_path)<br>
+&emsp;5.15\. [volume_db](#volume_db)<br>
+&emsp;5.16\. [volume_linear](#volume_linear)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [crossfade_to](#crossfade_to)<br>
+&emsp;6.2\. [fade_in](#fade_in)<br>
+&emsp;6.3\. [fade_out](#fade_out)<br>
+&emsp;6.4\. [get_current_track_index](#get_current_track_index)<br>
+&emsp;6.5\. [get_current_track_stream](#get_current_track_stream)<br>
+&emsp;6.6\. [get_fade_gain](#get_fade_gain)<br>
+&emsp;6.7\. [get_playback_position](#get_playback_position)<br>
+&emsp;6.8\. [get_position_in_playlist](#get_position_in_playlist)<br>
+&emsp;6.9\. [get_stream_playback](#get_stream_playback)<br>
+&emsp;6.10\. [get_track_position](#get_track_position)<br>
+&emsp;6.11\. [has_stream_playback](#has_stream_playback)<br>
+&emsp;6.12\. [is_fading](#is_fading)<br>
+&emsp;6.13\. [play](#play)<br>
+&emsp;6.14\. [seek](#seek)<br>
+&emsp;6.15\. [stop](#stop)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)<br>
+9\. [Planned Changes](#planned-changes)<br>
+&emsp;9.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -72,41 +73,6 @@ By default, audio is heard from the screen center. This can be changed by adding
 See also [AudioStreamPlayer](Class-AudioStreamPlayer) to play a sound non-positionally.
 
 **Note:** Hiding an `AudioStreamPlayer2D` node does not disable its audio output. To temporarily disable an `AudioStreamPlayer2D`'s audio output, set `volume_db` to a very low value like `-100` (which isn't audible to human hearing).
-
-**GDScript**
-```gdscript
-func _ready():
-	$Music.track_changed.connect(_on_track_changed)
-	$Music.fade_in(2.0)
-
-func _on_track_changed(index, stream):
-	print("Track %d: %s" % [index, stream.resource_name])
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-	var music = GetNode<AudioStreamPlayer2D>("Music");
-	music.TrackChanged += (index, stream) => GD.Print($"Track {index}: {stream.ResourceName}");
-	music.FadeIn(2.0f);
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/audio_stream_player2d.hpp>
-
-using namespace godot;
-
-AudioStreamPlayer2D *music = get_node<AudioStreamPlayer2D>("Music");
-music->connect("track_changed", callable_mp(this, &MyNode::_on_track_changed));
-music->fade_in(2.0f);
-```
-
-## Tutorials
-
-- [Guide: 362-feature-audio-player-fades-playlist](Audio-Player-Fades-And-Playlists)
 
 ## Properties
 
@@ -405,6 +371,44 @@ Sets the position from which audio will be played, in seconds.
 `void` **stop**()
 
 Stops the audio.
+
+## Example
+
+**GDScript**
+```gdscript
+func _ready():
+	$Music.track_changed.connect(_on_track_changed)
+	$Music.fade_in(2.0)
+
+func _on_track_changed(index, stream):
+	print("Track %d: %s" % [index, stream.resource_name])
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+	var music = GetNode<AudioStreamPlayer2D>("Music");
+	music.TrackChanged += (index, stream) => GD.Print($"Track {index}: {stream.ResourceName}");
+	music.FadeIn(2.0f);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_stream_player2d.hpp>
+
+using namespace godot;
+
+AudioStreamPlayer2D *music = get_node<AudioStreamPlayer2D>("Music");
+music->connect("track_changed", callable_mp(this, &MyNode::_on_track_changed));
+music->fade_in(2.0f);
+```
+
+## Guides
+
+- [Guide: 362-feature-audio-player-fades-playlist](Audio-Player-Fades-And-Playlists)
+- [Subtitle Player](Subtitle-Player)
 
 ## Planned Changes
 

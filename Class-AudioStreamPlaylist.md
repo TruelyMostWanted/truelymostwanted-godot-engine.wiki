@@ -16,82 +16,36 @@
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [fade_time](#fade_time)<br>
-&emsp;5.2\. [loop](#loop)<br>
-&emsp;5.3\. [shuffle](#shuffle)<br>
-&emsp;5.4\. [stream_count](#stream_count)<br>
-&emsp;5.5\. [streams](#streams)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [add_stream](#add_stream)<br>
-&emsp;6.2\. [find_stream](#find_stream)<br>
-&emsp;6.3\. [get_bpm](#get_bpm)<br>
-&emsp;6.4\. [get_list_stream](#get_list_stream)<br>
-&emsp;6.5\. [get_stream_index_at](#get_stream_index_at)<br>
-&emsp;6.6\. [get_stream_length](#get_stream_length)<br>
-&emsp;6.7\. [get_stream_name](#get_stream_name)<br>
-&emsp;6.8\. [get_stream_start_time](#get_stream_start_time)<br>
-&emsp;6.9\. [insert_stream](#insert_stream)<br>
-&emsp;6.10\. [move_stream](#move_stream)<br>
-&emsp;6.11\. [remove_stream](#remove_stream)<br>
-&emsp;6.12\. [set_list_stream](#set_list_stream)<br>
-7\. [Planned Changes](#planned-changes)<br>
-&emsp;7.1\. [Version 0.4.0](#version-040)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [fade_time](#fade_time)<br>
+&emsp;4.2\. [loop](#loop)<br>
+&emsp;4.3\. [shuffle](#shuffle)<br>
+&emsp;4.4\. [stream_count](#stream_count)<br>
+&emsp;4.5\. [streams](#streams)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [add_stream](#add_stream)<br>
+&emsp;5.2\. [find_stream](#find_stream)<br>
+&emsp;5.3\. [get_bpm](#get_bpm)<br>
+&emsp;5.4\. [get_list_stream](#get_list_stream)<br>
+&emsp;5.5\. [get_stream_index_at](#get_stream_index_at)<br>
+&emsp;5.6\. [get_stream_length](#get_stream_length)<br>
+&emsp;5.7\. [get_stream_name](#get_stream_name)<br>
+&emsp;5.8\. [get_stream_start_time](#get_stream_start_time)<br>
+&emsp;5.9\. [insert_stream](#insert_stream)<br>
+&emsp;5.10\. [move_stream](#move_stream)<br>
+&emsp;5.11\. [remove_stream](#remove_stream)<br>
+&emsp;5.12\. [set_list_stream](#set_list_stream)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)<br>
+8\. [Planned Changes](#planned-changes)<br>
+&emsp;8.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
 
 An audio stream that can play back sub-streams in sequence. Streams can be added to the Playlist with `set_list_stream()`, and shuffled with `shuffle`.
-
-**GDScript**
-```gdscript
-var playlist := AudioStreamPlaylist.new()
-playlist.add_stream(load("res://music/forest.ogg"))
-playlist.add_stream(load("res://music/river.ogg"))
-playlist.insert_stream(0, load("res://music/title.ogg"))
-print(playlist.get_stream_name(0)) # Prints "title"
-print(playlist.get_stream_start_time(1))
-$Music.stream = playlist
-$Music.play()
-```
-
-**C#**
-```csharp
-var playlist = new AudioStreamPlaylist();
-playlist.AddStream(GD.Load<AudioStream>("res://music/forest.ogg"));
-playlist.AddStream(GD.Load<AudioStream>("res://music/river.ogg"));
-playlist.InsertStream(0, GD.Load<AudioStream>("res://music/title.ogg"));
-GD.Print(playlist.GetStreamName(0)); // Prints "title"
-GD.Print(playlist.GetStreamStartTime(1));
-var music = GetNode<AudioStreamPlayer>("Music");
-music.Stream = playlist;
-music.Play();
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/audio_stream_playlist.hpp>
-#include <godot_cpp/classes/resource_loader.hpp>
-
-using namespace godot;
-
-Ref<AudioStreamPlaylist> playlist;
-playlist.instantiate();
-ResourceLoader *loader = ResourceLoader::get_singleton();
-playlist->add_stream(loader->load("res://music/forest.ogg"));
-playlist->add_stream(loader->load("res://music/river.ogg"));
-playlist->insert_stream(0, loader->load("res://music/title.ogg"));
-UtilityFunctions::print(playlist->get_stream_name(0)); // Prints "title"
-player->set_stream(playlist);
-player->play();
-```
-
-## Tutorials
-
-- [Guide: 362-feature-audio-player-fades-playlist](Audio-Player-Fades-And-Playlists)
 
 ## Properties
 
@@ -222,6 +176,55 @@ Removes the stream at `index`.
 `void` **set_list_stream**(stream_index: `int`, audio_stream: `AudioStream`)
 
 Sets the stream at playback position index.
+
+## Example
+
+**GDScript**
+```gdscript
+var playlist := AudioStreamPlaylist.new()
+playlist.add_stream(load("res://music/forest.ogg"))
+playlist.add_stream(load("res://music/river.ogg"))
+playlist.insert_stream(0, load("res://music/title.ogg"))
+print(playlist.get_stream_name(0)) # Prints "title"
+print(playlist.get_stream_start_time(1))
+$Music.stream = playlist
+$Music.play()
+```
+
+**C#**
+```csharp
+var playlist = new AudioStreamPlaylist();
+playlist.AddStream(GD.Load<AudioStream>("res://music/forest.ogg"));
+playlist.AddStream(GD.Load<AudioStream>("res://music/river.ogg"));
+playlist.InsertStream(0, GD.Load<AudioStream>("res://music/title.ogg"));
+GD.Print(playlist.GetStreamName(0)); // Prints "title"
+GD.Print(playlist.GetStreamStartTime(1));
+var music = GetNode<AudioStreamPlayer>("Music");
+music.Stream = playlist;
+music.Play();
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_stream_playlist.hpp>
+#include <godot_cpp/classes/resource_loader.hpp>
+
+using namespace godot;
+
+Ref<AudioStreamPlaylist> playlist;
+playlist.instantiate();
+ResourceLoader *loader = ResourceLoader::get_singleton();
+playlist->add_stream(loader->load("res://music/forest.ogg"));
+playlist->add_stream(loader->load("res://music/river.ogg"));
+playlist->insert_stream(0, loader->load("res://music/title.ogg"));
+UtilityFunctions::print(playlist->get_stream_name(0)); // Prints "title"
+player->set_stream(playlist);
+player->play();
+```
+
+## Guides
+
+- [Guide: 362-feature-audio-player-fades-playlist](Audio-Player-Fades-And-Playlists)
 
 ## Planned Changes
 

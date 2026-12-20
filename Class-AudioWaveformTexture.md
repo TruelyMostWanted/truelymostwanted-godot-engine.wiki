@@ -15,7 +15,8 @@ A texture that shows the waveform of an `AudioStream`, like `NoiseTexture2D`. Gu
 
 1\. [Properties](#properties)<br>
 2\. [Enumerations](#enumerations)<br>
-3\. [Descriptions](#descriptions)
+3\. [Descriptions](#descriptions)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Properties
@@ -49,3 +50,7 @@ A texture that shows the waveform of an `AudioStream`, like `NoiseTexture2D`. Gu
 - Threads: decoded in a `WorkerThreadPool` task; without threads (Web) in slices per frame. The image is drawn on the main thread.
 
 C++ header: `scene/resources/audio/audio_waveform_texture.h`.
+
+## Guides
+
+- [Audio Waveform](Audio-Waveform)

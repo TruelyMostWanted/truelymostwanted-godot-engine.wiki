@@ -15,19 +15,20 @@ Abstract base class for charts with an x axis and a y axis.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Theme Properties](#theme-properties)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [coordinate_anchor](#coordinate_anchor)<br>
-&emsp;7.2\. [x_axis](#x_axis)<br>
-&emsp;7.3\. [y_axis](#y_axis)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [chart_to_local](#chart_to_local)<br>
-&emsp;8.2\. [local_to_value](#local_to_value)<br>
-&emsp;8.3\. [local_to_x](#local_to_x)<br>
-9\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Theme Properties](#theme-properties)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [coordinate_anchor](#coordinate_anchor)<br>
+&emsp;6.2\. [x_axis](#x_axis)<br>
+&emsp;6.3\. [y_axis](#y_axis)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [chart_to_local](#chart_to_local)<br>
+&emsp;7.2\. [local_to_value](#local_to_value)<br>
+&emsp;7.3\. [local_to_x](#local_to_x)<br>
+8\. [Decisions](#decisions)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -58,30 +59,6 @@ Abstract base class for charts with an x axis and a y axis.
 | `CORNER_TOP_RIGHT` | left | down | above | right |
 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-# Works with a LineChart, a BarChart and a ScatterChart.
-func set_money_axis(chart: AxisChart) -> void:
-	chart.y_axis.title = "Money"
-	chart.y_axis.suffix = " G"
-	chart.coordinate_anchor = CORNER_BOTTOM_LEFT  # the default
-```
-
-**C#**
-```csharp
-// Works with a LineChart, a BarChart and a ScatterChart.
-private void SetMoneyAxis(AxisChart chart)
-{
-    chart.YAxis.Title = "Money";
-    chart.YAxis.Suffix = " G";
-    chart.CoordinateAnchor = Corner.BottomLeft;  // the default
-}
-```
-
-## Tutorials
-
-- [Charts](Charts)
 
 ## Properties
 
@@ -157,3 +134,29 @@ Returns the x at a place in the control. On invalid input: as for [local_to_valu
 | Does an Arabic game start on the right by itself? | No. Time goes to the right in every language. You choose the corner. (decided by the agent, 2026-12-20) | `chart.coordinate_anchor = CORNER_BOTTOM_RIGHT` |
 | Why is an axis never empty? | So a script can write to it at once. (decided by the agent, 2026-12-20) | `chart.y_axis.suffix = " G"` |
 | Why are the theme items of the grid here and not in `Chart`? | The inspector lists the items of all parents. In a pie, they would do nothing. (decided by the agent, 2026-12-20) | `chart.add_theme_color_override("grid_color", Color.DIM_GRAY)` |
+
+## Example
+
+**GDScript**
+```gdscript
+# Works with a LineChart, a BarChart and a ScatterChart.
+func set_money_axis(chart: AxisChart) -> void:
+	chart.y_axis.title = "Money"
+	chart.y_axis.suffix = " G"
+	chart.coordinate_anchor = CORNER_BOTTOM_LEFT  # the default
+```
+
+**C#**
+```csharp
+// Works with a LineChart, a BarChart and a ScatterChart.
+private void SetMoneyAxis(AxisChart chart)
+{
+    chart.YAxis.Title = "Money";
+    chart.YAxis.Suffix = " G";
+    chart.CoordinateAnchor = Corner.BottomLeft;  // the default
+}
+```
+
+## Guides
+
+- [Charts](Charts)

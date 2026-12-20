@@ -15,20 +15,21 @@ A pad that plays sounds by name.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [bus](#bus)<br>
-&emsp;6.2\. [max_polyphony](#max_polyphony)<br>
-&emsp;6.3\. [sound_bank](#sound_bank)<br>
-&emsp;6.4\. [sound_names](#sound_names)<br>
-&emsp;6.5\. [velocity_sensitive](#velocity_sensitive)<br>
-&emsp;6.6\. [volume_db](#volume_db)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [is_playing](#is_playing)<br>
-&emsp;7.2\. [stop](#stop)<br>
-8\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [bus](#bus)<br>
+&emsp;5.2\. [max_polyphony](#max_polyphony)<br>
+&emsp;5.3\. [sound_bank](#sound_bank)<br>
+&emsp;5.4\. [sound_names](#sound_names)<br>
+&emsp;5.5\. [velocity_sensitive](#velocity_sensitive)<br>
+&emsp;5.6\. [volume_db](#volume_db)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [is_playing](#is_playing)<br>
+&emsp;6.2\. [stop](#stop)<br>
+7\. [Decisions](#decisions)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -51,30 +52,6 @@ Use an `AudioStreamPad` for a drum pad, a jingle or background noise that goes o
 
 The sounds stop when the pad leaves the scene tree. A hidden pad goes on playing. In a paused tree they pause, as with every player. In the editor nothing plays. It works on all platforms and on the web, where sound starts after the first click.
 
-**GDScript**
-```gdscript
-var pad := AudioStreamPad.new()
-pad.text = "Kick"
-pad.color = Color.TOMATO
-pad.midi_note = 36
-pad.sound_bank = preload("res://audio/drums.tres")
-pad.sound_names = ["drum_1"]
-add_child(pad)
-```
-
-**C#**
-```csharp
-var pad = new AudioStreamPad
-{
-    Text = "Kick",
-    Color = Colors.Tomato,
-    MidiNote = 36,
-    SoundBank = ResourceLoader.Load<SoundBank>(path: "res://audio/drums.tres"),
-    SoundNames = ["drum_1"],
-};
-AddChild(node: pad);
-```
-
 The inspector shows a warning at the node in these cases:
 
 | Warning | Why |
@@ -82,10 +59,6 @@ The inspector shows a warning at the node in these cases:
 | No `sound_bank` or no name | The pad is silent. |
 | A name that is not in the bank | Often a typing mistake. |
 | A sound that loops, with `toggle_mode` off | Nobody can stop it with the pad. |
-
-## Tutorials
-
-- [Soundboards](Soundboards)
 
 ## Properties
 
@@ -161,3 +134,33 @@ Stops all sounds of the pad at once. A lit pad goes out and emits `toggled(false
 | Why 4 hits at once? | With 1, quick hits cut each other off. (decided by the agent, 2026-12-19) | `hihat.max_polyphony = 1` |
 | Does it need #927? | No. If #927 comes, the players of pads can be in its list, named after their sounds. (decided by the agent, 2026-12-19) | `kick.is_playing()` |
 | Where does the sound come from? | From the middle, as with `AudioStreamPlayer`. A pad is part of the screen, not of the world. (decided by the agent, 2026-12-19) | `pad.bus = &"Drums"` |
+
+## Example
+
+**GDScript**
+```gdscript
+var pad := AudioStreamPad.new()
+pad.text = "Kick"
+pad.color = Color.TOMATO
+pad.midi_note = 36
+pad.sound_bank = preload("res://audio/drums.tres")
+pad.sound_names = ["drum_1"]
+add_child(pad)
+```
+
+**C#**
+```csharp
+var pad = new AudioStreamPad
+{
+    Text = "Kick",
+    Color = Colors.Tomato,
+    MidiNote = 36,
+    SoundBank = ResourceLoader.Load<SoundBank>(path: "res://audio/drums.tres"),
+    SoundNames = ["drum_1"],
+};
+AddChild(node: pad);
+```
+
+## Guides
+
+- [Soundboards](Soundboards)
