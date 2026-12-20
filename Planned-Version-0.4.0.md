@@ -60,7 +60,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 9\. [Physics (2D and 3D)](#physics-2d-and-3d)<br>
 &emsp;9.1\. [Merge static 2D colliders into chunks for faster physics](#merge-static-2d-colliders-into-chunks-for-faster-physics)<br>
 &emsp;9.2\. [Increase collision layers from 32 to 64](#increase-collision-layers-from-32-to-64)<br>
-&emsp;9.3\. [Add `CollisionRegion3D` for merged static colliders](#add-collisionregion3d-for-merged-static-colliders)<br>
+&emsp;9.3\. [Add `CollisionChunk3D` for merged static colliders](#add-collisionchunk3d-for-merged-static-colliders)<br>
 10\. [Rendering (2D and 3D)](#rendering-2d-and-3d)<br>
 &emsp;10.1\. [Send many draw commands to the GPU as one batch](#send-many-draw-commands-to-the-gpu-as-one-batch)<br>
 &emsp;10.2\. [Add `TexturePath2D` and `TexturePath3D` for a texture band along a path](#add-texturepath2d-and-texturepath3d-for-a-texture-band-along-a-path)<br>
@@ -414,11 +414,11 @@ One general graph for scripts, stored in packed arrays and saved as a resource: 
 
 32 layers stay. No game of mine is full, about 72 files would have to follow every Godot update, and C# code with `uint` masks would no longer build. The guide [Collision Layers](Collision-Layers) shows how to get by with 32.
 
-### Add `CollisionRegion3D` for merged static colliders
+### Add `CollisionChunk3D` for merged static colliders
 
-**State:** ⚪ Idea · **Issue:** [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961)
+**State:** 🔵 Frozen · **Guide:** [Collision Chunks 3D](Collision-Chunks-3D) · **Issue:** [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961)
 
-A node that merges the static 3D colliders inside it into one collider. In 2D, [`CollisionChunk2D`](#merge-static-2d-colliders-into-chunks-for-faster-physics) does that.
+[`CollisionChunk3D`](Class-CollisionChunk3D) is a node with an area. It joins the boxes of the static bodies inside into larger boxes. That pays off on floors and walls made of many boxes, and balls bump less at the seams. Other shapes stay single. In 2D, [`CollisionChunk2D`](#merge-static-2d-colliders-into-chunks-for-faster-physics) does the same job.
 
 ## Rendering (2D and 3D)
 
