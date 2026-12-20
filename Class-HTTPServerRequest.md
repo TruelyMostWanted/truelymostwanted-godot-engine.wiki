@@ -44,27 +44,27 @@ private void OnItem(HttpServerRequest request, HttpServerResponse response)
 ```
 
 ## Properties
-| Type | Name | Default |
-|---|---|---|
-| PackedByteArray | body | |
-| Dictionary | headers | |
-| HTTPClient.Method | method | |
-| Dictionary | parameters | |
-| String | path | |
-| Dictionary | query | |
-| String | query_string | |
-| PackedStringArray | raw_headers | |
-| String | remote_address | |
-| int | remote_port | |
-| bool | secure | |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | PackedByteArray | body | |
+| 0.3.0 | Dictionary | headers | |
+| 0.3.0 | HTTPClient.Method | method | |
+| 0.3.0 | Dictionary | parameters | |
+| 0.3.0 | String | path | |
+| 0.3.0 | Dictionary | query | |
+| 0.3.0 | String | query_string | |
+| 0.3.0 | PackedStringArray | raw_headers | |
+| 0.3.0 | String | remote_address | |
+| 0.3.0 | int | remote_port | |
+| 0.3.0 | bool | secure | |
 
 ## Methods
-| Return | Method |
-|---|---|
-| Dictionary | `get_form() const` |
-| String | `get_header(name: String, default: String = "") const` |
-| Variant | `get_json() const` |
-| String | `get_text() const` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | Dictionary | `get_form() const` |
+| 0.3.0 | String | `get_header(name: String, default: String = "") const` |
+| 0.3.0 | Variant | `get_json() const` |
+| 0.3.0 | String | `get_text() const` |
 
 ## Property descriptions
 - **body**: the request body, as long as its `Content-Length`. Empty without a body.

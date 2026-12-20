@@ -21,16 +21,16 @@ A menu that lists the actions of the InputMap. Guide: [Device Option Buttons](De
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| StringName | `action` | `&""` |
-| bool | `show_builtin_actions` | `false` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.1 | StringName | `action` | `&""` |
+| 0.3.1 | bool | `show_builtin_actions` | `false` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| void | `refresh()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.1 | void | `refresh()` |
 
 ## Signals
 

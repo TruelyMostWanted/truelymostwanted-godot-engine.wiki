@@ -71,10 +71,10 @@ if (file.is_valid()) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Variant` | [data](#data) | read-only |
-| `String` | [text](#text) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `Variant` | [data](#data) | read-only |
+| 0.1.0 | `String` | [text](#text) | `""` |
 
 ## Property descriptions
 

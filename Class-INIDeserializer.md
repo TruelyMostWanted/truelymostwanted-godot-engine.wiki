@@ -47,17 +47,17 @@ See [INI](INI).
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `Variant` | [deserialize](#deserialize)(text: String, type: Variant, options: INIOptions = null) static |
-| `Variant` | [deserialize_from_file](#deserialize_from_file)(path: String, type: Variant, options: INIOptions = null) static |
-| `int` | [deserialize_from_file_into](#deserialize_from_file_into)(path: String, target: Variant, options: INIOptions = null) static |
-| `int` | [deserialize_into](#deserialize_into)(text: String, target: Variant, options: INIOptions = null) static |
-| `LoadRequest` | [request_deserialize_from_file_into](#request_deserialize_from_file_into)(path: String, target: Variant, options: INIOptions = null) static |
-| `DataResult` | [try_deserialize](#try_deserialize)(text: String, type: Variant, options: INIOptions = null) static |
-| `DataResult` | [try_deserialize_from_file](#try_deserialize_from_file)(path: String, type: Variant, options: INIOptions = null) static |
-| `DataResult` | [try_deserialize_from_file_into](#try_deserialize_from_file_into)(path: String, target: Variant, options: INIOptions = null) static |
-| `DataResult` | [try_deserialize_into](#try_deserialize_into)(text: String, target: Variant, options: INIOptions = null) static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `Variant` | [deserialize](#deserialize)(text: String, type: Variant, options: INIOptions = null) static |
+| 0.3.3 | `Variant` | [deserialize_from_file](#deserialize_from_file)(path: String, type: Variant, options: INIOptions = null) static |
+| 0.3.3 | `int` | [deserialize_from_file_into](#deserialize_from_file_into)(path: String, target: Variant, options: INIOptions = null) static |
+| 0.3.3 | `int` | [deserialize_into](#deserialize_into)(text: String, target: Variant, options: INIOptions = null) static |
+| 0.3.3 | `LoadRequest` | [request_deserialize_from_file_into](#request_deserialize_from_file_into)(path: String, target: Variant, options: INIOptions = null) static |
+| 0.3.3 | `DataResult` | [try_deserialize](#try_deserialize)(text: String, type: Variant, options: INIOptions = null) static |
+| 0.3.3 | `DataResult` | [try_deserialize_from_file](#try_deserialize_from_file)(path: String, type: Variant, options: INIOptions = null) static |
+| 0.3.3 | `DataResult` | [try_deserialize_from_file_into](#try_deserialize_from_file_into)(path: String, target: Variant, options: INIOptions = null) static |
+| 0.3.3 | `DataResult` | [try_deserialize_into](#try_deserialize_into)(text: String, target: Variant, options: INIOptions = null) static |
 
 ## Method descriptions
 

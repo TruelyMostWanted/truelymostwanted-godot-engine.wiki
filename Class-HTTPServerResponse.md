@@ -42,15 +42,15 @@ private async void OnStatus(HttpServerRequest request, HttpServerResponse respon
 ```
 
 ## Methods
-| Return | Method |
-|---|---|
-| int (Error) | `add_header(name: String, value: String)` |
-| bool | `is_sent() const` |
-| int (Error) | `send(status_code: int, body: PackedByteArray = PackedByteArray(), content_type: String = "application/octet-stream")` |
-| int (Error) | `send_json(status_code: int, data: Variant)` |
-| int (Error) | `send_text(status_code: int, text: String, content_type: String = "text/plain; charset=utf-8")` |
-| int (Error) | `send_file(status_code: int, path: String, content_type: String = "")` |
-| int (Error) | `set_header(name: String, value: String)` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | int (Error) | `add_header(name: String, value: String)` |
+| 0.3.0 | bool | `is_sent() const` |
+| 0.3.0 | int (Error) | `send(status_code: int, body: PackedByteArray = PackedByteArray(), content_type: String = "application/octet-stream")` |
+| 0.3.0 | int (Error) | `send_json(status_code: int, data: Variant)` |
+| 0.3.0 | int (Error) | `send_text(status_code: int, text: String, content_type: String = "text/plain; charset=utf-8")` |
+| 0.3.0 | int (Error) | `send_file(status_code: int, path: String, content_type: String = "")` |
+| 0.3.0 | int (Error) | `set_header(name: String, value: String)` |
 
 ## Method descriptions
 - **add_header**: adds a header line, even if one with that name exists (for example a second `Set-Cookie`). Returns `ERR_INVALID_PARAMETER` for an invalid name or a value with a line break or NUL; `ERR_ALREADY_IN_USE` after a send.

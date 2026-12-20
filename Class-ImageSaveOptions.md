@@ -90,20 +90,20 @@ ImageSaveOptions::detach_from(texture); // Back to the defaults.
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [exr_grayscale](#exr_grayscale) | `false` |
-| `float` | [jpg_quality](#jpg_quality) | `0.75` |
-| `bool` | [webp_lossy](#webp_lossy) | `false` |
-| `float` | [webp_quality](#webp_quality) | `0.75` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [exr_grayscale](#exr_grayscale) | `false` |
+| 0.1.0 | `float` | [jpg_quality](#jpg_quality) | `0.75` |
+| 0.1.0 | `bool` | [webp_lossy](#webp_lossy) | `false` |
+| 0.1.0 | `float` | [webp_quality](#webp_quality) | `0.75` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [attach_to](#attach_to)(resource: `Resource`) |
-| `void` | [detach_from](#detach_from)(resource: `Resource`) static |
-| `ImageSaveOptions` | [get_attached](#get_attached)(resource: `Resource`) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [attach_to](#attach_to)(resource: `Resource`) |
+| 0.1.0 | `void` | [detach_from](#detach_from)(resource: `Resource`) static |
+| 0.1.0 | `ImageSaveOptions` | [get_attached](#get_attached)(resource: `Resource`) static |
 
 ## Property Descriptions
 

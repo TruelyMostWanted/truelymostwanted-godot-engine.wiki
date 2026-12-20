@@ -48,10 +48,10 @@ See the guide [Record readers and writers](Text-Serialization).
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| static INIWriter | [open](#open)(String path, SerializerOptions options = null) |
-| static INIWriter | [open_buffer](#open_buffer)(SerializerOptions options = null) |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | static INIWriter | [open](#open)(String path, SerializerOptions options = null) |
+| 0.3.0 | static INIWriter | [open_buffer](#open_buffer)(SerializerOptions options = null) |
 
 ## Method descriptions
 

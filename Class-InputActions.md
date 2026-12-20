@@ -64,21 +64,21 @@ GD.Print(actions.HasAction("jump")); // Prints True
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `InputAction[]` | [actions](#actions) | `[]` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `InputAction[]` | [actions](#actions) | `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_action](#add_action)(action: `InputAction`) |
-| `void` | [clear](#clear)() |
-| `InputAction` | [get_action](#get_action)(action: `StringName`) const |
-| `int` | [get_action_count](#get_action_count)() const |
-| `StringName[]` | [get_action_names](#get_action_names)() const |
-| `bool` | [has_action](#has_action)(action: `StringName`) const |
-| `bool` | [remove_action](#remove_action)(action: `StringName`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [add_action](#add_action)(action: `InputAction`) |
+| 0.1.0 | `void` | [clear](#clear)() |
+| 0.1.0 | `InputAction` | [get_action](#get_action)(action: `StringName`) const |
+| 0.1.0 | `int` | [get_action_count](#get_action_count)() const |
+| 0.1.0 | `StringName[]` | [get_action_names](#get_action_names)() const |
+| 0.1.0 | `bool` | [has_action](#has_action)(action: `StringName`) const |
+| 0.1.0 | `bool` | [remove_action](#remove_action)(action: `StringName`) |
 
 ## Property Descriptions
 

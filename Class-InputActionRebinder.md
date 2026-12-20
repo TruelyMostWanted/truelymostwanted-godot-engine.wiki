@@ -120,28 +120,28 @@ public override void _Input(InputEvent @event)
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `float` | [axis_threshold](#axis_threshold) | `0.5` |
-| `ConflictMode` | [conflict_mode](#conflict_mode) | `0` |
-| `DeviceFilter` | [device_filter](#device_filter) | `0` |
-| `int` | [gamepad_device](#gamepad_device) | `-1` |
-| `PackedStringArray` | [ignored_actions](#ignored_actions) | `PackedStringArray()` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `float` | [axis_threshold](#axis_threshold) | `0.5` |
+| 0.1.0 | `ConflictMode` | [conflict_mode](#conflict_mode) | `0` |
+| 0.1.0 | `DeviceFilter` | [device_filter](#device_filter) | `0` |
+| 0.1.0 | `int` | [gamepad_device](#gamepad_device) | `-1` |
+| 0.1.0 | `PackedStringArray` | [ignored_actions](#ignored_actions) | `PackedStringArray()` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [begin](#begin)(action: `StringName`, event_index: `int`) |
-| `void` | [cancel](#cancel)() |
-| `StringName` | [get_action](#get_action)() const |
-| `InputEvent` | [get_conflict_event](#get_conflict_event)() const |
-| `int` | [get_event_index](#get_event_index)() const |
-| `bool` | [is_active](#is_active)() const |
-| `bool` | [is_conflict_pending](#is_conflict_pending)() const |
-| `Error` | [resolve_conflict_allow](#resolve_conflict_allow)() |
-| `Error` | [resolve_conflict_swap](#resolve_conflict_swap)() |
-| `bool` | [update](#update)(event: `InputEvent`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Error` | [begin](#begin)(action: `StringName`, event_index: `int`) |
+| 0.1.0 | `void` | [cancel](#cancel)() |
+| 0.1.0 | `StringName` | [get_action](#get_action)() const |
+| 0.1.0 | `InputEvent` | [get_conflict_event](#get_conflict_event)() const |
+| 0.1.0 | `int` | [get_event_index](#get_event_index)() const |
+| 0.1.0 | `bool` | [is_active](#is_active)() const |
+| 0.1.0 | `bool` | [is_conflict_pending](#is_conflict_pending)() const |
+| 0.1.0 | `Error` | [resolve_conflict_allow](#resolve_conflict_allow)() |
+| 0.1.0 | `Error` | [resolve_conflict_swap](#resolve_conflict_swap)() |
+| 0.1.0 | `bool` | [update](#update)(event: `InputEvent`) |
 
 ## Signals
 
@@ -167,20 +167,20 @@ Emitted by `begin()` when the rebinder starts waiting for the input of `action`.
 
 ### enum DeviceFilter
 
-| Constant | Value | Description |
-|---|---|---|
-| `DEVICE_ANY` | 0 | Keys, mouse buttons, joypad buttons and joypad axes are captured. the event index of `begin()` counts all events of the action. |
-| `DEVICE_KEYBOARD_MOUSE` | 1 | Only keys and mouse buttons are captured; the event index of `begin()` counts the key and mouse button events of the action together. |
-| `DEVICE_GAMEPAD` | 2 | Only joypad buttons and axes are captured (of `gamepad_device`, if set); the event index of `begin()` counts the joypad events of the action. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `DEVICE_ANY` | 0 | Keys, mouse buttons, joypad buttons and joypad axes are captured. the event index of `begin()` counts all events of the action. |
+| 0.1.0 | `DEVICE_KEYBOARD_MOUSE` | 1 | Only keys and mouse buttons are captured; the event index of `begin()` counts the key and mouse button events of the action together. |
+| 0.1.0 | `DEVICE_GAMEPAD` | 2 | Only joypad buttons and axes are captured (of `gamepad_device`, if set); the event index of `begin()` counts the joypad events of the action. |
 
 ### enum ConflictMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `CONFLICT_ASK` | 0 | `conflict` is emitted and the rebinder waits for the decision of the menu: `resolve_conflict_swap()`, `resolve_conflict_allow()` or `cancel()`. |
-| `CONFLICT_REJECT` | 1 | `conflict` is emitted, nothing is bound and the rebinder waits for another input. |
-| `CONFLICT_SWAP` | 2 | The event is bound, and the other action gets the old event of the slot in exchange (if the slot was empty, the other action only loses the event). Both actions change in one step of [InputMapSettingsServer](Class-InputMapSettingsServer): one apply and one save. If more than one action uses the event, the first gets the old event and the others lose it. An action the server does not store can't be changed; then it is handled like `CONFLICT_REJECT`. |
-| `CONFLICT_ALLOW` | 3 | The event is bound and the other actions keep it too; no `conflict` is emitted. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `CONFLICT_ASK` | 0 | `conflict` is emitted and the rebinder waits for the decision of the menu: `resolve_conflict_swap()`, `resolve_conflict_allow()` or `cancel()`. |
+| 0.1.0 | `CONFLICT_REJECT` | 1 | `conflict` is emitted, nothing is bound and the rebinder waits for another input. |
+| 0.1.0 | `CONFLICT_SWAP` | 2 | The event is bound, and the other action gets the old event of the slot in exchange (if the slot was empty, the other action only loses the event). Both actions change in one step of [InputMapSettingsServer](Class-InputMapSettingsServer): one apply and one save. If more than one action uses the event, the first gets the old event and the others lose it. An action the server does not store can't be changed; then it is handled like `CONFLICT_REJECT`. |
+| 0.1.0 | `CONFLICT_ALLOW` | 3 | The event is bound and the other actions keep it too; no `conflict` is emitted. |
 
 ## Property Descriptions
 

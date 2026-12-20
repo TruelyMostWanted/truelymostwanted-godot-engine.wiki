@@ -25,9 +25,9 @@ The CSV form of [InputActions](Class-InputActions): one [InputMapSettingEvent](C
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `InputMapSettingEvent[]` | [actions](#actions) | `[]` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `InputMapSettingEvent[]` | [actions](#actions) | `[]` |
 
 ## Property Descriptions
 

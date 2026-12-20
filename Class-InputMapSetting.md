@@ -27,11 +27,11 @@ The file form of an [InputAction](Class-InputAction) in the settings files of [I
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `StringName` | [action](#action) | `&""` |
-| `String` | [bindings](#bindings) | `""` |
-| `float` | [deadzone](#deadzone) | `0.2` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `StringName` | [action](#action) | `&""` |
+| 0.3.0 | `String` | [bindings](#bindings) | `""` |
+| 0.3.0 | `float` | [deadzone](#deadzone) | `0.2` |
 
 ## Property Descriptions
 

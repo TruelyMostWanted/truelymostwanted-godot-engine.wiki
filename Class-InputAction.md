@@ -88,36 +88,36 @@ ResourceSaver.Save(action, "user://jump.tres"); // The events are sub-resources 
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `StringName` | [action](#action) | `&""` |
-| `float` | [deadzone](#deadzone) | `0.2` |
-| `InputEvent[]` | [events](#events) | `[]` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `StringName` | [action](#action) | `&""` |
+| 0.1.0 | `float` | [deadzone](#deadzone) | `0.2` |
+| 0.1.0 | `InputEvent[]` | [events](#events) | `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_event](#add_event)(event: `InputEvent`) |
-| `void` | [clear_events](#clear_events)() |
-| `String` | [event_to_text](#event_to_text)(event: `InputEvent`) static |
-| `InputEvent[]` | [get_device_events](#get_device_events)(device: `InputDevice`) const |
-| `int` | [get_event_count](#get_event_count)() const |
-| `InputDevice` | [get_event_device](#get_event_device)(event: `InputEvent`) static |
-| `bool` | [has_event](#has_event)(event: `InputEvent`) const |
-| `bool` | [remove_event](#remove_event)(event: `InputEvent`) |
-| `InputEvent` | [text_to_event](#text_to_event)(text: `String`) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [add_event](#add_event)(event: `InputEvent`) |
+| 0.1.0 | `void` | [clear_events](#clear_events)() |
+| 0.1.0 | `String` | [event_to_text](#event_to_text)(event: `InputEvent`) static |
+| 0.1.0 | `InputEvent[]` | [get_device_events](#get_device_events)(device: `InputDevice`) const |
+| 0.1.0 | `int` | [get_event_count](#get_event_count)() const |
+| 0.1.0 | `InputDevice` | [get_event_device](#get_event_device)(event: `InputEvent`) static |
+| 0.1.0 | `bool` | [has_event](#has_event)(event: `InputEvent`) const |
+| 0.1.0 | `bool` | [remove_event](#remove_event)(event: `InputEvent`) |
+| 0.1.0 | `InputEvent` | [text_to_event](#text_to_event)(text: `String`) static |
 
 ## Enumerations
 
 ### enum InputDevice
 
-| Constant | Value | Description |
-|---|---|---|
-| `INPUT_DEVICE_KEYBOARD` | 0 | A key ([InputEventKey](https://docs.godotengine.org/en/stable/classes/class_inputeventkey.html)). |
-| `INPUT_DEVICE_MOUSE` | 1 | A mouse button or the mouse wheel ([InputEventMouseButton](https://docs.godotengine.org/en/stable/classes/class_inputeventmousebutton.html)). |
-| `INPUT_DEVICE_GAMEPAD` | 2 | A joypad button or axis ([InputEventJoypadButton](https://docs.godotengine.org/en/stable/classes/class_inputeventjoypadbutton.html), [InputEventJoypadMotion](https://docs.godotengine.org/en/stable/classes/class_inputeventjoypadmotion.html)). |
-| `INPUT_DEVICE_MAX` | 3 | The number of devices; also returned by `get_event_device()` for events that can't be bound. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `INPUT_DEVICE_KEYBOARD` | 0 | A key ([InputEventKey](https://docs.godotengine.org/en/stable/classes/class_inputeventkey.html)). |
+| 0.1.0 | `INPUT_DEVICE_MOUSE` | 1 | A mouse button or the mouse wheel ([InputEventMouseButton](https://docs.godotengine.org/en/stable/classes/class_inputeventmousebutton.html)). |
+| 0.1.0 | `INPUT_DEVICE_GAMEPAD` | 2 | A joypad button or axis ([InputEventJoypadButton](https://docs.godotengine.org/en/stable/classes/class_inputeventjoypadbutton.html), [InputEventJoypadMotion](https://docs.godotengine.org/en/stable/classes/class_inputeventjoypadmotion.html)). |
+| 0.1.0 | `INPUT_DEVICE_MAX` | 3 | The number of devices; also returned by `get_event_device()` for events that can't be bound. |
 
 ## Property Descriptions
 

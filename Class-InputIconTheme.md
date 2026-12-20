@@ -85,34 +85,34 @@ Ref<Texture2D> icon = icons->get_icon_for_text("Gamepad:A");
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Texture2D` | [fallback_joy_axis_icon](#fallback_joy_axis_icon) |  |
-| `Texture2D` | [fallback_joy_button_icon](#fallback_joy_button_icon) |  |
-| `Texture2D` | [fallback_key_icon](#fallback_key_icon) |  |
-| `Texture2D` | [fallback_mouse_button_icon](#fallback_mouse_button_icon) |  |
-| `Dictionary` | [joy_axis_icons](#joy_axis_icons) | `{}` |
-| `Dictionary` | [joy_button_icons](#joy_button_icons) | `{}` |
-| `Dictionary` | [key_icons](#key_icons) | `{}` |
-| `Dictionary` | [mouse_button_icons](#mouse_button_icons) | `{}` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `Texture2D` | [fallback_joy_axis_icon](#fallback_joy_axis_icon) |  |
+| 0.3.0 | `Texture2D` | [fallback_joy_button_icon](#fallback_joy_button_icon) |  |
+| 0.3.0 | `Texture2D` | [fallback_key_icon](#fallback_key_icon) |  |
+| 0.3.0 | `Texture2D` | [fallback_mouse_button_icon](#fallback_mouse_button_icon) |  |
+| 0.3.0 | `Dictionary` | [joy_axis_icons](#joy_axis_icons) | `{}` |
+| 0.3.0 | `Dictionary` | [joy_button_icons](#joy_button_icons) | `{}` |
+| 0.3.0 | `Dictionary` | [key_icons](#key_icons) | `{}` |
+| 0.3.0 | `Dictionary` | [mouse_button_icons](#mouse_button_icons) | `{}` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [clear](#clear)() |
-| `Texture2D` | [get_fallback_icon](#get_fallback_icon)(event: `InputEvent`) const |
-| `Texture2D` | [get_icon](#get_icon)(event: `InputEvent`, use_fallback: `bool` = `true`) const |
-| `Texture2D` | [get_icon_for_text](#get_icon_for_text)(text: `String`, use_fallback: `bool` = `true`) const |
-| `Texture2D` | [get_joy_axis_icon](#get_joy_axis_icon)(axis: `JoyAxis`, direction: `float`) const |
-| `Texture2D` | [get_joy_button_icon](#get_joy_button_icon)(button: `JoyButton`) const |
-| `Texture2D` | [get_key_icon](#get_key_icon)(key: `Key`) const |
-| `Texture2D` | [get_mouse_button_icon](#get_mouse_button_icon)(button: `MouseButton`) const |
-| `bool` | [has_icon](#has_icon)(event: `InputEvent`) const |
-| `void` | [set_joy_axis_icon](#set_joy_axis_icon)(axis: `JoyAxis`, direction: `float`, icon: `Texture2D`) |
-| `void` | [set_joy_button_icon](#set_joy_button_icon)(button: `JoyButton`, icon: `Texture2D`) |
-| `void` | [set_key_icon](#set_key_icon)(key: `Key`, icon: `Texture2D`) |
-| `void` | [set_mouse_button_icon](#set_mouse_button_icon)(button: `MouseButton`, icon: `Texture2D`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `void` | [clear](#clear)() |
+| 0.3.0 | `Texture2D` | [get_fallback_icon](#get_fallback_icon)(event: `InputEvent`) const |
+| 0.3.0 | `Texture2D` | [get_icon](#get_icon)(event: `InputEvent`, use_fallback: `bool` = `true`) const |
+| 0.3.0 | `Texture2D` | [get_icon_for_text](#get_icon_for_text)(text: `String`, use_fallback: `bool` = `true`) const |
+| 0.3.0 | `Texture2D` | [get_joy_axis_icon](#get_joy_axis_icon)(axis: `JoyAxis`, direction: `float`) const |
+| 0.3.0 | `Texture2D` | [get_joy_button_icon](#get_joy_button_icon)(button: `JoyButton`) const |
+| 0.3.0 | `Texture2D` | [get_key_icon](#get_key_icon)(key: `Key`) const |
+| 0.3.0 | `Texture2D` | [get_mouse_button_icon](#get_mouse_button_icon)(button: `MouseButton`) const |
+| 0.3.0 | `bool` | [has_icon](#has_icon)(event: `InputEvent`) const |
+| 0.3.0 | `void` | [set_joy_axis_icon](#set_joy_axis_icon)(axis: `JoyAxis`, direction: `float`, icon: `Texture2D`) |
+| 0.3.0 | `void` | [set_joy_button_icon](#set_joy_button_icon)(button: `JoyButton`, icon: `Texture2D`) |
+| 0.3.0 | `void` | [set_key_icon](#set_key_icon)(key: `Key`, icon: `Texture2D`) |
+| 0.3.0 | `void` | [set_mouse_button_icon](#set_mouse_button_icon)(button: `MouseButton`, icon: `Texture2D`) |
 
 ## Property Descriptions
 

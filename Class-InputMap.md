@@ -56,38 +56,38 @@ The actions are in two layers: the `INPUT_ACTION_LAYER_BUILTIN` layer holds Godo
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [action_add_event](#action_add_event)(action: `StringName`, event: `InputEvent`) |
-| `void` | [action_erase_event](#action_erase_event)(action: `StringName`, event: `InputEvent`) |
-| `void` | [action_erase_events](#action_erase_events)(action: `StringName`) |
-| `float` | [action_get_deadzone](#action_get_deadzone)(action: `StringName`) |
-| `Array[InputEvent]` | [action_get_events](#action_get_events)(action: `StringName`) |
-| `bool` | [action_has_event](#action_has_event)(action: `StringName`, event: `InputEvent`) |
-| `void` | [action_set_deadzone](#action_set_deadzone)(action: `StringName`, deadzone: `float`) |
-| `void` | [add_action](#add_action)(action: `StringName`, deadzone: `float` = `0.2`) |
-| `void` | [erase_action](#erase_action)(action: `StringName`) |
-| `bool` | [event_is_action](#event_is_action)(event: `InputEvent`, action: `StringName`, exact_match: `bool` = `false`) const |
-| `String` | [get_action_description](#get_action_description)(action: `StringName`) const |
-| `Array[StringName]` | [get_actions](#get_actions)() |
-| `InputAction` | [get_input_action](#get_input_action)(action: `StringName`) const |
-| `InputActionLayer` | [get_input_action_layer](#get_input_action_layer)(action: `StringName`) const |
-| `InputActions` | [get_input_actions](#get_input_actions)(layer: `InputActionLayer`) const |
-| `bool` | [has_action](#has_action)(action: `StringName`) const |
-| `bool` | [is_builtin_input_action](#is_builtin_input_action)(action: `StringName`) const |
-| `bool` | [is_custom_input_action](#is_custom_input_action)(action: `StringName`) const |
-| `void` | [load_from_project_settings](#load_from_project_settings)() |
-| `void` | [set_input_action](#set_input_action)(action: `InputAction`) |
-| `void` | [set_input_actions](#set_input_actions)(actions: `InputActions`) |
+| Version | Return | Signature |
+|---|---|---|
+| Godot | `void` | [action_add_event](#action_add_event)(action: `StringName`, event: `InputEvent`) |
+| Godot | `void` | [action_erase_event](#action_erase_event)(action: `StringName`, event: `InputEvent`) |
+| Godot | `void` | [action_erase_events](#action_erase_events)(action: `StringName`) |
+| Godot | `float` | [action_get_deadzone](#action_get_deadzone)(action: `StringName`) |
+| Godot | `Array[InputEvent]` | [action_get_events](#action_get_events)(action: `StringName`) |
+| Godot | `bool` | [action_has_event](#action_has_event)(action: `StringName`, event: `InputEvent`) |
+| Godot | `void` | [action_set_deadzone](#action_set_deadzone)(action: `StringName`, deadzone: `float`) |
+| Godot | `void` | [add_action](#add_action)(action: `StringName`, deadzone: `float` = `0.2`) |
+| Godot | `void` | [erase_action](#erase_action)(action: `StringName`) |
+| Godot | `bool` | [event_is_action](#event_is_action)(event: `InputEvent`, action: `StringName`, exact_match: `bool` = `false`) const |
+| Godot | `String` | [get_action_description](#get_action_description)(action: `StringName`) const |
+| Godot | `Array[StringName]` | [get_actions](#get_actions)() |
+| 0.1.0 | `InputAction` | [get_input_action](#get_input_action)(action: `StringName`) const |
+| 0.1.0 | `InputActionLayer` | [get_input_action_layer](#get_input_action_layer)(action: `StringName`) const |
+| 0.1.0 | `InputActions` | [get_input_actions](#get_input_actions)(layer: `InputActionLayer`) const |
+| Godot | `bool` | [has_action](#has_action)(action: `StringName`) const |
+| 0.1.0 | `bool` | [is_builtin_input_action](#is_builtin_input_action)(action: `StringName`) const |
+| 0.1.0 | `bool` | [is_custom_input_action](#is_custom_input_action)(action: `StringName`) const |
+| Godot | `void` | [load_from_project_settings](#load_from_project_settings)() |
+| 0.1.0 | `void` | [set_input_action](#set_input_action)(action: `InputAction`) |
+| 0.1.0 | `void` | [set_input_actions](#set_input_actions)(actions: `InputActions`) |
 
 ## Enumerations
 
 ### enum InputActionLayer
 
-| Constant | Value | Description |
-|---|---|---|
-| `INPUT_ACTION_LAYER_BUILTIN` | 0 | The layer of Godot's built-in `ui_*` actions, also when the project changed their events. |
-| `INPUT_ACTION_LAYER_CUSTOM` | 1 | The layer of all other actions: the ones of the project and the ones a game adds at runtime. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `INPUT_ACTION_LAYER_BUILTIN` | 0 | The layer of Godot's built-in `ui_*` actions, also when the project changed their events. |
+| 0.1.0 | `INPUT_ACTION_LAYER_CUSTOM` | 1 | The layer of all other actions: the ones of the project and the ones a game adds at runtime. |
 
 ## Method Descriptions
 

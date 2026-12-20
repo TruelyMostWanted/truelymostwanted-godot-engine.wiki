@@ -32,16 +32,16 @@ The CSV form of one [InputMapSettingsEvent](Class-InputMapSettingsEvent) with th
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `StringName` | [action](#action) | `&""` |
-| `float` | [deadzone](#deadzone) | `0.2` |
-| `InputMapSettingsEvent.Device` | [device](#device) | `0` |
-| `String` | [device_id](#device_id) | `"Any"` |
-| `int` | [index](#index) | `0` |
-| `String` | [input](#input) | `""` |
-| `InputMapSettingsEvent.KeyMode` | [key_mode](#key_mode) | `0` |
-| `String` | [modifiers](#modifiers) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `StringName` | [action](#action) | `&""` |
+| 0.3.0 | `float` | [deadzone](#deadzone) | `0.2` |
+| 0.3.0 | `InputMapSettingsEvent.Device` | [device](#device) | `0` |
+| 0.3.0 | `String` | [device_id](#device_id) | `"Any"` |
+| 0.3.0 | `int` | [index](#index) | `0` |
+| 0.3.0 | `String` | [input](#input) | `""` |
+| 0.3.0 | `InputMapSettingsEvent.KeyMode` | [key_mode](#key_mode) | `0` |
+| 0.3.0 | `String` | [modifiers](#modifiers) | `""` |
 
 ## Property Descriptions
 

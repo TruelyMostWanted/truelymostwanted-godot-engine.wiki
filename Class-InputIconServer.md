@@ -98,23 +98,23 @@ if (!events.is_empty()) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `InputIconFamily` | [gamepad_family](#gamepad_family) | `-1` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `InputIconFamily` | [gamepad_family](#gamepad_family) | `-1` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `InputIconFamily` | [get_device_family](#get_device_family)(device: `int`) const |
-| `InputIconFamily` | [get_event_family](#get_event_family)(event: `InputEvent`) const |
-| `InputIconFamily` | [get_family_for_joy_name](#get_family_for_joy_name)(joy_name: `String`, vendor_id: `int` = `-1`) static |
-| `Texture2D` | [get_icon](#get_icon)(event: `InputEvent`, family: `InputIconFamily` = `-1`) |
-| `Texture2D` | [get_icon_for_text](#get_icon_for_text)(text: `String`, family: `InputIconFamily` = `-1`) |
-| `InputIconTheme` | [get_icon_theme](#get_icon_theme)(family: `InputIconFamily`) |
-| `bool` | [has_icon_theme_override](#has_icon_theme_override)(family: `InputIconFamily`) const |
-| `void` | [reset_icon_theme](#reset_icon_theme)(family: `InputIconFamily`) |
-| `void` | [set_icon_theme](#set_icon_theme)(family: `InputIconFamily`, theme: `InputIconTheme`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `InputIconFamily` | [get_device_family](#get_device_family)(device: `int`) const |
+| 0.1.0 | `InputIconFamily` | [get_event_family](#get_event_family)(event: `InputEvent`) const |
+| 0.1.0 | `InputIconFamily` | [get_family_for_joy_name](#get_family_for_joy_name)(joy_name: `String`, vendor_id: `int` = `-1`) static |
+| 0.1.0 | `Texture2D` | [get_icon](#get_icon)(event: `InputEvent`, family: `InputIconFamily` = `-1`) |
+| 0.1.0 | `Texture2D` | [get_icon_for_text](#get_icon_for_text)(text: `String`, family: `InputIconFamily` = `-1`) |
+| 0.1.0 | `InputIconTheme` | [get_icon_theme](#get_icon_theme)(family: `InputIconFamily`) |
+| 0.1.0 | `bool` | [has_icon_theme_override](#has_icon_theme_override)(family: `InputIconFamily`) const |
+| 0.1.0 | `void` | [reset_icon_theme](#reset_icon_theme)(family: `InputIconFamily`) |
+| 0.1.0 | `void` | [set_icon_theme](#set_icon_theme)(family: `InputIconFamily`, theme: `InputIconTheme`) |
 
 ## Signals
 
@@ -126,15 +126,15 @@ Emitted when the theme of `family` was replaced or reset, when its project setti
 
 ### enum InputIconFamily
 
-| Constant | Value | Description |
-|---|---|---|
-| `INPUT_ICON_FAMILY_AUTO` | -1 | Chooses the family from the event and its device. |
-| `INPUT_ICON_FAMILY_KEYBOARD_MOUSE` | 0 | Icons for keys and mouse buttons. |
-| `INPUT_ICON_FAMILY_GENERIC_GAMEPAD` | 1 | Icons for gamepads of unknown make; also the second choice for the other gamepad families. |
-| `INPUT_ICON_FAMILY_XBOX` | 2 | Icons for Xbox and XInput gamepads. |
-| `INPUT_ICON_FAMILY_PLAYSTATION` | 3 | Icons for PlayStation gamepads. |
-| `INPUT_ICON_FAMILY_NINTENDO` | 4 | Icons for Nintendo gamepads (Switch Pro Controller, Joy-Con). |
-| `INPUT_ICON_FAMILY_MAX` | 5 | Number of families. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `INPUT_ICON_FAMILY_AUTO` | -1 | Chooses the family from the event and its device. |
+| 0.1.0 | `INPUT_ICON_FAMILY_KEYBOARD_MOUSE` | 0 | Icons for keys and mouse buttons. |
+| 0.1.0 | `INPUT_ICON_FAMILY_GENERIC_GAMEPAD` | 1 | Icons for gamepads of unknown make; also the second choice for the other gamepad families. |
+| 0.1.0 | `INPUT_ICON_FAMILY_XBOX` | 2 | Icons for Xbox and XInput gamepads. |
+| 0.1.0 | `INPUT_ICON_FAMILY_PLAYSTATION` | 3 | Icons for PlayStation gamepads. |
+| 0.1.0 | `INPUT_ICON_FAMILY_NINTENDO` | 4 | Icons for Nintendo gamepads (Switch Pro Controller, Joy-Con). |
+| 0.1.0 | `INPUT_ICON_FAMILY_MAX` | 5 | Number of families. |
 
 ## Property Descriptions
 

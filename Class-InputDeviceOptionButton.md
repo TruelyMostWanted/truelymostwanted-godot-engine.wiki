@@ -21,20 +21,20 @@ A menu that lists the input devices: any device, keyboard, mouse and the connect
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| bool | `apply_to_settings` | `false` |
-| int | `device` | `-1` (`DEVICE_ANY`) |
-| bool | `show_any` | `true` |
-| bool | `show_joypads` | `true` |
-| bool | `show_keyboard` | `true` |
-| bool | `show_mouse` | `true` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.1 | bool | `apply_to_settings` | `false` |
+| 0.3.1 | int | `device` | `-1` (`DEVICE_ANY`) |
+| 0.3.1 | bool | `show_any` | `true` |
+| 0.3.1 | bool | `show_joypads` | `true` |
+| 0.3.1 | bool | `show_keyboard` | `true` |
+| 0.3.1 | bool | `show_mouse` | `true` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| void | `refresh()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.1 | void | `refresh()` |
 
 ## Signals
 
