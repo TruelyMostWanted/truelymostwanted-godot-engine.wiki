@@ -14,24 +14,26 @@ A named input or output of a [FlowNode](Class-FlowNode).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum PortKind](#enum-portkind)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [class_hint](#class_hint)<br>
-&emsp;6.2\. [default_value](#default_value)<br>
-&emsp;6.3\. [kind](#kind)<br>
-&emsp;6.4\. [label](#label)<br>
-&emsp;6.5\. [name](#name)<br>
-&emsp;6.6\. [type](#type)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [create_data](#create_data)<br>
-&emsp;7.2\. [create_flow](#create_flow)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum PortKind](#enum-portkind)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [class_hint](#class_hint)<br>
+&emsp;5.2\. [default_value](#default_value)<br>
+&emsp;5.3\. [kind](#kind)<br>
+&emsp;5.4\. [label](#label)<br>
+&emsp;5.5\. [name](#name)<br>
+&emsp;5.6\. [type](#type)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [create_data](#create_data)<br>
+&emsp;6.2\. [create_flow](#create_flow)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 A `FlowPort` describes one connection point of a [FlowNode](Class-FlowNode). There are two kinds (`PortKind`). A **flow** port (`PORT_KIND_FLOW`) carries the execution from one node to the next. A **data** port (`PORT_KIND_DATA`) carries a value and has a `type` and a `default_value`.
 
@@ -39,29 +41,14 @@ Ports are returned by [`FlowNode.get_input_ports()`](Class-FlowNode#get_input_po
 
 A data output can be connected to a data input if the types are equal, if either side has the type `TYPE_NIL` (any type), or if an `int` output goes into a `float` input. A flow port can only be connected to a flow port.
 
-**GDScript**
-```gdscript
-var port := FlowPort.create_data("amount", TYPE_INT, 1, "Amount")
-print(port.kind == FlowPort.PORT_KIND_DATA) # true
-```
-
-**C#**
-```csharp
-FlowPort port = FlowPort.CreateData("amount", Variant.Type.Int, 1, "Amount");
-GD.Print(port.Kind == FlowPort.PortKind.Data); // True
-```
-
 **C++ (GDExtension)**
 ```cpp
 Ref<FlowPort> port = FlowPort::create_data("amount", Variant::INT, 1, "Amount");
 UtilityFunctions::print(port->get_kind() == FlowPort::PORT_KIND_DATA); // true
 ```
 
-## Tutorials
-
-- [Guide: Flow Graphs](Flow-Graphs)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -74,12 +61,14 @@ UtilityFunctions::print(port->get_kind() == FlowPort::PORT_KIND_DATA); // true
 
 ## Methods
 
+
 | Version | Return | Signature |
 |---|---|---|
 | 0.1.0 | `FlowPort` | [create_data](#create_data)(name: `StringName`, type: `Variant.Type`, default_value: `Variant` = `null`, label: `String` = `""`) static |
 | 0.1.0 | `FlowPort` | [create_flow](#create_flow)(name: `StringName`, label: `String` = `""`) static |
 
 ## Enumerations
+
 
 ### enum PortKind
 
@@ -90,6 +79,7 @@ UtilityFunctions::print(port->get_kind() == FlowPort::PORT_KIND_DATA); // true
 | 0.1.0 | `PORT_KIND_MAX` | 2 | Represents the size of the `PortKind` enum. |
 
 ## Property Descriptions
+
 
 ### class_hint
 `StringName` **class_hint** = `&""`
@@ -135,6 +125,7 @@ The `Variant.Type` of the values of a data port. `TYPE_NIL` means any type. Igno
 
 ## Method Descriptions
 
+
 ### create_data
 `FlowPort` **create_data**(name: `StringName`, type: `Variant.Type`, default_value: `Variant` = `null`, label: `String` = `""`) static
 
@@ -144,3 +135,21 @@ Creates a data port named `name` that carries values of `type`. Use `TYPE_NIL` f
 `FlowPort` **create_flow**(name: `StringName`, label: `String` = `""`) static
 
 Creates a flow port named `name`. `label` is shown in the graph editor instead of the name when it is not empty.
+
+## Example
+
+**GDScript**
+```gdscript
+var port := FlowPort.create_data("amount", TYPE_INT, 1, "Amount")
+print(port.kind == FlowPort.PORT_KIND_DATA) # true
+```
+
+**C#**
+```csharp
+FlowPort port = FlowPort.CreateData("amount", Variant.Type.Int, 1, "Amount");
+GD.Print(port.Kind == FlowPort.PortKind.Data); // True
+```
+
+## Guides
+
+- [Guide: Flow Graphs](Flow-Graphs)

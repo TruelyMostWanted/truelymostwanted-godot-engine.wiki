@@ -14,41 +14,43 @@ A graph of [FlowNode](Class-FlowNode)s with typed ports and connections.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [connections_changed()](#connections_changed)<br>
-&emsp;5.2\. [node_added(id: `int`)](#node_addedid-int)<br>
-&emsp;5.3\. [node_removed(id: `int`)](#node_removedid-int)<br>
-6\. [Constants](#constants)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [connections](#connections)<br>
-&emsp;7.2\. [frames](#frames)<br>
-&emsp;7.3\. [next_node_id](#next_node_id)<br>
-&emsp;7.4\. [node_ids](#node_ids)<br>
-&emsp;7.5\. [nodes](#nodes)<br>
-&emsp;7.6\. [start_node_id](#start_node_id)<br>
-&emsp;7.7\. [variables](#variables)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [add_node](#add_node)<br>
-&emsp;8.2\. [can_connect_nodes](#can_connect_nodes)<br>
-&emsp;8.3\. [connect_nodes](#connect_nodes)<br>
-&emsp;8.4\. [disconnect_nodes](#disconnect_nodes)<br>
-&emsp;8.5\. [find_flow_path](#find_flow_path)<br>
-&emsp;8.6\. [find_node_id](#find_node_id)<br>
-&emsp;8.7\. [get_connections](#get_connections)<br>
-&emsp;8.8\. [get_input_connections](#get_input_connections)<br>
-&emsp;8.9\. [get_node](#get_node)<br>
-&emsp;8.10\. [get_output_connections](#get_output_connections)<br>
-&emsp;8.11\. [get_translatable_strings](#get_translatable_strings)<br>
-&emsp;8.12\. [has_node](#has_node)<br>
-&emsp;8.13\. [is_nodes_connected](#is_nodes_connected)<br>
-&emsp;8.14\. [remove_node](#remove_node)<br>
-&emsp;8.15\. [validate](#validate)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [connections_changed()](#connections_changed)<br>
+&emsp;4.2\. [node_added(id: `int`)](#node_addedid-int)<br>
+&emsp;4.3\. [node_removed(id: `int`)](#node_removedid-int)<br>
+5\. [Constants](#constants)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [connections](#connections)<br>
+&emsp;6.2\. [frames](#frames)<br>
+&emsp;6.3\. [next_node_id](#next_node_id)<br>
+&emsp;6.4\. [node_ids](#node_ids)<br>
+&emsp;6.5\. [nodes](#nodes)<br>
+&emsp;6.6\. [start_node_id](#start_node_id)<br>
+&emsp;6.7\. [variables](#variables)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [add_node](#add_node)<br>
+&emsp;7.2\. [can_connect_nodes](#can_connect_nodes)<br>
+&emsp;7.3\. [connect_nodes](#connect_nodes)<br>
+&emsp;7.4\. [disconnect_nodes](#disconnect_nodes)<br>
+&emsp;7.5\. [find_flow_path](#find_flow_path)<br>
+&emsp;7.6\. [find_node_id](#find_node_id)<br>
+&emsp;7.7\. [get_connections](#get_connections)<br>
+&emsp;7.8\. [get_input_connections](#get_input_connections)<br>
+&emsp;7.9\. [get_node](#get_node)<br>
+&emsp;7.10\. [get_output_connections](#get_output_connections)<br>
+&emsp;7.11\. [get_translatable_strings](#get_translatable_strings)<br>
+&emsp;7.12\. [has_node](#has_node)<br>
+&emsp;7.13\. [is_nodes_connected](#is_nodes_connected)<br>
+&emsp;7.14\. [remove_node](#remove_node)<br>
+&emsp;7.15\. [validate](#validate)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 A `FlowGraph` is a resource that describes a flow: nodes ([FlowNode](Class-FlowNode)) with named input and output ports ([FlowPort](Class-FlowPort)), and connections between them. **Flow** connections carry the execution from node to node, **data** connections carry values. Typical uses are dialogs, quests, tutorials and scripted sequences. The graph is plain data: it needs no scene tree and no threads, and works on every platform including Web. The built-in node types and their ports are listed at [FlowNode](Class-FlowNode); running a graph is the job of [FlowGraphPlayback](Class-FlowGraphPlayback) (or [FlowGraphPlayer](Class-FlowGraphPlayer) in the scene tree). Validation runs at the first [`FlowGraphPlayback.start()`](Class-FlowGraphPlayback#start) of a graph and its issues are printed as warnings.
 
@@ -60,29 +62,14 @@ A `FlowGraph` is a resource that describes a flow: nodes ([FlowNode](Class-FlowN
 
 **Saving and copying.** A graph is saved like any resource, for example as `.tres` or `.res`, and also as JSON with the resource text serializer. When a graph is loaded or duplicated, it only claims the nodes that do not belong to a graph yet. A shallow `duplicate()` therefore shares the node objects with the original and leaves them in the original. To copy a graph, use `duplicate(true)`, which duplicates the nodes too.
 
-**GDScript**
-```gdscript
-ResourceSaver.save(graph, "res://graphs/intro.tres")
-var loaded := load("res://graphs/intro.tres") as FlowGraph
-```
-
-**C#**
-```csharp
-ResourceSaver.Save(graph, "res://graphs/intro.tres");
-var loaded = GD.Load<FlowGraph>("res://graphs/intro.tres");
-```
-
 **C++ (GDExtension)**
 ```cpp
 ResourceSaver::get_singleton()->save(graph, "res://graphs/intro.tres");
 Ref<FlowGraph> loaded = ResourceLoader::get_singleton()->load("res://graphs/intro.tres");
 ```
 
-## Tutorials
-
-- [Guide: Flow Graphs](Flow-Graphs)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -95,6 +82,7 @@ Ref<FlowGraph> loaded = ResourceLoader::get_singleton()->load("res://graphs/intr
 | 0.1.0 | `FlowVariable[]` | [variables](#variables) | `[]` |
 
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -116,6 +104,7 @@ Ref<FlowGraph> loaded = ResourceLoader::get_singleton()->load("res://graphs/intr
 
 ## Signals
 
+
 ### connections_changed()
 
 Emitted when a connection was added or removed, including connections removed together with a node by `remove_node()`.
@@ -130,11 +119,13 @@ Emitted when `remove_node()` removed a node. `id` is the id it had.
 
 ## Constants
 
+
 | Version | Constant | Value | Description |
 |---|---|---|---|
 | 0.1.0 | `NODE_ID_NONE` | -1 | The id that means no node. Returned by `add_node()` and `find_node_id()` on failure, and the value of `start_node_id` when there is no start node. |
 
 ## Property Descriptions
+
 
 ### connections
 `Array` **connections** = `[]`
@@ -179,6 +170,7 @@ The id of the node where the execution starts, or `NODE_ID_NONE`. `add_node()` s
 The [FlowVariable](Class-FlowVariable)s that the graph declares. Variable nodes ([FlowVariableNode](Class-FlowVariableNode)) may only use names declared here.
 
 ## Method Descriptions
+
 
 ### add_node
 `int` **add_node**(node: `FlowNode`, position: `Vector2` = `Vector2(0, 0)`)
@@ -262,3 +254,25 @@ Removes the node `id` together with all of its connections, removes its id from 
 `FlowGraphValidation` **validate**() const
 
 Checks the graph and returns a [FlowGraphValidation](Class-FlowGraphValidation) with all issues found: a missing start node, unreachable nodes, unknown ports, type mismatches, flow outputs with more than one connection, undeclared variables, cycles of data connections and warnings of nodes (see `FlowGraphValidation.IssueKind`). [`FlowGraphValidation.is_valid()`](Class-FlowGraphValidation#is_valid) is `true` if there is nothing to report.
+
+## Example
+
+**GDScript**
+```gdscript
+ResourceSaver.save(graph, "res://graphs/intro.tres")
+var loaded := load("res://graphs/intro.tres") as FlowGraph
+```
+
+**C#**
+```csharp
+ResourceSaver.Save(graph, "res://graphs/intro.tres");
+var loaded = GD.Load<FlowGraph>("res://graphs/intro.tres");
+```
+
+## Guides
+
+- [Dialogue graphs](Dialogue-Graphs)
+- [Flow graph editor](Flow-Graph-Editor)
+- [Flow graph formats](Flow-Graph-Formats)
+- [Flow graph playback](Flow-Graph-Playback)
+- [Guide: Flow Graphs](Flow-Graphs)

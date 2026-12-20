@@ -14,33 +14,20 @@ A titled, colored rectangle that groups nodes in the graph editor.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [color](#color)<br>
-&emsp;4.2\. [node_ids](#node_ids)<br>
-&emsp;4.3\. [rect](#rect)<br>
-&emsp;4.4\. [title](#title)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [color](#color)<br>
+&emsp;3.2\. [node_ids](#node_ids)<br>
+&emsp;3.3\. [rect](#rect)<br>
+&emsp;3.4\. [title](#title)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
+
 A `FlowFrame` is a purely visual helper of the graph editor: a rectangle with a title and a color behind a group of nodes. Frames are stored in [`FlowGraph.frames`](Class-FlowGraph#frames) and are ignored at runtime. The frame lists the ids of the nodes it groups in `node_ids`; when a node is removed with [`FlowGraph.remove_node()`](Class-FlowGraph#remove_node), its id is removed from every frame.
-
-**GDScript**
-```gdscript
-var frame := FlowFrame.new()
-frame.title = "Intro"
-frame.rect = Rect2(-20, -40, 460, 140)
-frame.node_ids = PackedInt32Array([start_id, wait_id])
-graph.frames = [frame]
-```
-
-**C#**
-```csharp
-var frame = new FlowFrame { Title = "Intro", Rect = new Rect2(-20, -40, 460, 140), NodeIds = [startId, waitId] };
-graph.Frames = [frame];
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -54,11 +41,8 @@ frames.push_back(frame);
 graph->set_frames(frames);
 ```
 
-## Tutorials
-
-- [Guide: Flow Graphs](Flow-Graphs)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -68,6 +52,7 @@ graph->set_frames(frames);
 | 0.1.0 | `String` | [title](#title) | `""` |
 
 ## Property Descriptions
+
 
 ### color
 `Color` **color** = `Color(0.3, 0.3, 0.3, 0.75)`
@@ -96,3 +81,25 @@ Position and size of the frame in graph editor coordinates (pixels), the same sp
 - `String get_title()`
 
 The title shown at the top of the frame.
+
+## Example
+
+**GDScript**
+```gdscript
+var frame := FlowFrame.new()
+frame.title = "Intro"
+frame.rect = Rect2(-20, -40, 460, 140)
+frame.node_ids = PackedInt32Array([start_id, wait_id])
+graph.frames = [frame]
+```
+
+**C#**
+```csharp
+var frame = new FlowFrame { Title = "Intro", Rect = new Rect2(-20, -40, 460, 140), NodeIds = [startId, waitId] };
+graph.Frames = [frame];
+```
+
+## Guides
+
+- [Flow graph editor](Flow-Graph-Editor)
+- [Guide: Flow Graphs](Flow-Graphs)

@@ -14,44 +14,26 @@ The result of [`FlowGraph.validate()`](Class-FlowGraph#validate): a list of issu
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum IssueKind](#enum-issuekind)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [get_issue_count](#get_issue_count)<br>
-&emsp;5.2\. [get_issue_kind](#get_issue_kind)<br>
-&emsp;5.3\. [get_issue_message](#get_issue_message)<br>
-&emsp;5.4\. [get_issue_node_id](#get_issue_node_id)<br>
-&emsp;5.5\. [get_issues_for_node](#get_issues_for_node)<br>
-&emsp;5.6\. [is_valid](#is_valid)
+2\. [Methods](#methods)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum IssueKind](#enum-issuekind)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [get_issue_count](#get_issue_count)<br>
+&emsp;4.2\. [get_issue_kind](#get_issue_kind)<br>
+&emsp;4.3\. [get_issue_message](#get_issue_message)<br>
+&emsp;4.4\. [get_issue_node_id](#get_issue_node_id)<br>
+&emsp;4.5\. [get_issues_for_node](#get_issues_for_node)<br>
+&emsp;4.6\. [is_valid](#is_valid)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
+
 A `FlowGraphValidation` lists the problems that [`FlowGraph.validate()`](Class-FlowGraph#validate) found. Each issue has a kind (`IssueKind`), the id of the node it is about and a message. Issues that are not about one node, such as a missing start node, use `FlowGraph.NODE_ID_NONE` as node id. The object is a snapshot and does not change when the graph changes.
 
 `is_valid()` is `true` if there are no issues at all. Warnings of nodes (`ISSUE_KIND_NODE_WARNING`) count as issues too.
-
-**GDScript**
-```gdscript
-var validation := graph.validate()
-if not validation.is_valid():
-	for i in validation.get_issue_count():
-		print(validation.get_issue_node_id(i), ": ", validation.get_issue_message(i))
-```
-
-**C#**
-```csharp
-FlowGraphValidation validation = graph.Validate();
-if (!validation.IsValid())
-{
-    for (int i = 0; i < validation.GetIssueCount(); i++)
-    {
-        GD.Print(validation.GetIssueNodeId(i), ": ", validation.GetIssueMessage(i));
-    }
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -63,11 +45,8 @@ if (!validation->is_valid()) {
 }
 ```
 
-## Tutorials
-
-- [Guide: Flow Graphs](Flow-Graphs)
-
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -79,6 +58,7 @@ if (!validation->is_valid()) {
 | 0.1.0 | `bool` | [is_valid](#is_valid)() const |
 
 ## Enumerations
+
 
 ### enum IssueKind
 
@@ -95,6 +75,7 @@ if (!validation->is_valid()) {
 | 0.1.0 | `ISSUE_KIND_MAX` | 8 | Represents the size of the `IssueKind` enum. |
 
 ## Method Descriptions
+
 
 ### get_issue_count
 `int` **get_issue_count**() const
@@ -125,3 +106,30 @@ Returns the indices of all issues about the node `node_id`, to use with `get_iss
 `bool` **is_valid**() const
 
 Returns `true` if there are no issues.
+
+## Example
+
+**GDScript**
+```gdscript
+var validation := graph.validate()
+if not validation.is_valid():
+	for i in validation.get_issue_count():
+		print(validation.get_issue_node_id(i), ": ", validation.get_issue_message(i))
+```
+
+**C#**
+```csharp
+FlowGraphValidation validation = graph.Validate();
+if (!validation.IsValid())
+{
+    for (int i = 0; i < validation.GetIssueCount(); i++)
+    {
+        GD.Print(validation.GetIssueNodeId(i), ": ", validation.GetIssueMessage(i));
+    }
+}
+```
+
+## Guides
+
+- [Flow graph editor](Flow-Graph-Editor)
+- [Guide: Flow Graphs](Flow-Graphs)

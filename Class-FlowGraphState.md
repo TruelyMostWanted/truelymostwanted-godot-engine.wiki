@@ -14,40 +14,26 @@ Saved state of a [FlowGraphPlayback](Class-FlowGraphPlayback), for savegames.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Constants](#constants)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [graph_path](#graph_path)<br>
-&emsp;5.2\. [history](#history)<br>
-&emsp;5.3\. [layout_version](#layout_version)<br>
-&emsp;5.4\. [node_memory](#node_memory)<br>
-&emsp;5.5\. [node_stack](#node_stack)<br>
-&emsp;5.6\. [variables](#variables)<br>
-&emsp;5.7\. [waiting](#waiting)
+2\. [Properties](#properties)<br>
+3\. [Constants](#constants)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [graph_path](#graph_path)<br>
+&emsp;4.2\. [history](#history)<br>
+&emsp;4.3\. [layout_version](#layout_version)<br>
+&emsp;4.4\. [node_memory](#node_memory)<br>
+&emsp;4.5\. [node_stack](#node_stack)<br>
+&emsp;4.6\. [variables](#variables)<br>
+&emsp;4.7\. [waiting](#waiting)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
+
 [`FlowGraphPlayback.get_state()`](Class-FlowGraphPlayback#get_state) fills a `FlowGraphState`; [`FlowGraphPlayback.set_state()`](Class-FlowGraphPlayback#set_state) restores it. Save it like any resource, or store it inside your own savegame resource.
 
 The state names the node on every graph level; the graphs of inner levels follow from the [FlowSubgraphNode](Class-FlowSubgraphNode)s of the outer levels, so only the main graph is stored (`graph_path`). If the graph changed since the state was saved (nodes removed), [`FlowGraphPlayback.set_state()`](Class-FlowGraphPlayback#set_state) fails with `ERR_INVALID_DATA`.
-
-**GDScript**
-```gdscript
-ResourceSaver.save(player.get_playback().get_state(), "user://quest_state.tres")
-# Later:
-var state := load("user://quest_state.tres") as FlowGraphState
-player.get_playback().set_state(state)
-```
-
-**C#**
-```csharp
-ResourceSaver.Save(player.GetPlayback().GetState(), "user://quest_state.tres");
-// Later:
-var state = GD.Load<FlowGraphState>("user://quest_state.tres");
-player.GetPlayback().SetState(state);
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -59,11 +45,8 @@ Ref<FlowGraphState> loaded = ResourceLoader::get_singleton()->load("user://flow_
 player->get_playback()->set_state(loaded);
 ```
 
-## Tutorials
-
-- [Guide: Flow Graph Playback](Flow-Graph-Playback)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -77,11 +60,13 @@ player->get_playback()->set_state(loaded);
 
 ## Constants
 
+
 | Version | Constant | Value | Description |
 |---|---|---|---|
 | 0.1.0 | `STATE_LAYOUT_VERSION` | 1 | The layout version this engine writes. |
 
 ## Property Descriptions
+
 
 ### graph_path
 `String` **graph_path** = `""`
@@ -131,3 +116,27 @@ A copy of the variables of the blackboard.
 - `bool is_waiting()`
 
 If `true`, the current node was waiting.
+
+## Example
+
+**GDScript**
+```gdscript
+ResourceSaver.save(player.get_playback().get_state(), "user://quest_state.tres")
+# Later:
+var state := load("user://quest_state.tres") as FlowGraphState
+player.get_playback().set_state(state)
+```
+
+**C#**
+```csharp
+ResourceSaver.Save(player.GetPlayback().GetState(), "user://quest_state.tres");
+// Later:
+var state = GD.Load<FlowGraphState>("user://quest_state.tres");
+player.GetPlayback().SetState(state);
+```
+
+## Guides
+
+- [Dialogue and cutscenes](Dialogue-And-Cutscenes)
+- [Dialogue graphs](Dialogue-Graphs)
+- [Guide: Flow Graph Playback](Flow-Graph-Playback)

@@ -14,44 +14,28 @@ The variable values of a running graph.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [variable_changed(name: `StringName`, value: `Variant`)](#variable_changedname-stringname-value-variant)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [variables](#variables)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [get_variable](#get_variable)<br>
-&emsp;7.2\. [get_variable_names](#get_variable_names)<br>
-&emsp;7.3\. [has_variable](#has_variable)<br>
-&emsp;7.4\. [remove_variable](#remove_variable)<br>
-&emsp;7.5\. [set_variable](#set_variable)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [variable_changed(name: `StringName`, value: `Variant`)](#variable_changedname-stringname-value-variant)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [variables](#variables)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [get_variable](#get_variable)<br>
+&emsp;6.2\. [get_variable_names](#get_variable_names)<br>
+&emsp;6.3\. [has_variable](#has_variable)<br>
+&emsp;6.4\. [remove_variable](#remove_variable)<br>
+&emsp;6.5\. [set_variable](#set_variable)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
+
 A `FlowBlackboard` stores the current values of the variables of a [FlowGraph](Class-FlowGraph) under their names. A playback of a graph owns one blackboard, or several playbacks share one to exchange state, for example quest or dialogue state. The declarations (name, type, default) are [FlowVariable](Class-FlowVariable)s in [`FlowGraph.variables`](Class-FlowGraph#variables); the blackboard does not check names or types against them.
 
 `variable_changed` is emitted for every change, which lets a user interface follow the state. The blackboard is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html), so it can be saved and loaded like one.
-
-**GDScript**
-```gdscript
-var blackboard := FlowBlackboard.new()
-blackboard.variable_changed.connect(func(name, value): print(name, " = ", value))
-blackboard.set_variable("gold", 50)
-print(blackboard.get_variable("gold", 0)) # 50
-print(blackboard.get_variable("silver", 0)) # 0
-```
-
-**C#**
-```csharp
-var blackboard = new FlowBlackboard();
-blackboard.VariableChanged += (name, value) => GD.Print(name, " = ", value);
-blackboard.SetVariable("gold", 50);
-GD.Print(blackboard.GetVariable("gold", 0)); // 50
-GD.Print(blackboard.GetVariable("silver", 0)); // 0
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -62,17 +46,15 @@ UtilityFunctions::print(blackboard->get_variable("gold", 0)); // 50
 UtilityFunctions::print(blackboard->get_variable("silver", 0)); // 0
 ```
 
-## Tutorials
-
-- [Guide: Flow Graphs](Flow-Graphs)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
 | 0.1.0 | `Dictionary` | [variables](#variables) | `{}` |
 
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -84,11 +66,13 @@ UtilityFunctions::print(blackboard->get_variable("silver", 0)); // 0
 
 ## Signals
 
+
 ### variable_changed(name: `StringName`, value: `Variant`)
 
 Emitted when `set_variable()` sets a value, and when `remove_variable()` removes one (then `value` is `null`).
 
 ## Property Descriptions
+
 
 ### variables
 `Dictionary` **variables** = `{}`
@@ -98,6 +82,7 @@ Emitted when `set_variable()` sets a value, and when `remove_variable()` removes
 All values, keyed by variable name. Assigning a dictionary replaces all values and does not emit `variable_changed`. Prefer `set_variable()` to change single values.
 
 ## Method Descriptions
+
 
 ### get_variable
 `Variant` **get_variable**(name: `StringName`, default: `Variant` = `null`) const
@@ -123,3 +108,28 @@ Removes the variable `name`. Does nothing if it has no value. Emits `variable_ch
 `void` **set_variable**(name: `StringName`, value: `Variant`)
 
 Sets the value of the variable `name` and emits `variable_changed`. An empty `name` is an error and changes nothing.
+
+## Example
+
+**GDScript**
+```gdscript
+var blackboard := FlowBlackboard.new()
+blackboard.variable_changed.connect(func(name, value): print(name, " = ", value))
+blackboard.set_variable("gold", 50)
+print(blackboard.get_variable("gold", 0)) # 50
+print(blackboard.get_variable("silver", 0)) # 0
+```
+
+**C#**
+```csharp
+var blackboard = new FlowBlackboard();
+blackboard.VariableChanged += (name, value) => GD.Print(name, " = ", value);
+blackboard.SetVariable("gold", 50);
+GD.Print(blackboard.GetVariable("gold", 0)); // 50
+GD.Print(blackboard.GetVariable("silver", 0)); // 0
+```
+
+## Guides
+
+- [Flow graph playback](Flow-Graph-Playback)
+- [Guide: Flow Graphs](Flow-Graphs)

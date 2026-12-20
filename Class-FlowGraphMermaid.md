@@ -14,18 +14,20 @@ Reads and writes a [FlowGraph](Class-FlowGraph) as a Mermaid flowchart (`.mmd`).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [deserialize](#deserialize)<br>
-&emsp;4.2\. [get_error_line](#get_error_line)<br>
-&emsp;4.3\. [get_error_message](#get_error_message)<br>
-&emsp;4.4\. [get_graph](#get_graph)<br>
-&emsp;4.5\. [parse](#parse)<br>
-&emsp;4.6\. [serialize](#serialize)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [deserialize](#deserialize)<br>
+&emsp;3.2\. [get_error_line](#get_error_line)<br>
+&emsp;3.3\. [get_error_message](#get_error_message)<br>
+&emsp;3.4\. [get_graph](#get_graph)<br>
+&emsp;3.5\. [parse](#parse)<br>
+&emsp;3.6\. [serialize](#serialize)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 Mermaid flowcharts render on GitHub and in many tools, and they diff line by line. `FlowGraphMermaid` writes the structure of a [FlowGraph](Class-FlowGraph) as plain Mermaid and keeps everything else in `%% flow:` comment lines, which Mermaid ignores. The round trip is lossless: node types, properties, ports, connections, frames, variables and editor data come back unchanged. Files with the extension `.mmd` load and save as [FlowGraph](Class-FlowGraph) through [ResourceLoader](Class-ResourceLoader) and [ResourceSaver](Class-ResourceSaver).
 
@@ -43,32 +45,6 @@ Mermaid flowcharts render on GitHub and in many tools, and they diff line by lin
 
 Errors are kept per instance, so graphs can be read on several threads at once.
 
-**GDScript**
-```gdscript
-var text := FlowGraphMermaid.serialize(graph)
-
-var mermaid := FlowGraphMermaid.new()
-if mermaid.parse(text) == OK:
-	var loaded := mermaid.get_graph()
-else:
-	print("Line ", mermaid.get_error_line(), ": ", mermaid.get_error_message())
-```
-
-**C#**
-```csharp
-string text = FlowGraphMermaid.Serialize(graph);
-
-var mermaid = new FlowGraphMermaid();
-if (mermaid.Parse(text) == Error.Ok)
-{
-    FlowGraph loaded = mermaid.GetGraph();
-}
-else
-{
-    GD.Print("Line ", mermaid.GetErrorLine(), ": ", mermaid.GetErrorMessage());
-}
-```
-
 **C++ (GDExtension)**
 ```cpp
 String text = FlowGraphMermaid::serialize(graph);
@@ -82,12 +58,8 @@ if (mermaid->parse(text) == OK) {
 }
 ```
 
-## Tutorials
-
-- [Guide: Flow Graph Formats](Flow-Graph-Formats)
-- [Mermaid flowchart syntax](https://mermaid.js.org/syntax/flowchart.html)
-
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -99,6 +71,7 @@ if (mermaid->parse(text) == OK) {
 | 0.1.0 | `String` | [serialize](#serialize)(graph: `FlowGraph`, options: `FlowGraphMermaidOptions` = `null`) static |
 
 ## Method Descriptions
+
 
 ### deserialize
 `FlowGraph` **deserialize**(text: `String`) static
@@ -129,3 +102,36 @@ Reads Mermaid `text` into a new [FlowGraph](Class-FlowGraph) (see `get_graph()`)
 `String` **serialize**(graph: `FlowGraph`, options: `FlowGraphMermaidOptions` = `null`) static
 
 Writes `graph` as a Mermaid flowchart. Without `options`, the defaults of [FlowGraphMermaidOptions](Class-FlowGraphMermaidOptions) are used (top-down, lossless).
+
+## Example
+
+**GDScript**
+```gdscript
+var text := FlowGraphMermaid.serialize(graph)
+
+var mermaid := FlowGraphMermaid.new()
+if mermaid.parse(text) == OK:
+	var loaded := mermaid.get_graph()
+else:
+	print("Line ", mermaid.get_error_line(), ": ", mermaid.get_error_message())
+```
+
+**C#**
+```csharp
+string text = FlowGraphMermaid.Serialize(graph);
+
+var mermaid = new FlowGraphMermaid();
+if (mermaid.Parse(text) == Error.Ok)
+{
+    FlowGraph loaded = mermaid.GetGraph();
+}
+else
+{
+    GD.Print("Line ", mermaid.GetErrorLine(), ": ", mermaid.GetErrorMessage());
+}
+```
+
+## Guides
+
+- [Guide: Flow Graph Formats](Flow-Graph-Formats)
+- [Mermaid flowchart syntax](https://mermaid.js.org/syntax/flowchart.html)

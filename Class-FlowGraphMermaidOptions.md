@@ -14,36 +14,22 @@ Options of [`FlowGraphMermaid.serialize()`](Class-FlowGraphMermaid#serialize).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum Direction](#enum-direction)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [direction](#direction)<br>
-&emsp;5.2\. [draw_data_connections](#draw_data_connections)<br>
-&emsp;5.3\. [include_data_comments](#include_data_comments)<br>
-&emsp;5.4\. [include_editor_data](#include_editor_data)
+2\. [Properties](#properties)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum Direction](#enum-direction)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [direction](#direction)<br>
+&emsp;4.2\. [draw_data_connections](#draw_data_connections)<br>
+&emsp;4.3\. [include_data_comments](#include_data_comments)<br>
+&emsp;4.4\. [include_editor_data](#include_editor_data)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
+
 Controls how [`FlowGraphMermaid.serialize()`](Class-FlowGraphMermaid#serialize) writes a [FlowGraph](Class-FlowGraph). The defaults write a lossless file. Turn off `include_data_comments` for a plain diagram in documentation, which loads back only with generic nodes.
-
-**GDScript**
-```gdscript
-var options := FlowGraphMermaidOptions.new()
-options.direction = FlowGraphMermaidOptions.DIRECTION_LEFT_RIGHT
-options.include_editor_data = false
-var text := FlowGraphMermaid.serialize(graph, options)
-```
-
-**C#**
-```csharp
-var options = new FlowGraphMermaidOptions();
-options.Direction = FlowGraphMermaidOptions.DirectionEnum.LeftRight;
-options.IncludeEditorData = false;
-string text = FlowGraphMermaid.Serialize(graph, options);
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -54,11 +40,8 @@ options->set_include_editor_data(false);
 String text = FlowGraphMermaid::serialize(graph, options);
 ```
 
-## Tutorials
-
-- [Guide: Flow Graph Formats](Flow-Graph-Formats)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -68,6 +51,7 @@ String text = FlowGraphMermaid::serialize(graph, options);
 | 0.1.0 | `bool` | [include_editor_data](#include_editor_data) | `true` |
 
 ## Enumerations
+
 
 ### enum Direction
 
@@ -80,6 +64,7 @@ String text = FlowGraphMermaid::serialize(graph, options);
 | 0.1.0 | `DIRECTION_MAX` | 4 | The number of directions. |
 
 ## Property Descriptions
+
 
 ### direction
 `Direction` **direction** = `0`
@@ -108,3 +93,25 @@ If `true`, node types, properties, frames and graph properties are written in `%
 - `bool is_including_editor_data()`
 
 If `true`, [`FlowNode.editor_position`](Class-FlowNode#editor_position), [`FlowNode.editor_size`](Class-FlowNode#editor_size), [`FlowNode.editor_comment`](Class-FlowNode#editor_comment), [`FlowFrame.rect`](Class-FlowFrame#rect) and [`FlowFrame.color`](Class-FlowFrame#color) are written. If `false`, they are left out and reset on load.
+
+## Example
+
+**GDScript**
+```gdscript
+var options := FlowGraphMermaidOptions.new()
+options.direction = FlowGraphMermaidOptions.DIRECTION_LEFT_RIGHT
+options.include_editor_data = false
+var text := FlowGraphMermaid.serialize(graph, options)
+```
+
+**C#**
+```csharp
+var options = new FlowGraphMermaidOptions();
+options.Direction = FlowGraphMermaidOptions.DirectionEnum.LeftRight;
+options.IncludeEditorData = false;
+string text = FlowGraphMermaid.Serialize(graph, options);
+```
+
+## Guides
+
+- [Guide: Flow Graph Formats](Flow-Graph-Formats)

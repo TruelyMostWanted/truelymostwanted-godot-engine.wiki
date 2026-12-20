@@ -14,44 +14,20 @@ One way to leave the current node of a [FlowGraphPlayback](Class-FlowGraphPlayba
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [enabled](#enabled)<br>
-&emsp;4.2\. [label](#label)<br>
-&emsp;4.3\. [node_id](#node_id)<br>
-&emsp;4.4\. [port](#port)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [enabled](#enabled)<br>
+&emsp;3.2\. [label](#label)<br>
+&emsp;3.3\. [node_id](#node_id)<br>
+&emsp;3.4\. [port](#port)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
+
 [`FlowGraphPlayback.get_available_exits()`](Class-FlowGraphPlayback#get_available_exits) returns one `FlowExit` per way out of the current node, for example to build a choice menu; [`FlowGraphPlayback.choose()`](Class-FlowGraphPlayback#choose) takes its index. Node types create their own exits in [`FlowNode._get_available_exits()`](Class-FlowNode#_get_available_exits), for example with a label per option or with options disabled by a condition.
-
-**GDScript**
-```gdscript
-var exits := playback.get_available_exits()
-var index := 0
-for exit: FlowExit in exits:
-    var button := Button.new()
-    button.text = exit.label
-    button.disabled = not exit.enabled
-    button.pressed.connect(playback.choose.bind(index))
-    menu.add_child(button)
-    index += 1
-```
-
-**C#**
-```csharp
-var exits = playback.GetAvailableExits();
-int index = 0;
-foreach (FlowExit exit in exits)
-{
-    int choice = index++;
-    var button = new Button { Text = exit.Label, Disabled = !exit.Enabled };
-    button.Pressed += () => playback.Choose(choice);
-    menu.AddChild(button);
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -66,11 +42,8 @@ for (int i = 0; i < exits.size(); i++) {
 }
 ```
 
-## Tutorials
-
-- [Guide: Flow Graph Playback](Flow-Graph-Playback)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -80,6 +53,7 @@ for (int i = 0; i < exits.size(); i++) {
 | 0.1.0 | `StringName` | [port](#port) | `&""` |
 
 ## Property Descriptions
+
 
 ### enabled
 `bool` **enabled** = `true`
@@ -108,3 +82,36 @@ The node this exit leads to, or `-1` if the output has no connection. Filled by 
 - `StringName get_port()`
 
 The flow output of the node that this exit leaves through.
+
+## Example
+
+**GDScript**
+```gdscript
+var exits := playback.get_available_exits()
+var index := 0
+for exit: FlowExit in exits:
+    var button := Button.new()
+    button.text = exit.label
+    button.disabled = not exit.enabled
+    button.pressed.connect(playback.choose.bind(index))
+    menu.add_child(button)
+    index += 1
+```
+
+**C#**
+```csharp
+var exits = playback.GetAvailableExits();
+int index = 0;
+foreach (FlowExit exit in exits)
+{
+    int choice = index++;
+    var button = new Button { Text = exit.Label, Disabled = !exit.Enabled };
+    button.Pressed += () => playback.Choose(choice);
+    menu.AddChild(button);
+}
+```
+
+## Guides
+
+- [Dialogue graphs](Dialogue-Graphs)
+- [Guide: Flow Graph Playback](Flow-Graph-Playback)

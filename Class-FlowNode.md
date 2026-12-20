@@ -14,41 +14,43 @@ Base class of all node types of a [FlowGraph](Class-FlowGraph).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [editor_comment](#editor_comment)<br>
-&emsp;5.2\. [editor_position](#editor_position)<br>
-&emsp;5.3\. [editor_size](#editor_size)<br>
-&emsp;5.4\. [title_override](#title_override)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [_choose_exit](#_choose_exit)<br>
-&emsp;6.2\. [_enter](#_enter)<br>
-&emsp;6.3\. [_evaluate_output](#_evaluate_output)<br>
-&emsp;6.4\. [_exit](#_exit)<br>
-&emsp;6.5\. [_get_available_exits](#_get_available_exits)<br>
-&emsp;6.6\. [_get_category](#_get_category)<br>
-&emsp;6.7\. [_get_configuration_warnings](#_get_configuration_warnings)<br>
-&emsp;6.8\. [_get_inline_properties](#_get_inline_properties)<br>
-&emsp;6.9\. [_get_input_ports](#_get_input_ports)<br>
-&emsp;6.10\. [_get_output_ports](#_get_output_ports)<br>
-&emsp;6.11\. [_get_title](#_get_title)<br>
-&emsp;6.12\. [_get_translatable_strings](#_get_translatable_strings)<br>
-&emsp;6.13\. [_process_waiting](#_process_waiting)<br>
-&emsp;6.14\. [find_input_port](#find_input_port)<br>
-&emsp;6.15\. [find_output_port](#find_output_port)<br>
-&emsp;6.16\. [get_category](#get_category)<br>
-&emsp;6.17\. [get_configuration_warnings](#get_configuration_warnings)<br>
-&emsp;6.18\. [get_inline_properties](#get_inline_properties)<br>
-&emsp;6.19\. [get_input_ports](#get_input_ports)<br>
-&emsp;6.20\. [get_output_ports](#get_output_ports)<br>
-&emsp;6.21\. [get_title](#get_title)<br>
-&emsp;6.22\. [get_translatable_strings](#get_translatable_strings)<br>
-&emsp;6.23\. [notify_ports_changed](#notify_ports_changed)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [editor_comment](#editor_comment)<br>
+&emsp;4.2\. [editor_position](#editor_position)<br>
+&emsp;4.3\. [editor_size](#editor_size)<br>
+&emsp;4.4\. [title_override](#title_override)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [_choose_exit](#_choose_exit)<br>
+&emsp;5.2\. [_enter](#_enter)<br>
+&emsp;5.3\. [_evaluate_output](#_evaluate_output)<br>
+&emsp;5.4\. [_exit](#_exit)<br>
+&emsp;5.5\. [_get_available_exits](#_get_available_exits)<br>
+&emsp;5.6\. [_get_category](#_get_category)<br>
+&emsp;5.7\. [_get_configuration_warnings](#_get_configuration_warnings)<br>
+&emsp;5.8\. [_get_inline_properties](#_get_inline_properties)<br>
+&emsp;5.9\. [_get_input_ports](#_get_input_ports)<br>
+&emsp;5.10\. [_get_output_ports](#_get_output_ports)<br>
+&emsp;5.11\. [_get_title](#_get_title)<br>
+&emsp;5.12\. [_get_translatable_strings](#_get_translatable_strings)<br>
+&emsp;5.13\. [_process_waiting](#_process_waiting)<br>
+&emsp;5.14\. [find_input_port](#find_input_port)<br>
+&emsp;5.15\. [find_output_port](#find_output_port)<br>
+&emsp;5.16\. [get_category](#get_category)<br>
+&emsp;5.17\. [get_configuration_warnings](#get_configuration_warnings)<br>
+&emsp;5.18\. [get_inline_properties](#get_inline_properties)<br>
+&emsp;5.19\. [get_input_ports](#get_input_ports)<br>
+&emsp;5.20\. [get_output_ports](#get_output_ports)<br>
+&emsp;5.21\. [get_title](#get_title)<br>
+&emsp;5.22\. [get_translatable_strings](#get_translatable_strings)<br>
+&emsp;5.23\. [notify_ports_changed](#notify_ports_changed)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 A `FlowNode` is one step of a [FlowGraph](Class-FlowGraph). It defines its ports ([FlowPort](Class-FlowPort)), its title and category, and warnings about its configuration. The graph owns the node ids; a node itself does not know its id. Use [`FlowGraph.find_node_id()`](Class-FlowGraph#find_node_id) to get it.
 
@@ -59,51 +61,6 @@ A `FlowNode` is one step of a [FlowGraph](Class-FlowGraph). It defines its ports
 **Ownership.** A node belongs to at most one graph. [`FlowGraph.add_node()`](Class-FlowGraph#add_node) refuses a node that is still in another graph (or already in the same one); remove it with [`FlowGraph.remove_node()`](Class-FlowGraph#remove_node) first, or add a `duplicate()` of it.
 
 **Runtime.** A [FlowGraphPlayback](Class-FlowGraphPlayback) runs the graph and calls the runtime virtual methods: `_enter()` when the node becomes current, `_choose_exit()` to pick the flow output, `_exit()` when it is left, `_evaluate_output()` when another node reads one of its data outputs, `_process_waiting()` each frame while it waits, and `_get_available_exits()` for choice menus. They are `const`: a node resource is shared by every playback of its graph, so keep runtime data in [`FlowGraphPlayback.set_node_memory()`](Class-FlowGraphPlayback#set_node_memory) or in variables, not in properties. Read data inputs with [`FlowGraphPlayback.get_input_value()`](Class-FlowGraphPlayback#get_input_value).
-
-**GDScript**
-```gdscript
-class_name HasItemNode
-extends FlowNode
-
-func _get_input_ports() -> Array[FlowPort]:
-	return [FlowPort.create_flow("in"), FlowPort.create_data("item", TYPE_STRING)]
-
-func _get_output_ports() -> Array[FlowPort]:
-	return [FlowPort.create_flow("yes"), FlowPort.create_flow("no")]
-
-func _get_category() -> String:
-	return "Inventory"
-
-func _get_inline_properties() -> PackedStringArray:
-	return PackedStringArray(["title_override"])
-```
-
-**C#**
-```csharp
-[GlobalClass]
-public partial class HasItemNode : FlowNode
-{
-    public override Godot.Collections.Array<FlowPort> _GetInputPorts()
-    {
-        return new Godot.Collections.Array<FlowPort>
-        {
-            FlowPort.CreateFlow("in"),
-            FlowPort.CreateData("item", Variant.Type.String),
-        };
-    }
-
-    public override Godot.Collections.Array<FlowPort> _GetOutputPorts()
-    {
-        return new Godot.Collections.Array<FlowPort>
-        {
-            FlowPort.CreateFlow("yes"),
-            FlowPort.CreateFlow("no"),
-        };
-    }
-
-    public override string _GetCategory() => "Inventory";
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -133,12 +90,8 @@ public:
 // Register it with GDREGISTER_CLASS(HasItemNode) in the initialization function of the extension.
 ```
 
-## Tutorials
-
-- [Guide: Flow Graphs](Flow-Graphs)
-- [Guide: Flow Graph Playback](Flow-Graph-Playback)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -148,6 +101,7 @@ public:
 | 0.1.0 | `String` | [title_override](#title_override) | `""` |
 
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -176,6 +130,7 @@ public:
 | 0.1.0 | `void` | [notify_ports_changed](#notify_ports_changed)() |
 
 ## Property Descriptions
+
 
 ### editor_comment
 `String` **editor_comment** = `""`
@@ -206,6 +161,7 @@ The size of the node in the graph editor, in pixels. `Vector2(0, 0)` means the e
 If not empty, this text is the title of the node instead of the one from `_get_title()`.
 
 ## Method Descriptions
+
 
 ### _choose_exit
 `StringName` **_choose_exit**(playback: `FlowGraphPlayback`) virtual const
@@ -325,3 +281,56 @@ Returns the translatable strings of the node, see `_get_translatable_strings()`.
 `void` **notify_ports_changed**()
 
 Tells the node that its ports changed, so the next call of `get_input_ports()`, `get_output_ports()`, `find_input_port()` or `find_output_port()` asks for them again. Also emits `Resource.changed`. Built-in node types call it when a property that changes their ports is set. Call it from your own setters when the ports depend on a property. Connections that use a port that no longer exists are not removed; [`FlowGraph.validate()`](Class-FlowGraph#validate) reports them.
+
+## Example
+
+**GDScript**
+```gdscript
+class_name HasItemNode
+extends FlowNode
+
+func _get_input_ports() -> Array[FlowPort]:
+	return [FlowPort.create_flow("in"), FlowPort.create_data("item", TYPE_STRING)]
+
+func _get_output_ports() -> Array[FlowPort]:
+	return [FlowPort.create_flow("yes"), FlowPort.create_flow("no")]
+
+func _get_category() -> String:
+	return "Inventory"
+
+func _get_inline_properties() -> PackedStringArray:
+	return PackedStringArray(["title_override"])
+```
+
+**C#**
+```csharp
+[GlobalClass]
+public partial class HasItemNode : FlowNode
+{
+    public override Godot.Collections.Array<FlowPort> _GetInputPorts()
+    {
+        return new Godot.Collections.Array<FlowPort>
+        {
+            FlowPort.CreateFlow("in"),
+            FlowPort.CreateData("item", Variant.Type.String),
+        };
+    }
+
+    public override Godot.Collections.Array<FlowPort> _GetOutputPorts()
+    {
+        return new Godot.Collections.Array<FlowPort>
+        {
+            FlowPort.CreateFlow("yes"),
+            FlowPort.CreateFlow("no"),
+        };
+    }
+
+    public override string _GetCategory() => "Inventory";
+}
+```
+
+## Guides
+
+- [Flow graph editor](Flow-Graph-Editor)
+- [Guide: Flow Graph Playback](Flow-Graph-Playback)
+- [Guide: Flow Graphs](Flow-Graphs)

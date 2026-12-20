@@ -14,58 +14,60 @@ Walks a [FlowGraph](Class-FlowGraph) like a state machine.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [event_emitted(name: `StringName`, arguments: `Array`)](#event_emittedname-stringname-arguments-array)<br>
-&emsp;5.2\. [finished(end_node_id: `int`)](#finishedend_node_id-int)<br>
-&emsp;5.3\. [node_entered(node_id: `int`, node: `FlowNode`)](#node_enterednode_id-int-node-flownode)<br>
-&emsp;5.4\. [node_exited(node_id: `int`, node: `FlowNode`)](#node_exitednode_id-int-node-flownode)<br>
-&emsp;5.5\. [node_waiting(node_id: `int`, node: `FlowNode`)](#node_waitingnode_id-int-node-flownode)<br>
-&emsp;5.6\. [started()](#started)<br>
-&emsp;5.7\. [stopped()](#stopped)<br>
-&emsp;5.8\. [variable_changed(name: `StringName`, value: `Variant`)](#variable_changedname-stringname-value-variant)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum EnterResult](#enum-enterresult)<br>
-&emsp;6.2\. [enum TravelMode](#enum-travelmode)<br>
-7\. [Constants](#constants)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [blackboard](#blackboard)<br>
-&emsp;8.2\. [max_data_depth](#max_data_depth)<br>
-&emsp;8.3\. [max_steps_per_advance](#max_steps_per_advance)<br>
-&emsp;8.4\. [max_subgraph_depth](#max_subgraph_depth)<br>
-9\. [Method Descriptions](#method-descriptions)<br>
-&emsp;9.1\. [advance](#advance)<br>
-&emsp;9.2\. [advance_to_exit](#advance_to_exit)<br>
-&emsp;9.3\. [choose](#choose)<br>
-&emsp;9.4\. [emit_event](#emit_event)<br>
-&emsp;9.5\. [get_available_exits](#get_available_exits)<br>
-&emsp;9.6\. [get_current_graph](#get_current_graph)<br>
-&emsp;9.7\. [get_current_node](#get_current_node)<br>
-&emsp;9.8\. [get_current_node_id](#get_current_node_id)<br>
-&emsp;9.9\. [get_graph](#get_graph)<br>
-&emsp;9.10\. [get_graph_stack_depth](#get_graph_stack_depth)<br>
-&emsp;9.11\. [get_history](#get_history)<br>
-&emsp;9.12\. [get_input_value](#get_input_value)<br>
-&emsp;9.13\. [get_node_input_value](#get_node_input_value)<br>
-&emsp;9.14\. [get_node_memory](#get_node_memory)<br>
-&emsp;9.15\. [get_state](#get_state)<br>
-&emsp;9.16\. [get_travel_path](#get_travel_path)<br>
-&emsp;9.17\. [get_variable](#get_variable)<br>
-&emsp;9.18\. [has_variable](#has_variable)<br>
-&emsp;9.19\. [is_playing](#is_playing)<br>
-&emsp;9.20\. [is_waiting](#is_waiting)<br>
-&emsp;9.21\. [process](#process)<br>
-&emsp;9.22\. [set_node_memory](#set_node_memory)<br>
-&emsp;9.23\. [set_state](#set_state)<br>
-&emsp;9.24\. [set_variable](#set_variable)<br>
-&emsp;9.25\. [start](#start)<br>
-&emsp;9.26\. [stop](#stop)<br>
-&emsp;9.27\. [travel](#travel)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [event_emitted(name: `StringName`, arguments: `Array`)](#event_emittedname-stringname-arguments-array)<br>
+&emsp;4.2\. [finished(end_node_id: `int`)](#finishedend_node_id-int)<br>
+&emsp;4.3\. [node_entered(node_id: `int`, node: `FlowNode`)](#node_enterednode_id-int-node-flownode)<br>
+&emsp;4.4\. [node_exited(node_id: `int`, node: `FlowNode`)](#node_exitednode_id-int-node-flownode)<br>
+&emsp;4.5\. [node_waiting(node_id: `int`, node: `FlowNode`)](#node_waitingnode_id-int-node-flownode)<br>
+&emsp;4.6\. [started()](#started)<br>
+&emsp;4.7\. [stopped()](#stopped)<br>
+&emsp;4.8\. [variable_changed(name: `StringName`, value: `Variant`)](#variable_changedname-stringname-value-variant)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum EnterResult](#enum-enterresult)<br>
+&emsp;5.2\. [enum TravelMode](#enum-travelmode)<br>
+6\. [Constants](#constants)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [blackboard](#blackboard)<br>
+&emsp;7.2\. [max_data_depth](#max_data_depth)<br>
+&emsp;7.3\. [max_steps_per_advance](#max_steps_per_advance)<br>
+&emsp;7.4\. [max_subgraph_depth](#max_subgraph_depth)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [advance](#advance)<br>
+&emsp;8.2\. [advance_to_exit](#advance_to_exit)<br>
+&emsp;8.3\. [choose](#choose)<br>
+&emsp;8.4\. [emit_event](#emit_event)<br>
+&emsp;8.5\. [get_available_exits](#get_available_exits)<br>
+&emsp;8.6\. [get_current_graph](#get_current_graph)<br>
+&emsp;8.7\. [get_current_node](#get_current_node)<br>
+&emsp;8.8\. [get_current_node_id](#get_current_node_id)<br>
+&emsp;8.9\. [get_graph](#get_graph)<br>
+&emsp;8.10\. [get_graph_stack_depth](#get_graph_stack_depth)<br>
+&emsp;8.11\. [get_history](#get_history)<br>
+&emsp;8.12\. [get_input_value](#get_input_value)<br>
+&emsp;8.13\. [get_node_input_value](#get_node_input_value)<br>
+&emsp;8.14\. [get_node_memory](#get_node_memory)<br>
+&emsp;8.15\. [get_state](#get_state)<br>
+&emsp;8.16\. [get_travel_path](#get_travel_path)<br>
+&emsp;8.17\. [get_variable](#get_variable)<br>
+&emsp;8.18\. [has_variable](#has_variable)<br>
+&emsp;8.19\. [is_playing](#is_playing)<br>
+&emsp;8.20\. [is_waiting](#is_waiting)<br>
+&emsp;8.21\. [process](#process)<br>
+&emsp;8.22\. [set_node_memory](#set_node_memory)<br>
+&emsp;8.23\. [set_state](#set_state)<br>
+&emsp;8.24\. [set_variable](#set_variable)<br>
+&emsp;8.25\. [start](#start)<br>
+&emsp;8.26\. [stop](#stop)<br>
+&emsp;8.27\. [travel](#travel)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 A `FlowGraphPlayback` runs a [FlowGraph](Class-FlowGraph): it knows the current node, moves along flow connections, reads data inputs on demand, enters subgraphs, keeps variables in a [FlowBlackboard](Class-FlowBlackboard), and tells the game what happens through signals. Its state can be saved into a [FlowGraphState](Class-FlowGraphState) and restored later (savegames). [FlowGraphPlayer](Class-FlowGraphPlayer) plays it in the scene tree; you can also use a playback on its own.
 
@@ -83,30 +85,6 @@ A `FlowGraphPlayback` runs a [FlowGraph](Class-FlowGraph): it knows the current 
 
 **Debugging.** When the game runs from the editor with a debugger attached (debug builds only), every playback reports its current node to the editor, and the FlowGraph dock highlights that node. Pick the playback in the dock's menu bar when several run; **Follow** opens subgraphs and centers the view. Release exports send nothing. Graphs are matched by resource path, so graphs created in code or made local to a scene cannot be shown.
 
-**GDScript**
-```gdscript
-var playback := FlowGraphPlayback.new()
-playback.node_waiting.connect(func(id, node): print("Waiting at ", node.get_title()))
-playback.finished.connect(func(end_id): print("Done"))
-playback.start(preload("res://quests/intro.tres"))
-# Later, for example when the player presses a button:
-if playback.is_waiting():
-    playback.advance()
-```
-
-**C#**
-```csharp
-var playback = new FlowGraphPlayback();
-playback.NodeWaiting += (id, node) => GD.Print("Waiting at ", node.GetTitle());
-playback.Finished += endId => GD.Print("Done");
-playback.Start(GD.Load<FlowGraph>("res://quests/intro.tres"));
-// Later, for example when the player presses a button:
-if (playback.IsWaiting())
-{
-    playback.Advance();
-}
-```
-
 **C++ (GDExtension)**
 ```cpp
 Ref<FlowGraphPlayback> playback;
@@ -116,11 +94,8 @@ playback->connect("finished", callable_mp(this, &MyNode::_on_finished));
 Error err = playback->start(graph); // graph: Ref<FlowGraph>
 ```
 
-## Tutorials
-
-- [Guide: Flow Graph Playback](Flow-Graph-Playback)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -130,6 +105,7 @@ Error err = playback->start(graph); // graph: Ref<FlowGraph>
 | 0.1.0 | `int` | [max_subgraph_depth](#max_subgraph_depth) | `64` |
 
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -162,6 +138,7 @@ Error err = playback->start(graph); // graph: Ref<FlowGraph>
 | 0.1.0 | `Error` | [travel](#travel)(to_id: `int`, mode: `TravelMode` = `0`) |
 
 ## Signals
+
 
 ### event_emitted(name: `StringName`, arguments: `Array`)
 
@@ -197,6 +174,7 @@ Emitted when a variable of the `blackboard` changes, also when another playback 
 
 ## Enumerations
 
+
 ### enum EnterResult
 
 | Version | Constant | Value | Description |
@@ -216,11 +194,13 @@ Emitted when a variable of the `blackboard` changes, also when another playback 
 
 ## Constants
 
+
 | Version | Constant | Value | Description |
 |---|---|---|---|
 | 0.1.0 | `START_NODE_DEFAULT` | -1 | Starts at [`FlowGraph.start_node_id`](Class-FlowGraph#start_node_id). |
 
 ## Property Descriptions
+
 
 ### blackboard
 `FlowBlackboard` **blackboard**
@@ -251,6 +231,7 @@ The most nodes entered in one call (`start()`, `advance()`, `travel()` ...). Mor
 The most nested graph levels. More, usually a graph that contains itself, stops the playback with an error.
 
 ## Method Descriptions
+
 
 ### advance
 `Error` **advance**()
@@ -386,3 +367,35 @@ Stops the playback and emits `stopped`.
 `Error` **travel**(to_id: `int`, mode: `TravelMode` = `0`)
 
 Moves to the node `to_id` of `get_current_graph()`. `TRAVEL_MODE_WALK` follows `get_travel_path()`: every node on the way is entered and exited (their effects run, waits are skipped, subgraphs are not entered); returns `ERR_CANT_RESOLVE` without a path. `TRAVEL_MODE_TELEPORT` leaves the current node and enters `to_id` directly.
+
+## Example
+
+**GDScript**
+```gdscript
+var playback := FlowGraphPlayback.new()
+playback.node_waiting.connect(func(id, node): print("Waiting at ", node.get_title()))
+playback.finished.connect(func(end_id): print("Done"))
+playback.start(preload("res://quests/intro.tres"))
+# Later, for example when the player presses a button:
+if playback.is_waiting():
+    playback.advance()
+```
+
+**C#**
+```csharp
+var playback = new FlowGraphPlayback();
+playback.NodeWaiting += (id, node) => GD.Print("Waiting at ", node.GetTitle());
+playback.Finished += endId => GD.Print("Done");
+playback.Start(GD.Load<FlowGraph>("res://quests/intro.tres"));
+// Later, for example when the player presses a button:
+if (playback.IsWaiting())
+{
+    playback.Advance();
+}
+```
+
+## Guides
+
+- [Dialogue graphs](Dialogue-Graphs)
+- [Flow graph debugger](Flow-Graph-Debugger)
+- [Guide: Flow Graph Playback](Flow-Graph-Playback)
