@@ -8,11 +8,12 @@ Shows unlocked achievements one after another. See [Achievements](Achievements) 
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Properties](#properties)<br>
-3\. [Methods](#methods)<br>
-4\. [Theme Properties](#theme-properties)<br>
-5\. [Example](#example)<br>
-6\. [See also](#see-also)
+2\. [Planned changes](#planned-changes)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Theme Properties](#theme-properties)<br>
+6\. [Example](#example)<br>
+7\. [See also](#see-also)
 <!-- /toc -->
 
 ## Description
@@ -21,6 +22,36 @@ Shows unlocked achievements one after another. See [Achievements](Achievements) 
 - Shows it in a `corner` of its parent area for `duration` seconds, then the next one.
 - Hidden while there is nothing to show (in a running game).
 - Place it in a full-rect `Control` or a `CanvasLayer`, so its anchors can place it in the corner.
+
+## Planned changes
+
+> **Status:** 🟡 Planned · Contract: [#1246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1246) · Version: 0.4.0
+
+Achievements can come through the queue of [ToastServer](Class-ToastServer), so they never cover other messages.
+
+| Type | Name | Default |
+|---|---|---|
+| `bool` | `show_as_toast` | `false` |
+
+`bool` **show_as_toast** = `false`
+- `void set_show_as_toast(value: bool)`
+- `bool is_showing_as_toast()`
+
+If `true`, the popup stays hidden and sends each achievement as a [ToastMessage](Class-ToastMessage): its name as title, its description as text, its icon, `KIND_SUCCESS` and the `duration` of the popup. A [ToastView](Class-ToastView) has to be in the scene tree. `corner` and `margin` are not used, and `get_current_achievement()` and `get_queued_count()` return an empty id and 0.
+
+If you switch it on while achievements are in the queue of the popup, they move to `ToastServer`. If you switch it off, toasts that are already sent stay there. No input is invalid.
+
+```gdscript
+$AchievementPopup.show_as_toast = true
+```
+
+```csharp
+GetNode<AchievementPopup>(path: "AchievementPopup").ShowAsToast = true;
+```
+
+| Question | Decision |
+|---|---|
+| Why is it off by default? | Games that use the popup must look the same after an update. (decided by the agent, 2026-12-20) |
 
 ## Properties
 

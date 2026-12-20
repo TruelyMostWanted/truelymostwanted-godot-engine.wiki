@@ -8,22 +8,23 @@ Settings resource of [AccessibilitySettingsServer](Class-AccessibilitySettingsSe
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [captions_enabled](#captions_enabled)<br>
-&emsp;4.2\. [color_scheme](#color_scheme)<br>
-&emsp;4.3\. [colorblind_mode](#colorblind_mode)<br>
-&emsp;4.4\. [custom_color_scheme_path](#custom_color_scheme_path)<br>
-&emsp;4.5\. [focus_outline_width](#focus_outline_width)<br>
-&emsp;4.6\. [font_size_factor](#font_size_factor)<br>
-&emsp;4.7\. [reduce_motion](#reduce_motion)<br>
-&emsp;4.8\. [reduce_transparency](#reduce_transparency)<br>
-&emsp;4.9\. [speak_focused_controls](#speak_focused_controls)<br>
-&emsp;4.10\. [speech_persona](#speech_persona)<br>
-&emsp;4.11\. [subtitle_scale](#subtitle_scale)<br>
-&emsp;4.12\. [subtitles_enabled](#subtitles_enabled)<br>
-&emsp;4.13\. [ui_scale](#ui_scale)
+2\. [Planned changes](#planned-changes)<br>
+3\. [Tutorials](#tutorials)<br>
+4\. [Properties](#properties)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [captions_enabled](#captions_enabled)<br>
+&emsp;5.2\. [color_scheme](#color_scheme)<br>
+&emsp;5.3\. [colorblind_mode](#colorblind_mode)<br>
+&emsp;5.4\. [custom_color_scheme_path](#custom_color_scheme_path)<br>
+&emsp;5.5\. [focus_outline_width](#focus_outline_width)<br>
+&emsp;5.6\. [font_size_factor](#font_size_factor)<br>
+&emsp;5.7\. [reduce_motion](#reduce_motion)<br>
+&emsp;5.8\. [reduce_transparency](#reduce_transparency)<br>
+&emsp;5.9\. [speak_focused_controls](#speak_focused_controls)<br>
+&emsp;5.10\. [speech_persona](#speech_persona)<br>
+&emsp;5.11\. [subtitle_scale](#subtitle_scale)<br>
+&emsp;5.12\. [subtitles_enabled](#subtitles_enabled)<br>
+&emsp;5.13\. [ui_scale](#ui_scale)
 <!-- /toc -->
 
 ## Description
@@ -33,6 +34,26 @@ The data of the settings domain `"accessibility"`. [AccessibilitySettingsServer]
 `ui_scale`, `font_size_factor`, `color_scheme`, `custom_color_scheme_path`, `focus_outline_width`, `speak_focused_controls` and `speech_persona` reach the engine (root window, its theme, [TTSServer](Class-TTSServer)). `reduce_motion`, `reduce_transparency`, `colorblind_mode`, `subtitles_enabled`, `captions_enabled` and `subtitle_scale` are game-side values: the engine stores them, and the game applies them.
 
 It can also be used as the project defaults of the domain: save an `AccessibilitySettings` as a `.tres` file and name it in the project setting `settings/accessibility/defaults`.
+
+## Planned changes
+
+> **Status:** 🟡 Planned · Contract: [#1246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1246) · Version: 0.4.0
+
+The player can have short messages read aloud.
+
+| Type | Name | Default |
+|---|---|---|
+| `bool` | `speak_toasts` | `false` |
+
+`bool` **speak_toasts** = `false`
+- `void set_speak_toasts(value: bool)`
+- `bool is_speaking_toasts()`
+
+If `true`, [ToastView](Class-ToastView) reads each new toast with [TTSServer](Class-TTSServer) and the persona `speech_persona`: first the title, then the text. It waits until other speech is over, also if the persona interrupts otherwise. A repeated toast is not read again. Nothing is read while a screen reader is active, because that one reads toasts itself. Without a voice on the device nothing happens. No input is invalid.
+
+| Question | Decision |
+|---|---|
+| Why not together with `speak_focused_controls`? | Someone may want messages read during play, but not every button of a menu. (decided by the agent, 2026-12-20) |
 
 ## Tutorials
 

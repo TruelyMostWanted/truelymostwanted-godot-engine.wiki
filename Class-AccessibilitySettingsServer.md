@@ -8,60 +8,61 @@ Settings server for accessibility: UI scale, font size, color scheme, focus outl
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [captions_enabled_changed(enabled: `bool`)](#captions_enabled_changedenabled-bool)<br>
-&emsp;4.2\. [color_scheme_changed(scheme: `AccessibilityColorScheme`)](#color_scheme_changedscheme-accessibilitycolorscheme)<br>
-&emsp;4.3\. [colorblind_mode_changed(mode: `ColorblindMode`)](#colorblind_mode_changedmode-colorblindmode)<br>
-&emsp;4.4\. [focus_outline_width_changed(width: `int`)](#focus_outline_width_changedwidth-int)<br>
-&emsp;4.5\. [font_size_factor_changed(factor: `float`)](#font_size_factor_changedfactor-float)<br>
-&emsp;4.6\. [reduce_motion_changed(enabled: `bool`)](#reduce_motion_changedenabled-bool)<br>
-&emsp;4.7\. [reduce_transparency_changed(enabled: `bool`)](#reduce_transparency_changedenabled-bool)<br>
-&emsp;4.8\. [speak_focused_controls_changed(enabled: `bool`)](#speak_focused_controls_changedenabled-bool)<br>
-&emsp;4.9\. [subtitle_scale_changed(scale: `float`)](#subtitle_scale_changedscale-float)<br>
-&emsp;4.10\. [subtitles_enabled_changed(enabled: `bool`)](#subtitles_enabled_changedenabled-bool)<br>
-&emsp;4.11\. [ui_scale_changed(scale: `float`)](#ui_scale_changedscale-float)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum ColorScheme](#enum-colorscheme)<br>
-&emsp;5.2\. [enum ColorblindMode](#enum-colorblindmode)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_active_color_scheme](#get_active_color_scheme)<br>
-&emsp;6.2\. [get_animation_duration](#get_animation_duration)<br>
-&emsp;6.3\. [get_color_scheme](#get_color_scheme)<br>
-&emsp;6.4\. [get_colorblind_mode](#get_colorblind_mode)<br>
-&emsp;6.5\. [get_control_speech_text](#get_control_speech_text)<br>
-&emsp;6.6\. [get_custom_color_scheme_path](#get_custom_color_scheme_path)<br>
-&emsp;6.7\. [get_focus_outline_width](#get_focus_outline_width)<br>
-&emsp;6.8\. [get_font_size_factor](#get_font_size_factor)<br>
-&emsp;6.9\. [get_motion_scale](#get_motion_scale)<br>
-&emsp;6.10\. [get_overlay_theme](#get_overlay_theme)<br>
-&emsp;6.11\. [get_scheme_color](#get_scheme_color)<br>
-&emsp;6.12\. [get_speech_persona](#get_speech_persona)<br>
-&emsp;6.13\. [get_subtitle_scale](#get_subtitle_scale)<br>
-&emsp;6.14\. [get_ui_scale](#get_ui_scale)<br>
-&emsp;6.15\. [is_captions_enabled](#is_captions_enabled)<br>
-&emsp;6.16\. [is_reducing_motion](#is_reducing_motion)<br>
-&emsp;6.17\. [is_reducing_transparency](#is_reducing_transparency)<br>
-&emsp;6.18\. [is_screen_reader_active](#is_screen_reader_active)<br>
-&emsp;6.19\. [is_speaking_focused_controls](#is_speaking_focused_controls)<br>
-&emsp;6.20\. [is_subtitles_enabled](#is_subtitles_enabled)<br>
-&emsp;6.21\. [scale_font_size](#scale_font_size)<br>
-&emsp;6.22\. [scale_subtitle_font_size](#scale_subtitle_font_size)<br>
-&emsp;6.23\. [set_captions_enabled](#set_captions_enabled)<br>
-&emsp;6.24\. [set_color_scheme](#set_color_scheme)<br>
-&emsp;6.25\. [set_colorblind_mode](#set_colorblind_mode)<br>
-&emsp;6.26\. [set_custom_color_scheme_path](#set_custom_color_scheme_path)<br>
-&emsp;6.27\. [set_focus_outline_width](#set_focus_outline_width)<br>
-&emsp;6.28\. [set_font_size_factor](#set_font_size_factor)<br>
-&emsp;6.29\. [set_reduce_motion](#set_reduce_motion)<br>
-&emsp;6.30\. [set_reduce_transparency](#set_reduce_transparency)<br>
-&emsp;6.31\. [set_speak_focused_controls](#set_speak_focused_controls)<br>
-&emsp;6.32\. [set_speech_persona](#set_speech_persona)<br>
-&emsp;6.33\. [set_subtitle_scale](#set_subtitle_scale)<br>
-&emsp;6.34\. [set_subtitles_enabled](#set_subtitles_enabled)<br>
-&emsp;6.35\. [set_ui_scale](#set_ui_scale)<br>
-&emsp;6.36\. [speak_control](#speak_control)
+2\. [Planned changes](#planned-changes)<br>
+3\. [Tutorials](#tutorials)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [captions_enabled_changed(enabled: `bool`)](#captions_enabled_changedenabled-bool)<br>
+&emsp;5.2\. [color_scheme_changed(scheme: `AccessibilityColorScheme`)](#color_scheme_changedscheme-accessibilitycolorscheme)<br>
+&emsp;5.3\. [colorblind_mode_changed(mode: `ColorblindMode`)](#colorblind_mode_changedmode-colorblindmode)<br>
+&emsp;5.4\. [focus_outline_width_changed(width: `int`)](#focus_outline_width_changedwidth-int)<br>
+&emsp;5.5\. [font_size_factor_changed(factor: `float`)](#font_size_factor_changedfactor-float)<br>
+&emsp;5.6\. [reduce_motion_changed(enabled: `bool`)](#reduce_motion_changedenabled-bool)<br>
+&emsp;5.7\. [reduce_transparency_changed(enabled: `bool`)](#reduce_transparency_changedenabled-bool)<br>
+&emsp;5.8\. [speak_focused_controls_changed(enabled: `bool`)](#speak_focused_controls_changedenabled-bool)<br>
+&emsp;5.9\. [subtitle_scale_changed(scale: `float`)](#subtitle_scale_changedscale-float)<br>
+&emsp;5.10\. [subtitles_enabled_changed(enabled: `bool`)](#subtitles_enabled_changedenabled-bool)<br>
+&emsp;5.11\. [ui_scale_changed(scale: `float`)](#ui_scale_changedscale-float)<br>
+6\. [Enumerations](#enumerations)<br>
+&emsp;6.1\. [enum ColorScheme](#enum-colorscheme)<br>
+&emsp;6.2\. [enum ColorblindMode](#enum-colorblindmode)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [get_active_color_scheme](#get_active_color_scheme)<br>
+&emsp;7.2\. [get_animation_duration](#get_animation_duration)<br>
+&emsp;7.3\. [get_color_scheme](#get_color_scheme)<br>
+&emsp;7.4\. [get_colorblind_mode](#get_colorblind_mode)<br>
+&emsp;7.5\. [get_control_speech_text](#get_control_speech_text)<br>
+&emsp;7.6\. [get_custom_color_scheme_path](#get_custom_color_scheme_path)<br>
+&emsp;7.7\. [get_focus_outline_width](#get_focus_outline_width)<br>
+&emsp;7.8\. [get_font_size_factor](#get_font_size_factor)<br>
+&emsp;7.9\. [get_motion_scale](#get_motion_scale)<br>
+&emsp;7.10\. [get_overlay_theme](#get_overlay_theme)<br>
+&emsp;7.11\. [get_scheme_color](#get_scheme_color)<br>
+&emsp;7.12\. [get_speech_persona](#get_speech_persona)<br>
+&emsp;7.13\. [get_subtitle_scale](#get_subtitle_scale)<br>
+&emsp;7.14\. [get_ui_scale](#get_ui_scale)<br>
+&emsp;7.15\. [is_captions_enabled](#is_captions_enabled)<br>
+&emsp;7.16\. [is_reducing_motion](#is_reducing_motion)<br>
+&emsp;7.17\. [is_reducing_transparency](#is_reducing_transparency)<br>
+&emsp;7.18\. [is_screen_reader_active](#is_screen_reader_active)<br>
+&emsp;7.19\. [is_speaking_focused_controls](#is_speaking_focused_controls)<br>
+&emsp;7.20\. [is_subtitles_enabled](#is_subtitles_enabled)<br>
+&emsp;7.21\. [scale_font_size](#scale_font_size)<br>
+&emsp;7.22\. [scale_subtitle_font_size](#scale_subtitle_font_size)<br>
+&emsp;7.23\. [set_captions_enabled](#set_captions_enabled)<br>
+&emsp;7.24\. [set_color_scheme](#set_color_scheme)<br>
+&emsp;7.25\. [set_colorblind_mode](#set_colorblind_mode)<br>
+&emsp;7.26\. [set_custom_color_scheme_path](#set_custom_color_scheme_path)<br>
+&emsp;7.27\. [set_focus_outline_width](#set_focus_outline_width)<br>
+&emsp;7.28\. [set_font_size_factor](#set_font_size_factor)<br>
+&emsp;7.29\. [set_reduce_motion](#set_reduce_motion)<br>
+&emsp;7.30\. [set_reduce_transparency](#set_reduce_transparency)<br>
+&emsp;7.31\. [set_speak_focused_controls](#set_speak_focused_controls)<br>
+&emsp;7.32\. [set_speech_persona](#set_speech_persona)<br>
+&emsp;7.33\. [set_subtitle_scale](#set_subtitle_scale)<br>
+&emsp;7.34\. [set_subtitles_enabled](#set_subtitles_enabled)<br>
+&emsp;7.35\. [set_ui_scale](#set_ui_scale)<br>
+&emsp;7.36\. [speak_control](#speak_control)
 <!-- /toc -->
 
 ## Description
@@ -120,6 +121,31 @@ public void OpenPanel()
 **Platforms:** all values work on Windows, Linux, macOS, Android, iOS and Web. Spoken focus needs a voice ([`TTSServer.is_available()`](Class-TTSServer#is_available)).
 
 **Note:** Call the methods from the main thread only. Only the root window is covered: embedded sub-windows have their own focus and theme.
+
+## Planned changes
+
+> **Status:** 🟡 Planned · Contract: [#1246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1246) · Version: 0.4.0
+
+The new value [`AccessibilitySettings.speak_toasts`](Class-AccessibilitySettings#planned-changes) gets its methods and its signal, like the other values.
+
+| Return | Method |
+|---|---|
+| `bool` | `is_speaking_toasts() const` |
+| `void` | `set_speak_toasts(enabled: bool)` |
+
+- `set_speak_toasts`: sets the value. It counts after `apply()` and is stored by `save()`. No input is invalid.
+- `is_speaking_toasts`: returns the pending value.
+- Signal `speak_toasts_changed(enabled: bool)`: emitted once when a changed value was applied.
+
+The overlay theme for high contrast also sets the colors and the background of [ToastView](Class-ToastView#theme-properties).
+
+```gdscript
+$Options/SpeakToasts.toggled.connect(AccessibilitySettingsServer.set_speak_toasts)
+```
+
+```csharp
+GetNode<CheckButton>(path: "Options/SpeakToasts").Toggled += on => AccessibilitySettingsServer.SetSpeakToasts(enabled: on);
+```
 
 ## Tutorials
 
