@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1602)
+> **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
 
 A video command is one film action as data: play, next film, lower the film sound. This page builds a TV remote and the end of a cutscene with commands on a `VideoStreamPlayer`. Every name is explained in [[Class-VideoCommand]], [[Class-VideoCommands]] and [[Class-VideoStreamPlayer]].
 
@@ -228,7 +228,7 @@ A TV with a remote and a cutscene end, in GDScript and in C#.
 - Works on Windows, Linux, macOS, Android, iOS and the web, also without threads. A command adds no decoding; films play slowly on the web anyway.
 - There is no server for film players: a command runs on the player you call. Commands do not switch `loop` or `loop_track`; set them in a script.
 - Related: [[Video-Playlists]], [[Video-Transitions]], [[Audio-Commands-On-Players]]
-- Issue: [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1602)
+- Issue: [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
 
 ## Measurements
 
