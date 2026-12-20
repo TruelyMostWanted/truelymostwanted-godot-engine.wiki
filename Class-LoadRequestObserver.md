@@ -88,17 +88,17 @@ request->start();
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Display` | [display](#display) | `0` |
-| `float` | [preview_ratio](#preview_ratio) | `0.6` |
-| `String` | [preview_status_text](#preview_status_text) | `"Loading"` |
-| [LoadRequest](Class-LoadRequest) | [progress](#progress) | `null` |
-| `float` | [smoothing](#smoothing) | `0.0` |
-| `Source` | [source](#source) | `0` |
-| `StringName` | [step](#step) | `&""` |
-| `NodePath` | [target](#target) | `NodePath("")` |
-| `String` | [text_format](#text_format) | `"{completed} / {total}"` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `Display` | [display](#display) | `0` |
+| 0.3.0 | `float` | [preview_ratio](#preview_ratio) | `0.6` |
+| 0.3.0 | `String` | [preview_status_text](#preview_status_text) | `"Loading"` |
+| 0.3.0 | [LoadRequest](Class-LoadRequest) | [progress](#progress) | `null` |
+| 0.3.0 | `float` | [smoothing](#smoothing) | `0.0` |
+| 0.3.0 | `Source` | [source](#source) | `0` |
+| 0.3.0 | `StringName` | [step](#step) | `&""` |
+| 0.3.0 | `NodePath` | [target](#target) | `NodePath("")` |
+| 0.3.0 | `String` | [text_format](#text_format) | `"{completed} / {total}"` |
 
 ## Signals
 
@@ -110,21 +110,21 @@ Emitted after the observer updated its target for a change of the request, and w
 
 ### enum Source
 
-| Constant | Value | Description |
-|---|---|---|
-| `SOURCE_PROPERTY` | 0 | The request is set in `progress` from code. |
-| `SOURCE_RUNNING_TRANSITION` | 1 | The live request of the running [TransitionScreen](Class-TransitionScreen) (see `TransitionScreen.get_load_progress()`), or of the `TransitionScreen` the observer belongs to. It is taken once when the observer enters the tree and stays the same for the whole transition, so the template bars of a loading screen need no code. |
-| `SOURCE_MAX` | 2 | Represents the size of the `Source` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.3.0 | `SOURCE_PROPERTY` | 0 | The request is set in `progress` from code. |
+| 0.3.0 | `SOURCE_RUNNING_TRANSITION` | 1 | The live request of the running [TransitionScreen](Class-TransitionScreen) (see `TransitionScreen.get_load_progress()`), or of the `TransitionScreen` the observer belongs to. It is taken once when the observer enters the tree and stays the same for the whole transition, so the template bars of a loading screen need no code. |
+| 0.3.0 | `SOURCE_MAX` | 2 | Represents the size of the `Source` enum. |
 
 ### enum Display
 
-| Constant | Value | Description |
-|---|---|---|
-| `DISPLAY_AUTO` | 0 | Chooses by the type of the `target`: the ratio for a `Range`, `PathFollow2D`, `PathFollow3D` or `Line2D`, the text for a node with a `text` property, otherwise the visibility. |
-| `DISPLAY_RATIO` | 1 | Shows the ratio on a `Range`, `PathFollow2D`, `PathFollow3D` or `Line2D`. |
-| `DISPLAY_TEXT` | 2 | Writes `text_format` to the `text` property of the target. |
-| `DISPLAY_VISIBLE_WHILE_RUNNING` | 3 | Makes the target visible while the request runs and hides it when the request is idle, finished, failed or canceled. A long-lived request shows it again on `LoadRequest.started`. Not applied in the editor. |
-| `DISPLAY_MAX` | 4 | Represents the size of the `Display` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.3.0 | `DISPLAY_AUTO` | 0 | Chooses by the type of the `target`: the ratio for a `Range`, `PathFollow2D`, `PathFollow3D` or `Line2D`, the text for a node with a `text` property, otherwise the visibility. |
+| 0.3.0 | `DISPLAY_RATIO` | 1 | Shows the ratio on a `Range`, `PathFollow2D`, `PathFollow3D` or `Line2D`. |
+| 0.3.0 | `DISPLAY_TEXT` | 2 | Writes `text_format` to the `text` property of the target. |
+| 0.3.0 | `DISPLAY_VISIBLE_WHILE_RUNNING` | 3 | Makes the target visible while the request runs and hides it when the request is idle, finished, failed or canceled. A long-lived request shows it again on `LoadRequest.started`. Not applied in the editor. |
+| 0.3.0 | `DISPLAY_MAX` | 4 | Represents the size of the `Display` enum. |
 
 ## Property Descriptions
 

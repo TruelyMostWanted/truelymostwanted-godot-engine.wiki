@@ -115,22 +115,22 @@ if (locales.has("fr")) {
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `PackedStringArray` | [get_available_locales](#get_available_locales)() static |
-| `PackedStringArray` | [get_available_locales_for](#get_available_locales_for)(channel: `StringName`) static |
-| `String` | [get_command_line_locale](#get_command_line_locale)() static |
-| `Window.LayoutDirection` | [get_layout_direction](#get_layout_direction)() const |
-| `String` | [get_locale](#get_locale)() const |
-| `String` | [get_locale_for](#get_locale_for)(channel: `StringName`) const |
-| `String` | [get_project_locale](#get_project_locale)() static |
-| `Node.AutoTranslateMode` | [get_root_auto_translate_mode](#get_root_auto_translate_mode)() const |
-| `bool` | [is_pseudolocalization_enabled](#is_pseudolocalization_enabled)() const |
-| `void` | [set_layout_direction](#set_layout_direction)(direction: `Window.LayoutDirection`) |
-| `void` | [set_locale](#set_locale)(locale: `String`) |
-| `void` | [set_locale_for](#set_locale_for)(channel: `StringName`, locale: `String`) |
-| `void` | [set_pseudolocalization_enabled](#set_pseudolocalization_enabled)(enabled: `bool`) |
-| `void` | [set_root_auto_translate_mode](#set_root_auto_translate_mode)(mode: `Node.AutoTranslateMode`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `PackedStringArray` | [get_available_locales](#get_available_locales)() static |
+| 0.1.0 | `PackedStringArray` | [get_available_locales_for](#get_available_locales_for)(channel: `StringName`) static |
+| 0.1.0 | `String` | [get_command_line_locale](#get_command_line_locale)() static |
+| 0.1.0 | `Window.LayoutDirection` | [get_layout_direction](#get_layout_direction)() const |
+| 0.1.0 | `String` | [get_locale](#get_locale)() const |
+| 0.1.0 | `String` | [get_locale_for](#get_locale_for)(channel: `StringName`) const |
+| 0.1.0 | `String` | [get_project_locale](#get_project_locale)() static |
+| 0.1.0 | `Node.AutoTranslateMode` | [get_root_auto_translate_mode](#get_root_auto_translate_mode)() const |
+| 0.1.0 | `bool` | [is_pseudolocalization_enabled](#is_pseudolocalization_enabled)() const |
+| 0.1.0 | `void` | [set_layout_direction](#set_layout_direction)(direction: `Window.LayoutDirection`) |
+| 0.1.0 | `void` | [set_locale](#set_locale)(locale: `String`) |
+| 0.1.0 | `void` | [set_locale_for](#set_locale_for)(channel: `StringName`, locale: `String`) |
+| 0.1.0 | `void` | [set_pseudolocalization_enabled](#set_pseudolocalization_enabled)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_root_auto_translate_mode](#set_root_auto_translate_mode)(mode: `Node.AutoTranslateMode`) |
 
 ## Signals
 

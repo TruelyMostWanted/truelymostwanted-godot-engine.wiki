@@ -146,32 +146,32 @@ public override void _Input(InputEvent @event)
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `SaveMode` | [save_mode](#save_mode) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `SaveMode` | [save_mode](#save_mode) |  |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [add_event](#add_event)(action: `StringName`, event: `InputEvent`) |
-| `void` | [clear_event](#clear_event)(action: `StringName`, device: `InputAction.InputDevice`, slot: `int` = `0`) |
-| `String` | [events_to_text](#events_to_text)(events: `InputEvent[]`) static |
-| `PackedStringArray` | [find_conflicts](#find_conflicts)(event: `InputEvent`, ignore_action: `StringName` = `&""`) const |
-| `float` | [get_action_deadzone](#get_action_deadzone)(action: `StringName`) const |
-| `PackedStringArray` | [get_action_names](#get_action_names)() const |
-| `InputEvent` | [get_event](#get_event)(action: `StringName`, device: `InputAction.InputDevice`, slot: `int` = `0`) const |
-| `String` | [get_event_label](#get_event_label)(event: `InputEvent`) const |
-| `InputEvent[]` | [get_events](#get_events)(action: `StringName`) const |
-| `InputAction` | [get_input_action](#get_input_action)(action: `StringName`) const |
-| `int` | [get_slot_count](#get_slot_count)(action: `StringName`, device: `InputAction.InputDevice`) const |
-| `bool` | [has_action](#has_action)(action: `StringName`) const |
-| `Error` | [rebind](#rebind)(action: `StringName`, event: `InputEvent`, slot: `int` = `0`) |
-| `Error` | [remove_event](#remove_event)(action: `StringName`, event: `InputEvent`) |
-| `void` | [reset_action](#reset_action)(action: `StringName`) |
-| `void` | [reset_all](#reset_all)() |
-| `void` | [set_action_deadzone](#set_action_deadzone)(action: `StringName`, deadzone: `float`) |
-| `InputEvent[]` | [text_to_events](#text_to_events)(text: `String`) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Error` | [add_event](#add_event)(action: `StringName`, event: `InputEvent`) |
+| 0.1.0 | `void` | [clear_event](#clear_event)(action: `StringName`, device: `InputAction.InputDevice`, slot: `int` = `0`) |
+| 0.1.0 | `String` | [events_to_text](#events_to_text)(events: `InputEvent[]`) static |
+| 0.1.0 | `PackedStringArray` | [find_conflicts](#find_conflicts)(event: `InputEvent`, ignore_action: `StringName` = `&""`) const |
+| 0.1.0 | `float` | [get_action_deadzone](#get_action_deadzone)(action: `StringName`) const |
+| 0.1.0 | `PackedStringArray` | [get_action_names](#get_action_names)() const |
+| 0.1.0 | `InputEvent` | [get_event](#get_event)(action: `StringName`, device: `InputAction.InputDevice`, slot: `int` = `0`) const |
+| 0.1.0 | `String` | [get_event_label](#get_event_label)(event: `InputEvent`) const |
+| 0.1.0 | `InputEvent[]` | [get_events](#get_events)(action: `StringName`) const |
+| 0.1.0 | `InputAction` | [get_input_action](#get_input_action)(action: `StringName`) const |
+| 0.1.0 | `int` | [get_slot_count](#get_slot_count)(action: `StringName`, device: `InputAction.InputDevice`) const |
+| 0.1.0 | `bool` | [has_action](#has_action)(action: `StringName`) const |
+| 0.1.0 | `Error` | [rebind](#rebind)(action: `StringName`, event: `InputEvent`, slot: `int` = `0`) |
+| 0.1.0 | `Error` | [remove_event](#remove_event)(action: `StringName`, event: `InputEvent`) |
+| 0.1.0 | `void` | [reset_action](#reset_action)(action: `StringName`) |
+| 0.1.0 | `void` | [reset_all](#reset_all)() |
+| 0.1.0 | `void` | [set_action_deadzone](#set_action_deadzone)(action: `StringName`, deadzone: `float`) |
+| 0.1.0 | `InputEvent[]` | [text_to_events](#text_to_events)(text: `String`) static |
 
 ## Signals
 
@@ -185,10 +185,10 @@ It is emitted after the change is applied ([`SettingsServer._value_applied()`](C
 
 ### enum SaveMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `SAVE_MODE_CUSTOM_ONLY` | 0 | Only the custom actions of the project are managed and stored; the built-in `ui_*` actions are left out. |
-| `SAVE_MODE_ALL` | 1 | All actions are managed and stored, including the built-in `ui_*` actions, so players can rebind the keys of the GUI. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `SAVE_MODE_CUSTOM_ONLY` | 0 | Only the custom actions of the project are managed and stored; the built-in `ui_*` actions are left out. |
+| 0.1.0 | `SAVE_MODE_ALL` | 1 | All actions are managed and stored, including the built-in `ui_*` actions, so players can rebind the keys of the GUI. |
 
 ## Property Descriptions
 

@@ -30,21 +30,21 @@ The file form of an [InputAction](Class-InputAction) in the settings file of [In
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `StringName` | [action](#action) | `&""` |
-| `float` | [deadzone](#deadzone) | `0.2` |
-| `InputMapSettingsEvent[]` | [input_events](#input_events) | `[]` |
-| `Layer` | [layer](#layer) | `1` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `StringName` | [action](#action) | `&""` |
+| 0.1.0 | `float` | [deadzone](#deadzone) | `0.2` |
+| 0.1.0 | `InputMapSettingsEvent[]` | [input_events](#input_events) | `[]` |
+| 0.1.0 | `Layer` | [layer](#layer) | `1` |
 
 ## Enumerations
 
 ### enum Layer
 
-| Constant | Value | Description |
-|---|---|---|
-| `LAYER_BUILT_IN` | 0 | A built-in action of the engine. |
-| `LAYER_CUSTOM` | 1 | An action of the project. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `LAYER_BUILT_IN` | 0 | A built-in action of the engine. |
+| 0.1.0 | `LAYER_CUSTOM` | 1 | An action of the project. |
 
 ## Property Descriptions
 

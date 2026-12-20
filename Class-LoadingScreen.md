@@ -44,17 +44,17 @@ GetTree().ChangeSceneWithTransition("res://levels/level_2.tscn", GD.Load<PackedS
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `float` | [tip_interval](#tip_interval) | `5.0` |
-| `NodePath` | [tip_label](#tip_label) | `NodePath("")` |
-| `PackedStringArray` | [tips](#tips) | `PackedStringArray()` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.2.2 | `float` | [tip_interval](#tip_interval) | `5.0` |
+| 0.2.2 | `NodePath` | [tip_label](#tip_label) | `NodePath("")` |
+| 0.2.2 | `PackedStringArray` | [tips](#tips) | `PackedStringArray()` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `String` | [get_current_tip](#get_current_tip)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.2 | `String` | [get_current_tip](#get_current_tip)() const |
 
 ## Property Descriptions
 

@@ -69,20 +69,20 @@ dialog->popup_locale_dialog();
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `String` | [locale](#locale) | `""` |
-| `String` | [ok_button_text](#ok_button_text) | `"Select"` |
-| `bool` | [project_locales_only](#project_locales_only) | `false` |
-| `bool` | [show_native_names](#show_native_names) | `true` |
-| `String` | [title](#title) | `"Select a Locale"` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.2 | `String` | [locale](#locale) | `""` |
+| 0.3.2 | `String` | [ok_button_text](#ok_button_text) | `"Select"` |
+| 0.3.2 | `bool` | [project_locales_only](#project_locales_only) | `false` |
+| 0.3.2 | `bool` | [show_native_names](#show_native_names) | `true` |
+| 0.3.2 | `String` | [title](#title) | `"Select a Locale"` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `LocalePicker` | [get_picker](#get_picker)() const |
-| `void` | [popup_locale_dialog](#popup_locale_dialog)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.2 | `LocalePicker` | [get_picker](#get_picker)() const |
+| 0.3.2 | `void` | [popup_locale_dialog](#popup_locale_dialog)() |
 
 ## Signals
 

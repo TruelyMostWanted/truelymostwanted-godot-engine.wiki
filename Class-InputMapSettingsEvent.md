@@ -38,40 +38,40 @@ The file form of one bindable [InputEvent](https://docs.godotengine.org/en/stabl
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Device` | [device](#device) | `0` |
-| `String` | [device_id](#device_id) | `"Any"` |
-| `String` | [input](#input) | `""` |
-| `KeyMode` | [key_mode](#key_mode) | `0` |
-| `String` | [modifiers](#modifiers) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `Device` | [device](#device) | `0` |
+| 0.1.0 | `String` | [device_id](#device_id) | `"Any"` |
+| 0.1.0 | `String` | [input](#input) | `""` |
+| 0.1.0 | `KeyMode` | [key_mode](#key_mode) | `0` |
+| 0.1.0 | `String` | [modifiers](#modifiers) | `""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `InputMapSettingsEvent` | [from_event](#from_event)(event: `InputEvent`) static |
-| `InputMapSettingsEvent` | [from_text](#from_text)(text: `String`) static |
-| `InputEvent` | [to_event](#to_event)() const |
-| `String` | [to_text](#to_text)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `InputMapSettingsEvent` | [from_event](#from_event)(event: `InputEvent`) static |
+| 0.1.0 | `InputMapSettingsEvent` | [from_text](#from_text)(text: `String`) static |
+| 0.1.0 | `InputEvent` | [to_event](#to_event)() const |
+| 0.1.0 | `String` | [to_text](#to_text)() const |
 
 ## Enumerations
 
 ### enum Device
 
-| Constant | Value | Description |
-|---|---|---|
-| `DEVICE_KEYBOARD` | 0 | A key. |
-| `DEVICE_MOUSE` | 1 | A mouse button. |
-| `DEVICE_GAMEPAD` | 2 | A gamepad button or axis. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `DEVICE_KEYBOARD` | 0 | A key. |
+| 0.1.0 | `DEVICE_MOUSE` | 1 | A mouse button. |
+| 0.1.0 | `DEVICE_GAMEPAD` | 2 | A gamepad button or axis. |
 
 ### enum KeyMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `KEY_MODE_PHYSICAL` | 0 | The key at a position of the keyboard, whatever the layout. |
-| `KEY_MODE_LABEL` | 1 | The key with a label on the current layout. |
-| `KEY_MODE_PRINTED` | 2 | The key that prints this character (`InputEventKey.key_label`). |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `KEY_MODE_PHYSICAL` | 0 | The key at a position of the keyboard, whatever the layout. |
+| 0.1.0 | `KEY_MODE_LABEL` | 1 | The key with a label on the current layout. |
+| 0.1.0 | `KEY_MODE_PRINTED` | 2 | The key that prints this character (`InputEventKey.key_label`). |
 
 ## Property Descriptions
 

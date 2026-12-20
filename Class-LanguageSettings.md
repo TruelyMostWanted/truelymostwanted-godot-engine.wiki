@@ -59,15 +59,15 @@ UtilityFunctions::print("Locale: '", applied->get_locale(), "', pseudolocalizati
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `String` | [audio_locale](#audio_locale) | `""` |
-| `String` | [interface_locale](#interface_locale) | `""` |
-| `int` | [layout_direction](#layout_direction) | `0` |
-| `String` | [locale](#locale) | `""` |
-| `bool` | [pseudolocalization_enabled](#pseudolocalization_enabled) | `false` |
-| `int` | [root_auto_translate_mode](#root_auto_translate_mode) | `1` |
-| `String` | [subtitles_locale](#subtitles_locale) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `String` | [audio_locale](#audio_locale) | `""` |
+| 0.1.0 | `String` | [interface_locale](#interface_locale) | `""` |
+| 0.1.0 | `int` | [layout_direction](#layout_direction) | `0` |
+| 0.1.0 | `String` | [locale](#locale) | `""` |
+| 0.1.0 | `bool` | [pseudolocalization_enabled](#pseudolocalization_enabled) | `false` |
+| 0.1.0 | `int` | [root_auto_translate_mode](#root_auto_translate_mode) | `1` |
+| 0.1.0 | `String` | [subtitles_locale](#subtitles_locale) | `""` |
 
 ## Property Descriptions
 

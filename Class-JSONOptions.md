@@ -48,19 +48,19 @@ See [JSON](JSON).
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [build_on_worker](#build_on_worker) | `false` |
-| `String` | [indent](#indent) | `" "` |
-| `DataLayout` | [layout](#layout) |  |
-| `DataMapperOptions` | [mapping](#mapping) | `null` |
-| `String` | [name](#name) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.3 | `bool` | [build_on_worker](#build_on_worker) | `false` |
+| 0.3.3 | `String` | [indent](#indent) | `" "` |
+| 0.3.3 | `DataLayout` | [layout](#layout) |  |
+| 0.3.3 | `DataMapperOptions` | [mapping](#mapping) | `null` |
+| 0.3.3 | `String` | [name](#name) | `""` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `JSONOptions` | [create_from_project_settings](#create_from_project_settings)() static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `JSONOptions` | [create_from_project_settings](#create_from_project_settings)() static |
 
 ## Property descriptions
 

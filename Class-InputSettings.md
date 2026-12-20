@@ -75,28 +75,28 @@ UtilityFunctions::print("Mouse sensitivity: ", applied->get_mouse_sensitivity(),
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [allow_keyboard_for_current_player](#allow_keyboard_for_current_player) | `true` |
-| `bool` | [emulate_mouse_from_touch](#emulate_mouse_from_touch) | `true` |
-| `bool` | [emulate_touch_from_mouse](#emulate_touch_from_mouse) | `false` |
-| `int` | [first_player_device_id](#first_player_device_id) | `-1` |
-| `float` | [gamepad_deadzone](#gamepad_deadzone) | `0.2` |
-| `float` | [gamepad_sensitivity](#gamepad_sensitivity) | `1.0` |
-| `bool` | [gamepad_x_inverted](#gamepad_x_inverted) | `false` |
-| `bool` | [gamepad_y_inverted](#gamepad_y_inverted) | `false` |
-| `float` | [keyboard_sensitivity](#keyboard_sensitivity) | `1.0` |
-| `bool` | [keyboard_x_inverted](#keyboard_x_inverted) | `false` |
-| `bool` | [keyboard_y_inverted](#keyboard_y_inverted) | `false` |
-| `bool` | [mouse_confined](#mouse_confined) | `false` |
-| `float` | [mouse_sensitivity](#mouse_sensitivity) | `1.0` |
-| `float` | [mouse_smoothing](#mouse_smoothing) | `0.0` |
-| `bool` | [mouse_x_inverted](#mouse_x_inverted) | `false` |
-| `bool` | [mouse_y_inverted](#mouse_y_inverted) | `false` |
-| `PackedStringArray` | [toggle_actions](#toggle_actions) | `PackedStringArray()` |
-| `bool` | [use_accumulated_input](#use_accumulated_input) | `true` |
-| `bool` | [vibration_enabled](#vibration_enabled) | `true` |
-| `float` | [vibration_strength](#vibration_strength) | `1.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [allow_keyboard_for_current_player](#allow_keyboard_for_current_player) | `true` |
+| 0.1.0 | `bool` | [emulate_mouse_from_touch](#emulate_mouse_from_touch) | `true` |
+| 0.1.0 | `bool` | [emulate_touch_from_mouse](#emulate_touch_from_mouse) | `false` |
+| 0.1.0 | `int` | [first_player_device_id](#first_player_device_id) | `-1` |
+| 0.1.0 | `float` | [gamepad_deadzone](#gamepad_deadzone) | `0.2` |
+| 0.1.0 | `float` | [gamepad_sensitivity](#gamepad_sensitivity) | `1.0` |
+| 0.1.0 | `bool` | [gamepad_x_inverted](#gamepad_x_inverted) | `false` |
+| 0.1.0 | `bool` | [gamepad_y_inverted](#gamepad_y_inverted) | `false` |
+| 0.1.0 | `float` | [keyboard_sensitivity](#keyboard_sensitivity) | `1.0` |
+| 0.1.0 | `bool` | [keyboard_x_inverted](#keyboard_x_inverted) | `false` |
+| 0.1.0 | `bool` | [keyboard_y_inverted](#keyboard_y_inverted) | `false` |
+| 0.1.0 | `bool` | [mouse_confined](#mouse_confined) | `false` |
+| 0.1.0 | `float` | [mouse_sensitivity](#mouse_sensitivity) | `1.0` |
+| 0.1.0 | `float` | [mouse_smoothing](#mouse_smoothing) | `0.0` |
+| 0.1.0 | `bool` | [mouse_x_inverted](#mouse_x_inverted) | `false` |
+| 0.1.0 | `bool` | [mouse_y_inverted](#mouse_y_inverted) | `false` |
+| 0.1.0 | `PackedStringArray` | [toggle_actions](#toggle_actions) | `PackedStringArray()` |
+| 0.1.0 | `bool` | [use_accumulated_input](#use_accumulated_input) | `true` |
+| 0.1.0 | `bool` | [vibration_enabled](#vibration_enabled) | `true` |
+| 0.1.0 | `float` | [vibration_strength](#vibration_strength) | `1.0` |
 
 ## Property Descriptions
 

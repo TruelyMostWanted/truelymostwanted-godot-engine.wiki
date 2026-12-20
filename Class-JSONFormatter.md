@@ -41,10 +41,10 @@ See [JSON](JSON).
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `String` | [minify](#minify)(text: String) static |
-| `String` | [pretty_print](#pretty_print)(text: String, options: JSONOptions = null) static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `String` | [minify](#minify)(text: String) static |
+| 0.3.3 | `String` | [pretty_print](#pretty_print)(text: String, options: JSONOptions = null) static |
 
 ## Method descriptions
 

@@ -36,18 +36,18 @@ See [JSON](JSON).
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `float` | [check_delay](#check_delay) | `0.5` |
-| `int` | [max_check_size](#max_check_size) | `-1` |
-| `JSONOptions` | [options](#options) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.3 | `float` | [check_delay](#check_delay) | `0.5` |
+| 0.3.3 | `int` | [max_check_size](#max_check_size) | `-1` |
+| 0.3.3 | `JSONOptions` | [options](#options) |  |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `void` | [check](#check)() |
-| `DataResult` | [get_result](#get_result)() const |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `void` | [check](#check)() |
+| 0.3.3 | `DataResult` | [get_result](#get_result)() const |
 
 ## Signals
 

@@ -46,10 +46,10 @@ See the guide [Record readers and writers](Text-Serialization).
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| static JSONReader | [open](#open)(String path, SerializerOptions options = null) |
-| static JSONReader | [open_buffer](#open_buffer)(PackedByteArray bytes, SerializerOptions options = null) |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | static JSONReader | [open](#open)(String path, SerializerOptions options = null) |
+| 0.3.0 | static JSONReader | [open_buffer](#open_buffer)(PackedByteArray bytes, SerializerOptions options = null) |
 
 ## Method descriptions
 

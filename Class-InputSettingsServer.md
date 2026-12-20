@@ -170,47 +170,47 @@ void Player::_physics_process(double p_delta) {
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Vector2` | [apply_to_mouse_motion](#apply_to_mouse_motion)(relative: `Vector2`) |
-| `Vector2` | [apply_to_stick](#apply_to_stick)(axis: `Vector2`) const |
-| `Vector2` | [apply_to_direction](#apply_to_direction)(device: `Device`, vector: `Vector2`) const |
-| `int` | [get_first_player_device_id](#get_first_player_device_id)() const |
-| `float` | [get_gamepad_deadzone](#get_gamepad_deadzone)() const |
-| `Vector2` | [get_look_direction](#get_look_direction)(event: `InputEvent`) |
-| `float` | [get_mouse_smoothing](#get_mouse_smoothing)() const |
-| `float` | [get_sensitivity](#get_sensitivity)(device: `Device`) const |
-| `PackedStringArray` | [get_toggle_actions](#get_toggle_actions)() const |
-| `float` | [get_vibration_strength](#get_vibration_strength)() const |
-| `bool` | [is_action_active](#is_action_active)(action: `StringName`) |
-| `bool` | [is_emulating_mouse_from_touch](#is_emulating_mouse_from_touch)() const |
-| `bool` | [is_emulating_touch_from_mouse](#is_emulating_touch_from_mouse)() const |
-| `bool` | [is_keyboard_allowed_for_current_player](#is_keyboard_allowed_for_current_player)() const |
-| `bool` | [is_mouse_confined](#is_mouse_confined)() const |
-| `bool` | [is_player_event](#is_player_event)(event: `InputEvent`) const |
-| `bool` | [is_toggle_action](#is_toggle_action)(action: `StringName`) const |
-| `bool` | [is_using_accumulated_input](#is_using_accumulated_input)() const |
-| `bool` | [is_vibration_enabled](#is_vibration_enabled)() const |
-| `bool` | [is_x_inverted](#is_x_inverted)(device: `Device`) const |
-| `bool` | [is_y_inverted](#is_y_inverted)(device: `Device`) const |
-| `void` | [reset_action_states](#reset_action_states)() |
-| `void` | [reset_mouse_smoothing](#reset_mouse_smoothing)() |
-| `void` | [set_allow_keyboard_for_current_player](#set_allow_keyboard_for_current_player)(allow: `bool`) |
-| `void` | [set_emulate_mouse_from_touch](#set_emulate_mouse_from_touch)(emulate: `bool`) |
-| `void` | [set_emulate_touch_from_mouse](#set_emulate_touch_from_mouse)(emulate: `bool`) |
-| `void` | [set_first_player_device_id](#set_first_player_device_id)(device: `int`) |
-| `void` | [set_gamepad_deadzone](#set_gamepad_deadzone)(deadzone: `float`) |
-| `void` | [set_mouse_captured](#set_mouse_captured)(captured: `bool`) |
-| `void` | [set_mouse_confined](#set_mouse_confined)(confined: `bool`) |
-| `void` | [set_mouse_smoothing](#set_mouse_smoothing)(smoothing: `float`) |
-| `void` | [set_sensitivity](#set_sensitivity)(device: `Device`, sensitivity: `float`) |
-| `void` | [set_toggle_actions](#set_toggle_actions)(actions: `PackedStringArray`) |
-| `void` | [set_use_accumulated_input](#set_use_accumulated_input)(enable: `bool`) |
-| `void` | [set_vibration_enabled](#set_vibration_enabled)(enabled: `bool`) |
-| `void` | [set_vibration_strength](#set_vibration_strength)(strength: `float`) |
-| `void` | [set_x_inverted](#set_x_inverted)(device: `Device`, inverted: `bool`) |
-| `void` | [set_y_inverted](#set_y_inverted)(device: `Device`, inverted: `bool`) |
-| `void` | [vibrate](#vibrate)(device: `int`, weak_magnitude: `float`, strong_magnitude: `float`, duration: `float` = `0`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Vector2` | [apply_to_mouse_motion](#apply_to_mouse_motion)(relative: `Vector2`) |
+| 0.1.0 | `Vector2` | [apply_to_stick](#apply_to_stick)(axis: `Vector2`) const |
+| 0.1.0 | `Vector2` | [apply_to_direction](#apply_to_direction)(device: `Device`, vector: `Vector2`) const |
+| 0.1.0 | `int` | [get_first_player_device_id](#get_first_player_device_id)() const |
+| 0.1.0 | `float` | [get_gamepad_deadzone](#get_gamepad_deadzone)() const |
+| 0.1.0 | `Vector2` | [get_look_direction](#get_look_direction)(event: `InputEvent`) |
+| 0.1.0 | `float` | [get_mouse_smoothing](#get_mouse_smoothing)() const |
+| 0.1.0 | `float` | [get_sensitivity](#get_sensitivity)(device: `Device`) const |
+| 0.1.0 | `PackedStringArray` | [get_toggle_actions](#get_toggle_actions)() const |
+| 0.1.0 | `float` | [get_vibration_strength](#get_vibration_strength)() const |
+| 0.1.0 | `bool` | [is_action_active](#is_action_active)(action: `StringName`) |
+| 0.1.0 | `bool` | [is_emulating_mouse_from_touch](#is_emulating_mouse_from_touch)() const |
+| 0.1.0 | `bool` | [is_emulating_touch_from_mouse](#is_emulating_touch_from_mouse)() const |
+| 0.1.0 | `bool` | [is_keyboard_allowed_for_current_player](#is_keyboard_allowed_for_current_player)() const |
+| 0.1.0 | `bool` | [is_mouse_confined](#is_mouse_confined)() const |
+| 0.1.0 | `bool` | [is_player_event](#is_player_event)(event: `InputEvent`) const |
+| 0.1.0 | `bool` | [is_toggle_action](#is_toggle_action)(action: `StringName`) const |
+| 0.1.0 | `bool` | [is_using_accumulated_input](#is_using_accumulated_input)() const |
+| 0.1.0 | `bool` | [is_vibration_enabled](#is_vibration_enabled)() const |
+| 0.1.0 | `bool` | [is_x_inverted](#is_x_inverted)(device: `Device`) const |
+| 0.1.0 | `bool` | [is_y_inverted](#is_y_inverted)(device: `Device`) const |
+| 0.1.0 | `void` | [reset_action_states](#reset_action_states)() |
+| 0.1.0 | `void` | [reset_mouse_smoothing](#reset_mouse_smoothing)() |
+| 0.1.0 | `void` | [set_allow_keyboard_for_current_player](#set_allow_keyboard_for_current_player)(allow: `bool`) |
+| 0.1.0 | `void` | [set_emulate_mouse_from_touch](#set_emulate_mouse_from_touch)(emulate: `bool`) |
+| 0.1.0 | `void` | [set_emulate_touch_from_mouse](#set_emulate_touch_from_mouse)(emulate: `bool`) |
+| 0.1.0 | `void` | [set_first_player_device_id](#set_first_player_device_id)(device: `int`) |
+| 0.1.0 | `void` | [set_gamepad_deadzone](#set_gamepad_deadzone)(deadzone: `float`) |
+| 0.1.0 | `void` | [set_mouse_captured](#set_mouse_captured)(captured: `bool`) |
+| 0.1.0 | `void` | [set_mouse_confined](#set_mouse_confined)(confined: `bool`) |
+| 0.1.0 | `void` | [set_mouse_smoothing](#set_mouse_smoothing)(smoothing: `float`) |
+| 0.1.0 | `void` | [set_sensitivity](#set_sensitivity)(device: `Device`, sensitivity: `float`) |
+| 0.1.0 | `void` | [set_toggle_actions](#set_toggle_actions)(actions: `PackedStringArray`) |
+| 0.1.0 | `void` | [set_use_accumulated_input](#set_use_accumulated_input)(enable: `bool`) |
+| 0.1.0 | `void` | [set_vibration_enabled](#set_vibration_enabled)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_vibration_strength](#set_vibration_strength)(strength: `float`) |
+| 0.1.0 | `void` | [set_x_inverted](#set_x_inverted)(device: `Device`, inverted: `bool`) |
+| 0.1.0 | `void` | [set_y_inverted](#set_y_inverted)(device: `Device`, inverted: `bool`) |
+| 0.1.0 | `void` | [vibrate](#vibrate)(device: `int`, weak_magnitude: `float`, strong_magnitude: `float`, duration: `float` = `0`) |
 
 ## Signals
 
@@ -284,12 +284,12 @@ Emitted once when a changed [`InputSettings.vibration_strength`](Class-InputSett
 
 ### enum Device
 
-| Constant | Value | Description |
-|---|---|---|
-| `DEVICE_KEYBOARD` | 0 | The keyboard: [`InputSettings.keyboard_sensitivity`](Class-InputSettings#keyboard_sensitivity), [`InputSettings.keyboard_x_inverted`](Class-InputSettings#keyboard_x_inverted) and [`InputSettings.keyboard_y_inverted`](Class-InputSettings#keyboard_y_inverted). |
-| `DEVICE_MOUSE` | 1 | The mouse: [`InputSettings.mouse_sensitivity`](Class-InputSettings#mouse_sensitivity), [`InputSettings.mouse_x_inverted`](Class-InputSettings#mouse_x_inverted) and [`InputSettings.mouse_y_inverted`](Class-InputSettings#mouse_y_inverted). |
-| `DEVICE_GAMEPAD` | 2 | The look stick of a gamepad: [`InputSettings.gamepad_sensitivity`](Class-InputSettings#gamepad_sensitivity), [`InputSettings.gamepad_x_inverted`](Class-InputSettings#gamepad_x_inverted) and [`InputSettings.gamepad_y_inverted`](Class-InputSettings#gamepad_y_inverted). |
-| `DEVICE_MAX` | 3 | The number of devices. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `DEVICE_KEYBOARD` | 0 | The keyboard: [`InputSettings.keyboard_sensitivity`](Class-InputSettings#keyboard_sensitivity), [`InputSettings.keyboard_x_inverted`](Class-InputSettings#keyboard_x_inverted) and [`InputSettings.keyboard_y_inverted`](Class-InputSettings#keyboard_y_inverted). |
+| 0.1.0 | `DEVICE_MOUSE` | 1 | The mouse: [`InputSettings.mouse_sensitivity`](Class-InputSettings#mouse_sensitivity), [`InputSettings.mouse_x_inverted`](Class-InputSettings#mouse_x_inverted) and [`InputSettings.mouse_y_inverted`](Class-InputSettings#mouse_y_inverted). |
+| 0.1.0 | `DEVICE_GAMEPAD` | 2 | The look stick of a gamepad: [`InputSettings.gamepad_sensitivity`](Class-InputSettings#gamepad_sensitivity), [`InputSettings.gamepad_x_inverted`](Class-InputSettings#gamepad_x_inverted) and [`InputSettings.gamepad_y_inverted`](Class-InputSettings#gamepad_y_inverted). |
+| 0.1.0 | `DEVICE_MAX` | 3 | The number of devices. |
 
 ## Method Descriptions
 

@@ -25,9 +25,9 @@ The file form of [InputActions](Class-InputActions) in the settings file of [Inp
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `InputMapSettingsAction[]` | [actions](#actions) | `[]` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `InputMapSettingsAction[]` | [actions](#actions) | `[]` |
 
 ## Property Descriptions
 
