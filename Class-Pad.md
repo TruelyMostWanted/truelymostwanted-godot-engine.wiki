@@ -1,6 +1,6 @@
 # Pad
 
-> **Status:** 🟡 Planned · Contract: [#1184](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1184) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1184](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1184) · Version: 0.4.0
 
 **Inherits:** [Button](https://docs.godotengine.org/en/stable/classes/class_button.html) < [BaseButton](https://docs.godotengine.org/en/stable/classes/class_basebutton.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
@@ -23,8 +23,7 @@ A colored button that reacts on press, also to a MIDI note.
 &emsp;7.5\. [pad_config](#pad_config)<br>
 8\. [Method Descriptions](#method-descriptions)<br>
 &emsp;8.1\. [get_press_velocity](#get_press_velocity)<br>
-9\. [Open Names](#open-names)<br>
-10\. [Decisions](#decisions)
+9\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -155,12 +154,6 @@ On invalid input: there is none, a file without any value changes nothing.
 `float` **get_press_velocity**() const
 
 Returns how hard the last press was, above 0.0 and up to 1.0. Only MIDI has a strength. Mouse, finger, key, gamepad and `press()` give 1.0. Before the first press it is 1.0. The value is set before `_pressed()` and the signal `pressed`. There is no invalid input.
-
-## Open Names
-
-- `Pad`: the name from #929. One alternative: `PadButton`, longer, but nobody thinks of a gamepad.
-- `get_press_velocity()`: MIDI calls it velocity. One alternative: `get_press_strength()`, as `Input.get_action_strength()`.
-- `pad_config`: like `label_settings` of `Label`. One alternative: `config`, shorter, but own pads often have a variable with that name.
 
 ## Decisions
 

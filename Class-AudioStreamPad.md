@@ -1,6 +1,6 @@
 # AudioStreamPad
 
-> **Status:** 🟡 Planned · Contract: [#1184](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1184) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1184](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1184) · Version: 0.4.0
 
 **Inherits:** [Pad](Class-Pad) < [Button](https://docs.godotengine.org/en/stable/classes/class_button.html) < [BaseButton](https://docs.godotengine.org/en/stable/classes/class_basebutton.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
@@ -24,8 +24,7 @@ A pad that plays sounds by name.
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [is_playing](#is_playing)<br>
 &emsp;7.2\. [stop](#stop)<br>
-8\. [Open Names](#open-names)<br>
-9\. [Decisions](#decisions)
+8\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -146,11 +145,6 @@ Returns `true` while at least one sound of the pad plays, also while it is pause
 `void` **stop**()
 
 Stops all sounds of the pad at once. A lit pad goes out and emits `toggled(false)`. If nothing plays, nothing happens. There is no invalid input.
-
-## Open Names
-
-- `sound_names`: the names in the bank. One alternative: `sounds`, shorter, but the bank has `sounds` too.
-- `velocity_sensitive`: as music software calls it. One alternative: `velocity_to_volume`, which says what happens.
 
 ## Decisions
 

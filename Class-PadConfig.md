@@ -1,6 +1,6 @@
 # PadConfig
 
-> **Status:** 🟡 Planned · Contract: [#1184](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1184) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1184](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1184) · Version: 0.4.0
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
@@ -23,8 +23,7 @@ The settings of a pad in a file: how it looks and what presses it.
 &emsp;6.6\. [text](#text)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [get_translatable_strings](#get_translatable_strings)<br>
-8\. [Open Names](#open-names)<br>
-9\. [Decisions](#decisions)
+8\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -132,10 +131,6 @@ Text of the pad, as `text` of `Button`. If it is empty, the pad uses its own tex
 `PackedStringArray[]` **get_translatable_strings**() const
 
 Returns the text as one entry for the translation list, or an empty array without a text. The editor asks for it when the file is in the list under "Project Settings > Localization > POT Generation", as for [Subtitle](Class-Subtitle). A `PadConfig` that is saved inside a scene is not found there, so save it as a file of its own. There is no invalid input.
-
-## Open Names
-
-- `PadConfig`: short, like `SceneReplicationConfig` in Godot. One alternative: `PadSettings`, like `LabelSettings`, but classes with `Settings` belong to the settings servers here.
 
 ## Decisions
 

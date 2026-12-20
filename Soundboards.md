@@ -1,6 +1,6 @@
 # Soundboards
 
-> **Status:** 🟡 Planned · Docs: [#1187](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1187) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1187](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1187) · Version: 0.4.0
 
 A soundboard is a set of colored pads that play sounds by mouse, finger, key, gamepad or MIDI. This page builds a drum kit and a board with background noise for a game master. Every name is explained in [[Class-AudioStreamPad]], [[Class-Pad]], [[Class-PadConfig]] and [[Class-SoundBank]].
 
@@ -171,6 +171,7 @@ A file does not have to set everything. For a drum kit in one color, set only "C
 - If the file and the pad both set a value, the file wins. The field of the pad is gray then.
 - If a script writes into the text, for example a countdown, leave "Text" of the file empty.
 - To change one pad only, open the menu of "Pad Config" and choose "Make Unique".
+- To translate the text, add the file under "Project Settings > Localization > Template Generation".
 
 A script can change all pads of a file too, here when the night begins:
 

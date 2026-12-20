@@ -1,6 +1,6 @@
 # SoundBank
 
-> **Status:** 🟡 Planned · Contract: [#1184](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1184) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1184](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1184) · Version: 0.4.0
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
@@ -15,8 +15,7 @@ A file that maps names to sounds.
 4\. [Properties](#properties)<br>
 5\. [Property Descriptions](#property-descriptions)<br>
 &emsp;5.1\. [sounds](#sounds)<br>
-6\. [Open Names](#open-names)<br>
-7\. [Decisions](#decisions)
+6\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -68,10 +67,6 @@ public void PlayWithoutPad()
 The sounds by name. Upper and lower case matter. A script can add and remove entries, pads look at the next press. Use `has()` and `get()` of the dictionary to ask for a name that may be missing.
 
 On invalid input: an entry without a sound, or with an empty name, can be saved, because the inspector creates it first. A pad that plays it gives an error. A value that is no `AudioStream` is refused by the dictionary with an error.
-
-## Open Names
-
-- `SoundBank`: known from Wwise. One alternative: `AudioStreamBank`, as the other audio classes, but longer.
 
 ## Decisions
 
