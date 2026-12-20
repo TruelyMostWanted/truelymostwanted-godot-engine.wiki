@@ -419,7 +419,7 @@ A texture lies as a band along a path: an audio line, a conveyor belt or rails. 
 
 ### Add support for OpenStreetMap data and map nodes
 
-**State:** ⚪ Idea · **Issue:** [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
+**State:** 🟡 In review · **Guide:** [City Maps](City-Maps) · **Issue:** [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
 
 Support for OpenStreetMap data ([data usage](https://www.openstreetmap.de/nutzen/daten/), [PBF format](https://wiki.openstreetmap.org/wiki/PBF_Format)). Also nodes (`Control`, 2D, 3D) that render a section of a map, and a way to style it (themes).
 
