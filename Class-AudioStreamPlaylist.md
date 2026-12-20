@@ -16,6 +16,7 @@
 
 1\. [Description](#description)<br>
 2\. [Planned changes](#planned-changes)<br>
+&emsp;2.1\. [Next and previous track](#next-and-previous-track)<br>
 3\. [Tutorials](#tutorials)<br>
 4\. [Properties](#properties)<br>
 5\. [Methods](#methods)<br>
@@ -119,6 +120,53 @@ The tracks of a playlist can flow into each other. The player looks for an [Audi
 | May the next song start before the old one ends? | Yes, but only if a transition was found. (decided by me, 2026-12-20) |
 | Why do the start times not get shorter? | The playlist does not know the list of its player. And `seek()` would mean another place for each player. (decided by the agent, 2026-12-20) |
 | Why is a fade cut to half of the shorter track? | Otherwise a third song could start while two still sound. (decided by the agent, 2026-12-20) |
+
+### Next and previous track
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
+
+A script can go to the next track, to the previous one, or to any other. The calls are at the players, because one playlist can play in several of them: [`play_next_track()`, `play_previous_track()` and `play_track()`](Class-AudioStreamPlayer#next-and-previous-track). No name is new here. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
+
+- **Does:** holds the tracks, and says if their order is random and if the list repeats.
+- **Does not:** know which track plays. Each player has its own place in the list.
+
+| Property | Meaning for these calls |
+|---|---|
+| `loop` | On: next goes from the last track to the first one, and previous from the first to the last. Off: next ends the list after its last track, and previous stops at the first one. |
+| `shuffle` | Next and previous follow the order that is heard. The round before is remembered, so previous leads back into it. |
+| `fade_time` | The old track fades out over it, if no transition is found. With 0, the old track is silent within 0.01 seconds, so nothing clicks. |
+| `streams` | Changing the list still stops the players that play it. The next call starts it again. |
+
+- **Empty entries and streams without a length:** passed over in both directions. They do not count.
+- **A playlist in a playlist:** counts as one track. The calls go through the outer list.
+- **`AudioMixerServer`:** its `play_next()` and `play_previous()` go through the queue of a channel, not through a playlist in it.
+
+**GDScript**
+```gdscript
+var songs := preload("res://music/radio.tres") as AudioStreamPlaylist
+songs.loop = true
+$Radio.stream = songs
+$Radio.play_previous_track() # Nothing plays yet: starts with the first track.
+$Radio.play_previous_track() # Goes to the last track.
+```
+
+**C#**
+```csharp
+var songs = GD.Load<AudioStreamPlaylist>(path: "res://music/radio.tres");
+songs.Loop = true;
+var radio = GetNode<AudioStreamPlayer>(path: "Radio");
+radio.Stream = songs;
+radio.PlayPreviousTrack(); // Nothing plays yet: starts with the first track.
+radio.PlayPreviousTrack(); // Goes to the last track.
+```
+
+| Question | Decision |
+|---|---|
+| Is there a new setting for going around? | No. `loop` says already that the list has no end. (decided by the agent, 2026-12-20) |
+| Can a new random round begin with the track that plays? | Not after a call. Otherwise "next" would seem to do nothing. At the normal end of a track it stays as before. (decided by the agent, 2026-12-20) |
 
 ## Tutorials
 

@@ -16,6 +16,7 @@ Plays positional sound in 2D space.
 
 1\. [Description](#description)<br>
 2\. [Planned changes](#planned-changes)<br>
+&emsp;2.1\. [Next and previous track](#next-and-previous-track)<br>
 3\. [Tutorials](#tutorials)<br>
 4\. [Properties](#properties)<br>
 5\. [Methods](#methods)<br>
@@ -169,6 +170,91 @@ player.TransitionTo(stream: news, transition: toNews); // Uses toNews.
 | Why does the rule of the project win over `default_transition` of the player? | A rule was written for these two songs, the other one for all. (decided by me, 2026-12-20) |
 | Does `play()` use a list? | No. It starts at once, as before. (decided by me, 2026-12-20) |
 | Why `transitions` and not `transition_list`? | Short, and the same word as in the type. (decided by the agent, 2026-12-20) |
+
+### Next and previous track
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
+
+With an [AudioStreamPlaylist](Class-AudioStreamPlaylist) as `stream`, the player can go to the next track, to the previous one, or to any other. The change sounds as at the end of a track. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
+
+- **Does:** takes the call, checks it, and starts the playlist if nothing plays.
+- **Does not:** hold the tracks, or say if the list repeats (that is [AudioStreamPlaylist](Class-AudioStreamPlaylist#next-and-previous-track)), or say how a change sounds (that is [AudioStreamTransition](Class-AudioStreamTransition)).
+- **Data model:** [#1583](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1583), `PlaylistOrder` and `PlaylistChange`
+
+| Return | Signature |
+|---|---|
+| `void` | play_next_track(amount: `int` = 1) |
+| `void` | play_previous_track(amount: `int` = 1) |
+| `void` | play_track(index: `int`) |
+
+`void` **play_next_track**(amount: `int` = 1)
+
+Goes `amount` tracks forward in the order in which they really play.
+
+- **`loop` of the playlist is on:** after the last track comes the first one, also if `amount` is larger than the list. With `shuffle`, a new round starts there.
+- **`loop` is off:** after the last track the list is over. The track fades out over `fade_time`, then the player stops and emits `finished`.
+- **Leads back to the same place in the list:** the track goes on, for example in a list with one track. If this happens only by chance with `shuffle`, the call goes one track further.
+- **During a change:** it counts from the track that comes in. So two calls in a row go two tracks forward.
+- **Nothing plays:** the playlist starts with its first track, whatever `amount` is. A paused playlist counts as playing.
+- **Tracks that cannot play:** empty entries and streams without a length are passed over, as before. They do not count.
+
+On invalid input: with 0, nothing changes. A negative `amount`, a playlist without a track that can play, a `stream` that is no playlist, or a player outside the scene tree gives an error and changes nothing.
+
+`void` **play_previous_track**(amount: `int` = 1)
+
+Goes `amount` tracks back. With `shuffle`, these are the tracks that were heard before, also in the last round. A call to `play_next_track()` then goes forward through the same tracks again.
+
+- **`loop` is on:** before the first track comes the last one, also if `amount` is larger than the list.
+- **`loop` is off:** it stops at the first track. If that one plays already, it goes on.
+- **While the last track fades out at the end of the list:** it gets loud again.
+- All the rest is as in `play_next_track()`, also on invalid input.
+
+`void` **play_track**(index: `int`)
+
+Goes to the track at `index` of the playlist, as in [`AudioStreamPlaylist.streams`](Class-AudioStreamPlaylist#streams). If nothing plays, the playlist starts with this track. If the track at this place plays already, it goes on. With `shuffle`, the tracks of the round that were not heard yet still come. On invalid input: an index outside the list, a `stream` that is no playlist, or a player outside the scene tree gives an error and changes nothing. If the track at `index` cannot play, there is one error, and the next track comes.
+
+**The change at a call:**
+
+- **Which one:** the transition that the playlist would use for these two tracks at the end of a track. If none is found, the new track starts at full volume, and the old one fades out over `fade_time`.
+- **Start:** at once, not near the end of the old track. A fade out takes at most the time that is left of the old track.
+- **No click:** with a cut, or with a `fade_time` of 0, the old track is silent within 0.01 seconds. Then the new one starts.
+- **At most two tracks:** if two sound already, the older one is silent within 0.01 seconds first.
+- **Back to a track that still fades out:** it gets loud again where it is. It does not start again.
+- **Paused:** with `stream_paused` or a paused game, the calls count, and the chosen track comes when the sound goes on.
+- **Other fades:** `fade_in()`, `fade_out()`, `crossfade_to()` and `transition_to()` of the player go on and count for the new track too.
+- **`max_polyphony` above 1:** the calls count for the playlist that was started last, as `get_current_track_index()` does.
+- **Signals:** `track_changed` when the new track starts to sound. The track information of the player then belongs to it. `stream_changed` and `fade_finished` do not come, and `is_fading()` does not change.
+- **`seek()` with `shuffle`:** it mixes the order again, as before. After it, there is no round before.
+- **Place:** both tracks keep the place, the distance and the bus of the area.
+
+Use them on the main thread. They work the same on all platforms, also on the web, where playlists are never played as samples.
+
+**GDScript**
+```gdscript
+$Radio.play_next_track() # The next track.
+$Radio.play_previous_track(2) # Two tracks back.
+$Radio.play_track(0) # The first track of the list.
+```
+
+**C#**
+```csharp
+var radio = GetNode<AudioStreamPlayer2D>(path: "Radio");
+radio.PlayNextTrack(); // The next track.
+radio.PlayPreviousTrack(amount: 2); // Two tracks back.
+radio.PlayTrack(index: 0); // The first track of the list.
+```
+
+| Question | Decision |
+|---|---|
+| Forward and back by an amount, and to any track? | Yes. (decided by me, 2026-12-20) |
+| What happens at the ends of the list? | With `loop`, it goes around in both directions. (decided by me, 2026-12-20) |
+| Why these names? | [VideoStreamPlayer](Class-VideoStreamPlayer#playlists) has the same ones. They begin the same, so the completion lists them together. (decided by the agent, 2026-12-20) |
+| Why at the player and not at the playlist? | The playlist is a file, and several players can play it at different places. (decided by the agent, 2026-12-20) |
+| Why no cut without a transition, as for films? | A cut in the middle of a song is heard. `fade_time` is there already. (decided by the agent, 2026-12-20) |
+| Does back start the same track again? | No, it goes to the track before, as for films. (decided by the agent, 2026-12-20) |
 
 ## Tutorials
 

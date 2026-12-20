@@ -36,14 +36,15 @@ After [Version 0.3.3](Whats-New-0.3.3)
 4\. [Audio](#audio)<br>
 &emsp;4.1\. [Add an `AudioStreamPlayerServer` to manage all players](#add-an-audiostreamplayerserver-to-manage-all-players)<br>
 &emsp;4.2\. [Add `AudioStreamTransition` for changes between streams](#add-audiostreamtransition-for-changes-between-streams)<br>
-&emsp;4.3\. [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers)<br>
-&emsp;4.4\. [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures)<br>
-&emsp;4.5\. [Add a mute button node for games](#add-a-mute-button-node-for-games)<br>
-&emsp;4.6\. [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards)<br>
-&emsp;4.7\. [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions)<br>
-&emsp;4.8\. [Add an `EventPad` that sends events](#add-an-eventpad-that-sends-events)<br>
-&emsp;4.9\. [Add playback of `.mid` files](#add-playback-of-mid-files)<br>
-&emsp;4.10\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
+&emsp;4.3\. [Add next, previous and any track to audio playlists](#add-next-previous-and-any-track-to-audio-playlists)<br>
+&emsp;4.4\. [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers)<br>
+&emsp;4.5\. [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures)<br>
+&emsp;4.6\. [Add a mute button node for games](#add-a-mute-button-node-for-games)<br>
+&emsp;4.7\. [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards)<br>
+&emsp;4.8\. [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions)<br>
+&emsp;4.9\. [Add an `EventPad` that sends events](#add-an-eventpad-that-sends-events)<br>
+&emsp;4.10\. [Add playback of `.mid` files](#add-playback-of-mid-files)<br>
+&emsp;4.11\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
 5\. [Images and video](#images-and-video)<br>
 &emsp;5.1\. [Stream a video into a `DrawableTexture2D`](#stream-a-video-into-a-drawabletexture2d)<br>
 &emsp;5.2\. [Add support for animated PNG (APNG) and GIF](#add-support-for-animated-png-apng-and-gif)<br>
@@ -234,6 +235,14 @@ The player enters a fight, and the calm music turns into fight music. [`AudioStr
 
 - One [`AudioStreamTransitions`](Class-AudioStreamTransitions) for the whole game holds the rules "from this song to that song".
 - Changes on the beat stay the job of `AudioStreamInteractive`.
+
+### Add next, previous and any track to audio playlists
+
+**State:** 🟡 In review · **Guide:** [Audio Playlist Navigation](Audio-Playlist-Navigation) · **Issue:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
+
+<a href="Audio-Playlist-Navigation"><img src="images/Audio-Playlist-Navigation/game-radio.png" alt="Sketch of a radio in a game: a song plays, the next one after a press on Next, and a random order" width="100%"></a>
+
+One call goes to the next song of an [`AudioStreamPlaylist`](Class-AudioStreamPlaylist), to the previous one, or to any other. A repeated list goes around both ends, and a random order is followed as it was heard. The change sounds as at the end of a song, with the transitions of [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952), which comes first. Films get the same calls in [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564).
 
 ### Let one `AudioStreamPlayer` play through many speakers
 
