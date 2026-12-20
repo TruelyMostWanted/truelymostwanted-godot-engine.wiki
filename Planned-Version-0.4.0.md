@@ -435,9 +435,9 @@ Put your shapes between `draw_batch_start()` and `draw_batch_end()`, and they go
 
 ### Add `TexturePath2D` and `TexturePath3D` for a texture band along a path
 
-**State:** ⚪ Idea · **Issue:** [#954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954)
+**State:** 🔵 Frozen · **Guide:** [Texture Paths](Texture-Paths) · **Issue:** [#954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954)
 
-A band along a `Curve2D` or `Curve3D` (`Path2D` / `Path3D`): U runs 0..1 along the path, V 0..1 across it, with texture, height and material. In 3D: an up vector or facing the camera; reuse the band code of `Trail3D` where possible. This closes the gap that `Line2D` with `texture_mode` Stretch takes only points, not a `Curve`. Also for use outside audio: conveyor belts, energy streams, rails, progress along a way.
+A texture lies as a band along a path: an audio line, a conveyor belt or rails. The band is a child of `Path2D` or `Path3D` and follows every change of it. The texture lies there once or repeats, closed paths have no seam, and it can move at the speed of the boxes on the belt. In 3D the band lies flat with the tilt of the path, or it faces the camera.
 
 ## Maps
 
