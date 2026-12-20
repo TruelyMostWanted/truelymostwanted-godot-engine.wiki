@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961)
 
 A collision chunk turns many small boxes into a few large ones, so physics has less to do and nothing bumps at the seams. You keep building with single plates and blocks. This page does it for a dungeon. Every name is explained in [[Class-CollisionChunk3D]]. For 2D, see [[Collision-Chunks]].
@@ -83,7 +83,7 @@ Select the chunk. The inspector shows how many shapes are left and which walls s
 | Its shape is not a box | If it looks like a box, give it one, see step 1. |
 | It is a conveyor belt | Nothing, it would work differently. |
 | A shape is switched off | Switch it on or delete it. |
-| It fits to no other box | Nothing, or move it until both sides have the same size. |
+| It fits to no other box | Nothing, or move it until both sides have the same size. Layers, friction and bounce have to be the same too. |
 
 ### 4. Find out what was hit
 

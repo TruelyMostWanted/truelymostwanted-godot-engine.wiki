@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961)
 
 **Inherits:** [Node3D](https://docs.godotengine.org/en/stable/classes/class_node3d.html)
@@ -171,7 +171,7 @@ Returns the bodies in the area that keep their own collider. Freed bodies are no
 | Question | Decision | Example |
 |---|---|---|
 | Why the name `CollisionChunk3D`? | It is the 3D half of `CollisionChunk2D`, with the same calls. (decided by me, 2026-12-20) | `$CollisionChunk3D.bake()` |
-| Why only boxes? | Only larger boxes were faster. One large triangle mesh was slower in Godot Physics. (decided by the agent, 2026-12-20) | `SKIP_REASON_SHAPE` |
+| Why only boxes? | Only larger boxes were faster. One large triangle mesh was slower in Godot Physics. (decided by me, 2026-12-20) | `SKIP_REASON_SHAPE` |
 | Why do walls with a joint stay single? | The door on the hinge would get stuck on the merged wall. (decided by the agent, 2026-12-20) | `chunk.get_skip_reason(body)` |
 | Why is there no reason with the number 5? | The numbers are the ones of `CollisionChunk2D`. There, 5 is a one-way platform, which 3D does not have. (decided by the agent, 2026-12-20) | `SKIP_REASON_DISABLED` is 6 |
 | Why a `Node3D` and not a `StaticBody3D`? | It holds several bodies, one per kind of wall. `GridMap` does the same. (decided by the agent, 2026-12-20) | `collision.get_collider() is CollisionChunk3D` |
