@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
 
 One song comes out of as many speakers as you like. It is decoded once, and all speakers are exactly together. This page builds a club with a DJ, then a cinema and a car radio. Every name is explained in [[Class-AudioSpeaker3D]], [[Class-AudioSpeaker2D]], [[Class-AudioSpeaker]] and [[Class-AudioServer]].

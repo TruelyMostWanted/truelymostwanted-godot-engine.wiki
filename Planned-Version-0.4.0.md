@@ -236,9 +236,9 @@ The player enters a fight, and the calm music turns into fight music. [`AudioStr
 
 ### Let one `AudioStreamPlayer` play through many speakers
 
-**State:** 🟡 In review · **Guide:** [Audio Speakers](Audio-Speakers) · **Issue:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
+**State:** 🔵 Frozen · **Guide:** [Audio Speakers](Audio-Speakers) · **Issue:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
 
-An `AudioStreamPlayer` can have N speakers that deliver positional audio in 2D and 3D: 1 decoder, N outputs.
+A song plays once on an audio bus and comes out of as many speakers as you place, all exactly together. `AudioSpeaker2D` and `AudioSpeaker3D` have a place, `AudioSpeaker` is equally loud everywhere. While a speaker plays a bus, the bus is heard only through its speakers, and each bus can change that.
 
 Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Speakers-And-Video-Textures)
 
