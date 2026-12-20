@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949)
 
 Start your game with its own `user://` folder, so a test never touches your real save game. The exact rules are in [[Class-OS]].
@@ -128,6 +128,7 @@ Start number 1 in /tmp/run_1
 
 - The folder is created. Start the same line again, and the number is 2: nothing is deleted.
 - Your normal folder stays as it is.
+- The parameter wins over a custom folder in the project settings.
 - It works in the same way with `--headless`, `--script`, and `--run-tests` of [[Unit-Tests]].
 
 A relative path starts in the project folder. Use `.godot/` for it, because the editor does not import files from there:
@@ -167,7 +168,7 @@ If the folder cannot be used, the game does not start and the exit code is 1, so
 godot --editor --path my_game --user-dir .godot/test_user
 ```
 
-- Every game you start from this editor uses the folder, also the tests of the Tests tab.
+- Every game you start from this editor uses the folder, also the tests of the Tests tab. In an editor without the parameter, that tab uses `.godot/test_user` by itself.
 - A folder in "Run Instances" still wins for its row.
 - The settings of the editor stay the same. Reloading the project keeps the folder, going back to the project list does not.
 
@@ -176,7 +177,7 @@ godot --editor --path my_game --user-dir .godot/test_user
 | What you see | Why |
 |---|---|
 | "it is a file", "it cannot be created" or "no write access" | The path in the message is the full one. Often the relative path starts elsewhere than you thought. |
-| "not available in a release export" | Use a debug export for tests. |
+| "not available in a release export" | Use a debug export, for tests and also for several servers on one PC. |
 | "needs a project" | The project was not found. Add or check `--path`. |
 | Pictures of the test appear in the FileSystem dock | The folder lies inside the project. Use `.godot/` or a folder elsewhere. |
 | The first start takes longer | The shader cache of a new folder is empty. |

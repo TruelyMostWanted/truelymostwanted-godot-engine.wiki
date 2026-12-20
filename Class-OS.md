@@ -114,7 +114,7 @@ Unlike `get_static_memory_usage()`, it works in release builds and includes memo
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949)
 
 A start parameter chooses the `user://` folder for one run. `OS` has no new method, but `get_user_data_dir()` returns the chosen folder. Guide: [User-Data-Folder](User-Data-Folder).

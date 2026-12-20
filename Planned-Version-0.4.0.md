@@ -531,7 +531,7 @@ A `PianoRoll` control and a read-only MIDI dock in the editor. Nice to have.
 
 ### Add a `--user-dir` start parameter to choose the `user://` folder
 
-**State:** 🟡 In review · **Guide:** [User Data Folder](User-Data-Folder) · **Issue:** [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949)
+**State:** 🔵 Frozen · **Guide:** [User Data Folder](User-Data-Folder) · **Issue:** [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949)
 
 A start parameter `--user-dir <path>` sets the `user://` folder. Tests, also headless ones, can then use a custom user path and never write into the real data of a player.
 

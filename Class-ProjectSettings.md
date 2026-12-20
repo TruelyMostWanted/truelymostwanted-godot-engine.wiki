@@ -52,7 +52,7 @@ Seconds that one test may wait. After that it fails with `Waited longer than 10 
 
 | Parameter | Meaning |
 |---|---|
-| `--run-tests` | Runs all tests of the project and quits. Autoloads are loaded, the main scene is not. |
+| `--run-tests` | Runs all tests of the project and quits. Autoloads are loaded, the main scene is not. The tests use the real `user://` folder, unless [`--user-dir`](Class-OS#--user-dir) is given. |
 | `--test-filter <text>` | Runs only tests whose name contains the text, or whose place, written as `res://player.gd::_test_armor`. Upper and lower case do not matter. May be given several times: one match is enough. |
 
 ```

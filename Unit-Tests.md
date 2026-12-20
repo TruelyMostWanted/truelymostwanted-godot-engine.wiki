@@ -192,7 +192,12 @@ private Error Save()
 }
 ```
 
-A test uses the real `user://` folder of your project. Use file names of its own and remove them, so your save games stay as they are.
+Where the file goes depends on the start:
+
+- **Tests tab:** `user://` is the folder `.godot/test_user` of your project. Your save games stay as they are.
+- **Command line:** `user://` is the real folder, unless you add `--user-dir`. See [[User-Data-Folder]].
+
+Give test files their own names and remove them. Then a test does no harm on the command line either, and finds no old file in the next run.
 
 ### 5. Wait for something
 
@@ -313,6 +318,7 @@ godot --headless --path my_game --run-tests
 - The first line imports the files of a fresh copy. The second is only for C#.
 - Exit code 0 means: at least one test ran, and all passed. Everything else is 1.
 - `--test-filter player.gd` runs only a part.
+- The tests use the real `user://` folder. Add `--user-dir .godot/test_user` to keep it as it is.
 - Leave out `--headless` if a test needs real pictures.
 
 ### 9. Run the tests on a phone or on the web
