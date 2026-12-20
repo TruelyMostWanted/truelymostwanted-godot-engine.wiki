@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#934](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934)
 
 A collision chunk merges many single walls into one collider, so physics has less to do. You keep building with single walls. This page does it for a castle. Every name is explained in [[Class-CollisionChunk2D]].

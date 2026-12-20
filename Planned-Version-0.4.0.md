@@ -376,7 +376,7 @@ One general graph for scripts, stored in packed arrays and saved as a resource: 
 
 ### Merge static 2D colliders into chunks for faster physics
 
-**State:** 🟡 In review · **Guide:** [Collision Chunks](Collision-Chunks) · **Issue:** [#934](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934)
+**State:** 🔵 Frozen · **Guide:** [Collision Chunks](Collision-Chunks) · **Issue:** [#934](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934)
 
 <a href="Collision-Chunks"><img src="images/Collision-Chunks/viewport-states.png" alt="Sketch of the 2D view: walls without a chunk, merged, with a door that stays single, an empty area and a chunk that is switched off" width="100%"></a>
 
