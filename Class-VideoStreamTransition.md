@@ -33,7 +33,7 @@ Describes how a video player changes from one film to the next.
 - **Does:** holds the kind of the change, its times, its color or its shader.
 - **Does not:** know the films (that is [VideoStreamTransitionRule](Class-VideoStreamTransitionRule)), run the change (that is `transition_to()` of [VideoStreamPlayer](Class-VideoStreamPlayer#transitions-and-playlists)), or change scenes (that is [TransitionScreen](Class-TransitionScreen)).
 - **Used by:** the user's scripts, rules and lists, the player and its playlist.
-- **Data model:** [#{{D06}}](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/{{D06}}), `VideoStreamTransition`
+- **Data model:** [#1520](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1520), `VideoStreamTransition`
 
 ## Description
 

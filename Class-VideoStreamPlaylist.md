@@ -35,7 +35,7 @@ Several films that a video player shows one after the other.
 - **Does:** holds the films and says if their order is random.
 - **Does not:** play or repeat them (that is [VideoStreamPlayer](Class-VideoStreamPlayer#transitions-and-playlists)), or say how one turns into the next (that is [VideoStreamTransitions](Class-VideoStreamTransitions)).
 - **Used by:** the property `stream` of the player, cutscenes, the user's scripts.
-- **Data model:** [#{{D06}}](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/{{D06}}), `VideoStreamPlaylist`
+- **Data model:** [#1520](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1520), `VideoStreamPlaylist`
 
 ## Description
 

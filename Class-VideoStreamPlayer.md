@@ -208,7 +208,7 @@ The player can show several films one after the other, and change from one film 
 
 - **Does:** plays a [VideoStreamPlaylist](Class-VideoStreamPlaylist), opens the next film early, mixes both pictures and both sounds.
 - **Does not:** say how a change looks (that is [VideoStreamTransition](Class-VideoStreamTransition)), or which films it is for (that is [VideoStreamTransitions](Class-VideoStreamTransitions)).
-- **Data model:** [#{{D06}}](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/{{D06}}), `VideoTrack` and `VideoChange`
+- **Data model:** [#1520](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1520), `VideoTrack` and `VideoChange`
 
 | Type | Name | Default |
 |---|---|---|

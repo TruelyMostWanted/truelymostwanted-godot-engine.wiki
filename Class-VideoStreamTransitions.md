@@ -32,7 +32,7 @@ All transitions between the films of a game or of one player, in one file.
 - **Does:** holds the rules and the general transition, and finds the rule for two films.
 - **Does not:** say which films a rule is for (that is [VideoStreamTransitionRule](Class-VideoStreamTransitionRule)), or run the change (that is [VideoStreamPlayer](Class-VideoStreamPlayer#transitions-and-playlists)).
 - **Used by:** the project setting, the player and its playlist, the user's scripts.
-- **Data model:** [#{{D06}}](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/{{D06}}), `VideoStreamTransitions`
+- **Data model:** [#1520](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1520), `VideoStreamTransitions`
 
 ## Description
 

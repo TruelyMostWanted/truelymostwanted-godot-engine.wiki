@@ -28,7 +28,7 @@ Says which transition is used from one film to another.
 - **Does:** names the old film, the new film and the transition between them.
 - **Does not:** describe how the change looks (that is [VideoStreamTransition](Class-VideoStreamTransition)), or choose between several rules (that is [VideoStreamTransitions](Class-VideoStreamTransitions)).
 - **Used by:** [VideoStreamTransitions](Class-VideoStreamTransitions) and its rows in the inspector.
-- **Data model:** [#{{D06}}](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/{{D06}}), `VideoStreamTransitionRule`
+- **Data model:** [#1520](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1520), `VideoStreamTransitionRule`
 
 ## Description
 
