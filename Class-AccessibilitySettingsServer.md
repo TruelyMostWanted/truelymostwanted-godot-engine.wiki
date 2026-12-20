@@ -104,19 +104,19 @@ func open_panel():
 public override void _Ready()
 {
 	// Options menu.
-	GetNode<Slider>("UIScale").Value = AccessibilitySettingsServer.GetUiScale();
-	GetNode<Slider>("UIScale").ValueChanged += value => AccessibilitySettingsServer.SetUiScale((float)value);
-	GetNode<CheckButton>("HighContrast").Toggled += on => AccessibilitySettingsServer.SetColorScheme(on
+	GetNode<Slider>(path: "UIScale").Value = AccessibilitySettingsServer.GetUiScale();
+	GetNode<Slider>(path: "UIScale").ValueChanged += value => AccessibilitySettingsServer.SetUiScale(scale: (float)value);
+	GetNode<CheckButton>(path: "HighContrast").Toggled += on => AccessibilitySettingsServer.SetColorScheme(scheme: on
 			? AccessibilitySettingsServer.ColorScheme.HighContrastDark
 			: AccessibilitySettingsServer.ColorScheme.Default);
-	GetNode<Button>("Save").Pressed += () => AccessibilitySettingsServer.Singleton.Save();
+	GetNode<Button>(path: "Save").Pressed += () => AccessibilitySettingsServer.Singleton.Save();
 }
 
 public void OpenPanel()
 {
 	// Game-side: no animation when the player asked for reduced motion.
 	Tween tween = CreateTween();
-	tween.TweenProperty(GetNode("Panel"), "position:y", 0.0, AccessibilitySettingsServer.GetAnimationDuration(0.3));
+	tween.TweenProperty(@object: GetNode(path: "Panel"), property: "position:y", finalVal: 0.0, duration: AccessibilitySettingsServer.GetAnimationDuration(duration: 0.3));
 }
 ```
 
@@ -128,7 +128,7 @@ public void OpenPanel()
 
 ### Messages read aloud
 
-> **Status:** 🟡 Planned · Contract: [#1246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1246) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1246) · Version: 0.4.0
 
 The new value [`AccessibilitySettings.speak_toasts`](Class-AccessibilitySettings#planned-changes) gets its methods and its signal, like the other values.
 

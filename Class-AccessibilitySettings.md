@@ -37,7 +37,7 @@ It can also be used as the project defaults of the domain: save an `Accessibilit
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#1246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1246) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1246) · Version: 0.4.0
 
 The player can have short messages read aloud.
 

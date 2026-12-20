@@ -25,7 +25,7 @@ Shows unlocked achievements one after another. See [Achievements](Achievements) 
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#1246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1246) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1246) · Version: 0.4.0
 
 Achievements can come through the queue of [ToastServer](Class-ToastServer), so they never cover other messages.
 
@@ -94,10 +94,10 @@ layer.add_child(popup)
 
 ```csharp
 var layer = new CanvasLayer();
-AddChild(layer);
+AddChild(node: layer);
 var popup = new AchievementPopup();
 popup.Duration = 6.0;
-layer.AddChild(popup);
+layer.AddChild(node: popup);
 ```
 
 ```cpp

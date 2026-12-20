@@ -1,6 +1,6 @@
 # ToastView
 
-> **Status:** 🟡 Planned · Contract: [#1246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1246) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1246) · Version: 0.4.0
 
 **Inherits:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
