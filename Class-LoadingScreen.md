@@ -21,7 +21,9 @@ A [TransitionScreen](Class-TransitionScreen) that rotates tips while the next sc
 &emsp;4.2\. [tip_label](#tip_label)<br>
 &emsp;4.3\. [tips](#tips)<br>
 5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [get_current_tip](#get_current_tip)
+&emsp;5.1\. [get_current_tip](#get_current_tip)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -31,16 +33,6 @@ A loading screen is a [TransitionScreen](Class-TransitionScreen) that shows `tip
 To show the progress, put a [LoadRequestObserver](Class-LoadRequestObserver) with `source` set to `SOURCE_RUNNING_TRANSITION` under a [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html) (it fills the bar) and under a [Label](https://docs.godotengine.org/en/stable/classes/class_label.html) (it writes "completed / total"). The loading template already has both. The request itself is `get_load_progress()`.
 
 Design the loading screen as a scene with a `LoadingScreen` root, then start it with [`SceneTree.change_scene_with_transition()`](Class-SceneTree#change_scene_with_transition):
-
-**GDScript**
-```gdscript
-get_tree().change_scene_with_transition("res://levels/level_2.tscn", preload("res://ui/loading_screen.tscn"))
-```
-
-**C#**
-```csharp
-GetTree().ChangeSceneWithTransition("res://levels/level_2.tscn", GD.Load<PackedScene>("res://ui/loading_screen.tscn"));
-```
 
 ## Properties
 
@@ -85,3 +77,20 @@ Tips shown in order while the screen is visible, starting with the first one. Sh
 `String` **get_current_tip**() const
 
 Returns the tip that is shown now, or an empty string if `tips` is empty.
+
+## Example
+
+**GDScript**
+```gdscript
+get_tree().change_scene_with_transition("res://levels/level_2.tscn", preload("res://ui/loading_screen.tscn"))
+```
+
+**C#**
+```csharp
+GetTree().ChangeSceneWithTransition("res://levels/level_2.tscn", GD.Load<PackedScene>("res://ui/loading_screen.tscn"));
+```
+
+## Guides
+
+- [Load Requests](Load-Requests)
+- [Scene Transitions](Scene-Transitions)

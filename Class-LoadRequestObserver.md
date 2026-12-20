@@ -31,7 +31,9 @@ Shows a [LoadRequest](Class-LoadRequest) on a stock node: a bar, a label, a path
 &emsp;5.6\. [source](#source)<br>
 &emsp;5.7\. [step](#step)<br>
 &emsp;5.8\. [target](#target)<br>
-&emsp;5.9\. [text_format](#text_format)
+&emsp;5.9\. [text_format](#text_format)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -53,36 +55,6 @@ What it writes depends on `display`. With `DISPLAY_AUTO` it is chosen by the typ
 One bar over all steps is one observer on the whole request; one bar per step is one observer per step (`step`). A bar in a 3D world or in XR is a `ProgressBar` in a `SubViewport`, or a custom drawing connected to `updated` (for example a bar of the [ProgressBarServer](Class-ProgressBarServer)).
 
 In the editor the observer shows `preview_ratio` and `preview_status_text` on its target, so a loading screen looks filled while it is designed. The preview is never saved: the target gets its own value back before the scene is saved and when the observer is removed, and a value typed over the preview is kept. A `Line2D` target is not cut and `visible` is not changed in the editor.
-
-```gdscript
-var request := LoadRequest.new()
-request.add_manifest(preload("res://boot.manifest.tres"), &"assets").status_text = "Loading assets"
-request.add_scene("res://menus/main_menu.tscn", null, &"menu")
-$ProgressBar/LoadRequestObserver.progress = request
-$Status/LoadRequestObserver.progress = request # text_format = "{status} {percent} %"
-request.start()
-```
-
-```csharp
-var request = new LoadRequest();
-request.AddManifest(GD.Load<FilesManifest>("res://boot.manifest.tres"), "assets").StatusText = "Loading assets";
-request.AddScene("res://menus/main_menu.tscn", null, "menu");
-GetNode<LoadRequestObserver>("ProgressBar/LoadRequestObserver").Progress = request;
-GetNode<LoadRequestObserver>("Status/LoadRequestObserver").Progress = request; // TextFormat = "{status} {percent} %"
-request.Start();
-```
-
-```cpp
-// GDExtension (godot-cpp)
-Ref<LoadRequest> request;
-request.instantiate();
-request->add_manifest(ResourceLoader::get_singleton()->load("res://boot.manifest.tres"), "assets")->set_status_text("Loading assets");
-request->add_scene("res://menus/main_menu.tscn", nullptr, "menu");
-LoadRequestObserver *bar_observer = memnew(LoadRequestObserver);
-get_node<ProgressBar>("ProgressBar")->add_child(bar_observer);
-bar_observer->set_progress(request);
-request->start();
-```
 
 **Note:** On the Web (one thread) the request moves per file, so the bar does too; `smoothing` evens it out.
 
@@ -196,3 +168,40 @@ The text of a target with a `text` property. The placeholders are filled by [Tex
 - `{status}`: `LoadRequest.get_current_status_text()`.
 
 While the total is `0`, a format with `{completed}`, `{total}` or `{percent}` gives an empty text (no "0 / 0"). A format with only `{status}` is shown anyway, for example on a queue popup.
+
+## Example
+
+```gdscript
+var request := LoadRequest.new()
+request.add_manifest(preload("res://boot.manifest.tres"), &"assets").status_text = "Loading assets"
+request.add_scene("res://menus/main_menu.tscn", null, &"menu")
+$ProgressBar/LoadRequestObserver.progress = request
+$Status/LoadRequestObserver.progress = request # text_format = "{status} {percent} %"
+request.start()
+```
+
+```csharp
+var request = new LoadRequest();
+request.AddManifest(GD.Load<FilesManifest>("res://boot.manifest.tres"), "assets").StatusText = "Loading assets";
+request.AddScene("res://menus/main_menu.tscn", null, "menu");
+GetNode<LoadRequestObserver>("ProgressBar/LoadRequestObserver").Progress = request;
+GetNode<LoadRequestObserver>("Status/LoadRequestObserver").Progress = request; // TextFormat = "{status} {percent} %"
+request.Start();
+```
+
+```cpp
+// GDExtension (godot-cpp)
+Ref<LoadRequest> request;
+request.instantiate();
+request->add_manifest(ResourceLoader::get_singleton()->load("res://boot.manifest.tres"), "assets")->set_status_text("Loading assets");
+request->add_scene("res://menus/main_menu.tscn", nullptr, "menu");
+LoadRequestObserver *bar_observer = memnew(LoadRequestObserver);
+get_node<ProgressBar>("ProgressBar")->add_child(bar_observer);
+bar_observer->set_progress(request);
+request->start();
+```
+
+## Guides
+
+- [Load Requests](Load-Requests)
+- [Scene Transitions](Scene-Transitions)

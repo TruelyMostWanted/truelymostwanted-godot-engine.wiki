@@ -16,13 +16,13 @@ Base class for all scene objects.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Method Descriptions](#method-descriptions)<br>
-&emsp;3.1\. [create_node_table](#create_node_table)<br>
-&emsp;3.2\. [apply_node_table](#apply_node_table)<br>
-4\. [C# additions](#c-additions)<br>
-&emsp;4.1\. [GetChildren&lt;T&gt;](#getchildrenlttgt)<br>
-&emsp;4.2\. [FindChildren&lt;T&gt;](#findchildrenlttgt)<br>
+2\. [Method Descriptions](#method-descriptions)<br>
+&emsp;2.1\. [create_node_table](#create_node_table)<br>
+&emsp;2.2\. [apply_node_table](#apply_node_table)<br>
+3\. [C# additions](#c-additions)<br>
+&emsp;3.1\. [GetChildren&lt;T&gt;](#getchildrenlttgt)<br>
+&emsp;3.2\. [FindChildren&lt;T&gt;](#findchildrenlttgt)<br>
+4\. [Guides](#guides)<br>
 5\. [Planned Changes](#planned-changes)<br>
 &emsp;5.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
@@ -30,11 +30,6 @@ Base class for all scene objects.
 ## Description
 
 This engine adds `create_node_table()` and `apply_node_table()` (a table of child or descendant nodes and back, see [Node Tables](Node-Tables)) and two generic C# methods that return the children of a type. In GDScript, use `find_children(pattern, type, recursive, owned)`; see the guide [Children of a Type](Children-of-a-Type).
-
-## Tutorials
-
-- [Guide: Children-of-a-Type](Children-of-a-Type)
-- [Guide: Node-Tables](Node-Tables)
 
 ## Method Descriptions
 
@@ -59,6 +54,11 @@ Returns the direct children of this node that are of type `T` or inherit from it
 `List<T>` **FindChildren&lt;T&gt;**(recursive: `bool` = true, owned: `bool` = false, includeInternal: `bool` = false) where T : class
 
 Returns the descendants of this node that are of type `T` or inherit from it, in tree order (each child before its own children), like `find_children()` with a type. With `recursive = false`, only direct children are checked. With `owned = true`, only nodes with an owner are checked and searched; the default `false` includes the nodes of instanced scenes.
+
+## Guides
+
+- [Guide: Children-of-a-Type](Children-of-a-Type)
+- [Guide: Node-Tables](Node-Tables)
 
 ## Planned Changes
 

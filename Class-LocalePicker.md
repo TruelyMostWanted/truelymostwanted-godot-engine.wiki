@@ -32,7 +32,8 @@ A list of languages and a list of countries with a filter, for the player to pic
 &emsp;7.4\. [get_language](#get_language)<br>
 &emsp;7.5\. [get_language_codes](#get_language_codes)<br>
 &emsp;7.6\. [refresh](#refresh)<br>
-8\. [Related](#related)
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -46,33 +47,6 @@ The picker never changes the language of the game. It tells you what the player 
 - The locales come from what is loaded, not from the file system, so the picker works the same on every platform including the Web.
 - Focus: keyboard and gamepad work. `Up` and `Down` move inside a list, `Left` and `Right` move between the language and the country list, `Up` on the first entry goes to the filter, and `ui_accept` activates the focused entry. Use `focus_language_list()` to give the picker the focus.
 - For a ready-made window, see [Class-LocaleDialog](Class-LocaleDialog). For a drop-down that sets the language directly, see [Class-LocaleOptionButton](Class-LocaleOptionButton).
-
-**GDScript**
-```gdscript
-var picker := LocalePicker.new()
-picker.project_locales_only = true
-picker.locale = TranslationServer.get_locale()
-picker.locale_activated.connect(func(locale: String) -> void: TranslationServer.set_locale(locale))
-add_child(picker)
-```
-
-**C#**
-```csharp
-var picker = new LocalePicker();
-picker.ProjectLocalesOnly = true;
-picker.Locale = TranslationServer.GetLocale();
-picker.LocaleActivated += (locale) => TranslationServer.SetLocale(locale);
-AddChild(picker);
-```
-
-**GDExtension (C++)**
-```cpp
-LocalePicker *picker = memnew(LocalePicker);
-picker->set_project_locales_only(true);
-picker->set_locale(TranslationServer::get_singleton()->get_locale());
-picker->connect("locale_activated", callable_mp(this, &MyMenu::_on_locale));
-add_child(picker);
-```
 
 ## Properties
 
@@ -177,8 +151,37 @@ Returns the codes of the entries of the language list in their order. Only the e
 
 Builds both lists again and selects the entries of `locale`. Call it after adding catalogs or translations while the picker is in the scene tree. It runs by itself when the picker enters the tree, when the language of the game changes and when a property that changes the lists is set.
 
-## Related
+## Example
+
+**GDScript**
+```gdscript
+var picker := LocalePicker.new()
+picker.project_locales_only = true
+picker.locale = TranslationServer.get_locale()
+picker.locale_activated.connect(func(locale: String) -> void: TranslationServer.set_locale(locale))
+add_child(picker)
+```
+
+**C#**
+```csharp
+var picker = new LocalePicker();
+picker.ProjectLocalesOnly = true;
+picker.Locale = TranslationServer.GetLocale();
+picker.LocaleActivated += (locale) => TranslationServer.SetLocale(locale);
+AddChild(picker);
+```
+
+**GDExtension (C++)**
+```cpp
+LocalePicker *picker = memnew(LocalePicker);
+picker->set_project_locales_only(true);
+picker->set_locale(TranslationServer::get_singleton()->get_locale());
+picker->connect("locale_activated", callable_mp(this, &MyMenu::_on_locale));
+add_child(picker);
+```
+
+## Guides
 
 - [Locale-Picker](Locale-Picker): the guide
-- [Class-LocaleDialog](Class-LocaleDialog)
-- [Class-LocaleOptionButton](Class-LocaleOptionButton)
+- See also: [Class-LocaleDialog](Class-LocaleDialog)
+- See also: [Class-LocaleOptionButton](Class-LocaleOptionButton)

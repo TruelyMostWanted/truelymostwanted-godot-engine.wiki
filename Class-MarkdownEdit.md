@@ -8,59 +8,31 @@
 
 **Inherits:** [CodeEdit](https://docs.godotengine.org/en/stable/classes/class_codeedit.html)
 
-
 <!-- toc -->
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [check_delay](#check_delay)<br>
-&emsp;6.2\. [live_checks](#live_checks)<br>
-&emsp;6.3\. [markdown](#markdown)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [check_now](#check_now)<br>
-&emsp;7.2\. [get_sections](#get_sections)<br>
-&emsp;7.3\. [get_validation](#get_validation)<br>
-8\. [Signal Descriptions](#signal-descriptions)<br>
-&emsp;8.1\. [outline_changed](#outline_changed)<br>
-&emsp;8.2\. [validation_changed](#validation_changed)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [check_delay](#check_delay)<br>
+&emsp;5.2\. [live_checks](#live_checks)<br>
+&emsp;5.3\. [markdown](#markdown)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [check_now](#check_now)<br>
+&emsp;6.2\. [get_sections](#get_sections)<br>
+&emsp;6.3\. [get_validation](#get_validation)<br>
+7\. [Signal Descriptions](#signal-descriptions)<br>
+&emsp;7.1\. [outline_changed](#outline_changed)<br>
+&emsp;7.2\. [validation_changed](#validation_changed)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 `MarkdownEdit` edits Markdown in a game, for example notes or the documentation of a mod. It is a [CodeEdit](https://docs.godotengine.org/en/stable/classes/class_codeedit.html) with a built-in highlighter. A gutter marks the lines reported by [Markdown.validate](Class-Markdown#validate); the tooltip of a mark shows the messages. Checks run [check_delay](#check_delay) seconds after the last change. See [Guide: Markdown Files](Markdown-Files).
-
-**GDScript**
-```gdscript
-var edit := MarkdownEdit.new()
-edit.markdown = load("res://notes.md")
-edit.outline_changed.connect(func(): print(edit.get_sections().size()))
-add_child(edit)
-```
-
-**C#**
-```csharp
-var edit = new MarkdownEdit();
-edit.Markdown = GD.Load<Markdown>("res://notes.md");
-edit.OutlineChanged += () => GD.Print(edit.GetSections().Count);
-AddChild(edit);
-```
-
-**C++ (GDExtension)**
-```cpp
-MarkdownEdit *edit = memnew(MarkdownEdit);
-edit->set_markdown(ResourceLoader::get_singleton()->load("res://notes.md"));
-edit->connect("outline_changed", callable_mp(this, &MyNode::_on_outline_changed));
-add_child(edit);
-```
-
-## Tutorials
-
-- [Guide: Markdown Files](Markdown-Files)
 
 ## Properties
 
@@ -188,3 +160,33 @@ edit->connect("outline_changed", callable_mp(this, &MyNode::_on_outline_changed)
 **validation_changed**()
 
 Emitted after each check. Use [get_validation](#get_validation).
+
+## Example
+
+**GDScript**
+```gdscript
+var edit := MarkdownEdit.new()
+edit.markdown = load("res://notes.md")
+edit.outline_changed.connect(func(): print(edit.get_sections().size()))
+add_child(edit)
+```
+
+**C#**
+```csharp
+var edit = new MarkdownEdit();
+edit.Markdown = GD.Load<Markdown>("res://notes.md");
+edit.OutlineChanged += () => GD.Print(edit.GetSections().Count);
+AddChild(edit);
+```
+
+**C++ (GDExtension)**
+```cpp
+MarkdownEdit *edit = memnew(MarkdownEdit);
+edit->set_markdown(ResourceLoader::get_singleton()->load("res://notes.md"));
+edit->connect("outline_changed", callable_mp(this, &MyNode::_on_outline_changed));
+add_child(edit);
+```
+
+## Guides
+
+- [Guide: Markdown Files](Markdown-Files)

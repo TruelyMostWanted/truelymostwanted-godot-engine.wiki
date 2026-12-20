@@ -17,7 +17,8 @@ One call to a name of the CallableServer, editable in the Inspector.
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Enumerations](#enumerations)<br>
-5\. [Examples](#examples)
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -50,7 +51,7 @@ enum **CallMode**:
 - **CALL_ALL** = 0: call every callable under the name, in call order.
 - **CALL_FIRST** = 1: call only the first live callable.
 
-## Examples
+## Example
 
 GDScript:
 
@@ -68,3 +69,7 @@ C#:
 var buy = new NamedCall { CallName = "shop/buy", Arguments = new Godot.Collections.Array { 1001, 2 }, Mode = NamedCall.CallMode.CallFirst };
 buy.Run(this);
 ```
+
+## Guides
+
+- No guide yet.

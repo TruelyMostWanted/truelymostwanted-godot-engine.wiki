@@ -15,14 +15,15 @@ Several events in one file, sent together.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [events](#events)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [emit](#emit)<br>
-8\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [events](#events)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [emit](#emit)<br>
+7\. [Decisions](#decisions)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -37,28 +38,6 @@ Several events in one file, sent together.
 Use `NamedEvents` for events that belong together, such as a dragon and the text on the screen. Save it as a file to share it between pads, timers and scripts. Connect `emit` to a signal without values to send the events without a script function. For a signal with values, drop them with `unbind()`.
 
 It works the same on all platforms and on the web. Sending from another thread follows [EventServer.emit](Class-EventServer#emit): the listeners run on the main thread at the end of the frame.
-
-**GDScript**
-```gdscript
-var dragon: NamedEvents = load("res://events/dragon.tres")
-
-func _ready() -> void:
-	$Timer.timeout.connect(dragon.emit)
-```
-
-**C#**
-```csharp
-private NamedEvents _dragon = ResourceLoader.Load<NamedEvents>(path: "res://events/dragon.tres");
-
-public override void _Ready()
-{
-    GetNode<Timer>(path: "Timer").Timeout += () => _dragon.Emit();
-}
-```
-
-## Tutorials
-
-- [Event-Boards](Event-Boards)
 
 ## Properties
 
@@ -96,3 +75,27 @@ On invalid input: an empty list sends nothing and gives no error. An event witho
 |---|---|---|
 | Why a list and not a dictionary from name to value? | "Spawn a goblin" and "spawn a troll" are one event with two values. (decided by the agent, 2026-12-20) | `[goblin, troll]` |
 | Why `emit()` and not `run()` as in `NamedCalls`? | `EventServer` calls it `emit()`. A call is run, an event is sent. (decided by the agent, 2026-12-20) | `dragon.emit(self)` |
+
+## Example
+
+**GDScript**
+```gdscript
+var dragon: NamedEvents = load("res://events/dragon.tres")
+
+func _ready() -> void:
+	$Timer.timeout.connect(dragon.emit)
+```
+
+**C#**
+```csharp
+private NamedEvents _dragon = ResourceLoader.Load<NamedEvents>(path: "res://events/dragon.tres");
+
+public override void _Ready()
+{
+    GetNode<Timer>(path: "Timer").Timeout += () => _dragon.Emit();
+}
+```
+
+## Guides
+
+- [Event-Boards](Event-Boards)

@@ -31,7 +31,9 @@ A translated text with inserted values that keeps bound control properties up to
 &emsp;7.1\. [bind](#bind)<br>
 &emsp;7.2\. [get_text](#get_text)<br>
 &emsp;7.3\. [is_bound](#is_bound)<br>
-&emsp;7.4\. [unbind](#unbind)
+&emsp;7.4\. [unbind](#unbind)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -41,38 +43,6 @@ A translated text with inserted values that keeps bound control properties up to
 Bound to a property of a node (for example `Label.text`, `Button.text`, `RichTextLabel.text`, `Control.tooltip_text`), it sets that property again only when its text can have changed: when the locale of its channel changes (`TranslationServer.locale_changed`), when a value used by its placeholders changes (`TextInsertionServer.value_changed`), when catalogs change (`LocalizationServer.catalogs_changed`) or when one of its own properties changes. Refreshes are collected and run once at the end of the frame; a property is only set when its text is different.
 
 A binding is the node metadata `localized_text`: a `LocalizedText` binds `text`, a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) binds each property name to its `LocalizedText` (for example `{ "text": ..., "tooltip_text": ... }`). Add it in the inspector with **Add Metadata** (name `localized_text`, type [Object](https://docs.godotengine.org/en/stable/classes/class_object.html) to create or pick a `LocalizedText`, or type [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)), or call `bind()`. Metadata bindings are applied when the node enters the scene tree at run time (not in the editor) and removed when it leaves; nodes without this one key cost a single lookup.
-
-**GDScript**
-```gdscript
-# An NPC greeting: "Hello {player_name}!" in the catalog.
-var greeting = LocalizedText.new()
-greeting.key = &"NPC_GREETING"
-greeting.bind($GreetingLabel)
-TextInsertionServer.set_value(&"player_name", "Ada") # The label shows "Hello Ada!".
-
-# A HUD line with a plural: "{enemy.count} enemy left" / "{enemy.count} enemies left".
-var enemies = LocalizedText.new()
-enemies.key = &"ENEMIES_LEFT"
-enemies.count_argument = &"enemy.count"
-enemies.bind($EnemiesLabel)
-TextInsertionServer.set_value(&"enemy.count", 3) # "3 enemies left"
-```
-
-**C#**
-```csharp
-// An NPC greeting: "Hello {player_name}!" in the catalog.
-var greeting = new LocalizedText();
-greeting.Key = "NPC_GREETING";
-greeting.Bind(GetNode<Label>("GreetingLabel"));
-TextInsertionServer.SetValue("player_name", "Ada"); // The label shows "Hello Ada!".
-
-// A HUD line with a plural: "{enemy.count} enemy left" / "{enemy.count} enemies left".
-var enemies = new LocalizedText();
-enemies.Key = "ENEMIES_LEFT";
-enemies.CountArgument = "enemy.count";
-enemies.Bind(GetNode<Label>("EnemiesLabel"));
-TextInsertionServer.SetValue("enemy.count", 3); // "3 enemies left"
-```
 
 A bound node gets `Node.AUTO_TRANSLATE_MODE_DISABLED` so its text is not translated twice; the previous `Node.auto_translate_mode` comes back when its last binding is removed. Other text properties of that node are then not translated automatically either: bind them with their own `LocalizedText`.
 
@@ -180,3 +150,42 @@ Returns `true` if `property` of `target` is bound to this text.
 `void` **unbind**(target: `Object`, property: `StringName` = `&"text"`)
 
 Removes the binding of `property` of `target` and its entry in the metadata `localized_text`. The property keeps its last text. When it was the last binding of the node, the node's `Node.auto_translate_mode` is restored.
+
+## Example
+
+**GDScript**
+```gdscript
+# An NPC greeting: "Hello {player_name}!" in the catalog.
+var greeting = LocalizedText.new()
+greeting.key = &"NPC_GREETING"
+greeting.bind($GreetingLabel)
+TextInsertionServer.set_value(&"player_name", "Ada") # The label shows "Hello Ada!".
+
+# A HUD line with a plural: "{enemy.count} enemy left" / "{enemy.count} enemies left".
+var enemies = LocalizedText.new()
+enemies.key = &"ENEMIES_LEFT"
+enemies.count_argument = &"enemy.count"
+enemies.bind($EnemiesLabel)
+TextInsertionServer.set_value(&"enemy.count", 3) # "3 enemies left"
+```
+
+**C#**
+```csharp
+// An NPC greeting: "Hello {player_name}!" in the catalog.
+var greeting = new LocalizedText();
+greeting.Key = "NPC_GREETING";
+greeting.Bind(GetNode<Label>("GreetingLabel"));
+TextInsertionServer.SetValue("player_name", "Ada"); // The label shows "Hello Ada!".
+
+// A HUD line with a plural: "{enemy.count} enemy left" / "{enemy.count} enemies left".
+var enemies = new LocalizedText();
+enemies.Key = "ENEMIES_LEFT";
+enemies.CountArgument = "enemy.count";
+enemies.Bind(GetNode<Label>("EnemiesLabel"));
+TextInsertionServer.SetValue("enemy.count", 3); // "3 enemies left"
+```
+
+## Guides
+
+- [Locale Channels](Locale-Channels)
+- [Localized Text](Localized-Text)

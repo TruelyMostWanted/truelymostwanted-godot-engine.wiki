@@ -29,7 +29,9 @@ A language menu that lists the locales of the project under their native names.
 &emsp;6.2\. [get_native_name](#get_native_name)<br>
 &emsp;6.3\. [get_selected_locale](#get_selected_locale)<br>
 &emsp;6.4\. [refresh](#refresh)<br>
-&emsp;6.5\. [select_locale](#select_locale)
+&emsp;6.5\. [select_locale](#select_locale)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -41,22 +43,6 @@ Selecting an entry sets the locale of the `target` locale channel (see `Translat
 Names are shown in their own language (`Deutsch`, `Français`, `日本語`); languages without an entry use the English name of the engine. Locales of the same language, for example `de_DE` and `de_AT`, get their country added.
 
 **Note:** In the editor the list stays empty, because its items would be saved into the scene and a selection must not change the language of the editor.
-
-**GDScript**
-```gdscript
-var menu = LocaleOptionButton.new()
-menu.target = &"subtitles"
-menu.locale_selected.connect(func(locale): print("Subtitles: ", locale))
-add_child(menu)
-```
-
-**C#**
-```csharp
-var menu = new LocaleOptionButton();
-menu.Target = "subtitles";
-menu.LocaleSelected += (locale) => GD.Print("Subtitles: ", locale);
-AddChild(menu);
-```
 
 ## Properties
 
@@ -145,3 +131,25 @@ Builds the list again from the current locales of the project and selects the en
 `void` **select_locale**(locale: `String`)
 
 Selects the entry of `locale`, or of the closest locale in the list, without changing the language. Selects nothing if no entry matches.
+
+## Example
+
+**GDScript**
+```gdscript
+var menu = LocaleOptionButton.new()
+menu.target = &"subtitles"
+menu.locale_selected.connect(func(locale): print("Subtitles: ", locale))
+add_child(menu)
+```
+
+**C#**
+```csharp
+var menu = new LocaleOptionButton();
+menu.Target = "subtitles";
+menu.LocaleSelected += (locale) => GD.Print("Subtitles: ", locale);
+AddChild(menu);
+```
+
+## Guides
+
+- [Locale Option Button](Locale-Option-Button)

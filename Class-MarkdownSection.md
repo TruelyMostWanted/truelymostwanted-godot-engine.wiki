@@ -8,50 +8,26 @@
 
 **Inherits:** `RefCounted`
 
-
 <!-- toc -->
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [level](#level)<br>
-&emsp;5.2\. [line_end](#line_end)<br>
-&emsp;5.3\. [line_start](#line_start)<br>
-&emsp;5.4\. [parent](#parent)<br>
-&emsp;5.5\. [text](#text)<br>
-&emsp;5.6\. [title](#title)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [level](#level)<br>
+&emsp;4.2\. [line_end](#line_end)<br>
+&emsp;4.3\. [line_start](#line_start)<br>
+&emsp;4.4\. [parent](#parent)<br>
+&emsp;4.5\. [text](#text)<br>
+&emsp;4.6\. [title](#title)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 `MarkdownSection` is one heading of a [Markdown](Class-Markdown) file with its position and text. It is a read-only snapshot, returned by [Markdown.get_sections](Class-Markdown#get_sections) and [Markdown.get_section](Class-Markdown#get_section). After the text changed, the section is stale: get the sections again. Edit through the methods of [Markdown](Class-Markdown). See [Guide: Markdown Files](Markdown-Files).
-
-**GDScript**
-```gdscript
-for section in guide.get_sections():
-	print(section.level, " ", section.title, " at line ", section.line_start)
-```
-
-**C#**
-```csharp
-foreach (MarkdownSection section in guide.GetSections())
-{
-    GD.Print(section.Level, " ", section.Title, " at line ", section.LineStart);
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<MarkdownSection> section = guide->get_sections()[0];
-UtilityFunctions::print(section->get_level(), " ", section->get_title(), " at line ", section->get_line_start());
-```
-
-## Tutorials
-
-- [Guide: Markdown Files](Markdown-Files)
 
 ## Properties
 
@@ -99,3 +75,29 @@ The text of the section without the heading line and without its subsections (up
 `String` **title** = `""`
 
 The title of the heading without the `#` marks and without a closing `#` sequence.
+
+## Example
+
+**GDScript**
+```gdscript
+for section in guide.get_sections():
+	print(section.level, " ", section.title, " at line ", section.line_start)
+```
+
+**C#**
+```csharp
+foreach (MarkdownSection section in guide.GetSections())
+{
+    GD.Print(section.Level, " ", section.Title, " at line ", section.LineStart);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<MarkdownSection> section = guide->get_sections()[0];
+UtilityFunctions::print(section->get_level(), " ", section->get_title(), " at line ", section->get_line_start());
+```
+
+## Guides
+
+- [Guide: Markdown Files](Markdown-Files)

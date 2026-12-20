@@ -8,63 +8,32 @@
 
 **Inherits:** [TextFile](Class-TextFile)
 
-
 <!-- toc -->
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [add_section](#add_section)<br>
-&emsp;5.2\. [find_section_at_line](#find_section_at_line)<br>
-&emsp;5.3\. [get_front_matter](#get_front_matter)<br>
-&emsp;5.4\. [get_section](#get_section)<br>
-&emsp;5.5\. [get_section_count](#get_section_count)<br>
-&emsp;5.6\. [get_sections](#get_sections)<br>
-&emsp;5.7\. [move_section](#move_section)<br>
-&emsp;5.8\. [remove_section](#remove_section)<br>
-&emsp;5.9\. [rename_section](#rename_section)<br>
-&emsp;5.10\. [set_section_level](#set_section_level)<br>
-&emsp;5.11\. [to_bbcode](#to_bbcode)<br>
-&emsp;5.12\. [validate](#validate)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [add_section](#add_section)<br>
+&emsp;4.2\. [find_section_at_line](#find_section_at_line)<br>
+&emsp;4.3\. [get_front_matter](#get_front_matter)<br>
+&emsp;4.4\. [get_section](#get_section)<br>
+&emsp;4.5\. [get_section_count](#get_section_count)<br>
+&emsp;4.6\. [get_sections](#get_sections)<br>
+&emsp;4.7\. [move_section](#move_section)<br>
+&emsp;4.8\. [remove_section](#remove_section)<br>
+&emsp;4.9\. [rename_section](#rename_section)<br>
+&emsp;4.10\. [set_section_level](#set_section_level)<br>
+&emsp;4.11\. [to_bbcode](#to_bbcode)<br>
+&emsp;4.12\. [validate](#validate)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 `Markdown` is a [TextFile](Class-TextFile) for `.md` files. The text is the source of truth. [get_sections](#get_sections) builds the outline of headings from it, and builds it again after a change. The edit methods change only the lines they touch. See [Guide: Markdown Files](Markdown-Files).
-
-**GDScript**
-```gdscript
-var markdown := load("res://docs/guide.md") as Markdown
-for section in markdown.get_sections():
-	print(section.level, " ", section.title)
-$RichTextLabel.text = markdown.to_bbcode()
-```
-
-**C#**
-```csharp
-var markdown = GD.Load<Markdown>("res://docs/guide.md");
-foreach (MarkdownSection section in markdown.GetSections())
-{
-    GD.Print(section.Level, " ", section.Title);
-}
-GetNode<RichTextLabel>("RichTextLabel").Text = markdown.ToBbcode();
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<Markdown> markdown = ResourceLoader::get_singleton()->load("res://docs/guide.md");
-for (int i = 0; i < markdown->get_section_count(); i++) {
-	Ref<MarkdownSection> section = markdown->get_sections()[i];
-	UtilityFunctions::print(section->get_level(), " ", section->get_title());
-}
-```
-
-## Tutorials
-
-- [Guide: Markdown Files](Markdown-Files)
 
 ## Properties
 
@@ -230,3 +199,36 @@ GD.Print(issues.GetIssueCount());
 Ref<DataTableValidation> issues = guide->validate();
 UtilityFunctions::print(issues->get_issue_count());
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+var markdown := load("res://docs/guide.md") as Markdown
+for section in markdown.get_sections():
+	print(section.level, " ", section.title)
+$RichTextLabel.text = markdown.to_bbcode()
+```
+
+**C#**
+```csharp
+var markdown = GD.Load<Markdown>("res://docs/guide.md");
+foreach (MarkdownSection section in markdown.GetSections())
+{
+    GD.Print(section.Level, " ", section.Title);
+}
+GetNode<RichTextLabel>("RichTextLabel").Text = markdown.ToBbcode();
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<Markdown> markdown = ResourceLoader::get_singleton()->load("res://docs/guide.md");
+for (int i = 0; i < markdown->get_section_count(); i++) {
+	Ref<MarkdownSection> section = markdown->get_sections()[i];
+	UtilityFunctions::print(section->get_level(), " ", section->get_title());
+}
+```
+
+## Guides
+
+- [Guide: Markdown Files](Markdown-Files)

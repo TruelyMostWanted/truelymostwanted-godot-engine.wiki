@@ -15,13 +15,14 @@ Reads OpenStreetMap files into an [OpenStreetMap](Class-OpenStreetMap).
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [deserialize_from_file](#deserialize_from_file)<br>
-&emsp;5.2\. [request_deserialize_from_file_into](#request_deserialize_from_file_into)<br>
-&emsp;5.3\. [try_deserialize_from_file](#try_deserialize_from_file)<br>
-6\. [Decisions](#decisions)
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [deserialize_from_file](#deserialize_from_file)<br>
+&emsp;4.2\. [request_deserialize_from_file_into](#request_deserialize_from_file_into)<br>
+&emsp;4.3\. [try_deserialize_from_file](#try_deserialize_from_file)<br>
+5\. [Decisions](#decisions)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -43,32 +44,6 @@ Use it for files that arrive while the game runs, for example one that the playe
 
 All methods are static. The direct calls can run on any thread. Without threads, as on the web, a request works in small steps between the frames. It works the same on all platforms.
 
-**GDScript**
-```gdscript
-var options := OSMOptions.new()
-options.center_latitude = 47.1392
-options.center_longitude = 9.5215
-options.size = Vector2(2000, 2000)
-var city := OSMDeserializer.deserialize_from_file("user://liechtenstein.osm.pbf", options)
-if city:
-	$City.map = city
-```
-
-**C#**
-```csharp
-var options = new OsmOptions
-{
-    CenterLatitude = 47.1392,
-    CenterLongitude = 9.5215,
-    Size = new Vector2(x: 2000, y: 2000),
-};
-OpenStreetMap city = OsmDeserializer.DeserializeFromFile(path: "user://liechtenstein.osm.pbf", options: options);
-if (city != null)
-{
-    GetNode<OpenStreetMap2D>(path: "City").Map = city;
-}
-```
-
 On invalid input, all three calls give the same errors:
 
 | Case | Error |
@@ -82,10 +57,6 @@ On invalid input, all three calls give the same errors:
 | Wrong options, such as a latitude of 200 | `ERR_INVALID_PARAMETER` |
 
 Parts that are missing in the file are no error. Every file cuts through a border or a river somewhere. The rest loads, with one warning that counts the missing parts. Points beyond 85 degrees north or south are left out and counted too.
-
-## Tutorials
-
-- [City maps](City-Maps)
 
 ## Methods
 
@@ -119,3 +90,35 @@ Like [deserialize_from_file](#deserialize_from_file), but returns a [DataResult]
 | Why such long names? | They are the names that all other formats of this engine use. Only the calls a map needs are there. (decided by the agent, 2026-12-20) | `OSMDeserializer.try_deserialize_from_file(path)` |
 | Why no download? | The free servers are not made for games, see [City maps](City-Maps#the-rules-of-the-data). A game that needs it uses `HTTPRequest` with a server of its own. (decided by the agent, 2026-12-20) | `http.download_file = "user://town.osm.pbf"` |
 | Why is a missing part no error? | In the file of Monaco, 33,902 parts are missing. That is normal. (decided by the agent, 2026-12-20) | `result.get_warnings()` |
+
+## Example
+
+**GDScript**
+```gdscript
+var options := OSMOptions.new()
+options.center_latitude = 47.1392
+options.center_longitude = 9.5215
+options.size = Vector2(2000, 2000)
+var city := OSMDeserializer.deserialize_from_file("user://liechtenstein.osm.pbf", options)
+if city:
+	$City.map = city
+```
+
+**C#**
+```csharp
+var options = new OsmOptions
+{
+    CenterLatitude = 47.1392,
+    CenterLongitude = 9.5215,
+    Size = new Vector2(x: 2000, y: 2000),
+};
+OpenStreetMap city = OsmDeserializer.DeserializeFromFile(path: "user://liechtenstein.osm.pbf", options: options);
+if (city != null)
+{
+    GetNode<OpenStreetMap2D>(path: "City").Map = city;
+}
+```
+
+## Guides
+
+- [City maps](City-Maps)

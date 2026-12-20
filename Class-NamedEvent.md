@@ -15,15 +15,16 @@ One event with its name and value, saved in a scene or a file.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [event_name](#event_name)<br>
-&emsp;6.2\. [payload](#payload)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [emit](#emit)<br>
-8\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [event_name](#event_name)<br>
+&emsp;5.2\. [payload](#payload)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [emit](#emit)<br>
+7\. [Decisions](#decisions)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -38,38 +39,6 @@ One event with its name and value, saved in a scene or a file.
 Use a `NamedEvent` if a designer should pick an event in the inspector, such as what a quest sends at its end. In a script that knows its event, call [EventServer.emit](Class-EventServer#emit) directly.
 
 It works the same on all platforms and on the web. Sending from another thread follows [EventServer.emit](Class-EventServer#emit).
-
-**GDScript**
-```gdscript
-# chest.gd
-extends Node2D
-
-@export var when_opened: NamedEvent
-
-func open() -> void:
-	if when_opened:
-		when_opened.emit(self)
-```
-
-**C#**
-```csharp
-// Chest.cs
-using Godot;
-
-public partial class Chest : Node2D
-{
-    [Export] public NamedEvent WhenOpened { get; set; }
-
-    public void Open()
-    {
-        WhenOpened?.Emit(sender: this);
-    }
-}
-```
-
-## Tutorials
-
-- [Event-Boards](Event-Boards)
 
 ## Properties
 
@@ -118,3 +87,37 @@ On invalid input: an empty `event_name` gives an error and nothing is sent. Ever
 | Why a copy of the value, when `EventServer` sends none? | A value in a script is made new each time. One in a file would stay changed until the game ends. (decided by the agent, 2026-12-20) | `payload.erase("gold")` in a listener |
 | Why `payload` and not `value`? | `EventServer` and its listeners call it that. (decided by the agent, 2026-12-20) | `func _on_event(sender, event, payload)` |
 | Why does `emit()` return nothing? | `EventServer.emit()` does not either. Nobody listening is no failure. (decided by the agent, 2026-12-20) | `when_opened.emit(self)` |
+
+## Example
+
+**GDScript**
+```gdscript
+# chest.gd
+extends Node2D
+
+@export var when_opened: NamedEvent
+
+func open() -> void:
+	if when_opened:
+		when_opened.emit(self)
+```
+
+**C#**
+```csharp
+// Chest.cs
+using Godot;
+
+public partial class Chest : Node2D
+{
+    [Export] public NamedEvent WhenOpened { get; set; }
+
+    public void Open()
+    {
+        WhenOpened?.Emit(sender: this);
+    }
+}
+```
+
+## Guides
+
+- [Event-Boards](Event-Boards)

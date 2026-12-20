@@ -17,7 +17,8 @@ A list of NamedCall resources, run together. Connect `run` to a signal.
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Enumerations](#enumerations)<br>
-5\. [Examples](#examples)
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -42,7 +43,7 @@ A list of NamedCall resources, run together. Connect `run` to a signal.
 
 None.
 
-## Examples
+## Example
 
 GDScript:
 
@@ -57,3 +58,7 @@ C#:
 var calls = ResourceLoader.Load<NamedCalls>("res://resources/buy_calls.tres");
 GetNode<Timer>("Timer").Timeout += () => calls.Run(null);
 ```
+
+## Guides
+
+- No guide yet.

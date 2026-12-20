@@ -14,25 +14,25 @@ Base class of the localization servers: catalog layers, locale chains per channe
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [catalogs_changed()](#catalogs_changed)<br>
-&emsp;4.2\. [locale_loaded(locale: `String`)](#locale_loadedlocale-string)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [add_catalog](#add_catalog)<br>
-&emsp;5.2\. [add_catalog_manifest](#add_catalog_manifest)<br>
-&emsp;5.3\. [clear_catalogs](#clear_catalogs)<br>
-&emsp;5.4\. [get_available_locales](#get_available_locales)<br>
-&emsp;5.5\. [get_available_locales_for](#get_available_locales_for)<br>
-&emsp;5.6\. [get_catalogs](#get_catalogs)<br>
-&emsp;5.7\. [get_key_count](#get_key_count)<br>
-&emsp;5.8\. [get_locale_chain](#get_locale_chain)<br>
-&emsp;5.9\. [has_catalog](#has_catalog)<br>
-&emsp;5.10\. [load_project_catalogs](#load_project_catalogs)<br>
-&emsp;5.11\. [remove_catalog](#remove_catalog)<br>
-6\. [Project Settings](#project-settings)<br>
-7\. [Examples](#examples)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [catalogs_changed()](#catalogs_changed)<br>
+&emsp;3.2\. [locale_loaded(locale: `String`)](#locale_loadedlocale-string)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [add_catalog](#add_catalog)<br>
+&emsp;4.2\. [add_catalog_manifest](#add_catalog_manifest)<br>
+&emsp;4.3\. [clear_catalogs](#clear_catalogs)<br>
+&emsp;4.4\. [get_available_locales](#get_available_locales)<br>
+&emsp;4.5\. [get_available_locales_for](#get_available_locales_for)<br>
+&emsp;4.6\. [get_catalogs](#get_catalogs)<br>
+&emsp;4.7\. [get_key_count](#get_key_count)<br>
+&emsp;4.8\. [get_locale_chain](#get_locale_chain)<br>
+&emsp;4.9\. [has_catalog](#has_catalog)<br>
+&emsp;4.10\. [load_project_catalogs](#load_project_catalogs)<br>
+&emsp;4.11\. [remove_catalog](#remove_catalog)<br>
+5\. [Project Settings](#project-settings)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -50,32 +50,6 @@ Base class of the localization servers: catalog layers, locale chains per channe
 **Project catalogs:** `ProjectSettings.internationalization/localization/catalog_manifests` lists [FilesManifest](Class-FilesManifest)s; the list order is the priority, the [`FilesManifest.type_hint`](Class-FilesManifest#type_hint) names the catalog kind. They are loaded at startup (see `load_project_catalogs()`) and again when a watched manifest reports a new or removed file or a pack is mounted or unmounted.
 
 **Threads:** reading is lock-free. Changes of catalogs and locales are applied on the main thread; calls from other threads are deferred. Signals are emitted on the main thread.
-
-**GDScript**
-```gdscript
-TranslationServer.set_locale("de_DE")
-print(TextLocalizationServer.get_locale_chain("de_DE")) # ["de_DE", "de", "en"]
-
-var mods = FilesManifest.new()
-mods.folder_paths = ["user://mods/*/translations"]
-TextLocalizationServer.add_catalog_manifest(mods, 100)
-```
-
-**C#**
-```csharp
-TranslationServer.SetLocale("de_DE");
-// Methods of this base class are reached through the singleton instance in C#.
-GD.Print(TextLocalizationServer.Singleton.GetLocaleChain("de_DE")); // ["de_DE", "de", "en"]
-
-var mods = new FilesManifest();
-mods.FolderPaths = ["user://mods/*/translations"];
-TextLocalizationServer.Singleton.AddCatalogManifest(mods, 100);
-```
-
-## Tutorials
-
-- [Guide: Text localization](Text-Localization)
-- [Guide: Localization catalogs](Localization-Catalogs)
 
 ## Methods
 
@@ -167,7 +141,28 @@ Removes `catalog`. Its keys keep their ids but have no text from it anymore. Emi
 | `internationalization/localization/catalog_manifests` | `[]` | `FilesManifest`s with the catalog files of the game, DLCs and mods, loaded at startup; the list order is the priority. |
 | `internationalization/localization/export/convert_text_to_binary` | `true` | Exports the text catalogs of the manifests as binary `.lcat` files. |
 
-## Examples
+## Example
+
+**GDScript**
+```gdscript
+TranslationServer.set_locale("de_DE")
+print(TextLocalizationServer.get_locale_chain("de_DE")) # ["de_DE", "de", "en"]
+
+var mods = FilesManifest.new()
+mods.folder_paths = ["user://mods/*/translations"]
+TextLocalizationServer.add_catalog_manifest(mods, 100)
+```
+
+**C#**
+```csharp
+TranslationServer.SetLocale("de_DE");
+// Methods of this base class are reached through the singleton instance in C#.
+GD.Print(TextLocalizationServer.Singleton.GetLocaleChain("de_DE")); // ["de_DE", "de", "en"]
+
+var mods = new FilesManifest();
+mods.FolderPaths = ["user://mods/*/translations"];
+TextLocalizationServer.Singleton.AddCatalogManifest(mods, 100);
+```
 
 **GDScript**
 ```gdscript
@@ -199,3 +194,9 @@ texts->add_catalog(ResourceLoader::get_singleton()->load("res://translations/ui.
 texts->add_catalog(ResourceLoader::get_singleton()->load("user://mods/pirates/pirates.lcat"), 100);
 TranslationServer::get_singleton()->connect("locale_changed", callable_mp(this, &MyNode::_on_locale_changed));
 ```
+
+## Guides
+
+- [Guide: Text localization](Text-Localization)
+- [Guide: Localization catalogs](Localization-Catalogs)
+- [Localization](Localization)

@@ -14,47 +14,48 @@ Base class of catalogs that store localized strings per key and locale.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [locale_loaded(locale: `String`)](#locale_loadedlocale-string)<br>
-6\. [Enumerations](#enumerations)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [channel](#channel)<br>
-&emsp;7.2\. [key_count](#key_count)<br>
-&emsp;7.3\. [locales](#locales)<br>
-&emsp;7.4\. [note_columns](#note_columns)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [add_key](#add_key)<br>
-&emsp;8.2\. [add_locale](#add_locale)<br>
-&emsp;8.3\. [clear](#clear)<br>
-&emsp;8.4\. [find_key](#find_key)<br>
-&emsp;8.5\. [get_entry](#get_entry)<br>
-&emsp;8.6\. [get_file_extensions](#get_file_extensions)<br>
-&emsp;8.7\. [get_key](#get_key)<br>
-&emsp;8.8\. [get_key_context](#get_key_context)<br>
-&emsp;8.9\. [get_missing_rows](#get_missing_rows)<br>
-&emsp;8.10\. [get_note](#get_note)<br>
-&emsp;8.11\. [get_translated_count](#get_translated_count)<br>
-&emsp;8.12\. [has_key](#has_key)<br>
-&emsp;8.13\. [has_locale](#has_locale)<br>
-&emsp;8.14\. [is_locale_loaded](#is_locale_loaded)<br>
-&emsp;8.15\. [load_from_file](#load_from_file)<br>
-&emsp;8.16\. [load_from_text](#load_from_text)<br>
-&emsp;8.17\. [load_locale](#load_locale)<br>
-&emsp;8.18\. [move_key](#move_key)<br>
-&emsp;8.19\. [remove_key](#remove_key)<br>
-&emsp;8.20\. [remove_locale](#remove_locale)<br>
-&emsp;8.21\. [rename_key](#rename_key)<br>
-&emsp;8.22\. [save_to_file](#save_to_file)<br>
-&emsp;8.23\. [set_entry](#set_entry)<br>
-&emsp;8.24\. [set_from_data_table](#set_from_data_table)<br>
-&emsp;8.25\. [set_note](#set_note)<br>
-&emsp;8.26\. [to_data_table](#to_data_table)<br>
-&emsp;8.27\. [to_text](#to_text)<br>
-&emsp;8.28\. [unload_locale](#unload_locale)<br>
-&emsp;8.29\. [validate](#validate)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [locale_loaded(locale: `String`)](#locale_loadedlocale-string)<br>
+5\. [Enumerations](#enumerations)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [channel](#channel)<br>
+&emsp;6.2\. [key_count](#key_count)<br>
+&emsp;6.3\. [locales](#locales)<br>
+&emsp;6.4\. [note_columns](#note_columns)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [add_key](#add_key)<br>
+&emsp;7.2\. [add_locale](#add_locale)<br>
+&emsp;7.3\. [clear](#clear)<br>
+&emsp;7.4\. [find_key](#find_key)<br>
+&emsp;7.5\. [get_entry](#get_entry)<br>
+&emsp;7.6\. [get_file_extensions](#get_file_extensions)<br>
+&emsp;7.7\. [get_key](#get_key)<br>
+&emsp;7.8\. [get_key_context](#get_key_context)<br>
+&emsp;7.9\. [get_missing_rows](#get_missing_rows)<br>
+&emsp;7.10\. [get_note](#get_note)<br>
+&emsp;7.11\. [get_translated_count](#get_translated_count)<br>
+&emsp;7.12\. [has_key](#has_key)<br>
+&emsp;7.13\. [has_locale](#has_locale)<br>
+&emsp;7.14\. [is_locale_loaded](#is_locale_loaded)<br>
+&emsp;7.15\. [load_from_file](#load_from_file)<br>
+&emsp;7.16\. [load_from_text](#load_from_text)<br>
+&emsp;7.17\. [load_locale](#load_locale)<br>
+&emsp;7.18\. [move_key](#move_key)<br>
+&emsp;7.19\. [remove_key](#remove_key)<br>
+&emsp;7.20\. [remove_locale](#remove_locale)<br>
+&emsp;7.21\. [rename_key](#rename_key)<br>
+&emsp;7.22\. [save_to_file](#save_to_file)<br>
+&emsp;7.23\. [set_entry](#set_entry)<br>
+&emsp;7.24\. [set_from_data_table](#set_from_data_table)<br>
+&emsp;7.25\. [set_note](#set_note)<br>
+&emsp;7.26\. [to_data_table](#to_data_table)<br>
+&emsp;7.27\. [to_text](#to_text)<br>
+&emsp;7.28\. [unload_locale](#unload_locale)<br>
+&emsp;7.29\. [validate](#validate)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -75,52 +76,11 @@ The data is stored compactly: every locale is one column of UTF-8 text with one 
 
 Saved as `.tres` or `.res`, a catalog stores all locales in one block (no loading per locale).
 
-**GDScript**
-```gdscript
-var catalog = TextLocalizationCatalog.new()
-catalog.load_from_file("res://translations/ui.csv")
-catalog.save_to_file("user://ui.lcat")
-
-var lazy = load("user://ui.lcat") as TextLocalizationCatalog
-print(lazy.is_locale_loaded("de")) # false
-print(lazy.get_text("HELLO", "de")) # Loads "de" only.
-```
-
-**C#**
-```csharp
-var catalog = new TextLocalizationCatalog();
-catalog.LoadFromFile("res://translations/ui.csv");
-catalog.SaveToFile("user://ui.lcat");
-
-var lazy = GD.Load<TextLocalizationCatalog>("user://ui.lcat");
-GD.Print(lazy.IsLocaleLoaded("de")); // false
-GD.Print(lazy.GetText("HELLO", "de")); // Loads "de" only.
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/resource_loader.hpp>
-#include <godot_cpp/classes/text_localization_catalog.hpp>
-
-Ref<TextLocalizationCatalog> catalog;
-catalog.instantiate();
-catalog->load_from_file("res://translations/ui.csv");
-catalog->save_to_file("user://ui.lcat");
-
-Ref<TextLocalizationCatalog> lazy = ResourceLoader::get_singleton()->load("user://ui.lcat");
-UtilityFunctions::print(lazy->is_locale_loaded("de")); // false
-UtilityFunctions::print(lazy->get_text("HELLO", "de")); // Loads "de" only.
-```
-
 **Editor:** a catalog opened in the inspector is edited in the Data Tables dock (one row per key, one column per locale and note column, the plural forms of a key in one cell, one per line, undo/redo); the inspector lists the missing keys per locale. In the FileSystem dock, "Use as Text Localization Catalog" / "Use as Resource Localization Catalog" adds data files to `ProjectSettings.internationalization/localization/catalog_manifests` and opens them; Project > Tools > "Convert Project Translations to Catalogs..." moves the translations and translation remaps of the Localization tab to catalogs. On export, text catalogs of the manifests are converted to `.lcat` (see `ProjectSettings.internationalization/localization/export/convert_text_to_binary`).
 
 **Note:** `.csv` files in a project are imported by the CSV translation importer. To read them at runtime with `load_from_file()`, set their import mode to "Keep File (exported as is)", or convert them to `.lcat`.
 
 **Note:** Reading the same catalog from several threads is safe (loading a locale is guarded by a lock); changing it while other threads read it is not.
-
-## Tutorials
-
-- [Guide: Localization catalogs](Localization-Catalogs)
 
 ## Properties
 
@@ -428,3 +388,49 @@ foreach (string problem in result.GetWarnings())
 	GD.Print(problem);
 }
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+var catalog = TextLocalizationCatalog.new()
+catalog.load_from_file("res://translations/ui.csv")
+catalog.save_to_file("user://ui.lcat")
+
+var lazy = load("user://ui.lcat") as TextLocalizationCatalog
+print(lazy.is_locale_loaded("de")) # false
+print(lazy.get_text("HELLO", "de")) # Loads "de" only.
+```
+
+**C#**
+```csharp
+var catalog = new TextLocalizationCatalog();
+catalog.LoadFromFile("res://translations/ui.csv");
+catalog.SaveToFile("user://ui.lcat");
+
+var lazy = GD.Load<TextLocalizationCatalog>("user://ui.lcat");
+GD.Print(lazy.IsLocaleLoaded("de")); // false
+GD.Print(lazy.GetText("HELLO", "de")); // Loads "de" only.
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/resource_loader.hpp>
+#include <godot_cpp/classes/text_localization_catalog.hpp>
+
+Ref<TextLocalizationCatalog> catalog;
+catalog.instantiate();
+catalog->load_from_file("res://translations/ui.csv");
+catalog->save_to_file("user://ui.lcat");
+
+Ref<TextLocalizationCatalog> lazy = ResourceLoader::get_singleton()->load("user://ui.lcat");
+UtilityFunctions::print(lazy->is_locale_loaded("de")); // false
+UtilityFunctions::print(lazy->get_text("HELLO", "de")); // Loads "de" only.
+```
+
+## Guides
+
+- [Guide: Localization catalogs](Localization-Catalogs)
+- [Locale Channels](Locale-Channels)
+- [Editing Catalogs](Localization-Editor)
+- [Localization](Localization)

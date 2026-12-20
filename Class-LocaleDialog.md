@@ -27,7 +27,8 @@ A dialog with a [LocalePicker](Class-LocalePicker) to pick a locale.
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [get_picker](#get_picker)<br>
 &emsp;6.2\. [popup_locale_dialog](#popup_locale_dialog)<br>
-7\. [Related](#related)
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -36,36 +37,6 @@ A dialog with a [LocalePicker](Class-LocalePicker) to pick a locale.
 
 - The dialog never changes the language of the game. Set it yourself in the handler of the signal.
 - The picker gets the focus when the dialog opens, so the dialog works with keyboard and gamepad.
-
-**GDScript**
-```gdscript
-var dialog := LocaleDialog.new()
-dialog.project_locales_only = true
-dialog.locale_selected.connect(func(locale: String) -> void: TranslationServer.set_locale(locale))
-add_child(dialog)
-dialog.locale = TranslationServer.get_locale()
-dialog.popup_locale_dialog()
-```
-
-**C#**
-```csharp
-var dialog = new LocaleDialog();
-dialog.ProjectLocalesOnly = true;
-dialog.LocaleSelected += (locale) => TranslationServer.SetLocale(locale);
-AddChild(dialog);
-dialog.Locale = TranslationServer.GetLocale();
-dialog.PopupLocaleDialog();
-```
-
-**GDExtension (C++)**
-```cpp
-LocaleDialog *dialog = memnew(LocaleDialog);
-dialog->set_project_locales_only(true);
-dialog->connect("locale_selected", callable_mp(this, &MyMenu::_on_locale));
-add_child(dialog);
-dialog->set_locale(TranslationServer::get_singleton()->get_locale());
-dialog->popup_locale_dialog();
-```
 
 ## Properties
 
@@ -139,7 +110,39 @@ Returns the `LocalePicker` of the dialog, for example to connect `LocalePicker.l
 
 Opens the dialog in the center of its parent window with a size of up to 640 by 480 pixels, at most 80% of the parent.
 
-## Related
+## Example
+
+**GDScript**
+```gdscript
+var dialog := LocaleDialog.new()
+dialog.project_locales_only = true
+dialog.locale_selected.connect(func(locale: String) -> void: TranslationServer.set_locale(locale))
+add_child(dialog)
+dialog.locale = TranslationServer.get_locale()
+dialog.popup_locale_dialog()
+```
+
+**C#**
+```csharp
+var dialog = new LocaleDialog();
+dialog.ProjectLocalesOnly = true;
+dialog.LocaleSelected += (locale) => TranslationServer.SetLocale(locale);
+AddChild(dialog);
+dialog.Locale = TranslationServer.GetLocale();
+dialog.PopupLocaleDialog();
+```
+
+**GDExtension (C++)**
+```cpp
+LocaleDialog *dialog = memnew(LocaleDialog);
+dialog->set_project_locales_only(true);
+dialog->connect("locale_selected", callable_mp(this, &MyMenu::_on_locale));
+add_child(dialog);
+dialog->set_locale(TranslationServer::get_singleton()->get_locale());
+dialog->popup_locale_dialog();
+```
+
+## Guides
 
 - [Locale-Picker](Locale-Picker): the guide
-- [Class-LocalePicker](Class-LocalePicker)
+- See also: [Class-LocalePicker](Class-LocalePicker)

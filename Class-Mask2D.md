@@ -16,7 +16,8 @@ A `CanvasGroup` that masks its children with a texture.
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
 3\. [Enumerations](#enumerations)<br>
-4\. [Property Descriptions](#property-descriptions)
+4\. [Property Descriptions](#property-descriptions)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -52,3 +53,7 @@ Outside the texture: non-inverted modes hide, inverted modes show. A `null` mask
 - `mask`: the mask texture, `null` = unmasked.
 - `mode`: how the mask is read.
 - `mask_transform`: placement in local space, no per-frame cost.
+
+## Guides
+
+- No guide yet.

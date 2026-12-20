@@ -16,9 +16,10 @@ Provides access to common operating system functionalities.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Planned Changes](#planned-changes)<br>
-&emsp;3.1\. [Version 0.4.0](#version-040)
+2\. [Example](#example)<br>
+3\. [Guides](#guides)<br>
+4\. [Planned Changes](#planned-changes)<br>
+&emsp;4.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -27,6 +28,8 @@ Provides access to common operating system functionalities.
 
 - `get_process_memory_usage()` returns one number, the best one per platform. It does not allocate and is cheap enough to be called every few frames.
 - `get_process_memory_info()` returns a `Dictionary` with `resident`, `private`, `peak` and `heap`.
+
+## Example
 
 **GDScript**
 ```gdscript
@@ -60,7 +63,7 @@ Dictionary info = OS::get_singleton()->get_process_memory_info();
 UtilityFunctions::print("Peak: ", String::humanize_size(int64_t(info["peak"])));
 ```
 
-## Tutorials
+## Guides
 
 - [Guide: Process-Memory](Process-Memory)
 
