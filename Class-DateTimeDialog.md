@@ -15,27 +15,28 @@ A dialog with a [DateTimePicker](Class-DateTimePicker) that reports the date on 
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [value_selected(value: `DateTime`)](#value_selectedvalue-datetime)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [clear_button_visible](#clear_button_visible)<br>
-&emsp;7.2\. [date_visible](#date_visible)<br>
-&emsp;7.3\. [first_weekday](#first_weekday)<br>
-&emsp;7.4\. [max_value](#max_value)<br>
-&emsp;7.5\. [min_value](#min_value)<br>
-&emsp;7.6\. [now_button_visible](#now_button_visible)<br>
-&emsp;7.7\. [offset_minutes](#offset_minutes)<br>
-&emsp;7.8\. [seconds_visible](#seconds_visible)<br>
-&emsp;7.9\. [time_visible](#time_visible)<br>
-&emsp;7.10\. [title](#title)<br>
-&emsp;7.11\. [twelve_hour_clock](#twelve_hour_clock)<br>
-&emsp;7.12\. [value](#value)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [get_picker](#get_picker)<br>
-9\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [value_selected(value: `DateTime`)](#value_selectedvalue-datetime)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [clear_button_visible](#clear_button_visible)<br>
+&emsp;6.2\. [date_visible](#date_visible)<br>
+&emsp;6.3\. [first_weekday](#first_weekday)<br>
+&emsp;6.4\. [max_value](#max_value)<br>
+&emsp;6.5\. [min_value](#min_value)<br>
+&emsp;6.6\. [now_button_visible](#now_button_visible)<br>
+&emsp;6.7\. [offset_minutes](#offset_minutes)<br>
+&emsp;6.8\. [seconds_visible](#seconds_visible)<br>
+&emsp;6.9\. [time_visible](#time_visible)<br>
+&emsp;6.10\. [title](#title)<br>
+&emsp;6.11\. [twelve_hour_clock](#twelve_hour_clock)<br>
+&emsp;6.12\. [value](#value)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [get_picker](#get_picker)<br>
+8\. [Decisions](#decisions)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -56,30 +57,6 @@ Use `DateTimeDialog` when the game must not react before the player is done, suc
 - **Small windows:** if the window is smaller than the picker, the picker scrolls.
 
 Like every window in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-var dialog := DateTimeDialog.new()
-dialog.min_value = DateTime.now()
-dialog.value = DateTime(2026, 12, 24, 18, 30, 0)
-dialog.value_selected.connect(func(value: DateTime) -> void: print(value))  # 2026-12-24T18:30:00+01:00
-add_child(dialog)
-dialog.popup_centered()
-```
-
-**C#**
-```csharp
-var dialog = new DateTimeDialog();
-dialog.MinValue = Godot.DateTime.Now();
-dialog.Value = new Godot.DateTime(year: 2026, month: 12, day: 24, hour: 18, minute: 30, second: 0);
-dialog.ValueSelected += (value) => GD.Print(value);  // 2026-12-24T18:30:00+01:00
-AddChild(node: dialog);
-dialog.PopupCentered();
-```
-
-## Tutorials
-
-- [Dates and Times](Dates-And-Times)
 
 ## Properties
 
@@ -213,3 +190,29 @@ Returns the `DateTimePicker` of the dialog, for example to set its theme or to s
 | Why `DateTimeDialog` and not `DateTimePickerDialog`? | Short, as `TimeSpanDialog` next to `TimeSpanPicker`. (decided by the agent, 2026-12-19) | `DateTimeDialog.new()` |
 | What does OK do without a date? | It is grey. The game asked for a date, so it gets one. Only with the Clear button an empty answer is allowed. (decided by the agent, 2026-12-19) | `dialog.clear_button_visible = true` |
 | Why `value_selected`? | It comes once, on OK, as in `TimeSpanDialog`. (decided by the agent, 2026-12-19) | `dialog.value_selected.connect(move_event)` |
+
+## Example
+
+**GDScript**
+```gdscript
+var dialog := DateTimeDialog.new()
+dialog.min_value = DateTime.now()
+dialog.value = DateTime(2026, 12, 24, 18, 30, 0)
+dialog.value_selected.connect(func(value: DateTime) -> void: print(value))  # 2026-12-24T18:30:00+01:00
+add_child(dialog)
+dialog.popup_centered()
+```
+
+**C#**
+```csharp
+var dialog = new DateTimeDialog();
+dialog.MinValue = Godot.DateTime.Now();
+dialog.Value = new Godot.DateTime(year: 2026, month: 12, day: 24, hour: 18, minute: 30, second: 0);
+dialog.ValueSelected += (value) => GD.Print(value);  // 2026-12-24T18:30:00+01:00
+AddChild(node: dialog);
+dialog.PopupCentered();
+```
+
+## Guides
+
+- [Dates and Times](Dates-And-Times)

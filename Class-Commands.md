@@ -14,7 +14,9 @@ A list of `Command`s that `CommandServer` registers together.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Properties](#properties)
+2\. [Properties](#properties)<br>
+3\. [Example](#example)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -23,17 +25,8 @@ Keep the commands of one part of a game in one `Commands` resource (a `.tres` fi
 
 GDScript:
 
-```gdscript
-var commands = load("res://commands/items.tres")
-CommandServer.add_commands(commands)
-```
 
 C#:
-
-```csharp
-var commands = GD.Load<Commands>("res://commands/items.tres");
-CommandServer.AddCommands(commands);
-```
 
 ## Properties
 
@@ -42,3 +35,19 @@ CommandServer.AddCommands(commands);
 | 0.3.0 | `Command[]` | `entries` / `Entries` | `[]` |
 
 - `entries`: the commands. When two have the same `Command.get_full_name()`, the first one is used and a warning is printed.
+
+## Example
+
+```gdscript
+var commands = load("res://commands/items.tres")
+CommandServer.add_commands(commands)
+```
+
+```csharp
+var commands = GD.Load<Commands>("res://commands/items.tres");
+CommandServer.AddCommands(commands);
+```
+
+## Guides
+
+- [Commands](Commands)

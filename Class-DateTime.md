@@ -15,69 +15,70 @@ One moment, such as 24 December 2026 at 18:30, or no date yet.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Constructors](#constructors)<br>
-5\. [Properties](#properties)<br>
-6\. [Methods](#methods)<br>
-7\. [Operators](#operators)<br>
-8\. [Constants](#constants)<br>
-9\. [Property Descriptions](#property-descriptions)<br>
-&emsp;9.1\. [day](#day)<br>
-&emsp;9.2\. [hour](#hour)<br>
-&emsp;9.3\. [microsecond](#microsecond)<br>
-&emsp;9.4\. [millisecond](#millisecond)<br>
-&emsp;9.5\. [minute](#minute)<br>
-&emsp;9.6\. [month](#month)<br>
-&emsp;9.7\. [second](#second)<br>
-&emsp;9.8\. [unix_microseconds](#unix_microseconds)<br>
-&emsp;9.9\. [unix_time](#unix_time)<br>
-&emsp;9.10\. [weekday](#weekday)<br>
-&emsp;9.11\. [year](#year)<br>
-10\. [Method Descriptions](#method-descriptions)<br>
-&emsp;10.1\. [add_days](#add_days)<br>
-&emsp;10.2\. [add_hours](#add_hours)<br>
-&emsp;10.3\. [add_microseconds](#add_microseconds)<br>
-&emsp;10.4\. [add_milliseconds](#add_milliseconds)<br>
-&emsp;10.5\. [add_minutes](#add_minutes)<br>
-&emsp;10.6\. [add_months](#add_months)<br>
-&emsp;10.7\. [add_seconds](#add_seconds)<br>
-&emsp;10.8\. [add_years](#add_years)<br>
-&emsp;10.9\. [change_date](#change_date)<br>
-&emsp;10.10\. [days_in_month](#days_in_month)<br>
-&emsp;10.11\. [format](#format)<br>
-&emsp;10.12\. [from_parts](#from_parts)<br>
-&emsp;10.13\. [from_text](#from_text)<br>
-&emsp;10.14\. [from_unix_microseconds](#from_unix_microseconds)<br>
-&emsp;10.15\. [from_unix_time](#from_unix_time)<br>
-&emsp;10.16\. [is_empty](#is_empty)<br>
-&emsp;10.17\. [now](#now)<br>
-&emsp;10.18\. [start_of_day](#start_of_day)<br>
-&emsp;10.19\. [subtract_days](#subtract_days)<br>
-&emsp;10.20\. [subtract_hours](#subtract_hours)<br>
-&emsp;10.21\. [subtract_microseconds](#subtract_microseconds)<br>
-&emsp;10.22\. [subtract_milliseconds](#subtract_milliseconds)<br>
-&emsp;10.23\. [subtract_minutes](#subtract_minutes)<br>
-&emsp;10.24\. [subtract_months](#subtract_months)<br>
-&emsp;10.25\. [subtract_seconds](#subtract_seconds)<br>
-&emsp;10.26\. [subtract_years](#subtract_years)<br>
-&emsp;10.27\. [to_dictionary](#to_dictionary)<br>
-&emsp;10.28\. [to_text](#to_text)<br>
-11\. [Decisions](#decisions)<br>
-&emsp;11.1\. [How do I create a date?](#how-do-i-create-a-date)<br>
-&emsp;11.2\. [Does it work with `const` and as a default?](#does-it-work-with-const-and-as-a-default)<br>
-&emsp;11.3\. [How do I ask for UTC or another zone?](#how-do-i-ask-for-utc-or-another-zone)<br>
-&emsp;11.4\. [Why is `true` not UTC?](#why-is-true-not-utc)<br>
-&emsp;11.5\. [What is "no date"?](#what-is-no-date)<br>
-&emsp;11.6\. [What is tomorrow at the same time?](#what-is-tomorrow-at-the-same-time)<br>
-&emsp;11.7\. [What is 31 January plus 1 month?](#what-is-31-january-plus-1-month)<br>
-&emsp;11.8\. [How do I change a date?](#how-do-i-change-a-date)<br>
-&emsp;11.9\. [Why is `minute = 90` an error?](#why-is-minute--90-an-error)<br>
-&emsp;11.10\. [How do I change the whole day?](#how-do-i-change-the-whole-day)<br>
-&emsp;11.11\. [What if the new time does not exist, or comes twice?](#what-if-the-new-time-does-not-exist-or-comes-twice)<br>
-&emsp;11.12\. [How do I change the date of another object?](#how-do-i-change-the-date-of-another-object)<br>
-&emsp;11.13\. [How do I save a birthday?](#how-do-i-save-a-birthday)<br>
-&emsp;11.14\. [How do I use a DateTime of .NET in C#?](#how-do-i-use-a-datetime-of-net-in-c)<br>
-&emsp;11.15\. [Which letters does my own format take?](#which-letters-does-my-own-format-take)
+3\. [Constructors](#constructors)<br>
+4\. [Properties](#properties)<br>
+5\. [Methods](#methods)<br>
+6\. [Operators](#operators)<br>
+7\. [Constants](#constants)<br>
+8\. [Property Descriptions](#property-descriptions)<br>
+&emsp;8.1\. [day](#day)<br>
+&emsp;8.2\. [hour](#hour)<br>
+&emsp;8.3\. [microsecond](#microsecond)<br>
+&emsp;8.4\. [millisecond](#millisecond)<br>
+&emsp;8.5\. [minute](#minute)<br>
+&emsp;8.6\. [month](#month)<br>
+&emsp;8.7\. [second](#second)<br>
+&emsp;8.8\. [unix_microseconds](#unix_microseconds)<br>
+&emsp;8.9\. [unix_time](#unix_time)<br>
+&emsp;8.10\. [weekday](#weekday)<br>
+&emsp;8.11\. [year](#year)<br>
+9\. [Method Descriptions](#method-descriptions)<br>
+&emsp;9.1\. [add_days](#add_days)<br>
+&emsp;9.2\. [add_hours](#add_hours)<br>
+&emsp;9.3\. [add_microseconds](#add_microseconds)<br>
+&emsp;9.4\. [add_milliseconds](#add_milliseconds)<br>
+&emsp;9.5\. [add_minutes](#add_minutes)<br>
+&emsp;9.6\. [add_months](#add_months)<br>
+&emsp;9.7\. [add_seconds](#add_seconds)<br>
+&emsp;9.8\. [add_years](#add_years)<br>
+&emsp;9.9\. [change_date](#change_date)<br>
+&emsp;9.10\. [days_in_month](#days_in_month)<br>
+&emsp;9.11\. [format](#format)<br>
+&emsp;9.12\. [from_parts](#from_parts)<br>
+&emsp;9.13\. [from_text](#from_text)<br>
+&emsp;9.14\. [from_unix_microseconds](#from_unix_microseconds)<br>
+&emsp;9.15\. [from_unix_time](#from_unix_time)<br>
+&emsp;9.16\. [is_empty](#is_empty)<br>
+&emsp;9.17\. [now](#now)<br>
+&emsp;9.18\. [start_of_day](#start_of_day)<br>
+&emsp;9.19\. [subtract_days](#subtract_days)<br>
+&emsp;9.20\. [subtract_hours](#subtract_hours)<br>
+&emsp;9.21\. [subtract_microseconds](#subtract_microseconds)<br>
+&emsp;9.22\. [subtract_milliseconds](#subtract_milliseconds)<br>
+&emsp;9.23\. [subtract_minutes](#subtract_minutes)<br>
+&emsp;9.24\. [subtract_months](#subtract_months)<br>
+&emsp;9.25\. [subtract_seconds](#subtract_seconds)<br>
+&emsp;9.26\. [subtract_years](#subtract_years)<br>
+&emsp;9.27\. [to_dictionary](#to_dictionary)<br>
+&emsp;9.28\. [to_text](#to_text)<br>
+10\. [Decisions](#decisions)<br>
+&emsp;10.1\. [How do I create a date?](#how-do-i-create-a-date)<br>
+&emsp;10.2\. [Does it work with `const` and as a default?](#does-it-work-with-const-and-as-a-default)<br>
+&emsp;10.3\. [How do I ask for UTC or another zone?](#how-do-i-ask-for-utc-or-another-zone)<br>
+&emsp;10.4\. [Why is `true` not UTC?](#why-is-true-not-utc)<br>
+&emsp;10.5\. [What is "no date"?](#what-is-no-date)<br>
+&emsp;10.6\. [What is tomorrow at the same time?](#what-is-tomorrow-at-the-same-time)<br>
+&emsp;10.7\. [What is 31 January plus 1 month?](#what-is-31-january-plus-1-month)<br>
+&emsp;10.8\. [How do I change a date?](#how-do-i-change-a-date)<br>
+&emsp;10.9\. [Why is `minute = 90` an error?](#why-is-minute--90-an-error)<br>
+&emsp;10.10\. [How do I change the whole day?](#how-do-i-change-the-whole-day)<br>
+&emsp;10.11\. [What if the new time does not exist, or comes twice?](#what-if-the-new-time-does-not-exist-or-comes-twice)<br>
+&emsp;10.12\. [How do I change the date of another object?](#how-do-i-change-the-date-of-another-object)<br>
+&emsp;10.13\. [How do I save a birthday?](#how-do-i-save-a-birthday)<br>
+&emsp;10.14\. [How do I use a DateTime of .NET in C#?](#how-do-i-use-a-datetime-of-net-in-c)<br>
+&emsp;10.15\. [Which letters does my own format take?](#which-letters-does-my-own-format-take)<br>
+11\. [Example](#example)<br>
+12\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -101,38 +102,6 @@ Use `DateTime` instead of the dictionaries of `Time`: an event starts on 24 Dece
 Every part from `year` to `microsecond` can be read and set: `opens_at.hour = 20`. `weekday`, `unix_time` and `unix_microseconds` are read-only.
 
 `to_text()` gives a fixed text, and `print()` shows the same: `2026-12-24T18:30:00+01:00`.
-
-**GDScript**
-```gdscript
-@export var opens_at := DateTime(2026, 12, 24, 18, 30, 0)
-
-func _ready() -> void:
-	print(opens_at)                               # 2026-12-24T18:30:00+01:00
-	print(opens_at.format("d MMMM yyyy, HH:mm"))  # 24 December 2026, 18:30
-	if DateTime.now() < opens_at:
-		var left := opens_at - DateTime.now()     # a TimeSpan
-		print("%d days" % left.days)
-```
-
-**C#**
-```csharp
-[Export] public Godot.DateTime OpensAt { get; set; } = new Godot.DateTime(year: 2026, month: 12, day: 24, hour: 18, minute: 30, second: 0);
-
-public override void _Ready()
-{
-    GD.Print(OpensAt);                                         // 2026-12-24T18:30:00+01:00
-    GD.Print(OpensAt.ToString(format: "d MMMM yyyy, HH:mm"));  // 24 December 2026, 18:30
-    if (Godot.DateTime.Now() < OpensAt)
-    {
-        Godot.TimeSpan left = OpensAt - Godot.DateTime.Now();
-        GD.Print($"{left.Days} days");
-    }
-}
-```
-
-## Tutorials
-
-- [Dates and Times](Dates-And-Times)
 
 ## Constructors
 
@@ -628,3 +597,37 @@ The ones of C#. An unknown letter is an error, as in `TimeSpan`, so a typing mis
 print(event.format("dddd, h:mm tt"))     # Thursday, 6:30 PM
 print(event.format("d.M.yyyy, HH 'Uhr'"))  # 24.12.2026, 18 Uhr
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+@export var opens_at := DateTime(2026, 12, 24, 18, 30, 0)
+
+func _ready() -> void:
+	print(opens_at)                               # 2026-12-24T18:30:00+01:00
+	print(opens_at.format("d MMMM yyyy, HH:mm"))  # 24 December 2026, 18:30
+	if DateTime.now() < opens_at:
+		var left := opens_at - DateTime.now()     # a TimeSpan
+		print("%d days" % left.days)
+```
+
+**C#**
+```csharp
+[Export] public Godot.DateTime OpensAt { get; set; } = new Godot.DateTime(year: 2026, month: 12, day: 24, hour: 18, minute: 30, second: 0);
+
+public override void _Ready()
+{
+    GD.Print(OpensAt);                                         // 2026-12-24T18:30:00+01:00
+    GD.Print(OpensAt.ToString(format: "d MMMM yyyy, HH:mm"));  // 24 December 2026, 18:30
+    if (Godot.DateTime.Now() < OpensAt)
+    {
+        Godot.TimeSpan left = OpensAt - Godot.DateTime.Now();
+        GD.Print($"{left.Days} days");
+    }
+}
+```
+
+## Guides
+
+- [Dates and Times](Dates-And-Times)

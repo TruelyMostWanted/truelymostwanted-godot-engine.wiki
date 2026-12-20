@@ -95,7 +95,9 @@ A control that shows and edits the cells of a [DataTable](https://docs.godotengi
 &emsp;9.35\. [set_column_expand](#set_column_expand)<br>
 &emsp;9.36\. [set_column_width](#set_column_width)<br>
 &emsp;9.37\. [set_filter](#set_filter)<br>
-&emsp;9.38\. [submit_cell_edit](#submit_cell_edit)
+&emsp;9.38\. [submit_cell_edit](#submit_cell_edit)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -118,35 +120,7 @@ A control that shows and edits the cells of a [DataTable](https://docs.godotengi
 
 **Touch and accessibility:** on a touchscreen, a finger that moves more than `ProjectSettings.gui/common/default_scroll_deadzone` (at least 8 pixels) scrolls the grid and lets it coast; a tap selects the cell and a double tap edits it. Screen readers see a table with column headers and the rows and cells in view.
 
-**GDScript**
-```gdscript
-var table = DataTable.new()
-table.add_column(&"name", TYPE_STRING)
-table.add_column(&"hp", TYPE_INT)
-table.add_row({ "name": "Archer", "hp": 40 })
-table.add_row({ "name": "Knight", "hp": 55 })
 
-var grid = DataTableGrid.new()
-grid.table = table
-grid.sort_column = table.find_column(&"hp")
-grid.cell_edited.connect(func(row, column, value): print(row, " ", column, " = ", value))
-add_child(grid)
-```
-
-**C#**
-```csharp
-var table = new DataTable();
-table.AddColumn("name", Variant.Type.String);
-table.AddColumn("hp", Variant.Type.Int);
-table.AddRow(new Godot.Collections.Dictionary { { "name", "Archer" }, { "hp", 40 } });
-table.AddRow(new Godot.Collections.Dictionary { { "name", "Knight" }, { "hp", 55 } });
-
-var grid = new DataTableGrid();
-grid.Table = table;
-grid.SortColumn = table.FindColumn("hp");
-grid.CellEdited += (row, column, value) => GD.Print(row, " ", column, " = ", value);
-AddChild(grid);
-```
 
 **Row header:** `row_header` shows the keys of the table's key column (see `DataTable.key_column`) as the row header, or the row numbers. The default `ROW_HEADER_AUTO` shows the keys when the table has a key column.
 
@@ -349,7 +323,6 @@ Emitted when the selected rows or cells, or the selected cell, changed.
 | 0.3.0 | `StyleBox` | `selected_focus` |  | Background of selected rows and cells while the grid has the focus. |
 | 0.3.0 | `StyleBox` | `title_button_normal` |  | Background of the column titles and the row numbers. |
 | 0.3.0 | `StyleBox` | `title_type_chip` |  | The background of the type in a title when `COLUMN_PERMISSION_RETYPE` is on. |
-
 
 ## Property Descriptions
 
@@ -705,3 +678,40 @@ Sets `filter_text` and `filter_column` together, so the rows are filtered once.
 `void` **submit_cell_edit**(value: `Variant`)
 
 Closes the open cell editor and applies `value` to the edited cell: converted to the column type, written to the table if `commit_edits` is `true`, and reported with `cell_edited` if it differs from the cell.
+
+## Example
+
+**GDScript**
+```gdscript
+var table = DataTable.new()
+table.add_column(&"name", TYPE_STRING)
+table.add_column(&"hp", TYPE_INT)
+table.add_row({ "name": "Archer", "hp": 40 })
+table.add_row({ "name": "Knight", "hp": 55 })
+
+var grid = DataTableGrid.new()
+grid.table = table
+grid.sort_column = table.find_column(&"hp")
+grid.cell_edited.connect(func(row, column, value): print(row, " ", column, " = ", value))
+add_child(grid)
+```
+
+**C#**
+```csharp
+var table = new DataTable();
+table.AddColumn("name", Variant.Type.String);
+table.AddColumn("hp", Variant.Type.Int);
+table.AddRow(new Godot.Collections.Dictionary { { "name", "Archer" }, { "hp", 40 } });
+table.AddRow(new Godot.Collections.Dictionary { { "name", "Knight" }, { "hp", 55 } });
+
+var grid = new DataTableGrid();
+grid.Table = table;
+grid.SortColumn = table.FindColumn("hp");
+grid.CellEdited += (row, column, value) => GD.Print(row, " ", column, " = ", value);
+AddChild(grid);
+```
+
+## Guides
+
+- [Data grid](Data-Table-Grid)
+- [Data tables](Data-Tables)

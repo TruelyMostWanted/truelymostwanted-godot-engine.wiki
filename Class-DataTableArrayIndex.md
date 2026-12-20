@@ -15,13 +15,14 @@ Finds the elements of a typed array by the value of a key property.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [create](#create)<br>
 &emsp;3.2\. [get_by_key](#get_by_key)<br>
 &emsp;3.3\. [get_key_column](#get_key_column)<br>
 &emsp;3.4\. [has_key](#has_key)<br>
 &emsp;3.5\. [rebuild](#rebuild)<br>
-4\. [Example](#example)
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -42,7 +43,7 @@ See the guide [Load rows into your own classes](Load-Rows-Into-Your-Own-Classes)
 | 0.3.0 | bool | [has_key](#has_key)(key: Variant) |
 | 0.3.0 | void | [rebuild](#rebuild)() |
 
-## Method descriptions
+## Method Descriptions
 
 ### create
 `DataTableArrayIndex` **create**(array: `Array`, key_column: `StringName` = `&""`) static
@@ -89,3 +90,7 @@ var sword = (Item)index.GetByKey(1001);
 Ref<DataTableArrayIndex> index = DataTableArrayIndex::create(items, "id");
 Variant sword = index->get_by_key(1001);
 ```
+
+## Guides
+
+- No guide yet.

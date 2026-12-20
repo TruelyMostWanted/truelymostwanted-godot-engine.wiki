@@ -16,15 +16,16 @@ The names and types of one record.
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
-4\. [Property descriptions](#property-descriptions)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
 &emsp;4.1\. [columns](#columns)<br>
-5\. [Method descriptions](#method-descriptions)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
 &emsp;5.1\. [convert_values](#convert_values)<br>
 &emsp;5.2\. [create_from_array](#create_from_array)<br>
 &emsp;5.3\. [create_from_class](#create_from_class)<br>
 &emsp;5.4\. [create_from_record](#create_from_record)<br>
 &emsp;5.5\. [find_column](#find_column)<br>
-&emsp;5.6\. [get_column](#get_column)
+&emsp;5.6\. [get_column](#get_column)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -50,13 +51,13 @@ Guide: [[Data-Layout]]
 | 0.3.3 | int | find_column(name: String) |
 | 0.3.3 | DataLayoutColumn | get_column(name: String) |
 
-## Property descriptions
+## Property Descriptions
 
 ### columns
 
 The ordered columns.
 
-## Method descriptions
+## Method Descriptions
 
 ### convert_values
 
@@ -93,3 +94,8 @@ Returns the index of the column called `name` in any of the four name cases, or 
 `get_column(name: String)`
 
 Returns the column found by `find_column`, or `null`.
+
+## Guides
+
+- [Data File Inspector](Data-File-Inspector)
+- [Data tables](Data-Tables)

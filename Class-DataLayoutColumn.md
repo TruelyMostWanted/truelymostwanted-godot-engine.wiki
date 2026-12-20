@@ -17,14 +17,15 @@ One column of a [[Class-DataLayout]].
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Enumerations](#enumerations)<br>
-5\. [Property descriptions](#property-descriptions)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
 &emsp;5.1\. [enum_names](#enum_names)<br>
 &emsp;5.2\. [kind](#kind)<br>
 &emsp;5.3\. [name](#name)<br>
 &emsp;5.4\. [object_class](#object_class)<br>
 &emsp;5.5\. [value_type](#value_type)<br>
-6\. [Method descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_property_info](#get_property_info)
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [get_property_info](#get_property_info)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -57,7 +58,7 @@ Guide: [[Data-Layout]]
 - `ColumnKind.KIND_RESOURCE_PATH` = 3: A path to a resource: `TYPE_OBJECT` with a class, or `TYPE_STRING` for a file.
 - `ColumnKind.KIND_NODE_PATH` = 4: A node held as a path: `TYPE_OBJECT` with a node class.
 
-## Property descriptions
+## Property Descriptions
 
 ### enum_names
 
@@ -79,10 +80,14 @@ The engine class or `class_name` of an object, node path or inner table column.
 
 The value type. `TYPE_NIL` means no type: the value stays as read. `TYPE_MAX` is refused.
 
-## Method descriptions
+## Method Descriptions
 
 ### get_property_info
 
 `get_property_info()`
 
 Returns the column as a property description (name, type, hint, hint_string, class_name) that the stock editors take.
+
+## Guides
+
+- [Data tables](Data-Tables)

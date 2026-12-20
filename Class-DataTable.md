@@ -84,7 +84,9 @@ A table of typed columns described by a [DataTableSchema](https://docs.godotengi
 &emsp;7.50\. [sort_rows](#sort_rows)<br>
 &emsp;7.51\. [to_bytes](#to_bytes)<br>
 &emsp;7.52\. [to_text](#to_text)<br>
-&emsp;7.53\. [validate](#validate)
+&emsp;7.53\. [validate](#validate)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -97,46 +99,7 @@ Cells are stored per column (Structure of Arrays): an `int`, `float` or `bool` c
 
 A row does not need to have every cell. A cell that is not set is absent: `has_cell()` returns `false`, `get_cell()` returns `null`, and `get_row()` and `rows` leave its key out. So records with optional keys keep their shape in a round trip, and `null` stays a value of its own in a column without a fixed type.
 
-**GDScript**
-```gdscript
-var table = DataTable.new()
-table.table_name = &"Units"
-table.add_columns({ &"id": TYPE_INT, &"name": TYPE_STRING, &"hp": TYPE_INT })
-table.rows = [
-	{ "id": 1, "name": "Archer", "hp": 40 },
-	{ "id": 2, "name": "Knight" }, # hp is absent.
-]
-table.add_row({ "id": 3, "name": "Mage", "hp": 30 })
-table.set_cell(1, table.find_column(&"hp"), 55)
 
-table.schema.key_column = &"id"
-print(table.get_row(table.find_row(3))["name"]) # Mage
-var hp_values = table.get_column_values(table.find_column(&"hp")) # PackedInt64Array(40, 55, 30)
-table.rows_inserted.connect(func(row, count): print("%d rows inserted at %d" % [count, row]))
-```
-
-**C#**
-```csharp
-var table = new DataTable { TableName = "Units" };
-table.AddColumns(new Godot.Collections.Dictionary
-{
-	{ "id", (int)Variant.Type.Int },
-	{ "name", (int)Variant.Type.String },
-	{ "hp", (int)Variant.Type.Int },
-});
-table.AddRows(new Godot.Collections.Array<Godot.Collections.Dictionary>
-{
-	new() { { "id", 1 }, { "name", "Archer" }, { "hp", 40 } },
-	new() { { "id", 2 }, { "name", "Knight" } }, // hp is absent.
-});
-table.AddRow(new Godot.Collections.Dictionary { { "id", 3 }, { "name", "Mage" }, { "hp", 30 } });
-table.SetCell(1, table.FindColumn("hp"), 55);
-
-table.Schema.KeyColumn = "id";
-GD.Print(table.GetRow(table.FindRow(3))["name"]); // Mage
-long[] hpValues = table.GetColumnValues(table.FindColumn("hp")).AsInt64Array(); // [40, 55, 30]
-table.RowsInserted += (row, count) => GD.Print($"{count} rows inserted at {row}");
-```
 
 **Signals:** every change emits one of `cells_changed`, `rows_inserted`, `rows_removed` or `columns_changed`, and then `Resource.changed`. A view connects to the specific signals to update only what changed.
 
@@ -722,3 +685,55 @@ GD.Print(table.ToText(DataTable.Format.Csv));
 `DataTableValidation` **validate**(options: `DataTableValidationOptions` = `null`) const
 
 Validates the rows against the rules of `schema` (required columns, unique values, ranges, enums, patterns) and returns every issue with its row. See `DataTableSchema.validate()`. If `DataTableSchema.key_column` is set, a row without a key is an `DataTableValidation.ISSUE_KIND_EMPTY_REQUIRED` issue and a repeated key a `DataTableValidation.ISSUE_KIND_DUPLICATE_KEY` issue, also when the column is not marked unique.
+
+## Example
+
+**GDScript**
+```gdscript
+var table = DataTable.new()
+table.table_name = &"Units"
+table.add_columns({ &"id": TYPE_INT, &"name": TYPE_STRING, &"hp": TYPE_INT })
+table.rows = [
+	{ "id": 1, "name": "Archer", "hp": 40 },
+	{ "id": 2, "name": "Knight" }, # hp is absent.
+]
+table.add_row({ "id": 3, "name": "Mage", "hp": 30 })
+table.set_cell(1, table.find_column(&"hp"), 55)
+
+table.schema.key_column = &"id"
+print(table.get_row(table.find_row(3))["name"]) # Mage
+var hp_values = table.get_column_values(table.find_column(&"hp")) # PackedInt64Array(40, 55, 30)
+table.rows_inserted.connect(func(row, count): print("%d rows inserted at %d" % [count, row]))
+```
+
+**C#**
+```csharp
+var table = new DataTable { TableName = "Units" };
+table.AddColumns(new Godot.Collections.Dictionary
+{
+	{ "id", (int)Variant.Type.Int },
+	{ "name", (int)Variant.Type.String },
+	{ "hp", (int)Variant.Type.Int },
+});
+table.AddRows(new Godot.Collections.Array<Godot.Collections.Dictionary>
+{
+	new() { { "id", 1 }, { "name", "Archer" }, { "hp", 40 } },
+	new() { { "id", 2 }, { "name", "Knight" } }, // hp is absent.
+});
+table.AddRow(new Godot.Collections.Dictionary { { "id", 3 }, { "name", "Mage" }, { "hp", 30 } });
+table.SetCell(1, table.FindColumn("hp"), 55);
+
+table.Schema.KeyColumn = "id";
+GD.Print(table.GetRow(table.FindRow(3))["name"]); // Mage
+long[] hpValues = table.GetColumnValues(table.FindColumn("hp")).AsInt64Array(); // [40, 55, 30]
+table.RowsInserted += (row, count) => GD.Print($"{count} rows inserted at {row}");
+```
+
+## Guides
+
+- [Data File Inspector](Data-File-Inspector)
+- [Data grid](Data-Table-Grid)
+- [Data tables](Data-Tables)
+- [Files, formats and loading](Files-Formats-And-Loading)
+- [Packed Array Views](Packed-Array-Views)
+- [Subtitles dock](Subtitles-Dock)

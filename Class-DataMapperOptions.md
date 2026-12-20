@@ -17,13 +17,14 @@ How objects become plain values in every data format.
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Enumerations](#enumerations)<br>
-5\. [Property descriptions](#property-descriptions)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
 &emsp;5.1\. [color_form](#color_form)<br>
 &emsp;5.2\. [enum_form](#enum_form)<br>
 &emsp;5.3\. [name_case](#name_case)<br>
 &emsp;5.4\. [selection](#selection)<br>
-6\. [Method descriptions](#method-descriptions)<br>
-&emsp;6.1\. [create_from_project_settings](#create_from_project_settings)
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [create_from_project_settings](#create_from_project_settings)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -58,7 +59,7 @@ Guide: [[Data-Mapper]]
 - `NameStyle.NAME_CASE_CAMEL` = 2: `unitPrice`.
 - `NameStyle.NAME_CASE_PASCAL` = 3: `UnitPrice`.
 
-## Property descriptions
+## Property Descriptions
 
 ### color_form
 
@@ -76,10 +77,14 @@ The case of variable names. See `NameStyle`.
 
 The variables that are taken. `null` takes all stored variables.
 
-## Method descriptions
+## Method Descriptions
 
 ### create_from_project_settings
 
 `create_from_project_settings()`
 
 Returns options with the values of the Project Settings under `data_files/mapping/`.
+
+## Guides
+
+- No guide yet.

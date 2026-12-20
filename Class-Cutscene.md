@@ -14,23 +14,24 @@ Describes a linear, skippable sequence: an animation of the current scene, an an
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Source](#enum-source)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [animation](#animation)<br>
-&emsp;6.2\. [scene_path](#scene_path)<br>
-&emsp;6.3\. [skip_hold_time](#skip_hold_time)<br>
-&emsp;6.4\. [skippable](#skippable)<br>
-&emsp;6.5\. [video_audio_locales](#video_audio_locales)<br>
-&emsp;6.6\. [video_path](#video_path)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [get_length](#get_length)<br>
-&emsp;7.2\. [get_source](#get_source)<br>
-&emsp;7.3\. [get_video_audio_track](#get_video_audio_track)<br>
-&emsp;7.4\. [validate](#validate)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum Source](#enum-source)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [animation](#animation)<br>
+&emsp;5.2\. [scene_path](#scene_path)<br>
+&emsp;5.3\. [skip_hold_time](#skip_hold_time)<br>
+&emsp;5.4\. [skippable](#skippable)<br>
+&emsp;5.5\. [video_audio_locales](#video_audio_locales)<br>
+&emsp;5.6\. [video_path](#video_path)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [get_length](#get_length)<br>
+&emsp;6.2\. [get_source](#get_source)<br>
+&emsp;6.3\. [get_video_audio_track](#get_video_audio_track)<br>
+&emsp;6.4\. [validate](#validate)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -40,42 +41,6 @@ A cutscene takes over the screen, plays a linear sequence and then returns contr
 The source follows from the properties (see `get_source()`): `video_path` plays a video, else `scene_path` instances a scene and plays `animation` on its first [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html), else `animation` plays on `CutscenePlayer.animation_player` in the current scene.
 
 In the Inspector a cutscene shows a read-only preview: the source, the length, where the subtitles come from, the audio tracks per locale and the skip rule, plus the problems of `validate()`.
-
-**GDScript**
-```gdscript
-var ending := Cutscene.new()
-ending.video_path = "res://cutscenes/ending.ogv"
-ending.video_audio_locales = PackedStringArray(["en", "de", "fr"]) # One audio track per voice language.
-ending.skip_hold_time = 1.0
-$CutscenePlayer.cutscene = ending
-$CutscenePlayer.play()
-```
-
-**C#**
-```csharp
-var ending = new Cutscene();
-ending.VideoPath = "res://cutscenes/ending.ogv";
-ending.VideoAudioLocales = ["en", "de", "fr"]; // One audio track per voice language.
-ending.SkipHoldTime = 1.0;
-GetNode<CutscenePlayer>("CutscenePlayer").Cutscene = ending;
-GetNode<CutscenePlayer>("CutscenePlayer").Play();
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<Cutscene> ending;
-ending.instantiate();
-ending->set_video_path("res://cutscenes/ending.ogv");
-ending->set_video_audio_locales(PackedStringArray({ "en", "de", "fr" })); // One audio track per voice language.
-ending->set_skip_hold_time(1.0);
-CutscenePlayer *player = get_node<CutscenePlayer>("CutscenePlayer");
-player->set_cutscene(ending);
-player->play();
-```
-
-## Tutorials
-
-- [Guide: Dialogue and Cutscenes](Dialogue-And-Cutscenes)
 
 ## Properties
 
@@ -174,3 +139,42 @@ Returns the audio track of the video for the current voice language (`Translatio
 `PackedStringArray` **validate**() const
 
 Returns the problems of this cutscene, empty if there are none: nothing to play, a `scene_path` and a `video_path` at once (the video wins), `video_audio_locales` without a video, empty or duplicate locales.
+
+## Example
+
+**GDScript**
+```gdscript
+var ending := Cutscene.new()
+ending.video_path = "res://cutscenes/ending.ogv"
+ending.video_audio_locales = PackedStringArray(["en", "de", "fr"]) # One audio track per voice language.
+ending.skip_hold_time = 1.0
+$CutscenePlayer.cutscene = ending
+$CutscenePlayer.play()
+```
+
+**C#**
+```csharp
+var ending = new Cutscene();
+ending.VideoPath = "res://cutscenes/ending.ogv";
+ending.VideoAudioLocales = ["en", "de", "fr"]; // One audio track per voice language.
+ending.SkipHoldTime = 1.0;
+GetNode<CutscenePlayer>("CutscenePlayer").Cutscene = ending;
+GetNode<CutscenePlayer>("CutscenePlayer").Play();
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<Cutscene> ending;
+ending.instantiate();
+ending->set_video_path("res://cutscenes/ending.ogv");
+ending->set_video_audio_locales(PackedStringArray({ "en", "de", "fr" })); // One audio track per voice language.
+ending->set_skip_hold_time(1.0);
+CutscenePlayer *player = get_node<CutscenePlayer>("CutscenePlayer");
+player->set_cutscene(ending);
+player->play();
+```
+
+## Guides
+
+- [Guide: Dialogue and Cutscenes](Dialogue-And-Cutscenes)
+- [How to add a Resource](How-To-Add-A-Resource)

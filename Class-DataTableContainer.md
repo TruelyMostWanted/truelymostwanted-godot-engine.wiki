@@ -47,7 +47,9 @@ A [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatable
 &emsp;7.11\. [set_redo_enabled](#set_redo_enabled)<br>
 &emsp;7.12\. [set_status_message](#set_status_message)<br>
 &emsp;7.13\. [set_undo_enabled](#set_undo_enabled)<br>
-&emsp;7.14\. [update_status](#update_status)
+&emsp;7.14\. [update_status](#update_status)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -59,46 +61,6 @@ A [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatable
 **Paging:** `page_size` cuts the grid to pages of that many rows and the paging bar at the right of the status bar steps through them: first, previous, the shown range ("101-200 / 100,000"), next, last, and a list of page sizes (100, 500, 1000, All). Every table starts with pages of 100 rows, whatever its size, because showing every row of a large table freezes the editor; `0` ("All" in the list) shows all rows when it is set on purpose. Sorting and filtering cover the whole table; the selection stays in table rows across pages. `Ctrl + Page Down` and `Ctrl + Page Up` in the grid step pages (not past the last page). The bar is hidden while the table has 100 rows or fewer and all rows are shown. `Ctrl + A` selects every row of the table, not only the shown page, and `Delete` or **Remove Rows** with selected rows on other pages asks first. When the status bar is too narrow, the page size list goes first, then first and last; the previous and next buttons and the range stay. The status text and the message clip with an ellipsis (the tooltip shows the whole text) and never widen the container.
 
 **Keys:** `Ctrl + F` focuses the search field, `Ctrl + G` asks for a row number and selects that row (as shown in the grid), `Ctrl + Z` undoes and `Ctrl + Shift + Z` (or `Ctrl + Y`) redoes. The keys work while the focus is inside the container; Undo and redo use the `ui_undo` and `ui_redo` input actions. The keys work while the focus is inside the container; all of them are left to a text field that has the focus. Controls you add as children of the container are not laid out; add them to `get_toolbar()` or `get_status_bar()`.
-
-**GDScript**
-```gdscript
-var table = DataTable.new()
-table.add_column(&"name", TYPE_STRING)
-table.add_column(&"hp", TYPE_INT)
-table.add_row({ "name": "Archer", "hp": 40 })
-
-var box = DataTableContainer.new()
-box.table = table
-var history = UndoRedo.new() # The box does not own it.
-box.undo_redo = history
-box.toolbar_buttons = DataTableContainer.TOOLBAR_ADD_ROW | DataTableContainer.TOOLBAR_REMOVE_ROWS | DataTableContainer.TOOLBAR_UNDO | DataTableContainer.TOOLBAR_REDO
-box.get_toolbar().add_child(Button.new())
-add_child(box)
-
-# The container does not own the history: remove it, then free it.
-box.undo_redo = null
-history.free()
-```
-
-**C#**
-```csharp
-var table = new DataTable();
-table.AddColumn("name", Variant.Type.String);
-table.AddColumn("hp", Variant.Type.Int);
-table.AddRow(new Godot.Collections.Dictionary { { "name", "Archer" }, { "hp", 40 } });
-
-var box = new DataTableContainer();
-box.Table = table;
-var history = new UndoRedo(); // The box does not own it.
-box.UndoRedo = history;
-box.ToolbarButtons = DataTableContainer.ToolbarButton.AddRow | DataTableContainer.ToolbarButton.RemoveRows | DataTableContainer.ToolbarButton.Undo | DataTableContainer.ToolbarButton.Redo;
-box.GetToolbar().AddChild(new Button());
-AddChild(box);
-
-// The container does not own the history: remove it, then dispose it.
-box.UndoRedo = null;
-history.Dispose();
-```
 
 ## Properties
 
@@ -298,3 +260,50 @@ Enables or disables the undo button. For owners with their own history (no `undo
 `void` **update_status**()
 
 Rebuilds the status text now (calls `_get_status_text()` again). Call it when a custom status text depends on something the container does not watch, such as cell edits.
+
+## Example
+
+**GDScript**
+```gdscript
+var table = DataTable.new()
+table.add_column(&"name", TYPE_STRING)
+table.add_column(&"hp", TYPE_INT)
+table.add_row({ "name": "Archer", "hp": 40 })
+
+var box = DataTableContainer.new()
+box.table = table
+var history = UndoRedo.new() # The box does not own it.
+box.undo_redo = history
+box.toolbar_buttons = DataTableContainer.TOOLBAR_ADD_ROW | DataTableContainer.TOOLBAR_REMOVE_ROWS | DataTableContainer.TOOLBAR_UNDO | DataTableContainer.TOOLBAR_REDO
+box.get_toolbar().add_child(Button.new())
+add_child(box)
+
+# The container does not own the history: remove it, then free it.
+box.undo_redo = null
+history.free()
+```
+
+**C#**
+```csharp
+var table = new DataTable();
+table.AddColumn("name", Variant.Type.String);
+table.AddColumn("hp", Variant.Type.Int);
+table.AddRow(new Godot.Collections.Dictionary { { "name", "Archer" }, { "hp", 40 } });
+
+var box = new DataTableContainer();
+box.Table = table;
+var history = new UndoRedo(); // The box does not own it.
+box.UndoRedo = history;
+box.ToolbarButtons = DataTableContainer.ToolbarButton.AddRow | DataTableContainer.ToolbarButton.RemoveRows | DataTableContainer.ToolbarButton.Undo | DataTableContainer.ToolbarButton.Redo;
+box.GetToolbar().AddChild(new Button());
+AddChild(box);
+
+// The container does not own the history: remove it, then dispose it.
+box.UndoRedo = null;
+history.Dispose();
+```
+
+## Guides
+
+- [Data tables](Data-Tables)
+- [Subtitles dock](Subtitles-Dock)

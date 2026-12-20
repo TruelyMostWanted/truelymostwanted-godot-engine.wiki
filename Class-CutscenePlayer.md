@@ -14,27 +14,28 @@ Plays, skips and subtitles a [Cutscene](Class-Cutscene).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [finished()](#finished)<br>
-&emsp;5.2\. [skip_progress(ratio: `float`)](#skip_progressratio-float)<br>
-&emsp;5.3\. [skipped()](#skipped)<br>
-&emsp;5.4\. [started()](#started)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [animation_player](#animation_player)<br>
-&emsp;6.2\. [cutscene](#cutscene)<br>
-&emsp;6.3\. [scene_parent](#scene_parent)<br>
-&emsp;6.4\. [skip_action](#skip_action)<br>
-&emsp;6.5\. [subtitle_player](#subtitle_player)<br>
-&emsp;6.6\. [video_player](#video_player)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [is_playing](#is_playing)<br>
-&emsp;7.2\. [play](#play)<br>
-&emsp;7.3\. [prepare](#prepare)<br>
-&emsp;7.4\. [skip](#skip)<br>
-&emsp;7.5\. [stop](#stop)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [finished()](#finished)<br>
+&emsp;4.2\. [skip_progress(ratio: `float`)](#skip_progressratio-float)<br>
+&emsp;4.3\. [skipped()](#skipped)<br>
+&emsp;4.4\. [started()](#started)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [animation_player](#animation_player)<br>
+&emsp;5.2\. [cutscene](#cutscene)<br>
+&emsp;5.3\. [scene_parent](#scene_parent)<br>
+&emsp;5.4\. [skip_action](#skip_action)<br>
+&emsp;5.5\. [subtitle_player](#subtitle_player)<br>
+&emsp;5.6\. [video_player](#video_player)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [is_playing](#is_playing)<br>
+&emsp;6.2\. [play](#play)<br>
+&emsp;6.3\. [prepare](#prepare)<br>
+&emsp;6.4\. [skip](#skip)<br>
+&emsp;6.5\. [stop](#stop)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -45,63 +46,10 @@ A thin node, set up once per game in the cutscene layer: nothing is wired per cu
 
 With a [FlowGraphPlayer](Class-FlowGraphPlayer), set `FlowGraphPlayer.cutscene_player` and use [FlowCutsceneNode](Class-FlowCutsceneNode)s.
 
-**GDScript**
-```gdscript
-@onready var cutscenes: CutscenePlayer = $CutscenePlayer
-@onready var skip_ring: TextureProgressBar = $SkipRing
 
-func _ready() -> void:
-	cutscenes.skip_progress.connect(func(ratio: float) -> void: skip_ring.value = ratio)
-	cutscenes.finished.connect(_on_cutscene_finished)
 
-func show_intro() -> void:
-	cutscenes.cutscene = preload("res://cutscenes/intro_door.tres")
-	cutscenes.prepare() # Loads the scene during the fade.
-	await fade_out()
-	cutscenes.play()
-```
-
-**C#**
-```csharp
-private CutscenePlayer _cutscenes;
-
-public override void _Ready()
-{
-    _cutscenes = GetNode<CutscenePlayer>("CutscenePlayer");
-    _cutscenes.SkipProgress += ratio => GetNode<TextureProgressBar>("SkipRing").Value = ratio;
-    _cutscenes.Finished += OnCutsceneFinished;
-}
-
-public async void ShowIntro()
-{
-    _cutscenes.Cutscene = GD.Load<Cutscene>("res://cutscenes/intro_door.tres");
-    _cutscenes.Prepare(); // Loads the scene during the fade.
-    await FadeOut();
-    _cutscenes.Play();
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-void Game::_ready() {
-	cutscenes = get_node<CutscenePlayer>("CutscenePlayer");
-	cutscenes->connect("skip_progress", callable_mp(this, &Game::_on_skip_progress));
-	cutscenes->connect("finished", callable_mp(this, &Game::_on_cutscene_finished));
-}
-
-void Game::show_intro() {
-	cutscenes->set_cutscene(ResourceLoader::get_singleton()->load("res://cutscenes/intro_door.tres"));
-	cutscenes->prepare(); // Loads the scene during the fade.
-	// ... fade out, then:
-	cutscenes->play();
-}
-```
 
 **Note:** On the Web, loading runs on the main thread over the following frames: call `prepare()` during a fade. Video decoding is software-only there; 720p is recommended.
-
-## Tutorials
-
-- [Guide: Dialogue and Cutscenes](Dialogue-And-Cutscenes)
 
 ## Properties
 
@@ -212,3 +160,62 @@ Skips the playing cutscene to its end (see the description) and emits `skipped`,
 `void` **stop**()
 
 Ends the playing cutscene without its end state and without signals, like `AnimationPlayer.stop()`: the values of an animation stay where they are, a video stops, an instanced scene is freed and the subtitles stop.
+
+## Example
+
+**GDScript**
+```gdscript
+@onready var cutscenes: CutscenePlayer = $CutscenePlayer
+@onready var skip_ring: TextureProgressBar = $SkipRing
+
+func _ready() -> void:
+	cutscenes.skip_progress.connect(func(ratio: float) -> void: skip_ring.value = ratio)
+	cutscenes.finished.connect(_on_cutscene_finished)
+
+func show_intro() -> void:
+	cutscenes.cutscene = preload("res://cutscenes/intro_door.tres")
+	cutscenes.prepare() # Loads the scene during the fade.
+	await fade_out()
+	cutscenes.play()
+```
+
+**C#**
+```csharp
+private CutscenePlayer _cutscenes;
+
+public override void _Ready()
+{
+    _cutscenes = GetNode<CutscenePlayer>("CutscenePlayer");
+    _cutscenes.SkipProgress += ratio => GetNode<TextureProgressBar>("SkipRing").Value = ratio;
+    _cutscenes.Finished += OnCutsceneFinished;
+}
+
+public async void ShowIntro()
+{
+    _cutscenes.Cutscene = GD.Load<Cutscene>("res://cutscenes/intro_door.tres");
+    _cutscenes.Prepare(); // Loads the scene during the fade.
+    await FadeOut();
+    _cutscenes.Play();
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+void Game::_ready() {
+	cutscenes = get_node<CutscenePlayer>("CutscenePlayer");
+	cutscenes->connect("skip_progress", callable_mp(this, &Game::_on_skip_progress));
+	cutscenes->connect("finished", callable_mp(this, &Game::_on_cutscene_finished));
+}
+
+void Game::show_intro() {
+	cutscenes->set_cutscene(ResourceLoader::get_singleton()->load("res://cutscenes/intro_door.tres"));
+	cutscenes->prepare(); // Loads the scene during the fade.
+	// ... fade out, then:
+	cutscenes->play();
+}
+```
+
+## Guides
+
+- [Guide: Dialogue and Cutscenes](Dialogue-And-Cutscenes)
+- [How to add a Node](How-To-Add-A-Node)

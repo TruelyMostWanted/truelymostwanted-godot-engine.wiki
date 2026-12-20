@@ -12,7 +12,8 @@ Properties added to existing Godot containers. Each is a shortcut for the theme 
 **Contents**
 
 1\. [Properties](#properties)<br>
-2\. [Property Descriptions](#property-descriptions)
+2\. [Property Descriptions](#property-descriptions)<br>
+3\. [Guides](#guides)
 <!-- /toc -->
 
 ## Properties
@@ -36,3 +37,7 @@ Methods: `set_<property>(value)` and `get_<property>()` for each, e.g. `set_h_se
 **margin_left**, **margin_top**, **margin_right**, **margin_bottom** (`int`, `suffix:px`, group "Margins"): offset of the children from each side.
 
 The Theme Overrides section of the Inspector keeps the same value under `theme_override_constants`.
+
+## Guides
+
+- No guide yet.

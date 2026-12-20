@@ -15,28 +15,29 @@ A control with a calendar and a clock, for the player to pick a date and a time.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [value_changed(value: `DateTime`)](#value_changedvalue-datetime)<br>
-7\. [Theme Properties](#theme-properties)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [clear_button_visible](#clear_button_visible)<br>
-&emsp;8.2\. [date_visible](#date_visible)<br>
-&emsp;8.3\. [editable](#editable)<br>
-&emsp;8.4\. [first_weekday](#first_weekday)<br>
-&emsp;8.5\. [max_value](#max_value)<br>
-&emsp;8.6\. [min_value](#min_value)<br>
-&emsp;8.7\. [now_button_visible](#now_button_visible)<br>
-&emsp;8.8\. [offset_minutes](#offset_minutes)<br>
-&emsp;8.9\. [seconds_visible](#seconds_visible)<br>
-&emsp;8.10\. [time_visible](#time_visible)<br>
-&emsp;8.11\. [twelve_hour_clock](#twelve_hour_clock)<br>
-&emsp;8.12\. [value](#value)<br>
-9\. [Method Descriptions](#method-descriptions)<br>
-&emsp;9.1\. [focus_first_field](#focus_first_field)<br>
-10\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [value_changed(value: `DateTime`)](#value_changedvalue-datetime)<br>
+6\. [Theme Properties](#theme-properties)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [clear_button_visible](#clear_button_visible)<br>
+&emsp;7.2\. [date_visible](#date_visible)<br>
+&emsp;7.3\. [editable](#editable)<br>
+&emsp;7.4\. [first_weekday](#first_weekday)<br>
+&emsp;7.5\. [max_value](#max_value)<br>
+&emsp;7.6\. [min_value](#min_value)<br>
+&emsp;7.7\. [now_button_visible](#now_button_visible)<br>
+&emsp;7.8\. [offset_minutes](#offset_minutes)<br>
+&emsp;7.9\. [seconds_visible](#seconds_visible)<br>
+&emsp;7.10\. [time_visible](#time_visible)<br>
+&emsp;7.11\. [twelve_hour_clock](#twelve_hour_clock)<br>
+&emsp;7.12\. [value](#value)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [focus_first_field](#focus_first_field)<br>
+9\. [Decisions](#decisions)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -60,39 +61,6 @@ Use `DateTimePicker` in a menu where the player picks a moment, such as the star
 - **Languages:** all words are English and go through the translations of the game, also "December" and "Mo". From right to left, the calendar is mirrored, 18:30 stays 18:30.
 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-@onready var picker: DateTimePicker = $DateTimePicker
-
-func _ready() -> void:
-	picker.min_value = DateTime.now()
-	picker.value = DateTime(2026, 12, 24, 18, 30, 0)
-	picker.value_changed.connect(_on_picker_value_changed)
-
-func _on_picker_value_changed(value: DateTime) -> void:
-	print(value)  # 2026-12-24T18:31:00+01:00 after one click on the up arrow of the minutes
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var picker = GetNode<DateTimePicker>(path: "DateTimePicker");
-    picker.MinValue = Godot.DateTime.Now();
-    picker.Value = new Godot.DateTime(year: 2026, month: 12, day: 24, hour: 18, minute: 30, second: 0);
-    picker.ValueChanged += OnPickerValueChanged;
-}
-
-private void OnPickerValueChanged(Godot.DateTime value)
-{
-    GD.Print(value);  // 2026-12-24T18:31:00+01:00 after one click on the up arrow of the minutes
-}
-```
-
-## Tutorials
-
-- [Dates and Times](Dates-And-Times)
 
 ## Properties
 
@@ -242,3 +210,38 @@ Gives the keyboard and gamepad focus to the picked day. Without a date it goes t
 | Does `<` change the date? | No, only the page. A player who looks at January has not picked January. (decided by the agent, 2026-12-19) | The marked day stays in December. |
 | How is "no limit" written? | With an empty date, so `min_value` and `max_value` need no extra switches. (decided by the agent, 2026-12-19) | `picker.max_value = DateTime()` |
 | Are calendar and number field public classes? | No. They stay internal. The number field is the one of `TimeSpanPicker`. (decided by the agent, 2026-12-19) | `PickerCalendar` is not in the list of nodes. |
+
+## Example
+
+**GDScript**
+```gdscript
+@onready var picker: DateTimePicker = $DateTimePicker
+
+func _ready() -> void:
+	picker.min_value = DateTime.now()
+	picker.value = DateTime(2026, 12, 24, 18, 30, 0)
+	picker.value_changed.connect(_on_picker_value_changed)
+
+func _on_picker_value_changed(value: DateTime) -> void:
+	print(value)  # 2026-12-24T18:31:00+01:00 after one click on the up arrow of the minutes
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var picker = GetNode<DateTimePicker>(path: "DateTimePicker");
+    picker.MinValue = Godot.DateTime.Now();
+    picker.Value = new Godot.DateTime(year: 2026, month: 12, day: 24, hour: 18, minute: 30, second: 0);
+    picker.ValueChanged += OnPickerValueChanged;
+}
+
+private void OnPickerValueChanged(Godot.DateTime value)
+{
+    GD.Print(value);  // 2026-12-24T18:31:00+01:00 after one click on the up arrow of the minutes
+}
+```
+
+## Guides
+
+- [Dates and Times](Dates-And-Times)

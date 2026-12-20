@@ -15,30 +15,31 @@ A button that shows a date and opens a [DateTimePicker](Class-DateTimePicker) in
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [popup_closed()](#popup_closed)<br>
-&emsp;6.2\. [value_changed(value: `DateTime`)](#value_changedvalue-datetime)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [clear_button_visible](#clear_button_visible)<br>
-&emsp;7.2\. [date_visible](#date_visible)<br>
-&emsp;7.3\. [first_weekday](#first_weekday)<br>
-&emsp;7.4\. [max_value](#max_value)<br>
-&emsp;7.5\. [min_value](#min_value)<br>
-&emsp;7.6\. [now_button_visible](#now_button_visible)<br>
-&emsp;7.7\. [offset_minutes](#offset_minutes)<br>
-&emsp;7.8\. [placeholder_text](#placeholder_text)<br>
-&emsp;7.9\. [seconds_visible](#seconds_visible)<br>
-&emsp;7.10\. [text_format](#text_format)<br>
-&emsp;7.11\. [time_visible](#time_visible)<br>
-&emsp;7.12\. [twelve_hour_clock](#twelve_hour_clock)<br>
-&emsp;7.13\. [value](#value)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [get_picker](#get_picker)<br>
-&emsp;8.2\. [get_popup](#get_popup)<br>
-9\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [popup_closed()](#popup_closed)<br>
+&emsp;5.2\. [value_changed(value: `DateTime`)](#value_changedvalue-datetime)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [clear_button_visible](#clear_button_visible)<br>
+&emsp;6.2\. [date_visible](#date_visible)<br>
+&emsp;6.3\. [first_weekday](#first_weekday)<br>
+&emsp;6.4\. [max_value](#max_value)<br>
+&emsp;6.5\. [min_value](#min_value)<br>
+&emsp;6.6\. [now_button_visible](#now_button_visible)<br>
+&emsp;6.7\. [offset_minutes](#offset_minutes)<br>
+&emsp;6.8\. [placeholder_text](#placeholder_text)<br>
+&emsp;6.9\. [seconds_visible](#seconds_visible)<br>
+&emsp;6.10\. [text_format](#text_format)<br>
+&emsp;6.11\. [time_visible](#time_visible)<br>
+&emsp;6.12\. [twelve_hour_clock](#twelve_hour_clock)<br>
+&emsp;6.13\. [value](#value)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [get_picker](#get_picker)<br>
+&emsp;7.2\. [get_popup](#get_popup)<br>
+8\. [Decisions](#decisions)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -60,33 +61,6 @@ Use `DateTimePickerButton` where a calendar takes too much room, such as one row
 - **Switch off:** `disabled`, as with every button.
 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-@onready var button: DateTimePickerButton = $DateTimePickerButton
-
-func _ready() -> void:
-	button.min_value = DateTime.now()
-	button.text_format = "d MMM, HH:mm"
-	button.value = DateTime(2026, 12, 24, 18, 30, 0)  # the button shows "24 Dec, 18:30"
-	button.value_changed.connect(func(value: DateTime) -> void: print(value))
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var button = GetNode<DateTimePickerButton>(path: "DateTimePickerButton");
-    button.MinValue = Godot.DateTime.Now();
-    button.TextFormat = "d MMM, HH:mm";
-    button.Value = new Godot.DateTime(year: 2026, month: 12, day: 24, hour: 18, minute: 30, second: 0);  // the button shows "24 Dec, 18:30"
-    button.ValueChanged += (value) => GD.Print(value);
-}
-```
-
-## Tutorials
-
-- [Dates and Times](Dates-And-Times)
 
 ## Properties
 
@@ -239,3 +213,32 @@ Returns the popup, for example to close it with `get_popup().hide()`, which keep
 | What does an empty button say? | `placeholder_text`, named as in `LineEdit`. (decided by the agent, 2026-12-19) | `button.placeholder_text = "Your birthday"` |
 | When does the popup close by itself? | With the time hidden, on the picked day. Otherwise the player still needs the clock. (decided by the agent, 2026-12-19) | A birthday needs one click. |
 | When does the game get the date? | On every step, as with `TimeSpanPickerButton`. `popup_closed` tells the end. (decided by the agent, 2026-12-19) | Save in `popup_closed`. |
+
+## Example
+
+**GDScript**
+```gdscript
+@onready var button: DateTimePickerButton = $DateTimePickerButton
+
+func _ready() -> void:
+	button.min_value = DateTime.now()
+	button.text_format = "d MMM, HH:mm"
+	button.value = DateTime(2026, 12, 24, 18, 30, 0)  # the button shows "24 Dec, 18:30"
+	button.value_changed.connect(func(value: DateTime) -> void: print(value))
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var button = GetNode<DateTimePickerButton>(path: "DateTimePickerButton");
+    button.MinValue = Godot.DateTime.Now();
+    button.TextFormat = "d MMM, HH:mm";
+    button.Value = new Godot.DateTime(year: 2026, month: 12, day: 24, hour: 18, minute: 30, second: 0);  // the button shows "24 Dec, 18:30"
+    button.ValueChanged += (value) => GD.Print(value);
+}
+```
+
+## Guides
+
+- [Dates and Times](Dates-And-Times)

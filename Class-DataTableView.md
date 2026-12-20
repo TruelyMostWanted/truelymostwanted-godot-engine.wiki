@@ -18,16 +18,17 @@ A page of a table file that is too large to load whole.
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
 5\. [Enumerations and constants](#enumerations-and-constants)<br>
-6\. [Method descriptions](#method-descriptions)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [open](#open)<br>
 &emsp;6.2\. [sort / filter](#sort--filter)<br>
 &emsp;6.3\. [set_cell / insert_row / remove_rows](#set_cell--insert_row--remove_rows)<br>
 &emsp;6.4\. [save](#save)<br>
 &emsp;6.5\. [translate_row_id](#translate_row_id)<br>
-7\. [Example](#example)<br>
-8\. [Measurements](#measurements)<br>
-9\. [Planned Changes](#planned-changes)<br>
-&emsp;9.1\. [Version 0.4.0](#version-040)
+7\. [Measurements](#measurements)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)<br>
+10\. [Planned Changes](#planned-changes)<br>
+&emsp;10.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -95,7 +96,7 @@ Pageable formats: CSV, JSON and binary tables in the rows layout (`is_pageable()
 - `State`: `STATE_CLOSED = 0`, `STATE_INDEXING = 1`, `STATE_READY = 2`, `STATE_SCANNING = 3`, `STATE_ERROR = 4` (the indexing failed: no rows, edits or save; call `close()`).
 - `DEFAULT_PAGE_SIZE = 1000`, `FILTER_ALL_COLUMNS = -1`.
 
-## Method descriptions
+## Method Descriptions
 
 ### open
 
@@ -116,6 +117,20 @@ Streams the file and the edits row by row (the binary format too: no whole file 
 ### translate_row_id
 
 The id that a row id of an older generation has now, or `-1` if the row is not in the file. `register_row_alias()` connects the old id of a row that was removed and saved to the id it got when an undo brought it back.
+
+## Measurements
+
+Machine: AMD Ryzen 9 9900X, Windows 11. Build: editor (`module_mono_enabled=yes tests=yes`, no LTO), headless, median of 5 runs. Data: 1M rows x 10 columns, CSV 71.1 MB.
+
+| Case | Expected | Measured CSV |
+|---|---|---|
+| Memory after index (static) | < 64 MB | 0.34 MB |
+| Index 1M rows (`STATE_READY`) | < 3 s | 1765 ms |
+| Page fetch, `page = n` | < 50 ms | 4.0 ms |
+| Sort by an INT column | < 2 s | 1915 ms |
+| Sort by a String column | < 2 s | 4152 ms (accepted deviation) |
+
+Web export: not measured (no web build).
 
 ## Example
 
@@ -153,19 +168,9 @@ view->set_cell(5, 1, 42);
 view->save();
 ```
 
-## Measurements
+## Guides
 
-Machine: AMD Ryzen 9 9900X, Windows 11. Build: editor (`module_mono_enabled=yes tests=yes`, no LTO), headless, median of 5 runs. Data: 1M rows x 10 columns, CSV 71.1 MB.
-
-| Case | Expected | Measured CSV |
-|---|---|---|
-| Memory after index (static) | < 64 MB | 0.34 MB |
-| Index 1M rows (`STATE_READY`) | < 3 s | 1765 ms |
-| Page fetch, `page = n` | < 50 ms | 4.0 ms |
-| Sort by an INT column | < 2 s | 1915 ms |
-| Sort by a String column | < 2 s | 4152 ms (accepted deviation) |
-
-Web export: not measured (no web build).
+- [Large data tables](Large-Data-Tables)
 
 ## Planned Changes
 

@@ -14,9 +14,9 @@ One edit of a [DataTable](Class-DataTable) that can be applied, reverted and app
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Enumerations](#enumerations)<br>
-&emsp;2.1\. [enum Kind](#enum-kind)<br>
-3\. [Methods](#methods)<br>
+2\. [Methods](#methods)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum Kind](#enum-kind)<br>
 4\. [Method Descriptions](#method-descriptions)<br>
 &emsp;4.1\. [get_kind](#get_kind)<br>
 &emsp;4.2\. [get_memory_usage](#get_memory_usage)<br>
@@ -32,7 +32,8 @@ One edit of a [DataTable](Class-DataTable) that can be applied, reverted and app
 &emsp;4.12\. [remove_rows](#remove_rows)<br>
 &emsp;4.13\. [rename_column](#rename_column)<br>
 &emsp;4.14\. [set_cells](#set_cells)<br>
-&emsp;4.15\. [set_column_type](#set_column_type)
+&emsp;4.15\. [set_column_type](#set_column_type)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -42,20 +43,6 @@ A `DataOperation` is one edit of a [DataTable](Class-DataTable): cells, rows or 
 Operations are valid in strict history order only: revert the last applied operation first. [DataTable.revert_operation()](Class-DataTable#revert_operation) returns `ERR_INVALID_DATA` when the row or column count of the table changed since the operation was applied.
 
 Tutorial: [Data Tables](Data-Tables#undo-redo-and-editing-large-files).
-
-## Enumerations
-
-### enum Kind
-
-- **KIND_CELLS** = `0`: cells were set (edit, fill, paste).
-- **KIND_ROWS** = `1`: rows were inserted or removed.
-- **KIND_ORDER_ROWS** = `2`: rows were put in a new order (sort).
-- **KIND_INSERT_COLUMN** = `3`: a column was inserted.
-- **KIND_REMOVE_COLUMN** = `4`: a column was removed.
-- **KIND_MOVE_COLUMN** = `5`: a column was moved.
-- **KIND_RENAME_COLUMN** = `6`: a column was renamed.
-- **KIND_SET_COLUMN_TYPE** = `7`: a column was converted to another type.
-- **KIND_GROUP** = `8`: several operations that form one undo step.
 
 ## Methods
 
@@ -76,6 +63,20 @@ Tutorial: [Data Tables](Data-Tables#undo-redo-and-editing-large-files).
 | 0.3.0 | `DataOperation` | [rename_column](#rename_column)(column: `int`, name: `StringName`) static |
 | 0.3.0 | `DataOperation` | [set_cells](#set_cells)(rows: `PackedInt32Array`, columns: `PackedInt32Array`, values: `Array`) static |
 | 0.3.0 | `DataOperation` | [set_column_type](#set_column_type)(column: `int`, type: `Variant.Type`) static |
+
+## Enumerations
+
+### enum Kind
+
+- **KIND_CELLS** = `0`: cells were set (edit, fill, paste).
+- **KIND_ROWS** = `1`: rows were inserted or removed.
+- **KIND_ORDER_ROWS** = `2`: rows were put in a new order (sort).
+- **KIND_INSERT_COLUMN** = `3`: a column was inserted.
+- **KIND_REMOVE_COLUMN** = `4`: a column was removed.
+- **KIND_MOVE_COLUMN** = `5`: a column was moved.
+- **KIND_RENAME_COLUMN** = `6`: a column was renamed.
+- **KIND_SET_COLUMN_TYPE** = `7`: a column was converted to another type.
+- **KIND_GROUP** = `8`: several operations that form one undo step.
 
 ## Method Descriptions
 
@@ -168,3 +169,7 @@ Returns an operation that sets the cells (`rows[idx]`, `columns[idx]`) to `value
 `DataOperation` **set_column_type**(column: `int`, type: `Variant.Type`) static
 
 Returns an operation that converts the column `column` to `type`, like [DataTable.set_column_type()](Class-DataTable#set_column_type). The old column is kept, so a revert brings back also the cells that did not convert.
+
+## Guides
+
+- [Data tables](Data-Tables)

@@ -15,7 +15,7 @@ Maps objects, typed arrays, typed dictionaries and resources to plain values and
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [from_values](#from_values)<br>
 &emsp;3.2\. [from_values_into](#from_values_into)<br>
 &emsp;3.3\. [has_converter](#has_converter)<br>
@@ -26,7 +26,8 @@ Maps objects, typed arrays, typed dictionaries and resources to plain values and
 &emsp;3.8\. [try_from_values_into](#try_from_values_into)<br>
 &emsp;3.9\. [try_to_values](#try_to_values)<br>
 &emsp;3.10\. [unregister_converter](#unregister_converter)<br>
-&emsp;3.11\. [values_to_tables](#values_to_tables)
+&emsp;3.11\. [values_to_tables](#values_to_tables)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -54,7 +55,7 @@ Guide: [[Data-Mapper]]
 | 0.3.3 | bool | unregister_converter(type: Variant) |
 | 0.3.3 | Dictionary | values_to_tables(values: Variant, table_name: String, key: String = "") |
 
-## Method descriptions
+## Method Descriptions
 
 ### from_values
 
@@ -121,3 +122,7 @@ Removes the converter of `type`. Returns `true` if one was removed.
 `values_to_tables(values: Variant, table_name: String, key: String = "")`
 
 Turns an `Array` of records into flat tables: a dictionary of table name to rows. Inner lists become tables named `table.variable`, linked by `parent`; `index` is only in tables that own inner tables. Nested objects become columns such as `reward.gold`. `key` names the variable that links the inner rows instead of `index`. Fails with `ERR_DUPLICATE_SYMBOL` or `ERR_INVALID_PARAMETER`.
+
+## Guides
+
+- No guide yet.

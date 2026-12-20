@@ -15,7 +15,7 @@ What a `try_` call of the data files returns: the value, or the error with its p
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [create](#create)<br>
 &emsp;3.2\. [get_error](#get_error)<br>
 &emsp;3.3\. [get_error_column](#get_error_column)<br>
@@ -24,7 +24,8 @@ What a `try_` call of the data files returns: the value, or the error with its p
 &emsp;3.6\. [get_error_variable](#get_error_variable)<br>
 &emsp;3.7\. [get_value](#get_value)<br>
 &emsp;3.8\. [get_warnings](#get_warnings)<br>
-&emsp;3.9\. [is_ok](#is_ok)
+&emsp;3.9\. [is_ok](#is_ok)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -48,7 +49,7 @@ Guide: [[Data-Mapper]]
 | 0.3.3 | PackedStringArray | get_warnings() |
 | 0.3.3 | bool | is_ok() |
 
-## Method descriptions
+## Method Descriptions
 
 ### create
 
@@ -103,3 +104,11 @@ Returns the warnings of the call.
 `is_ok()`
 
 Returns `true` if the call worked.
+
+## Guides
+
+- [Data File Inspector](Data-File-Inspector)
+- [Data tables](Data-Tables)
+- [Files, formats and loading](Files-Formats-And-Loading)
+- [Load rows into your own classes](Load-Rows-Into-Your-Own-Classes)
+- [Editing Catalogs](Localization-Editor)

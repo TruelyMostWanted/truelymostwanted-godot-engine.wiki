@@ -15,7 +15,7 @@ Reads a table file row by row.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [close](#close)<br>
 &emsp;3.2\. [get_absent_cells](#get_absent_cells)<br>
 &emsp;3.3\. [get_columns](#get_columns)<br>
@@ -32,8 +32,9 @@ Reads a table file row by row.
 &emsp;3.14\. [read_rows](#read_rows)<br>
 &emsp;3.15\. [seek_row](#seek_row)<br>
 4\. [Example](#example)<br>
-5\. [Planned Changes](#planned-changes)<br>
-&emsp;5.1\. [Version 0.4.0](#version-040)
+5\. [Guides](#guides)<br>
+6\. [Planned Changes](#planned-changes)<br>
+&emsp;6.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -46,27 +47,7 @@ The cells have the types of their columns: the types the file declares, or the t
 
 The file is read through [FileAccess](https://docs.godotengine.org/en/stable/classes/class_fileaccess.html), so `res://`, `user://` and packed files work on every platform, including the Web export. Nothing is read in a thread. [`close()`](#close), a new [`open()`](#open), an error and freeing the reader release the file.
 
-**GDScript**
-```gdscript
-var reader := DataTableReader.new()
-if reader.open("user://items.gdtable") == OK:
-    while not reader.is_eof():
-        var row := reader.read_row()
-        print(row["Name"])
-```
 
-**C#**
-```csharp
-var reader = new DataTableReader();
-if (reader.Open(path: "user://items.gdtable") == Error.Ok)
-{
-    while (!reader.IsEof())
-    {
-        var row = reader.ReadRow();
-        GD.Print(row["Name"]);
-    }
-}
-```
 
 See the guide [Record readers and writers](Text-Serialization).
 
@@ -90,7 +71,7 @@ See the guide [Record readers and writers](Text-Serialization).
 | 0.3.0 | int | [read_rows](#read_rows)(table: DataTable, max_rows: int = 4096, max_usec: int = 0) |
 | 0.3.0 | int | [seek_row](#seek_row)(int row) |
 
-## Method descriptions
+## Method Descriptions
 
 ### close
 
@@ -300,6 +281,36 @@ reader->open("user://items.gdtable");
 Array page = reader->read_columns(4096);
 PackedInt64Array absent = reader->get_absent_cells(0);
 ```
+
+**GDScript**
+```gdscript
+var reader := DataTableReader.new()
+if reader.open("user://items.gdtable") == OK:
+    while not reader.is_eof():
+        var row := reader.read_row()
+        print(row["Name"])
+```
+
+**C#**
+```csharp
+var reader = new DataTableReader();
+if (reader.Open(path: "user://items.gdtable") == Error.Ok)
+{
+    while (!reader.IsEof())
+    {
+        var row = reader.ReadRow();
+        GD.Print(row["Name"]);
+    }
+}
+```
+
+## Guides
+
+- [Binary table format](Binary-Table-Format)
+- [Compact table files](Compact-Table-Files)
+- [Data tables](Data-Tables)
+- [Files, formats and loading](Files-Formats-And-Loading)
+- [Large data tables](Large-Data-Tables)
 
 ## Planned Changes
 
