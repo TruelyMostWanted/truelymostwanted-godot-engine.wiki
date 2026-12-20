@@ -102,36 +102,36 @@ history.Dispose();
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [editable](#editable) | `true` |
-| `int` | [page](#page) | `0` |
-| `int` | [page_size](#page_size) | `100` |
-| `bool` | [search_visible](#search_visible) | `true` |
-| `bool` | [status_bar_visible](#status_bar_visible) | `true` |
-| `DataTable` | [table](#table) |  |
-| `ToolbarButton` | [toolbar_buttons](#toolbar_buttons) | `3` |
-| `bool` | [toolbar_visible](#toolbar_visible) | `true` |
-| `UndoRedo` | [undo_redo](#undo_redo) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `bool` | [editable](#editable) | `true` |
+| 0.3.0 | `int` | [page](#page) | `0` |
+| 0.3.0 | `int` | [page_size](#page_size) | `100` |
+| 0.3.0 | `bool` | [search_visible](#search_visible) | `true` |
+| 0.3.0 | `bool` | [status_bar_visible](#status_bar_visible) | `true` |
+| 0.3.0 | `DataTable` | [table](#table) |  |
+| 0.3.0 | `ToolbarButton` | [toolbar_buttons](#toolbar_buttons) | `3` |
+| 0.3.0 | `bool` | [toolbar_visible](#toolbar_visible) | `true` |
+| 0.3.0 | `UndoRedo` | [undo_redo](#undo_redo) |  |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `String` | [_get_status_text](#_get_status_text)() virtual const |
-| `void` | [cancel_load](#cancel_load)() |
-| `DataTableGrid` | [get_grid](#get_grid)() const |
-| `float` | [get_load_progress](#get_load_progress)() const |
-| `int` | [get_page_count](#get_page_count)() const |
-| `HBoxContainer` | [get_status_bar](#get_status_bar)() const |
-| `HBoxContainer` | [get_toolbar](#get_toolbar)() const |
-| `bool` | [is_loading](#is_loading)() const |
-| `Error` | [load_table](#load_table)(path: `String`, schema: `DataTableSchema` = null, options: `SerializerOptions` = null) |
-| `void` | [set_empty_text](#set_empty_text)(text: `String`) |
-| `void` | [set_redo_enabled](#set_redo_enabled)(enabled: `bool`) |
-| `void` | [set_status_message](#set_status_message)(text: `String`) |
-| `void` | [set_undo_enabled](#set_undo_enabled)(enabled: `bool`) |
-| `void` | [update_status](#update_status)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `String` | [_get_status_text](#_get_status_text)() virtual const |
+| 0.3.0 | `void` | [cancel_load](#cancel_load)() |
+| 0.3.0 | `DataTableGrid` | [get_grid](#get_grid)() const |
+| 0.3.0 | `float` | [get_load_progress](#get_load_progress)() const |
+| 0.3.0 | `int` | [get_page_count](#get_page_count)() const |
+| 0.3.0 | `HBoxContainer` | [get_status_bar](#get_status_bar)() const |
+| 0.3.0 | `HBoxContainer` | [get_toolbar](#get_toolbar)() const |
+| 0.3.0 | `bool` | [is_loading](#is_loading)() const |
+| 0.3.0 | `Error` | [load_table](#load_table)(path: `String`, schema: `DataTableSchema` = null, options: `SerializerOptions` = null) |
+| 0.3.0 | `void` | [set_empty_text](#set_empty_text)(text: `String`) |
+| 0.3.0 | `void` | [set_redo_enabled](#set_redo_enabled)(enabled: `bool`) |
+| 0.3.0 | `void` | [set_status_message](#set_status_message)(text: `String`) |
+| 0.3.0 | `void` | [set_undo_enabled](#set_undo_enabled)(enabled: `bool`) |
+| 0.3.0 | `void` | [update_status](#update_status)() |
 
 ## Signals
 
@@ -155,12 +155,12 @@ Emitted by `Ctrl + Z` and the undo button when there is no `undo_redo`; the owne
 
 ### enum ToolbarButton (bitfield)
 
-| Constant | Value | Description |
-|---|---|---|
-| `TOOLBAR_ADD_ROW` | 1 | The toolbar button that adds a row after the selected cell. |
-| `TOOLBAR_REMOVE_ROWS` | 2 | The toolbar button that removes the selected rows. |
-| `TOOLBAR_UNDO` | 4 | The toolbar button that undoes the last edit. |
-| `TOOLBAR_REDO` | 8 | The toolbar button that redoes an undone edit. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.3.0 | `TOOLBAR_ADD_ROW` | 1 | The toolbar button that adds a row after the selected cell. |
+| 0.3.0 | `TOOLBAR_REMOVE_ROWS` | 2 | The toolbar button that removes the selected rows. |
+| 0.3.0 | `TOOLBAR_UNDO` | 4 | The toolbar button that undoes the last edit. |
+| 0.3.0 | `TOOLBAR_REDO` | 8 | The toolbar button that redoes an undone edit. |
 
 ## Property Descriptions
 

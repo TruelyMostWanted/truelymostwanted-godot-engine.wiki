@@ -34,16 +34,16 @@ Guide: [[Editor-Data-Formats]]
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| PackedStringArray | get_file_filters() |
-| EditorDataFormat | get_format(name: String) |
-| EditorDataFormat | get_format_for_file(path: String) |
-| PackedStringArray | get_format_names() |
-| EditorDataFormat[] | get_formats() |
-| bool | has_format(name: String) |
-| int | register_format(format: EditorDataFormat) |
-| bool | unregister_format(name: String) |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | PackedStringArray | get_file_filters() |
+| 0.3.3 | EditorDataFormat | get_format(name: String) |
+| 0.3.3 | EditorDataFormat | get_format_for_file(path: String) |
+| 0.3.3 | PackedStringArray | get_format_names() |
+| 0.3.3 | EditorDataFormat[] | get_formats() |
+| 0.3.3 | bool | has_format(name: String) |
+| 0.3.3 | int | register_format(format: EditorDataFormat) |
+| 0.3.3 | bool | unregister_format(name: String) |
 
 ## Method descriptions
 

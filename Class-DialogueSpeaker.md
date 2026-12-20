@@ -91,20 +91,20 @@ TTSServer::get_singleton()->speak_with_persona("Hello!", anna->get_id());
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Color` | [color](#color) | `Color(0, 0, 0, 0)` |
-| `String` | [display_name](#display_name) | `""` |
-| `StringName` | [id](#id) | `&""` |
-| `String` | [portrait_path](#portrait_path) | `""` |
-| [TTSPersona](Class-TTSPersona) | [tts_persona](#tts_persona) | |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `Color` | [color](#color) | `Color(0, 0, 0, 0)` |
+| 0.3.0 | `String` | [display_name](#display_name) | `""` |
+| 0.3.0 | `StringName` | [id](#id) | `&""` |
+| 0.3.0 | `String` | [portrait_path](#portrait_path) | `""` |
+| 0.3.0 | [TTSPersona](Class-TTSPersona) | [tts_persona](#tts_persona) | |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `String` | [get_translated_name](#get_translated_name)() const |
-| `Texture2D` | [load_portrait](#load_portrait)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `String` | [get_translated_name](#get_translated_name)() const |
+| 0.3.0 | `Texture2D` | [load_portrait](#load_portrait)() const |
 
 ## Property Descriptions
 

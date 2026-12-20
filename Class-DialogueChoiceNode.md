@@ -85,16 +85,16 @@ void Dialogue::show_choices() {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `DialogueOption[]` | [options](#options) | `[]` |
-| `StringName` | [translation_context](#translation_context) | `&""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `DialogueOption[]` | [options](#options) | `[]` |
+| 0.1.0 | `StringName` | [translation_context](#translation_context) | `&""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `StringName` | [get_option_port](#get_option_port)(index: `int`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `StringName` | [get_option_port](#get_option_port)(index: `int`) const |
 
 ## Property Descriptions
 

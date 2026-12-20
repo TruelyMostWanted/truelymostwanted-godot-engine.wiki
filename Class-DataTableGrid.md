@@ -154,70 +154,70 @@ The cursor never lands on the key column, it is not drawn among the columns. A k
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [clip_contents](#clip_contents) | `true` |
-| `ColumnPermission` | [column_edit](#column_edit) | `8` |
-| `bool` | [column_titles_visible](#column_titles_visible) | `true` |
-| `bool` | [column_types_visible](#column_types_visible) | `true` |
-| `bool` | [commit_edits](#commit_edits) | `true` |
-| `bool` | [editable](#editable) | `true` |
-| `bool` | [filter_case_sensitive](#filter_case_sensitive) | `false` |
-| `int` | [filter_column](#filter_column) | `-1` |
-| `String` | [filter_text](#filter_text) | `""` |
-| `Control.FocusMode` | [focus_mode](#focus_mode) | `2` |
-| `int` | [row_limit](#row_limit) | `0` |
-| `RowHeaderMode` | [row_header](#row_header) | `0` |
-| `int` | [row_number_offset](#row_number_offset) | `0` |
-| `int` | [row_offset](#row_offset) | `0` |
-| `SelectionKind` | [select_mode](#select_mode) | `1` |
-| `int` | [sort_column](#sort_column) | `-1` |
-| `DataTable.SortOrder` | [sort_order](#sort_order) | `0` |
-| `bool` | [sortable](#sortable) | `true` |
-| `DataTable` | [table](#table) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `bool` | [clip_contents](#clip_contents) | `true` |
+| 0.3.0 | `ColumnPermission` | [column_edit](#column_edit) | `8` |
+| 0.3.0 | `bool` | [column_titles_visible](#column_titles_visible) | `true` |
+| 0.3.0 | `bool` | [column_types_visible](#column_types_visible) | `true` |
+| 0.3.0 | `bool` | [commit_edits](#commit_edits) | `true` |
+| 0.3.0 | `bool` | [editable](#editable) | `true` |
+| 0.3.0 | `bool` | [filter_case_sensitive](#filter_case_sensitive) | `false` |
+| 0.3.0 | `int` | [filter_column](#filter_column) | `-1` |
+| 0.3.0 | `String` | [filter_text](#filter_text) | `""` |
+| 0.3.0 | `Control.FocusMode` | [focus_mode](#focus_mode) | `2` |
+| 0.3.0 | `int` | [row_limit](#row_limit) | `0` |
+| 0.3.0 | `RowHeaderMode` | [row_header](#row_header) | `0` |
+| 0.3.0 | `int` | [row_number_offset](#row_number_offset) | `0` |
+| 0.3.0 | `int` | [row_offset](#row_offset) | `0` |
+| 0.3.0 | `SelectionKind` | [select_mode](#select_mode) | `1` |
+| 0.3.0 | `int` | [sort_column](#sort_column) | `-1` |
+| 0.3.0 | `DataTable.SortOrder` | [sort_order](#sort_order) | `0` |
+| 0.3.0 | `bool` | [sortable](#sortable) | `true` |
+| 0.3.0 | `DataTable` | [table](#table) |  |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Control` | [_create_cell_editor](#_create_cell_editor)(row: `int`, column: `int`) virtual |
-| `bool` | [_filter_row](#_filter_row)(row: `int`, text: `String`, column: `int`) virtual const |
-| `Color` | [_get_cell_background_color](#_get_cell_background_color)(row: `int`, column: `int`) virtual const |
-| `Color` | [_get_cell_font_color](#_get_cell_font_color)(row: `int`, column: `int`) virtual const |
-| `String` | [_get_cell_text](#_get_cell_text)(row: `int`, column: `int`) virtual const |
-| `String` | [_get_cell_tooltip](#_get_cell_tooltip)(row: `int`, column: `int`) virtual const |
-| `PackedInt32Array` | [_get_column_types](#_get_column_types)(column: `int`) virtual const |
-| `Variant` | [_get_drop_value](#_get_drop_value)(row: `int`, column: `int`, data: `Variant`) virtual const |
-| `Variant` | [_parse_cell_text](#_parse_cell_text)(row: `int`, column: `int`, text: `String`) virtual const |
-| `bool` | [apply_column_edit](#apply_column_edit)(column: `int`, action: `ColumnAction`, value: `Variant` = `null`) |
-| `bool` | [begin_rename_column](#begin_rename_column)(column: `int`) |
-| `void` | [cancel_cell_edit](#cancel_cell_edit)() |
-| `void` | [deselect_all](#deselect_all)() |
-| `bool` | [edit_cell](#edit_cell)(row: `int`, column: `int`) |
-| `void` | [ensure_cell_visible](#ensure_cell_visible)(row: `int`, column: `int`) |
-| `Variant` | [get_cell_edit_value](#get_cell_edit_value)() const |
-| `Rect2` | [get_cell_rect](#get_cell_rect)(row: `int`, column: `int`) const |
-| `PopupMenu` | [get_column_menu](#get_column_menu)() |
-| `int` | [get_column_menu_column](#get_column_menu_column)() const |
-| `int` | [get_column_width](#get_column_width)(column: `int`) const |
-| `Vector2i` | [get_selected_cell](#get_selected_cell)() const |
-| `int` | [get_selected_row_count](#get_selected_row_count)() const |
-| `PackedInt32Array` | [get_selected_rows](#get_selected_rows)() const |
-| `int` | [get_shown_row_count](#get_shown_row_count)() const |
-| `int` | [get_table_row](#get_table_row)(view_row: `int`) const |
-| `int` | [get_view_row](#get_view_row)(row: `int`) const |
-| `bool` | [is_column_editable](#is_column_editable)(column: `int`) const |
-| `bool` | [is_column_expand](#is_column_expand)(column: `int`) const |
-| `bool` | [is_editing](#is_editing)() const |
-| `bool` | [is_row_selected](#is_row_selected)(row: `int`) const |
-| `void` | [select_cell](#select_cell)(row: `int`, column: `int`) |
-| `void` | [select_row](#select_row)(row: `int`, single: `bool` = `true`) |
-| `void` | [set_cell_edit_value](#set_cell_edit_value)(value: `Variant`) |
-| `void` | [set_column_editable](#set_column_editable)(column: `int`, editable: `bool`) |
-| `void` | [set_column_expand](#set_column_expand)(column: `int`, expand: `bool`) |
-| `void` | [set_column_width](#set_column_width)(column: `int`, width: `int`) |
-| `void` | [set_filter](#set_filter)(text: `String`, column: `int` = `-1`) |
-| `void` | [submit_cell_edit](#submit_cell_edit)(value: `Variant`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `Control` | [_create_cell_editor](#_create_cell_editor)(row: `int`, column: `int`) virtual |
+| 0.3.0 | `bool` | [_filter_row](#_filter_row)(row: `int`, text: `String`, column: `int`) virtual const |
+| 0.3.0 | `Color` | [_get_cell_background_color](#_get_cell_background_color)(row: `int`, column: `int`) virtual const |
+| 0.3.0 | `Color` | [_get_cell_font_color](#_get_cell_font_color)(row: `int`, column: `int`) virtual const |
+| 0.3.0 | `String` | [_get_cell_text](#_get_cell_text)(row: `int`, column: `int`) virtual const |
+| 0.3.0 | `String` | [_get_cell_tooltip](#_get_cell_tooltip)(row: `int`, column: `int`) virtual const |
+| 0.3.0 | `PackedInt32Array` | [_get_column_types](#_get_column_types)(column: `int`) virtual const |
+| 0.3.0 | `Variant` | [_get_drop_value](#_get_drop_value)(row: `int`, column: `int`, data: `Variant`) virtual const |
+| 0.3.0 | `Variant` | [_parse_cell_text](#_parse_cell_text)(row: `int`, column: `int`, text: `String`) virtual const |
+| 0.3.0 | `bool` | [apply_column_edit](#apply_column_edit)(column: `int`, action: `ColumnAction`, value: `Variant` = `null`) |
+| 0.3.0 | `bool` | [begin_rename_column](#begin_rename_column)(column: `int`) |
+| 0.3.0 | `void` | [cancel_cell_edit](#cancel_cell_edit)() |
+| 0.3.0 | `void` | [deselect_all](#deselect_all)() |
+| 0.3.0 | `bool` | [edit_cell](#edit_cell)(row: `int`, column: `int`) |
+| 0.3.0 | `void` | [ensure_cell_visible](#ensure_cell_visible)(row: `int`, column: `int`) |
+| 0.3.0 | `Variant` | [get_cell_edit_value](#get_cell_edit_value)() const |
+| 0.3.0 | `Rect2` | [get_cell_rect](#get_cell_rect)(row: `int`, column: `int`) const |
+| 0.3.0 | `PopupMenu` | [get_column_menu](#get_column_menu)() |
+| 0.3.0 | `int` | [get_column_menu_column](#get_column_menu_column)() const |
+| 0.3.0 | `int` | [get_column_width](#get_column_width)(column: `int`) const |
+| 0.3.0 | `Vector2i` | [get_selected_cell](#get_selected_cell)() const |
+| 0.3.0 | `int` | [get_selected_row_count](#get_selected_row_count)() const |
+| 0.3.0 | `PackedInt32Array` | [get_selected_rows](#get_selected_rows)() const |
+| 0.3.0 | `int` | [get_shown_row_count](#get_shown_row_count)() const |
+| 0.3.0 | `int` | [get_table_row](#get_table_row)(view_row: `int`) const |
+| 0.3.0 | `int` | [get_view_row](#get_view_row)(row: `int`) const |
+| 0.3.0 | `bool` | [is_column_editable](#is_column_editable)(column: `int`) const |
+| 0.3.0 | `bool` | [is_column_expand](#is_column_expand)(column: `int`) const |
+| 0.3.0 | `bool` | [is_editing](#is_editing)() const |
+| 0.3.0 | `bool` | [is_row_selected](#is_row_selected)(row: `int`) const |
+| 0.3.0 | `void` | [select_cell](#select_cell)(row: `int`, column: `int`) |
+| 0.3.0 | `void` | [select_row](#select_row)(row: `int`, single: `bool` = `true`) |
+| 0.3.0 | `void` | [set_cell_edit_value](#set_cell_edit_value)(value: `Variant`) |
+| 0.3.0 | `void` | [set_column_editable](#set_column_editable)(column: `int`, editable: `bool`) |
+| 0.3.0 | `void` | [set_column_expand](#set_column_expand)(column: `int`, expand: `bool`) |
+| 0.3.0 | `void` | [set_column_width](#set_column_width)(column: `int`, width: `int`) |
+| 0.3.0 | `void` | [set_filter](#set_filter)(text: `String`, column: `int` = `-1`) |
+| 0.3.0 | `void` | [submit_cell_edit](#submit_cell_edit)(value: `Variant`) |
 
 ## Signals
 
@@ -277,78 +277,78 @@ Emitted when the selected rows or cells, or the selected cell, changed.
 
 ### enum SelectionKind
 
-| Constant | Value | Description |
-|---|---|---|
-| `SELECTION_KIND_ROW` | 0 | One row is selected at a time. |
-| `SELECTION_KIND_ROWS` | 1 | Several rows can be selected: `Ctrl` + click toggles a row, `Shift` + click or `Shift` + arrow selects a range. |
-| `SELECTION_KIND_CELLS` | 2 | A rectangle of cells is selected, from the cell where the selection started to the selected cell, as in a spreadsheet. |
-| `SELECTION_KIND_NONE` | 3 | Nothing can be selected: clicks and keys select nothing and the keys only scroll. Clicks are still reported by `cell_clicked`, so a read-only list such as a leaderboard works. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.3.0 | `SELECTION_KIND_ROW` | 0 | One row is selected at a time. |
+| 0.3.0 | `SELECTION_KIND_ROWS` | 1 | Several rows can be selected: `Ctrl` + click toggles a row, `Shift` + click or `Shift` + arrow selects a range. |
+| 0.3.0 | `SELECTION_KIND_CELLS` | 2 | A rectangle of cells is selected, from the cell where the selection started to the selected cell, as in a spreadsheet. |
+| 0.3.0 | `SELECTION_KIND_NONE` | 3 | Nothing can be selected: clicks and keys select nothing and the keys only scroll. Clicks are still reported by `cell_clicked`, so a read-only list such as a leaderboard works. |
 
 ### enum ColumnAction
 
-| Constant | Value | Description |
-|---|---|---|
-| `COLUMN_ACTION_RENAME` | 0 | Gives the column another name. |
-| `COLUMN_ACTION_RETYPE` | 1 | Changes the type of the column; the cells are converted. |
-| `COLUMN_ACTION_INSERT` | 2 | Inserts a new column. |
-| `COLUMN_ACTION_REMOVE` | 3 | Removes the column. |
-| `COLUMN_ACTION_ROW_HEADER` | 4 | `true` uses the column `column` as the row header (the key column; a String or int column), `false` clears the key column. The entry "Use as Row Header" of the column menu does this. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.3.0 | `COLUMN_ACTION_RENAME` | 0 | Gives the column another name. |
+| 0.3.0 | `COLUMN_ACTION_RETYPE` | 1 | Changes the type of the column; the cells are converted. |
+| 0.3.0 | `COLUMN_ACTION_INSERT` | 2 | Inserts a new column. |
+| 0.3.0 | `COLUMN_ACTION_REMOVE` | 3 | Removes the column. |
+| 0.3.0 | `COLUMN_ACTION_ROW_HEADER` | 4 | `true` uses the column `column` as the row header (the key column; a String or int column), `false` clears the key column. The entry "Use as Row Header" of the column menu does this. |
 
 ### enum RowHeaderMode
-| Constant | Value | Description |
-|---|---|---|
-| `ROW_HEADER_AUTO` | 0 | The keys of the key column if `table` has one (see `DataTable.key_column`), else the row numbers. |
-| `ROW_HEADER_NUMBERS` | 1 | The row numbers (from 1), left of the rows. |
-| `ROW_HEADER_KEY` | 2 | The keys of the key column, in the pinned gutter in title style. Without a key column, the row numbers. |
-| `ROW_HEADER_NONE` | 3 | No row header. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.3.0 | `ROW_HEADER_AUTO` | 0 | The keys of the key column if `table` has one (see `DataTable.key_column`), else the row numbers. |
+| 0.3.0 | `ROW_HEADER_NUMBERS` | 1 | The row numbers (from 1), left of the rows. |
+| 0.3.0 | `ROW_HEADER_KEY` | 2 | The keys of the key column, in the pinned gutter in title style. Without a key column, the row numbers. |
+| 0.3.0 | `ROW_HEADER_NONE` | 3 | No row header. |
 
 ### enum ColumnPermission (bitfield)
 
-| Constant | Value | Description |
-|---|---|---|
-| `COLUMN_PERMISSION_NONE` | 0 | No header edits. |
-| `COLUMN_PERMISSION_RENAME` | 1 | The user can rename a column: double click on its title or `Shift + F2` edits the name in place. |
-| `COLUMN_PERMISSION_RETYPE` | 2 | The user can change the type of a column: the type in the title opens a menu of the types of `_get_column_types()`. A change that loses cells asks first. |
-| `COLUMN_PERMISSION_STRUCTURE` | 4 | The user can insert and remove columns with the column menu. |
-| `COLUMN_PERMISSION_RESIZE` | 8 | The user can drag the right edge of a title to change the width of the column. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.3.0 | `COLUMN_PERMISSION_NONE` | 0 | No header edits. |
+| 0.3.0 | `COLUMN_PERMISSION_RENAME` | 1 | The user can rename a column: double click on its title or `Shift + F2` edits the name in place. |
+| 0.3.0 | `COLUMN_PERMISSION_RETYPE` | 2 | The user can change the type of a column: the type in the title opens a menu of the types of `_get_column_types()`. A change that loses cells asks first. |
+| 0.3.0 | `COLUMN_PERMISSION_STRUCTURE` | 4 | The user can insert and remove columns with the column menu. |
+| 0.3.0 | `COLUMN_PERMISSION_RESIZE` | 8 | The user can drag the right edge of a title to change the width of the column. |
 
 ## Constants
 
-| Constant | Value | Description |
-|---|---|---|
-| `SORT_COLUMN_NONE` | -1 | The value of `sort_column` for a view in table order. |
-| `FILTER_ALL_COLUMNS` | -1 | The value of `filter_column` for every column. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.3.0 | `SORT_COLUMN_NONE` | -1 | The value of `sort_column` for a view in table order. |
+| 0.3.0 | `FILTER_ALL_COLUMNS` | -1 | The value of `filter_column` for every column. |
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `Color` | `font_color` | `Color(0.7, 0.7, 0.7, 1)` | Text color of the cells. |
-| `Color` | `font_disabled_color` | `Color(0.875, 0.875, 0.875, 0.5)` | Color of the row numbers, the type names in the titles and the dash of absent cells. |
-| `Color` | `font_selected_color` | `Color(1, 1, 1, 1)` | Text color of selected cells. |
-| `Color` | `guide_color` | `Color(0.7, 0.7, 0.7, 0.25)` | Color of the lines between rows and columns. |
-| `Color` | `row_header_duplicate_color` | `Color(1, 0.45, 0.4, 1)` | Text color of a key in the row header that an earlier row uses already. |
-| `Color` | `title_button_color` | `Color(0.875, 0.875, 0.875, 1)` | Text color of the column titles. |
-| `int` | `h_separation` | `4` | Horizontal space between the text and the edges of a cell. |
-| `int` | `row_header_max_width` | `200` | The largest width of the row header with keys (`ROW_HEADER_KEY`); longer keys are cut. |
-| `int` | `v_separation` | `4` | Vertical space added to the text height of a row. |
-| `Font` | `font` |  | Font of the cells and row numbers. |
-| `Font` | `title_button_font` |  | Font of the column titles. |
-| `int` | `font_size` |  | Font size of the cells and row numbers. |
-| `int` | `title_button_font_size` |  | Font size of the column titles. |
-| `Texture2D` | `checked` |  | Icon of a [bool] cell that is `true`. |
-| `Texture2D` | `sort_ascending` |  | Arrow in the title of the `sort_column` when sorted ascending. |
-| `Texture2D` | `sort_descending` |  | Arrow in the title of the `sort_column` when sorted descending. |
-| `Texture2D` | `unchecked` |  | Icon of a [bool] cell that is `false`. |
-| `StyleBox` | `cursor` |  | Frame of the selected cell while the grid has the focus. |
-| `StyleBox` | `cursor_unfocused` |  | Frame of the selected cell while the grid does not have the focus. |
-| `StyleBox` | `focus` |  | Drawn over the grid while it has the focus. |
-| `StyleBox` | `hovered` |  | Background of the row under the mouse. |
-| `StyleBox` | `panel` |  | Background of the grid. |
-| `StyleBox` | `selected` |  | Background of selected rows and cells while the grid does not have the focus. |
-| `StyleBox` | `selected_focus` |  | Background of selected rows and cells while the grid has the focus. |
-| `StyleBox` | `title_button_normal` |  | Background of the column titles and the row numbers. |
-| `StyleBox` | `title_type_chip` |  | The background of the type in a title when `COLUMN_PERMISSION_RETYPE` is on. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `Color` | `font_color` | `Color(0.7, 0.7, 0.7, 1)` | Text color of the cells. |
+| 0.3.0 | `Color` | `font_disabled_color` | `Color(0.875, 0.875, 0.875, 0.5)` | Color of the row numbers, the type names in the titles and the dash of absent cells. |
+| 0.3.0 | `Color` | `font_selected_color` | `Color(1, 1, 1, 1)` | Text color of selected cells. |
+| 0.3.0 | `Color` | `guide_color` | `Color(0.7, 0.7, 0.7, 0.25)` | Color of the lines between rows and columns. |
+| 0.3.0 | `Color` | `row_header_duplicate_color` | `Color(1, 0.45, 0.4, 1)` | Text color of a key in the row header that an earlier row uses already. |
+| 0.3.0 | `Color` | `title_button_color` | `Color(0.875, 0.875, 0.875, 1)` | Text color of the column titles. |
+| 0.3.0 | `int` | `h_separation` | `4` | Horizontal space between the text and the edges of a cell. |
+| 0.3.0 | `int` | `row_header_max_width` | `200` | The largest width of the row header with keys (`ROW_HEADER_KEY`); longer keys are cut. |
+| 0.3.0 | `int` | `v_separation` | `4` | Vertical space added to the text height of a row. |
+| 0.3.0 | `Font` | `font` |  | Font of the cells and row numbers. |
+| 0.3.0 | `Font` | `title_button_font` |  | Font of the column titles. |
+| 0.3.0 | `int` | `font_size` |  | Font size of the cells and row numbers. |
+| 0.3.0 | `int` | `title_button_font_size` |  | Font size of the column titles. |
+| 0.3.0 | `Texture2D` | `checked` |  | Icon of a [bool] cell that is `true`. |
+| 0.3.0 | `Texture2D` | `sort_ascending` |  | Arrow in the title of the `sort_column` when sorted ascending. |
+| 0.3.0 | `Texture2D` | `sort_descending` |  | Arrow in the title of the `sort_column` when sorted descending. |
+| 0.3.0 | `Texture2D` | `unchecked` |  | Icon of a [bool] cell that is `false`. |
+| 0.3.0 | `StyleBox` | `cursor` |  | Frame of the selected cell while the grid has the focus. |
+| 0.3.0 | `StyleBox` | `cursor_unfocused` |  | Frame of the selected cell while the grid does not have the focus. |
+| 0.3.0 | `StyleBox` | `focus` |  | Drawn over the grid while it has the focus. |
+| 0.3.0 | `StyleBox` | `hovered` |  | Background of the row under the mouse. |
+| 0.3.0 | `StyleBox` | `panel` |  | Background of the grid. |
+| 0.3.0 | `StyleBox` | `selected` |  | Background of selected rows and cells while the grid does not have the focus. |
+| 0.3.0 | `StyleBox` | `selected_focus` |  | Background of selected rows and cells while the grid has the focus. |
+| 0.3.0 | `StyleBox` | `title_button_normal` |  | Background of the column titles and the row numbers. |
+| 0.3.0 | `StyleBox` | `title_type_chip` |  | The background of the type in a title when `COLUMN_PERMISSION_RETYPE` is on. |
 
 
 ## Property Descriptions

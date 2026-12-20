@@ -60,12 +60,12 @@ choice->set_options(options);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `String` | [condition](#condition) | `""` |
-| `bool` | [once](#once) | `false` |
-| `StringName` | [port](#port) | `&""` |
-| `String` | [text](#text) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `String` | [condition](#condition) | `""` |
+| 0.1.0 | `bool` | [once](#once) | `false` |
+| 0.1.0 | `StringName` | [port](#port) | `&""` |
+| 0.1.0 | `String` | [text](#text) | `""` |
 
 ## Property Descriptions
 

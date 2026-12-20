@@ -55,9 +55,9 @@ UtilityFunctions::print("Truely v", info["truely_version"], ", Godot ", info["ma
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Dictionary` | [get_version_info](#get_version_info)() *const* |
+| Version | Return | Signature |
+|---|---|---|
+| Godot | `Dictionary` | [get_version_info](#get_version_info)() *const* |
 
 ## Method Descriptions
 

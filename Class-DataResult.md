@@ -36,17 +36,17 @@ Guide: [[Data-Mapper]]
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| DataResult | create(value: Variant, error: int, message: String = "", line: int = 0, column: int = 0, variable: String = "", warnings: PackedStringArray = PackedStringArray()) |
-| int | get_error() |
-| int | get_error_column() |
-| int | get_error_line() |
-| String | get_error_message() |
-| String | get_error_variable() |
-| Variant | get_value() |
-| PackedStringArray | get_warnings() |
-| bool | is_ok() |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | DataResult | create(value: Variant, error: int, message: String = "", line: int = 0, column: int = 0, variable: String = "", warnings: PackedStringArray = PackedStringArray()) |
+| 0.3.3 | int | get_error() |
+| 0.3.3 | int | get_error_column() |
+| 0.3.3 | int | get_error_line() |
+| 0.3.3 | String | get_error_message() |
+| 0.3.3 | String | get_error_variable() |
+| 0.3.3 | Variant | get_value() |
+| 0.3.3 | PackedStringArray | get_warnings() |
+| 0.3.3 | bool | is_ok() |
 
 ## Method descriptions
 

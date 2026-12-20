@@ -35,19 +35,19 @@ Guide: [[Data-Layout]]
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| PackedStringArray | enum_names | `PackedStringArray()` |
-| int | kind | `0` |
-| StringName | name | `&""` |
-| StringName | object_class | `&""` |
-| int | value_type | `0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.3 | PackedStringArray | enum_names | `PackedStringArray()` |
+| 0.3.3 | int | kind | `0` |
+| 0.3.3 | StringName | name | `&""` |
+| 0.3.3 | StringName | object_class | `&""` |
+| 0.3.3 | int | value_type | `0` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| Dictionary | get_property_info() |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | Dictionary | get_property_info() |
 
 ## Enumerations
 

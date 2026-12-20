@@ -69,21 +69,21 @@ for (const String &problem : speakers->validate()) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| [DialogueSpeaker](Class-DialogueSpeaker)`[]` | [speakers](#speakers) | `[]` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | [DialogueSpeaker](Class-DialogueSpeaker)`[]` | [speakers](#speakers) | `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_speaker](#add_speaker)(speaker: `DialogueSpeaker`) |
-| `PackedStringArray` | [get_ids](#get_ids)() const |
-| `DialogueSpeaker` | [get_speaker](#get_speaker)(id: `StringName`) const |
-| `PackedStringArray[]` | [get_translatable_strings](#get_translatable_strings)() const |
-| `bool` | [has_speaker](#has_speaker)(id: `StringName`) const |
-| `void` | [remove_speaker](#remove_speaker)(id: `StringName`) |
-| `PackedStringArray` | [validate](#validate)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `void` | [add_speaker](#add_speaker)(speaker: `DialogueSpeaker`) |
+| 0.3.0 | `PackedStringArray` | [get_ids](#get_ids)() const |
+| 0.3.0 | `DialogueSpeaker` | [get_speaker](#get_speaker)(id: `StringName`) const |
+| 0.3.0 | `PackedStringArray[]` | [get_translatable_strings](#get_translatable_strings)() const |
+| 0.3.0 | `bool` | [has_speaker](#has_speaker)(id: `StringName`) const |
+| 0.3.0 | `void` | [remove_speaker](#remove_speaker)(id: `StringName`) |
+| 0.3.0 | `PackedStringArray` | [validate](#validate)() const |
 
 ## Property Descriptions
 

@@ -34,18 +34,18 @@ Guide: [[Data-Mapper]]
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| int | color_form | `0` |
-| int | enum_form | `0` |
-| int | name_case | `0` |
-| PropertySelection | selection | `` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.3 | int | color_form | `0` |
+| 0.3.3 | int | enum_form | `0` |
+| 0.3.3 | int | name_case | `0` |
+| 0.3.3 | PropertySelection | selection | `` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| DataMapperOptions | create_from_project_settings() |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | DataMapperOptions | create_from_project_settings() |
 
 ## Enumerations
 

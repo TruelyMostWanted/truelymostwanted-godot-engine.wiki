@@ -34,13 +34,13 @@ See the guide [Load rows into your own classes](Load-Rows-Into-Your-Own-Classes)
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| DataTableArrayIndex | [create](#create)(array: Array, key_column: StringName = &"") static |
-| Variant | [get_by_key](#get_by_key)(key: Variant) |
-| StringName | [get_key_column](#get_key_column)() |
-| bool | [has_key](#has_key)(key: Variant) |
-| void | [rebuild](#rebuild)() |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | DataTableArrayIndex | [create](#create)(array: Array, key_column: StringName = &"") static |
+| 0.3.0 | Variant | [get_by_key](#get_by_key)(key: Variant) |
+| 0.3.0 | StringName | [get_key_column](#get_key_column)() |
+| 0.3.0 | bool | [has_key](#has_key)(key: Variant) |
+| 0.3.0 | void | [rebuild](#rebuild)() |
 
 ## Method descriptions
 

@@ -150,72 +150,72 @@ A table with a key column can be a lookup table: `get_value()` and `set_value()`
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `DataTableColumn[]` | [columns](#columns) | `[]` |
-| `StringName` | [key_column](#key_column) | `&""` |
-| `StringName` | [row_name](#row_name) | `&""` |
-| `Dictionary[]` | [rows](#rows) |  |
-| `DataTableSchema` | [schema](#schema) |  |
-| `StringName` | [table_name](#table_name) | `&""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `DataTableColumn[]` | [columns](#columns) | `[]` |
+| 0.3.0 | `StringName` | [key_column](#key_column) | `&""` |
+| 0.3.0 | `StringName` | [row_name](#row_name) | `&""` |
+| 0.3.0 | `Dictionary[]` | [rows](#rows) |  |
+| 0.3.0 | `DataTableSchema` | [schema](#schema) |  |
+| 0.3.0 | `StringName` | [table_name](#table_name) | `&""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_column](#add_column)(name: `StringName`, type: `Variant.Type` = `0`, at: `int` = `-1`) |
-| `void` | [add_columns](#add_columns)(columns: `Dictionary`) |
-| `void` | [add_row](#add_row)(values: `Dictionary` = `{}`) |
-| `void` | [add_rows](#add_rows)(rows: `Dictionary[]`) |
-| `Error` | [apply_operation](#apply_operation)(operation: `DataOperation`) |
-| `Error` | [apply_to_nodes](#apply_to_nodes)(root: `Node`) const |
-| `void` | [clear_rows](#clear_rows)() |
-| `DataTable` | [create_from_array](#create_from_array)(array: `Array`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static |
-| `DataTable` | [create_from_bytes](#create_from_bytes)(bytes: `PackedByteArray`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) static |
-| `DataTable` | [create_from_nodes](#create_from_nodes)(root: `Node`, mode: `Node.NodeTableMode`, options: `SerializerOptions` = `null`, use_relative_paths: `bool` = `true`) static |
-| `DataTable` | [create_from_records](#create_from_records)(records: `Array`) static |
-| `DataTable` | [create_from_text](#create_from_text)(text: `String`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) static |
-| `DataTable` | [create_matrix](#create_matrix)(row_keys: `Array`, column_keys: `PackedStringArray`, type: `Variant.Type`, default: `Variant` = `null`, key_column: `StringName` = `&""`, key_type: `Variant.Type` = `4`) static |
-| `void` | [erase_cell](#erase_cell)(row: `int`, column: `int`) |
-| `Error` | [fill_array](#fill_array)(target: `Array`) const |
-| `int` | [find_column](#find_column)(name: `StringName`) const |
-| `int` | [find_row](#find_row)(key: `Variant`) const |
-| `PackedInt32Array` | [find_rows](#find_rows)(column: `int`, value: `Variant`) const |
-| `PackedInt64Array` | [get_absent_cells](#get_absent_cells)(column: `int`) const |
-| `Variant` | [get_cell](#get_cell)(row: `int`, column: `int`) const |
-| `int` | [get_column_count](#get_column_count)() const |
-| `StringName` | [get_column_name](#get_column_name)(column: `int`) const |
-| `Variant.Type` | [get_column_type](#get_column_type)(column: `int`) const |
-| `Dictionary` | [get_column_types](#get_column_types)() const |
-| `Variant` | [get_column_values](#get_column_values)(column: `int`) const |
-| `PackedStringArray` | [get_file_table_names](#get_file_table_names)(path: `String`) static |
-| `String` | [get_format_issue](#get_format_issue)(format: `Format`) const |
-| `Dictionary` | [get_row](#get_row)(row: `int`) const |
-| `int` | [get_row_count](#get_row_count)() const |
-| `PackedInt32Array` | [get_sorted_rows](#get_sorted_rows)(column: `int`, order: `SortOrder` = `0`) const |
-| `Variant` | [get_value](#get_value)(row_key: `Variant`, column: `StringName`, default: `Variant` = `null`) const |
-| `bool` | [has_cell](#has_cell)(row: `int`, column: `int`) const |
-| `bool` | [has_value](#has_value)(row_key: `Variant`, column: `StringName`) const |
-| `void` | [insert_row](#insert_row)(at: `int`, values: `Dictionary` = `{}`) |
-| `void` | [insert_rows](#insert_rows)(at: `int`, rows: `Dictionary[]`) |
-| `Error` | [load](#load)(path: `String`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) |
-| `Error` | [load_array](#load_array)(path: `String`, target: `Array`, options: `SerializerOptions` = `null`, validation: `DataTableValidation` = `null`, text_format: `Resource` = `null`) static |
-| `DataTable` | [load_table](#load_table)(path: `String`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) static |
-| `void` | [remove_column](#remove_column)(column: `int`) |
-| `void` | [remove_rows](#remove_rows)(at: `int`, count: `int` = `1`) |
-| `void` | [rename_column](#rename_column)(column: `int`, name: `StringName`) |
-| `Error` | [revert_operation](#revert_operation)(operation: `DataOperation`) |
-| `Error` | [save](#save)(path: `String`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) const |
-| `Error` | [save_array](#save_array)(array: `Array`, path: `String`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) static |
-| `void` | [set_cell](#set_cell)(row: `int`, column: `int`, value: `Variant`) |
-| `DataTableValidation` | [set_column_type](#set_column_type)(column: `int`, type: `Variant.Type`) |
-| `Error` | [set_column_values](#set_column_values)(column: `int`, values: `Variant`, absent: `PackedInt64Array` = `PackedInt64Array()`) |
-| `void` | [set_row](#set_row)(row: `int`, values: `Dictionary`) |
-| `void` | [set_value](#set_value)(row_key: `Variant`, column: `StringName`, value: `Variant`) |
-| `void` | [sort_rows](#sort_rows)(column: `int`, order: `SortOrder` = `0`) |
-| `PackedByteArray` | [to_bytes](#to_bytes)(format: `Format`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) const |
-| `String` | [to_text](#to_text)(format: `Format`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) const |
-| `DataTableValidation` | [validate](#validate)(options: `DataTableValidationOptions` = `null`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `void` | [add_column](#add_column)(name: `StringName`, type: `Variant.Type` = `0`, at: `int` = `-1`) |
+| 0.3.0 | `void` | [add_columns](#add_columns)(columns: `Dictionary`) |
+| 0.3.0 | `void` | [add_row](#add_row)(values: `Dictionary` = `{}`) |
+| 0.3.0 | `void` | [add_rows](#add_rows)(rows: `Dictionary[]`) |
+| 0.3.0 | `Error` | [apply_operation](#apply_operation)(operation: `DataOperation`) |
+| 0.3.0 | `Error` | [apply_to_nodes](#apply_to_nodes)(root: `Node`) const |
+| 0.3.0 | `void` | [clear_rows](#clear_rows)() |
+| 0.3.0 | `DataTable` | [create_from_array](#create_from_array)(array: `Array`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static |
+| 0.3.0 | `DataTable` | [create_from_bytes](#create_from_bytes)(bytes: `PackedByteArray`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) static |
+| 0.3.0 | `DataTable` | [create_from_nodes](#create_from_nodes)(root: `Node`, mode: `Node.NodeTableMode`, options: `SerializerOptions` = `null`, use_relative_paths: `bool` = `true`) static |
+| 0.3.0 | `DataTable` | [create_from_records](#create_from_records)(records: `Array`) static |
+| 0.3.0 | `DataTable` | [create_from_text](#create_from_text)(text: `String`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) static |
+| 0.3.0 | `DataTable` | [create_matrix](#create_matrix)(row_keys: `Array`, column_keys: `PackedStringArray`, type: `Variant.Type`, default: `Variant` = `null`, key_column: `StringName` = `&""`, key_type: `Variant.Type` = `4`) static |
+| 0.3.0 | `void` | [erase_cell](#erase_cell)(row: `int`, column: `int`) |
+| 0.3.0 | `Error` | [fill_array](#fill_array)(target: `Array`) const |
+| 0.3.0 | `int` | [find_column](#find_column)(name: `StringName`) const |
+| 0.3.0 | `int` | [find_row](#find_row)(key: `Variant`) const |
+| 0.3.0 | `PackedInt32Array` | [find_rows](#find_rows)(column: `int`, value: `Variant`) const |
+| 0.3.0 | `PackedInt64Array` | [get_absent_cells](#get_absent_cells)(column: `int`) const |
+| 0.3.0 | `Variant` | [get_cell](#get_cell)(row: `int`, column: `int`) const |
+| 0.3.0 | `int` | [get_column_count](#get_column_count)() const |
+| 0.3.0 | `StringName` | [get_column_name](#get_column_name)(column: `int`) const |
+| 0.3.0 | `Variant.Type` | [get_column_type](#get_column_type)(column: `int`) const |
+| 0.3.0 | `Dictionary` | [get_column_types](#get_column_types)() const |
+| 0.3.0 | `Variant` | [get_column_values](#get_column_values)(column: `int`) const |
+| 0.3.0 | `PackedStringArray` | [get_file_table_names](#get_file_table_names)(path: `String`) static |
+| 0.3.0 | `String` | [get_format_issue](#get_format_issue)(format: `Format`) const |
+| 0.3.0 | `Dictionary` | [get_row](#get_row)(row: `int`) const |
+| 0.3.0 | `int` | [get_row_count](#get_row_count)() const |
+| 0.3.0 | `PackedInt32Array` | [get_sorted_rows](#get_sorted_rows)(column: `int`, order: `SortOrder` = `0`) const |
+| 0.3.0 | `Variant` | [get_value](#get_value)(row_key: `Variant`, column: `StringName`, default: `Variant` = `null`) const |
+| 0.3.0 | `bool` | [has_cell](#has_cell)(row: `int`, column: `int`) const |
+| 0.3.0 | `bool` | [has_value](#has_value)(row_key: `Variant`, column: `StringName`) const |
+| 0.3.0 | `void` | [insert_row](#insert_row)(at: `int`, values: `Dictionary` = `{}`) |
+| 0.3.0 | `void` | [insert_rows](#insert_rows)(at: `int`, rows: `Dictionary[]`) |
+| 0.3.0 | `Error` | [load](#load)(path: `String`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) |
+| 0.3.0 | `Error` | [load_array](#load_array)(path: `String`, target: `Array`, options: `SerializerOptions` = `null`, validation: `DataTableValidation` = `null`, text_format: `Resource` = `null`) static |
+| 0.3.0 | `DataTable` | [load_table](#load_table)(path: `String`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) static |
+| 0.3.0 | `void` | [remove_column](#remove_column)(column: `int`) |
+| 0.3.0 | `void` | [remove_rows](#remove_rows)(at: `int`, count: `int` = `1`) |
+| 0.3.0 | `void` | [rename_column](#rename_column)(column: `int`, name: `StringName`) |
+| 0.3.0 | `Error` | [revert_operation](#revert_operation)(operation: `DataOperation`) |
+| 0.3.0 | `Error` | [save](#save)(path: `String`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) const |
+| 0.3.0 | `Error` | [save_array](#save_array)(array: `Array`, path: `String`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) static |
+| 0.3.0 | `void` | [set_cell](#set_cell)(row: `int`, column: `int`, value: `Variant`) |
+| 0.3.0 | `DataTableValidation` | [set_column_type](#set_column_type)(column: `int`, type: `Variant.Type`) |
+| 0.3.0 | `Error` | [set_column_values](#set_column_values)(column: `int`, values: `Variant`, absent: `PackedInt64Array` = `PackedInt64Array()`) |
+| 0.3.0 | `void` | [set_row](#set_row)(row: `int`, values: `Dictionary`) |
+| 0.3.0 | `void` | [set_value](#set_value)(row_key: `Variant`, column: `StringName`, value: `Variant`) |
+| 0.3.0 | `void` | [sort_rows](#sort_rows)(column: `int`, order: `SortOrder` = `0`) |
+| 0.3.0 | `PackedByteArray` | [to_bytes](#to_bytes)(format: `Format`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) const |
+| 0.3.0 | `String` | [to_text](#to_text)(format: `Format`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) const |
+| 0.3.0 | `DataTableValidation` | [validate](#validate)(options: `DataTableValidationOptions` = `null`) const |
 
 ## Signals
 
@@ -239,24 +239,24 @@ Emitted after `count` rows starting at `row` were removed.
 
 ### enum SortOrder
 
-| Constant | Value | Description |
-|---|---|---|
-| `SORT_ORDER_ASCENDING` | 0 | Smallest value first. |
-| `SORT_ORDER_DESCENDING` | 1 | Largest value first. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.3.0 | `SORT_ORDER_ASCENDING` | 0 | Smallest value first. |
+| 0.3.0 | `SORT_ORDER_DESCENDING` | 1 | Largest value first. |
 
 ### enum Format
 
-| Constant | Value | Description |
-|---|---|---|
-| `FORMAT_JSON` | 0 | JSON: a list of records. |
-| `FORMAT_CSV` | 1 | CSV: a header line and one line per row (`.csv`, `.tsv`). |
-| `FORMAT_INI` | 2 | INI: one section per row (`.ini`, `.cfg`). |
-| `FORMAT_XML` | 3 | XML: a root element with one element per row. |
-| `FORMAT_YAML` | 4 | YAML: the table name with a list of records (module `yaml`). |
-| `FORMAT_TOML` | 5 | TOML: an array of tables (module `toml`). |
-| `FORMAT_BINARY` | 6 | Binary table file (`.gdtable`) with rows, column types and absent cells; see [Binary table format](Binary-Table-Format). |
-| `FORMAT_SQLITE` | 7 | SQLite: a table of a database (`.db`, `.sqlite`); as text an SQL script (module `sqlite`). |
-| `FORMAT_MAX` | 8 | The number of formats. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.3.0 | `FORMAT_JSON` | 0 | JSON: a list of records. |
+| 0.3.0 | `FORMAT_CSV` | 1 | CSV: a header line and one line per row (`.csv`, `.tsv`). |
+| 0.3.0 | `FORMAT_INI` | 2 | INI: one section per row (`.ini`, `.cfg`). |
+| 0.3.0 | `FORMAT_XML` | 3 | XML: a root element with one element per row. |
+| 0.3.0 | `FORMAT_YAML` | 4 | YAML: the table name with a list of records (module `yaml`). |
+| 0.3.0 | `FORMAT_TOML` | 5 | TOML: an array of tables (module `toml`). |
+| 0.3.0 | `FORMAT_BINARY` | 6 | Binary table file (`.gdtable`) with rows, column types and absent cells; see [Binary table format](Binary-Table-Format). |
+| 0.3.0 | `FORMAT_SQLITE` | 7 | SQLite: a table of a database (`.db`, `.sqlite`); as text an SQL script (module `sqlite`). |
+| 0.3.0 | `FORMAT_MAX` | 8 | The number of formats. |
 
 ## Property Descriptions
 

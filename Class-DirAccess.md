@@ -64,14 +64,14 @@ PackedStringArray kinds = DirAccess::get_file_extensions_at("user://mods/my_mod"
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `PackedStringArray` | [get_directory_paths](#get_directory_paths)(recursive: `bool` = false) |
-| `PackedStringArray` | [get_directory_paths_at](#get_directory_paths_at)(path: `String`, recursive: `bool` = false) *static* |
-| `PackedStringArray` | [get_file_extensions](#get_file_extensions)(recursive: `bool` = false) |
-| `PackedStringArray` | [get_file_extensions_at](#get_file_extensions_at)(path: `String`, recursive: `bool` = false) *static* |
-| `PackedStringArray` | [get_file_paths](#get_file_paths)(recursive: `bool` = false, extensions: `PackedStringArray` = []) |
-| `PackedStringArray` | [get_file_paths_at](#get_file_paths_at)(path: `String`, recursive: `bool` = false, extensions: `PackedStringArray` = []) *static* |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `PackedStringArray` | [get_directory_paths](#get_directory_paths)(recursive: `bool` = false) |
+| 0.1.0 | `PackedStringArray` | [get_directory_paths_at](#get_directory_paths_at)(path: `String`, recursive: `bool` = false) *static* |
+| 0.1.0 | `PackedStringArray` | [get_file_extensions](#get_file_extensions)(recursive: `bool` = false) |
+| 0.1.0 | `PackedStringArray` | [get_file_extensions_at](#get_file_extensions_at)(path: `String`, recursive: `bool` = false) *static* |
+| 0.1.0 | `PackedStringArray` | [get_file_paths](#get_file_paths)(recursive: `bool` = false, extensions: `PackedStringArray` = []) |
+| 0.1.0 | `PackedStringArray` | [get_file_paths_at](#get_file_paths_at)(path: `String`, recursive: `bool` = false, extensions: `PackedStringArray` = []) *static* |
 
 ## Method Descriptions
 

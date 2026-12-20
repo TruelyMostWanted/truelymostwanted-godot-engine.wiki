@@ -35,20 +35,20 @@ Guide: [[Data-Layout]]
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| DataLayoutColumn[] | columns | `[]` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.3 | DataLayoutColumn[] | columns | `[]` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| DataResult | convert_values(values: Variant) |
-| DataLayout | create_from_array(array: Array, options: DataMapperOptions = null) |
-| DataLayout | create_from_class(type: Variant, options: DataMapperOptions = null) |
-| DataLayout | create_from_record(record: Dictionary) |
-| int | find_column(name: String) |
-| DataLayoutColumn | get_column(name: String) |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | DataResult | convert_values(values: Variant) |
+| 0.3.3 | DataLayout | create_from_array(array: Array, options: DataMapperOptions = null) |
+| 0.3.3 | DataLayout | create_from_class(type: Variant, options: DataMapperOptions = null) |
+| 0.3.3 | DataLayout | create_from_record(record: Dictionary) |
+| 0.3.3 | int | find_column(name: String) |
+| 0.3.3 | DataLayoutColumn | get_column(name: String) |
 
 ## Property descriptions
 

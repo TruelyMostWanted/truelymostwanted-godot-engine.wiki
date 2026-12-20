@@ -105,24 +105,24 @@ void Game::show_intro() {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `NodePath` | [animation_player](#animation_player) | `NodePath("")` |
-| `Cutscene` | [cutscene](#cutscene) | |
-| `NodePath` | [scene_parent](#scene_parent) | `NodePath("")` |
-| `StringName` | [skip_action](#skip_action) | `&"ui_cancel"` |
-| `NodePath` | [subtitle_player](#subtitle_player) | `NodePath("")` |
-| `NodePath` | [video_player](#video_player) | `NodePath("")` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `NodePath` | [animation_player](#animation_player) | `NodePath("")` |
+| 0.3.0 | `Cutscene` | [cutscene](#cutscene) | |
+| 0.3.0 | `NodePath` | [scene_parent](#scene_parent) | `NodePath("")` |
+| 0.3.0 | `StringName` | [skip_action](#skip_action) | `&"ui_cancel"` |
+| 0.3.0 | `NodePath` | [subtitle_player](#subtitle_player) | `NodePath("")` |
+| 0.3.0 | `NodePath` | [video_player](#video_player) | `NodePath("")` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `bool` | [is_playing](#is_playing)() const |
-| `void` | [play](#play)() |
-| `void` | [prepare](#prepare)() |
-| `void` | [skip](#skip)() |
-| `void` | [stop](#stop)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `bool` | [is_playing](#is_playing)() const |
+| 0.3.0 | `void` | [play](#play)() |
+| 0.3.0 | `void` | [prepare](#prepare)() |
+| 0.3.0 | `void` | [skip](#skip)() |
+| 0.3.0 | `void` | [stop](#stop)() |
 
 ## Signals
 

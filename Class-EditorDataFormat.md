@@ -47,29 +47,29 @@ Guide: [[Editor-Data-Formats]]
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| Resource | _create_options() |
-| PackedStringArray | _get_file_endings() |
-| String | _get_format_name() |
-| StringName | _get_layout_class() |
-| Variant | _get_tree(path: String, options: Resource, layout: Resource) |
-| PackedStringArray | _list_tables(path: String, options: Resource, layout: Resource) |
-| bool | _nests() |
-| DataResult | _read_file(path: String, options: Resource, layout: Resource) |
-| DataResult | _set_value(text: String, variable: String, value: Variant, options: Resource) |
-| DataResult | _write_file(path: String, values: Variant, options: Resource, layout: Resource) |
-| Resource | create_options() |
-| PackedStringArray | get_file_endings() |
-| String | get_format_name() |
-| StringName | get_layout_class() |
-| Variant | get_tree(path: String, options: Resource = null, layout: Resource = null) |
-| bool | handles_file(path: String) |
-| PackedStringArray | list_tables(path: String, options: Resource = null, layout: Resource = null) |
-| bool | nests() |
-| DataResult | read_file(path: String, options: Resource = null, layout: Resource = null) |
-| DataResult | set_value(text: String, variable: String, value: Variant, options: Resource = null) |
-| DataResult | write_file(path: String, values: Variant, options: Resource = null, layout: Resource = null) |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | Resource | _create_options() |
+| 0.3.3 | PackedStringArray | _get_file_endings() |
+| 0.3.3 | String | _get_format_name() |
+| 0.3.3 | StringName | _get_layout_class() |
+| 0.3.3 | Variant | _get_tree(path: String, options: Resource, layout: Resource) |
+| 0.3.3 | PackedStringArray | _list_tables(path: String, options: Resource, layout: Resource) |
+| 0.3.3 | bool | _nests() |
+| 0.3.3 | DataResult | _read_file(path: String, options: Resource, layout: Resource) |
+| 0.3.3 | DataResult | _set_value(text: String, variable: String, value: Variant, options: Resource) |
+| 0.3.3 | DataResult | _write_file(path: String, values: Variant, options: Resource, layout: Resource) |
+| 0.3.3 | Resource | create_options() |
+| 0.3.3 | PackedStringArray | get_file_endings() |
+| 0.3.3 | String | get_format_name() |
+| 0.3.3 | StringName | get_layout_class() |
+| 0.3.3 | Variant | get_tree(path: String, options: Resource = null, layout: Resource = null) |
+| 0.3.3 | bool | handles_file(path: String) |
+| 0.3.3 | PackedStringArray | list_tables(path: String, options: Resource = null, layout: Resource = null) |
+| 0.3.3 | bool | nests() |
+| 0.3.3 | DataResult | read_file(path: String, options: Resource = null, layout: Resource = null) |
+| 0.3.3 | DataResult | set_value(text: String, variable: String, value: Variant, options: Resource = null) |
+| 0.3.3 | DataResult | write_file(path: String, values: Variant, options: Resource = null, layout: Resource = null) |
 
 ## Method descriptions
 

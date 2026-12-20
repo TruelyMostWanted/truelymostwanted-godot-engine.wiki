@@ -40,19 +40,19 @@ Guide: [[Data-Mapper]]
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| Variant | from_values(values: Variant, type: Variant, options: DataMapperOptions = null) |
-| int | from_values_into(values: Variant, target: Variant, options: DataMapperOptions = null) |
-| bool | has_converter(type_or_object: Variant) |
-| int | register_converter(type: Variant, to_values: Callable, from_values: Callable) |
-| Variant | tables_to_values(tables: Dictionary, table_name: String, key: String = "") |
-| Variant | to_values(value: Variant, options: DataMapperOptions = null) |
-| DataResult | try_from_values(values: Variant, type: Variant, options: DataMapperOptions = null) |
-| DataResult | try_from_values_into(values: Variant, target: Variant, options: DataMapperOptions = null) |
-| DataResult | try_to_values(value: Variant, options: DataMapperOptions = null) |
-| bool | unregister_converter(type: Variant) |
-| Dictionary | values_to_tables(values: Variant, table_name: String, key: String = "") |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | Variant | from_values(values: Variant, type: Variant, options: DataMapperOptions = null) |
+| 0.3.3 | int | from_values_into(values: Variant, target: Variant, options: DataMapperOptions = null) |
+| 0.3.3 | bool | has_converter(type_or_object: Variant) |
+| 0.3.3 | int | register_converter(type: Variant, to_values: Callable, from_values: Callable) |
+| 0.3.3 | Variant | tables_to_values(tables: Dictionary, table_name: String, key: String = "") |
+| 0.3.3 | Variant | to_values(value: Variant, options: DataMapperOptions = null) |
+| 0.3.3 | DataResult | try_from_values(values: Variant, type: Variant, options: DataMapperOptions = null) |
+| 0.3.3 | DataResult | try_from_values_into(values: Variant, target: Variant, options: DataMapperOptions = null) |
+| 0.3.3 | DataResult | try_to_values(value: Variant, options: DataMapperOptions = null) |
+| 0.3.3 | bool | unregister_converter(type: Variant) |
+| 0.3.3 | Dictionary | values_to_tables(values: Variant, table_name: String, key: String = "") |
 
 ## Method descriptions
 

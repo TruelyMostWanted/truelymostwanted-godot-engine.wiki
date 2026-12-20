@@ -59,23 +59,23 @@ Tutorial: [Data Tables](Data-Tables#undo-redo-and-editing-large-files).
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [get_kind](#get_kind)() const |
-| `int` | [get_memory_usage](#get_memory_usage)() const |
-| `DataOperation` | [group](#group)(operations: `DataOperation[]`) static |
-| `DataOperation` | [insert_column](#insert_column)(name: `StringName`, type: `Variant.Type`, at: `int` = `-1`) static |
-| `DataOperation` | [insert_rows](#insert_rows)(at: `int`, rows: `Dictionary[]`) static |
-| `bool` | [is_applied](#is_applied)() const |
-| `bool` | [is_removal](#is_removal)() const |
-| `bool` | [merge](#merge)(next: `DataOperation`) |
-| `DataOperation` | [move_column](#move_column)(from: `int`, to: `int`) static |
-| `DataOperation` | [order_rows](#order_rows)(order: `PackedInt32Array`) static |
-| `DataOperation` | [remove_column](#remove_column)(column: `int`) static |
-| `DataOperation` | [remove_rows](#remove_rows)(rows: `PackedInt32Array`) static |
-| `DataOperation` | [rename_column](#rename_column)(column: `int`, name: `StringName`) static |
-| `DataOperation` | [set_cells](#set_cells)(rows: `PackedInt32Array`, columns: `PackedInt32Array`, values: `Array`) static |
-| `DataOperation` | [set_column_type](#set_column_type)(column: `int`, type: `Variant.Type`) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `int` | [get_kind](#get_kind)() const |
+| 0.3.0 | `int` | [get_memory_usage](#get_memory_usage)() const |
+| 0.3.0 | `DataOperation` | [group](#group)(operations: `DataOperation[]`) static |
+| 0.3.0 | `DataOperation` | [insert_column](#insert_column)(name: `StringName`, type: `Variant.Type`, at: `int` = `-1`) static |
+| 0.3.0 | `DataOperation` | [insert_rows](#insert_rows)(at: `int`, rows: `Dictionary[]`) static |
+| 0.3.0 | `bool` | [is_applied](#is_applied)() const |
+| 0.3.0 | `bool` | [is_removal](#is_removal)() const |
+| 0.3.0 | `bool` | [merge](#merge)(next: `DataOperation`) |
+| 0.3.0 | `DataOperation` | [move_column](#move_column)(from: `int`, to: `int`) static |
+| 0.3.0 | `DataOperation` | [order_rows](#order_rows)(order: `PackedInt32Array`) static |
+| 0.3.0 | `DataOperation` | [remove_column](#remove_column)(column: `int`) static |
+| 0.3.0 | `DataOperation` | [remove_rows](#remove_rows)(rows: `PackedInt32Array`) static |
+| 0.3.0 | `DataOperation` | [rename_column](#rename_column)(column: `int`, name: `StringName`) static |
+| 0.3.0 | `DataOperation` | [set_cells](#set_cells)(rows: `PackedInt32Array`, columns: `PackedInt32Array`, values: `Array`) static |
+| 0.3.0 | `DataOperation` | [set_column_type](#set_column_type)(column: `int`, type: `Variant.Type`) static |
 
 ## Method Descriptions
 
