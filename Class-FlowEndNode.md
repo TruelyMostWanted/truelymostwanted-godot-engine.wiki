@@ -53,9 +53,9 @@ graph->add_node(end_node);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `StringName` | [end_name](#end_name) | `&""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `StringName` | [end_name](#end_name) | `&""` |
 
 ## Property Descriptions
 

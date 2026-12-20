@@ -24,20 +24,20 @@ A container that lays out its children on lines like a CSS flexbox: wrap, distri
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `AlignMode` | `align_items` | `ALIGN_STRETCH` |
-| `DirectionMode` | `direction` | `DIRECTION_ROW` |
-| `int` | `gap` | theme `gap` (4) |
-| `JustifyMode` | `justify` | `JUSTIFY_START` |
-| `int` | `line_gap` | theme `line_gap` (4) |
-| `WrapMode` | `wrap` | `WRAP_NONE` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `AlignMode` | `align_items` | `ALIGN_STRETCH` |
+| 0.3.0 | `DirectionMode` | `direction` | `DIRECTION_ROW` |
+| 0.3.0 | `int` | `gap` | theme `gap` (4) |
+| 0.3.0 | `JustifyMode` | `justify` | `JUSTIFY_START` |
+| 0.3.0 | `int` | `line_gap` | theme `line_gap` (4) |
+| 0.3.0 | `WrapMode` | `wrap` | `WRAP_NONE` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `int` | `get_line_count()` const |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | `int` | `get_line_count()` const |
 
 ## Enumerations
 
@@ -48,10 +48,10 @@ A container that lays out its children on lines like a CSS flexbox: wrap, distri
 
 ## Theme properties
 
-| Type | Name | Default |
-|---|---|---|
-| `int` | `gap` | 4 |
-| `int` | `line_gap` | 4 |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `int` | `gap` | 4 |
+| 0.3.0 | `int` | `line_gap` | 4 |
 
 ## Property descriptions
 
@@ -68,10 +68,10 @@ A container that lays out its children on lines like a CSS flexbox: wrap, distri
 
 ## Added to Control
 
-| Type | Name | Default |
-|---|---|---|
-| `FlexAlign` | `flex_align_self` | `FLEX_ALIGN_AUTO` |
-| `float` | `flex_basis` | `-1.0` |
-| `float` | `flex_shrink` | `1.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `FlexAlign` | `flex_align_self` | `FLEX_ALIGN_AUTO` |
+| 0.3.0 | `float` | `flex_basis` | `-1.0` |
+| 0.3.0 | `float` | `flex_shrink` | `1.0` |
 
 `Control.FlexAlign`: `FLEX_ALIGN_AUTO` 0, `FLEX_ALIGN_START` 1, `FLEX_ALIGN_CENTER` 2, `FLEX_ALIGN_END` 3, `FLEX_ALIGN_STRETCH` 4. The properties only act on a child of a `FlexContainer` and are hidden in the Inspector elsewhere.

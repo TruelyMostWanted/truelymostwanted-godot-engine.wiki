@@ -59,10 +59,10 @@ graph->add_node(event_node);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Array` | [arguments](#arguments) | `[]` |
-| `StringName` | [event_name](#event_name) | `&""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `Array` | [arguments](#arguments) | `[]` |
+| 0.1.0 | `StringName` | [event_name](#event_name) | `&""` |
 
 ## Property Descriptions
 

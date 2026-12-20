@@ -61,10 +61,10 @@ graph->connect_nodes(line_id, "out", id, "in");
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `StringName` | [animation](#animation) | `&""` |
-| `bool` | [wait_until_finished](#wait_until_finished) | `true` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `StringName` | [animation](#animation) | `&""` |
+| 0.3.0 | `bool` | [wait_until_finished](#wait_until_finished) | `true` |
 
 ## Property Descriptions
 

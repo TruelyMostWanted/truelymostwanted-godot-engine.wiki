@@ -60,9 +60,9 @@ graph->connect_nodes(id, "out", choice_id, "in");
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Cutscene` | [cutscene](#cutscene) | |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `Cutscene` | [cutscene](#cutscene) | |
 
 ## Property Descriptions
 

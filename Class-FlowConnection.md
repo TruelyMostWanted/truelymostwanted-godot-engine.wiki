@@ -59,13 +59,13 @@ for (int i = 0; i < connections.size(); i++) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `int` | [from_node_id](#from_node_id) | `-1` |
-| `StringName` | [from_port](#from_port) | `&""` |
-| `FlowPort.PortKind` | [kind](#kind) | `0` |
-| `int` | [to_node_id](#to_node_id) | `-1` |
-| `StringName` | [to_port](#to_port) | `&""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `int` | [from_node_id](#from_node_id) | `-1` |
+| 0.1.0 | `StringName` | [from_port](#from_port) | `&""` |
+| 0.1.0 | `FlowPort.PortKind` | [kind](#kind) | `0` |
+| 0.1.0 | `int` | [to_node_id](#to_node_id) | `-1` |
+| 0.1.0 | `StringName` | [to_port](#to_port) | `&""` |
 
 ## Property Descriptions
 

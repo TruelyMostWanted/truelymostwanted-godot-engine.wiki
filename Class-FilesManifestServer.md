@@ -83,34 +83,34 @@ FilesManifestServer.SaveManifest("mods", "user://mods.tres");
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `float` | [watch_interval](#watch_interval) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `float` | [watch_interval](#watch_interval) |  |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [add_extension](#add_extension)(name: `String`, extension: `String`) |
-| `Error` | [add_file](#add_file)(name: `String`, path: `String`) |
-| `Error` | [add_folder](#add_folder)(name: `String`, path: `String`) |
-| `Error` | [create_missing_folders](#create_missing_folders)(name: `String`) |
-| `PackedStringArray` | [get_file_paths](#get_file_paths)(name: `String`) |
-| `FilesManifest` | [get_manifest](#get_manifest)(name: `String`) |
-| `PackedStringArray` | [get_manifest_names](#get_manifest_names)() |
-| `bool` | [has_manifest](#has_manifest)(name: `String`) |
-| `bool` | [is_watching](#is_watching)(name: `String`) |
-| `void` | [poll](#poll)() |
-| `Error` | [refresh](#refresh)(name: `String`) |
-| `Error` | [register_manifest](#register_manifest)(name: `String`, manifest: `FilesManifest`) |
-| `Error` | [register_manifest_file](#register_manifest_file)(name: `String`, path: `String`) |
-| `Error` | [remove_extension](#remove_extension)(name: `String`, extension: `String`) |
-| `Error` | [remove_file](#remove_file)(name: `String`, path: `String`) |
-| `Error` | [remove_folder](#remove_folder)(name: `String`, path: `String`) |
-| `Error` | [save_manifest](#save_manifest)(name: `String`, path: `String` = `""`) |
-| `Error` | [set_watching](#set_watching)(name: `String`, enabled: `bool`) |
-| `Error` | [unregister_manifest](#unregister_manifest)(name: `String`) |
-| `FilesManifestValidation` | [validate](#validate)(name: `String`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Error` | [add_extension](#add_extension)(name: `String`, extension: `String`) |
+| 0.1.0 | `Error` | [add_file](#add_file)(name: `String`, path: `String`) |
+| 0.1.0 | `Error` | [add_folder](#add_folder)(name: `String`, path: `String`) |
+| 0.1.0 | `Error` | [create_missing_folders](#create_missing_folders)(name: `String`) |
+| 0.1.0 | `PackedStringArray` | [get_file_paths](#get_file_paths)(name: `String`) |
+| 0.1.0 | `FilesManifest` | [get_manifest](#get_manifest)(name: `String`) |
+| 0.1.0 | `PackedStringArray` | [get_manifest_names](#get_manifest_names)() |
+| 0.1.0 | `bool` | [has_manifest](#has_manifest)(name: `String`) |
+| 0.1.0 | `bool` | [is_watching](#is_watching)(name: `String`) |
+| 0.1.0 | `void` | [poll](#poll)() |
+| 0.1.0 | `Error` | [refresh](#refresh)(name: `String`) |
+| 0.1.0 | `Error` | [register_manifest](#register_manifest)(name: `String`, manifest: `FilesManifest`) |
+| 0.1.0 | `Error` | [register_manifest_file](#register_manifest_file)(name: `String`, path: `String`) |
+| 0.1.0 | `Error` | [remove_extension](#remove_extension)(name: `String`, extension: `String`) |
+| 0.1.0 | `Error` | [remove_file](#remove_file)(name: `String`, path: `String`) |
+| 0.1.0 | `Error` | [remove_folder](#remove_folder)(name: `String`, path: `String`) |
+| 0.1.0 | `Error` | [save_manifest](#save_manifest)(name: `String`, path: `String` = `""`) |
+| 0.1.0 | `Error` | [set_watching](#set_watching)(name: `String`, enabled: `bool`) |
+| 0.1.0 | `Error` | [unregister_manifest](#unregister_manifest)(name: `String`) |
+| 0.1.0 | `FilesManifestValidation` | [validate](#validate)(name: `String`) |
 
 ## Signals
 

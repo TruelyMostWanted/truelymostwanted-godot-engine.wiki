@@ -69,11 +69,11 @@ graph->connect_nodes(expression_id, "result", branch_id, "condition");
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `String` | [expression](#expression) | `""` |
-| `PackedStringArray` | [input_names](#input_names) | `PackedStringArray()` |
-| `Variant.Type` | [result_type](#result_type) | `0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `String` | [expression](#expression) | `""` |
+| 0.1.0 | `PackedStringArray` | [input_names](#input_names) | `PackedStringArray()` |
+| 0.1.0 | `Variant.Type` | [result_type](#result_type) | `0` |
 
 ## Property Descriptions
 

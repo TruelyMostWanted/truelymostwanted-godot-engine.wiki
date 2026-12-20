@@ -72,12 +72,12 @@ for (int i = 0; i < exits.size(); i++) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [enabled](#enabled) | `true` |
-| `String` | [label](#label) | `""` |
-| `int` | [node_id](#node_id) | `-1` |
-| `StringName` | [port](#port) | `&""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [enabled](#enabled) | `true` |
+| 0.1.0 | `String` | [label](#label) | `""` |
+| 0.1.0 | `int` | [node_id](#node_id) | `-1` |
+| 0.1.0 | `StringName` | [port](#port) | `&""` |
 
 ## Property Descriptions
 

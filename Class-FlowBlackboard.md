@@ -68,19 +68,19 @@ UtilityFunctions::print(blackboard->get_variable("silver", 0)); // 0
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Dictionary` | [variables](#variables) | `{}` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `Dictionary` | [variables](#variables) | `{}` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Variant` | [get_variable](#get_variable)(name: `StringName`, default: `Variant` = `null`) const |
-| `StringName[]` | [get_variable_names](#get_variable_names)() const |
-| `bool` | [has_variable](#has_variable)(name: `StringName`) const |
-| `void` | [remove_variable](#remove_variable)(name: `StringName`) |
-| `void` | [set_variable](#set_variable)(name: `StringName`, value: `Variant`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Variant` | [get_variable](#get_variable)(name: `StringName`, default: `Variant` = `null`) const |
+| 0.1.0 | `StringName[]` | [get_variable_names](#get_variable_names)() const |
+| 0.1.0 | `bool` | [has_variable](#has_variable)(name: `StringName`) const |
+| 0.1.0 | `void` | [remove_variable](#remove_variable)(name: `StringName`) |
+| 0.1.0 | `void` | [set_variable](#set_variable)(name: `StringName`, value: `Variant`) |
 
 ## Signals
 

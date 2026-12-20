@@ -84,35 +84,35 @@ Ref<FlowGraph> loaded = ResourceLoader::get_singleton()->load("res://graphs/intr
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Array` | [connections](#connections) | `[]` |
-| `FlowFrame[]` | [frames](#frames) | `[]` |
-| `int` | [next_node_id](#next_node_id) | `0` |
-| `PackedInt32Array` | [node_ids](#node_ids) | `PackedInt32Array()` |
-| `FlowNode[]` | [nodes](#nodes) | `[]` |
-| `int` | [start_node_id](#start_node_id) | `-1` |
-| `FlowVariable[]` | [variables](#variables) | `[]` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `Array` | [connections](#connections) | `[]` |
+| 0.1.0 | `FlowFrame[]` | [frames](#frames) | `[]` |
+| 0.1.0 | `int` | [next_node_id](#next_node_id) | `0` |
+| 0.1.0 | `PackedInt32Array` | [node_ids](#node_ids) | `PackedInt32Array()` |
+| 0.1.0 | `FlowNode[]` | [nodes](#nodes) | `[]` |
+| 0.1.0 | `int` | [start_node_id](#start_node_id) | `-1` |
+| 0.1.0 | `FlowVariable[]` | [variables](#variables) | `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [add_node](#add_node)(node: `FlowNode`, position: `Vector2` = `Vector2(0, 0)`) |
-| `bool` | [can_connect_nodes](#can_connect_nodes)(from_id: `int`, from_port: `StringName`, to_id: `int`, to_port: `StringName`) const |
-| `Error` | [connect_nodes](#connect_nodes)(from_id: `int`, from_port: `StringName`, to_id: `int`, to_port: `StringName`) |
-| `void` | [disconnect_nodes](#disconnect_nodes)(from_id: `int`, from_port: `StringName`, to_id: `int`, to_port: `StringName`) |
-| `PackedInt32Array` | [find_flow_path](#find_flow_path)(from_id: `int`, to_id: `int`) const |
-| `int` | [find_node_id](#find_node_id)(node: `FlowNode`) const |
-| `FlowConnection[]` | [get_connections](#get_connections)() const |
-| `FlowConnection[]` | [get_input_connections](#get_input_connections)(id: `int`) const |
-| `FlowNode` | [get_node](#get_node)(id: `int`) const |
-| `FlowConnection[]` | [get_output_connections](#get_output_connections)(id: `int`) const |
-| `PackedStringArray[]` | [get_translatable_strings](#get_translatable_strings)() const |
-| `bool` | [has_node](#has_node)(id: `int`) const |
-| `bool` | [is_nodes_connected](#is_nodes_connected)(from_id: `int`, from_port: `StringName`, to_id: `int`, to_port: `StringName`) const |
-| `void` | [remove_node](#remove_node)(id: `int`) |
-| `FlowGraphValidation` | [validate](#validate)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `int` | [add_node](#add_node)(node: `FlowNode`, position: `Vector2` = `Vector2(0, 0)`) |
+| 0.1.0 | `bool` | [can_connect_nodes](#can_connect_nodes)(from_id: `int`, from_port: `StringName`, to_id: `int`, to_port: `StringName`) const |
+| 0.1.0 | `Error` | [connect_nodes](#connect_nodes)(from_id: `int`, from_port: `StringName`, to_id: `int`, to_port: `StringName`) |
+| 0.1.0 | `void` | [disconnect_nodes](#disconnect_nodes)(from_id: `int`, from_port: `StringName`, to_id: `int`, to_port: `StringName`) |
+| 0.1.0 | `PackedInt32Array` | [find_flow_path](#find_flow_path)(from_id: `int`, to_id: `int`) const |
+| 0.1.0 | `int` | [find_node_id](#find_node_id)(node: `FlowNode`) const |
+| 0.1.0 | `FlowConnection[]` | [get_connections](#get_connections)() const |
+| 0.1.0 | `FlowConnection[]` | [get_input_connections](#get_input_connections)(id: `int`) const |
+| 0.1.0 | `FlowNode` | [get_node](#get_node)(id: `int`) const |
+| 0.1.0 | `FlowConnection[]` | [get_output_connections](#get_output_connections)(id: `int`) const |
+| 0.1.0 | `PackedStringArray[]` | [get_translatable_strings](#get_translatable_strings)() const |
+| 0.1.0 | `bool` | [has_node](#has_node)(id: `int`) const |
+| 0.1.0 | `bool` | [is_nodes_connected](#is_nodes_connected)(from_id: `int`, from_port: `StringName`, to_id: `int`, to_port: `StringName`) const |
+| 0.1.0 | `void` | [remove_node](#remove_node)(id: `int`) |
+| 0.1.0 | `FlowGraphValidation` | [validate](#validate)() const |
 
 ## Signals
 
@@ -130,9 +130,9 @@ Emitted when `remove_node()` removed a node. `id` is the id it had.
 
 ## Constants
 
-| Constant | Value | Description |
-|---|---|---|
-| `NODE_ID_NONE` | -1 | The id that means no node. Returned by `add_node()` and `find_node_id()` on failure, and the value of `start_node_id` when there is no start node. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `NODE_ID_NONE` | -1 | The id that means no node. Returned by `add_node()` and `find_node_id()` on failure, and the value of `start_node_id` when there is no start node. |
 
 ## Property Descriptions
 

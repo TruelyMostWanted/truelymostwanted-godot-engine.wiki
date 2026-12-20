@@ -60,24 +60,24 @@ String text = FlowGraphMermaid::serialize(graph, options);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Direction` | [direction](#direction) | `0` |
-| `bool` | [draw_data_connections](#draw_data_connections) | `true` |
-| `bool` | [include_data_comments](#include_data_comments) | `true` |
-| `bool` | [include_editor_data](#include_editor_data) | `true` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `Direction` | [direction](#direction) | `0` |
+| 0.1.0 | `bool` | [draw_data_connections](#draw_data_connections) | `true` |
+| 0.1.0 | `bool` | [include_data_comments](#include_data_comments) | `true` |
+| 0.1.0 | `bool` | [include_editor_data](#include_editor_data) | `true` |
 
 ## Enumerations
 
 ### enum Direction
 
-| Constant | Value | Description |
-|---|---|---|
-| `DIRECTION_TOP_DOWN` | 0 | Top to bottom (`TD`). |
-| `DIRECTION_LEFT_RIGHT` | 1 | Left to right (`LR`). |
-| `DIRECTION_BOTTOM_UP` | 2 | Bottom to top (`BT`). |
-| `DIRECTION_RIGHT_LEFT` | 3 | Right to left (`RL`). |
-| `DIRECTION_MAX` | 4 | The number of directions. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `DIRECTION_TOP_DOWN` | 0 | Top to bottom (`TD`). |
+| 0.1.0 | `DIRECTION_LEFT_RIGHT` | 1 | Left to right (`LR`). |
+| 0.1.0 | `DIRECTION_BOTTOM_UP` | 2 | Bottom to top (`BT`). |
+| 0.1.0 | `DIRECTION_RIGHT_LEFT` | 3 | Right to left (`RL`). |
+| 0.1.0 | `DIRECTION_MAX` | 4 | The number of directions. |
 
 ## Property Descriptions
 

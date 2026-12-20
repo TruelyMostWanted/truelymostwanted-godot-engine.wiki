@@ -58,13 +58,13 @@ if (validation->get_error() == ERR_FILE_NOT_FOUND) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Error` | [error](#error) | `3` |
-| `PackedStringArray` | [missing_files](#missing_files) | `PackedStringArray()` |
-| `PackedStringArray` | [missing_folders](#missing_folders) | `PackedStringArray()` |
-| `PackedStringArray` | [unknown_extensions](#unknown_extensions) | `PackedStringArray()` |
-| `bool` | [valid](#valid) | `false` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `Error` | [error](#error) | `3` |
+| 0.1.0 | `PackedStringArray` | [missing_files](#missing_files) | `PackedStringArray()` |
+| 0.1.0 | `PackedStringArray` | [missing_folders](#missing_folders) | `PackedStringArray()` |
+| 0.1.0 | `PackedStringArray` | [unknown_extensions](#unknown_extensions) | `PackedStringArray()` |
+| 0.1.0 | `bool` | [valid](#valid) | `false` |
 
 ## Property Descriptions
 

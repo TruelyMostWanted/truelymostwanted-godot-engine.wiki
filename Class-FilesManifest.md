@@ -85,21 +85,21 @@ UtilityFunctions::print(textures.size(), " textures loaded");
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [create_missing_folders](#create_missing_folders) | `false` |
-| `PackedStringArray` | [extensions](#extensions) | `PackedStringArray()` |
-| `PackedStringArray` | [file_paths](#file_paths) | `PackedStringArray()` |
-| `PackedStringArray` | [folder_paths](#folder_paths) | `PackedStringArray()` |
-| `bool` | [recursive](#recursive) | `true` |
-| `StringName` | [type_hint](#type_hint) | `&""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [create_missing_folders](#create_missing_folders) | `false` |
+| 0.1.0 | `PackedStringArray` | [extensions](#extensions) | `PackedStringArray()` |
+| 0.1.0 | `PackedStringArray` | [file_paths](#file_paths) | `PackedStringArray()` |
+| 0.1.0 | `PackedStringArray` | [folder_paths](#folder_paths) | `PackedStringArray()` |
+| 0.1.0 | `bool` | [recursive](#recursive) | `true` |
+| 0.1.0 | `StringName` | [type_hint](#type_hint) | `&""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `bool` | [matches_extension](#matches_extension)(path: `String`) const |
-| `String` | [normalize_extension](#normalize_extension)(extension: `String`) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `bool` | [matches_extension](#matches_extension)(path: `String`) const |
+| 0.1.0 | `String` | [normalize_extension](#normalize_extension)(extension: `String`) static |
 
 ## Property Descriptions
 

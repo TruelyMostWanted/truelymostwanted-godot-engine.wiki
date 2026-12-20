@@ -64,17 +64,17 @@ UtilityFunctions::print("Max FPS: ", applied->get_max_fps(), ", battery saver: "
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `float` | [audio_playback_speed_scale](#audio_playback_speed_scale) | `1.0` |
-| `bool` | [low_processor_mode](#low_processor_mode) | `false` |
-| `int` | [low_processor_mode_sleep_usec](#low_processor_mode_sleep_usec) | `6900` |
-| `int` | [max_fps](#max_fps) | `0` |
-| `int` | [max_physics_steps_per_frame](#max_physics_steps_per_frame) | `8` |
-| `bool` | [physics_interpolation](#physics_interpolation) | `false` |
-| `float` | [physics_jitter_fix](#physics_jitter_fix) | `0.5` |
-| `int` | [physics_ticks_per_second](#physics_ticks_per_second) | `60` |
-| `float` | [time_scale](#time_scale) | `1.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `float` | [audio_playback_speed_scale](#audio_playback_speed_scale) | `1.0` |
+| 0.1.0 | `bool` | [low_processor_mode](#low_processor_mode) | `false` |
+| 0.1.0 | `int` | [low_processor_mode_sleep_usec](#low_processor_mode_sleep_usec) | `6900` |
+| 0.1.0 | `int` | [max_fps](#max_fps) | `0` |
+| 0.1.0 | `int` | [max_physics_steps_per_frame](#max_physics_steps_per_frame) | `8` |
+| 0.1.0 | `bool` | [physics_interpolation](#physics_interpolation) | `false` |
+| 0.1.0 | `float` | [physics_jitter_fix](#physics_jitter_fix) | `0.5` |
+| 0.1.0 | `int` | [physics_ticks_per_second](#physics_ticks_per_second) | `60` |
+| 0.1.0 | `float` | [time_scale](#time_scale) | `1.0` |
 
 ## Property Descriptions
 

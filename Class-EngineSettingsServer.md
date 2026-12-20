@@ -113,29 +113,29 @@ if (!EngineSettingsServer::is_simulation_locked()) {
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `float` | [get_audio_playback_speed_scale](#get_audio_playback_speed_scale)() const |
-| `int` | [get_low_processor_mode_sleep_usec](#get_low_processor_mode_sleep_usec)() const |
-| `int` | [get_max_fps](#get_max_fps)() const |
-| `int` | [get_max_physics_steps_per_frame](#get_max_physics_steps_per_frame)() const |
-| `float` | [get_physics_jitter_fix](#get_physics_jitter_fix)() const |
-| `int` | [get_physics_ticks_per_second](#get_physics_ticks_per_second)() const |
-| `PackedStringArray` | [get_simulation_setting_names](#get_simulation_setting_names)() static |
-| `float` | [get_time_scale](#get_time_scale)() const |
-| `bool` | [is_low_processor_mode_enabled](#is_low_processor_mode_enabled)() const |
-| `bool` | [is_physics_interpolation_enabled](#is_physics_interpolation_enabled)() const |
-| `bool` | [is_simulation_locked](#is_simulation_locked)() static |
-| `bool` | [is_simulation_setting](#is_simulation_setting)(name: `StringName`) static |
-| `void` | [set_audio_playback_speed_scale](#set_audio_playback_speed_scale)(scale: `float`) |
-| `void` | [set_low_processor_mode_enabled](#set_low_processor_mode_enabled)(enabled: `bool`) |
-| `void` | [set_low_processor_mode_sleep_usec](#set_low_processor_mode_sleep_usec)(usec: `int`) |
-| `void` | [set_max_fps](#set_max_fps)(max_fps: `int`) |
-| `void` | [set_max_physics_steps_per_frame](#set_max_physics_steps_per_frame)(max_physics_steps: `int`) |
-| `void` | [set_physics_interpolation_enabled](#set_physics_interpolation_enabled)(enabled: `bool`) |
-| `void` | [set_physics_jitter_fix](#set_physics_jitter_fix)(threshold: `float`) |
-| `void` | [set_physics_ticks_per_second](#set_physics_ticks_per_second)(ticks_per_second: `int`) |
-| `void` | [set_time_scale](#set_time_scale)(time_scale: `float`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `float` | [get_audio_playback_speed_scale](#get_audio_playback_speed_scale)() const |
+| 0.1.0 | `int` | [get_low_processor_mode_sleep_usec](#get_low_processor_mode_sleep_usec)() const |
+| 0.1.0 | `int` | [get_max_fps](#get_max_fps)() const |
+| 0.1.0 | `int` | [get_max_physics_steps_per_frame](#get_max_physics_steps_per_frame)() const |
+| 0.1.0 | `float` | [get_physics_jitter_fix](#get_physics_jitter_fix)() const |
+| 0.1.0 | `int` | [get_physics_ticks_per_second](#get_physics_ticks_per_second)() const |
+| 0.1.0 | `PackedStringArray` | [get_simulation_setting_names](#get_simulation_setting_names)() static |
+| 0.1.0 | `float` | [get_time_scale](#get_time_scale)() const |
+| 0.1.0 | `bool` | [is_low_processor_mode_enabled](#is_low_processor_mode_enabled)() const |
+| 0.1.0 | `bool` | [is_physics_interpolation_enabled](#is_physics_interpolation_enabled)() const |
+| 0.1.0 | `bool` | [is_simulation_locked](#is_simulation_locked)() static |
+| 0.1.0 | `bool` | [is_simulation_setting](#is_simulation_setting)(name: `StringName`) static |
+| 0.1.0 | `void` | [set_audio_playback_speed_scale](#set_audio_playback_speed_scale)(scale: `float`) |
+| 0.1.0 | `void` | [set_low_processor_mode_enabled](#set_low_processor_mode_enabled)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_low_processor_mode_sleep_usec](#set_low_processor_mode_sleep_usec)(usec: `int`) |
+| 0.1.0 | `void` | [set_max_fps](#set_max_fps)(max_fps: `int`) |
+| 0.1.0 | `void` | [set_max_physics_steps_per_frame](#set_max_physics_steps_per_frame)(max_physics_steps: `int`) |
+| 0.1.0 | `void` | [set_physics_interpolation_enabled](#set_physics_interpolation_enabled)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_physics_jitter_fix](#set_physics_jitter_fix)(threshold: `float`) |
+| 0.1.0 | `void` | [set_physics_ticks_per_second](#set_physics_ticks_per_second)(ticks_per_second: `int`) |
+| 0.1.0 | `void` | [set_time_scale](#set_time_scale)(time_scale: `float`) |
 
 ## Signals
 

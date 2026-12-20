@@ -89,14 +89,14 @@ if (mermaid->parse(text) == OK) {
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `FlowGraph` | [deserialize](#deserialize)(text: `String`) static |
-| `int` | [get_error_line](#get_error_line)() const |
-| `String` | [get_error_message](#get_error_message)() const |
-| `FlowGraph` | [get_graph](#get_graph)() const |
-| `Error` | [parse](#parse)(text: `String`) |
-| `String` | [serialize](#serialize)(graph: `FlowGraph`, options: `FlowGraphMermaidOptions` = `null`) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `FlowGraph` | [deserialize](#deserialize)(text: `String`) static |
+| 0.1.0 | `int` | [get_error_line](#get_error_line)() const |
+| 0.1.0 | `String` | [get_error_message](#get_error_message)() const |
+| 0.1.0 | `FlowGraph` | [get_graph](#get_graph)() const |
+| 0.1.0 | `Error` | [parse](#parse)(text: `String`) |
+| 0.1.0 | `String` | [serialize](#serialize)(graph: `FlowGraph`, options: `FlowGraphMermaidOptions` = `null`) static |
 
 ## Method Descriptions
 

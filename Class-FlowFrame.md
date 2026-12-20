@@ -60,12 +60,12 @@ graph->set_frames(frames);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Color` | [color](#color) | `Color(0.3, 0.3, 0.3, 0.75)` |
-| `PackedInt32Array` | [node_ids](#node_ids) | `PackedInt32Array()` |
-| `Rect2` | [rect](#rect) | `Rect2(0, 0, 0, 0)` |
-| `String` | [title](#title) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `Color` | [color](#color) | `Color(0.3, 0.3, 0.3, 0.75)` |
+| 0.1.0 | `PackedInt32Array` | [node_ids](#node_ids) | `PackedInt32Array()` |
+| 0.1.0 | `Rect2` | [rect](#rect) | `Rect2(0, 0, 0, 0)` |
+| 0.1.0 | `String` | [title](#title) | `""` |
 
 ## Property Descriptions
 
