@@ -13,140 +13,147 @@ After [Version 0.3.3](Whats-New-0.3.3)
 | ⚪ Idea | Only an idea so far, the plan comes later |
 | ⏸️ On hold | Not planned for now |
 
-**Features by phase** (the next open step of each feature; ideas without a plan are not listed)
+## Tracker
+
+- Milestone: [0.4.0](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/milestone/11)
+- Tracker: [#895 Track release 0.4.0](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/895)
+
+## Features
+
+### Core
 
 | Phase | Status | Feature |
 |---|---|---|
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/975) | [#966 Add TimeSpan Datatype and TimeSpanPicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/999) | [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1032) | [#942 Add a Stopwatch class for performance measurement](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1075) | [#921 Add an event bus for broadcast events](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1442) | [#1116 Add a SceneNotificationServer to send notifications to nodes](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1163) | [#923 Add more specific values to the Error enum](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/990) | [#797 Add queue and heap methods to Array](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1089) | [#922 Add a tag bitmask for nodes next to string groups](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1049) | [#944 Report background, focus and window changes on all platforms](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1312) | [#947 Fix the crash at quit caused by static Callables bound to nodes](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/947) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/865) | [#919 Load and save large data files in the background](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1110) | [#916 Store data field after field and add Apache Parquet](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1412) | [#948 Report res:// files that are missing from the export](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1126) | [#925 Save and load HTTP responses as resources](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1150) | [#927 Add an AudioStreamPlayerServer to manage all players](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1349) | [#952 Add AudioStreamTransition for changes between streams](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1587) | [#1577 Add next, previous and any track to audio playlists](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1599) | [#1589 Run audio commands on a player or a speaker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1466) | [#926 Support one AudioStreamPlayer with many speakers](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1176) | [#928 Add AudioSpectrumTexture for live spectrum and waveform textures](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1362) | [#953 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1189) | [#929 Add a Pad base class and AudioStreamPad for soundboards](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/929) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1373) | [#955 Add a CallablePad that calls functions](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1384) | [#1239 Add an EventPad that sends events](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1239) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1404) | [#951 Support streaming a video into a DrawableTexture2D](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1222) | [#931 Support animated PNG and GIF images](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1431) | [#959 Add info overlays to screenshots](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959) |
-| 1 Planning | [REVIEW PLAN](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1531) | [#1417 Add VideoStreamTransition for changes between videos](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) |
-| 1 Planning | [REVIEW PLAN](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1573) | [#1564 Add VideoStreamPlaylist for videos that play one after the other](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564) |
-| 1 Planning | [REVIEW PLAN](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1611) | [#1602 Run video commands on a film player](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1526) | [#932 Draw thousands of Y-sorted sprites with one node](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/932) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1014) | [#786 Share painted tile cells between TileMapLayers](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1236) | [#933 Add a path graph node for free paths in 2D](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1209) | [#934 Support merging static 2D colliders into chunks](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934) |
-| 1 Planning | [REVIEW PLAN](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1102) ⏸️ on hold | [#945 Support 64 collision layers](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/945) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1528) | [#961 Add CollisionChunk3D for merged static colliders](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1262) | [#935 Support sending many draw commands to the GPU as one batch](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/935) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1489) | [#954 Add TexturePath2D and TexturePath3D for a texture band along a path](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1530) | [#936 Support OpenStreetMap data and map nodes](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/999) | [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1302) | [#937 Add charts that show data in a running game](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1272) | [#938 Add named color tokens with light, dark and high-contrast variants](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1348) | [#962 Add a container that adapts its layout to the screen size](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1394) | [#963 Support transition screens from tweens](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1249) | [#939 Add toast notifications](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1083) | [#946 Add a BitmaskEdit control for bit flags](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1326) | [#1316 Add a range slider with two handles](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1288) | [#940 Add a paint tool for DrawableTexture2D](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/940) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1455) | [#949 Add a start parameter to choose the user:// folder](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1561) | [#1551 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1136) | [#924 Add unit tests in code for GDScript and C#](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924) |
-| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1479) | [#950 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/975) | [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966) [Add a `TimeSpan` class for durations](#add-a-timespan-class-for-durations) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/999) | [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) [Add a `DateTime` class for dates and times](#add-a-datetime-class-for-dates-and-times) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1032) | [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) [Add a `Stopwatch` class for performance measurement](#add-a-stopwatch-class-for-performance-measurement) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1075) | [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921) [Add an event bus for broadcast events](#add-an-event-bus-for-broadcast-events) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1442) | [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116) [Send notifications to nodes of the scene tree](#send-notifications-to-nodes-of-the-scene-tree) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1163) | [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) [Add more specific values to the `Error` enum](#add-more-specific-values-to-the-error-enum) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/990) | [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) [Add queue and heap methods to `Array`](#add-queue-and-heap-methods-to-array) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1089) | [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922) [Add a node-group tag bitmask next to string groups](#add-a-node-group-tag-bitmask-next-to-string-groups) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1049) | [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) [Add one "app went to background" signal for all platforms](#add-one-app-went-to-background-signal-for-all-platforms) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1312) | [#947](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/947) [Fix the crash at quit caused by static `Callable`s bound to nodes](#fix-the-crash-at-quit-caused-by-static-callables-bound-to-nodes) |
 
-<!-- toc -->
-**Contents**
+### File formats
 
-1\. [Core](#core)<br>
-&emsp;1.1\. [Add a `TimeSpan` class for durations](#add-a-timespan-class-for-durations)<br>
-&emsp;1.2\. [Add a `DateTime` class for dates and times](#add-a-datetime-class-for-dates-and-times)<br>
-&emsp;1.3\. [Add a `Stopwatch` class for performance measurement](#add-a-stopwatch-class-for-performance-measurement)<br>
-&emsp;1.4\. [Add an event bus for broadcast events](#add-an-event-bus-for-broadcast-events)<br>
-&emsp;1.5\. [Send notifications to nodes of the scene tree](#send-notifications-to-nodes-of-the-scene-tree)<br>
-&emsp;1.6\. [Add more specific values to the `Error` enum](#add-more-specific-values-to-the-error-enum)<br>
-&emsp;1.7\. [Add queue and heap methods to `Array`](#add-queue-and-heap-methods-to-array)<br>
-&emsp;1.8\. [Add a node-group tag bitmask next to string groups](#add-a-node-group-tag-bitmask-next-to-string-groups)<br>
-&emsp;1.9\. [Add one "app went to background" signal for all platforms](#add-one-app-went-to-background-signal-for-all-platforms)<br>
-&emsp;1.10\. [Fix the crash at quit caused by static `Callable`s bound to nodes](#fix-the-crash-at-quit-caused-by-static-callables-bound-to-nodes)<br>
-2\. [File formats](#file-formats)<br>
-&emsp;2.1\. [Load and save large data files in the background](#load-and-save-large-data-files-in-the-background)<br>
-&emsp;2.2\. [Store data field after field, with Apache Parquet as a new format](#store-data-field-after-field-with-apache-parquet-as-a-new-format)<br>
-&emsp;2.3\. [Fix silent failures when reading `res://` files missing from the export](#fix-silent-failures-when-reading-res-files-missing-from-the-export)<br>
-3\. [Network](#network)<br>
-&emsp;3.1\. [Make `HTTPRequest` and `HTTPResponse` usable as resources](#make-httprequest-and-httpresponse-usable-as-resources)<br>
-4\. [Audio](#audio)<br>
-&emsp;4.1\. [Add an `AudioStreamPlayerServer` to manage all players](#add-an-audiostreamplayerserver-to-manage-all-players)<br>
-&emsp;4.2\. [Add `AudioStreamTransition` for changes between streams](#add-audiostreamtransition-for-changes-between-streams)<br>
-&emsp;4.3\. [Add next, previous and any track to audio playlists](#add-next-previous-and-any-track-to-audio-playlists)<br>
-&emsp;4.4\. [Run audio commands on a player or a speaker](#run-audio-commands-on-a-player-or-a-speaker)<br>
-&emsp;4.5\. [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers)<br>
-&emsp;4.6\. [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures)<br>
-&emsp;4.7\. [Add a mute button node for games](#add-a-mute-button-node-for-games)<br>
-&emsp;4.8\. [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards)<br>
-&emsp;4.9\. [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions)<br>
-&emsp;4.10\. [Add an `EventPad` that sends events](#add-an-eventpad-that-sends-events)<br>
-&emsp;4.11\. [Add playback of `.mid` files](#add-playback-of-mid-files)<br>
-&emsp;4.12\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
-5\. [Images and video](#images-and-video)<br>
-&emsp;5.1\. [Stream a video into a `DrawableTexture2D`](#stream-a-video-into-a-drawabletexture2d)<br>
-&emsp;5.2\. [Add support for animated PNG (APNG) and GIF](#add-support-for-animated-png-apng-and-gif)<br>
-&emsp;5.3\. [Add recording of GIF and WebM in the editor and at runtime](#add-recording-of-gif-and-webm-in-the-editor-and-at-runtime)<br>
-&emsp;5.4\. [Add info overlays to screenshots (version, date, system info)](#add-info-overlays-to-screenshots-version-date-system-info)<br>
-&emsp;5.5\. [Add `VideoStreamTransition` for changes between videos](#add-videostreamtransition-for-changes-between-videos)<br>
-&emsp;5.6\. [Add `VideoStreamPlaylist` for videos one after the other](#add-videostreamplaylist-for-videos-one-after-the-other)<br>
-&emsp;5.7\. [Run video commands on a film player](#run-video-commands-on-a-film-player)<br>
-6\. [2D](#2d)<br>
-&emsp;6.1\. [Add a node that draws thousands of Y-sorted sprites](#add-a-node-that-draws-thousands-of-y-sorted-sprites)<br>
-7\. [TileMaps](#tilemaps)<br>
-&emsp;7.1\. [Share painted tile cells between `TileMapLayer` nodes](#share-painted-tile-cells-between-tilemaplayer-nodes)<br>
-&emsp;7.2\. [Add a path graph node for free paths in 2D](#add-a-path-graph-node-for-free-paths-in-2d)<br>
-8\. [Navigation](#navigation)<br>
-&emsp;8.1\. [Add a data-oriented `Graph` with pathfinding algorithms](#add-a-data-oriented-graph-with-pathfinding-algorithms)<br>
-9\. [Physics (2D and 3D)](#physics-2d-and-3d)<br>
-&emsp;9.1\. [Merge static 2D colliders into chunks for faster physics](#merge-static-2d-colliders-into-chunks-for-faster-physics)<br>
-&emsp;9.2\. [Increase collision layers from 32 to 64](#increase-collision-layers-from-32-to-64)<br>
-&emsp;9.3\. [Add `CollisionChunk3D` for merged static colliders](#add-collisionchunk3d-for-merged-static-colliders)<br>
-10\. [Rendering (2D and 3D)](#rendering-2d-and-3d)<br>
-&emsp;10.1\. [Send many draw commands to the GPU as one batch](#send-many-draw-commands-to-the-gpu-as-one-batch)<br>
-&emsp;10.2\. [Add `TexturePath2D` and `TexturePath3D` for a texture band along a path](#add-texturepath2d-and-texturepath3d-for-a-texture-band-along-a-path)<br>
-11\. [Maps](#maps)<br>
-&emsp;11.1\. [Add support for OpenStreetMap data and map nodes](#add-support-for-openstreetmap-data-and-map-nodes)<br>
-12\. [GUI](#gui)<br>
-&emsp;12.1\. [Add a date and time picker control](#add-a-date-and-time-picker-control)<br>
-&emsp;12.2\. [Add a chart control that draws data points as a graph](#add-a-chart-control-that-draws-data-points-as-a-graph)<br>
-&emsp;12.3\. [Add named color tokens with light, dark and high-contrast variants](#add-named-color-tokens-with-light-dark-and-high-contrast-variants)<br>
-&emsp;12.4\. [Add a container that adapts its layout to the screen size](#add-a-container-that-adapts-its-layout-to-the-screen-size)<br>
-&emsp;12.5\. [Use transition screens from tweens](#use-transition-screens-from-tweens)<br>
-&emsp;12.6\. [Add toast notifications](#add-toast-notifications)<br>
-&emsp;12.7\. [Send notifications of the device](#send-notifications-of-the-device)<br>
-&emsp;12.8\. [Add a `BitmaskEdit` control for bit flags](#add-a-bitmaskedit-control-for-bit-flags)<br>
-&emsp;12.9\. [Add a range slider with two handles](#add-a-range-slider-with-two-handles)<br>
-13\. [Editor](#editor)<br>
-&emsp;13.1\. [Add a paint tool for `DrawableTexture2D`](#add-a-paint-tool-for-drawabletexture2d)<br>
-&emsp;13.2\. [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock)<br>
-14\. [Parameters](#parameters)<br>
-&emsp;14.1\. [Add a `--user-dir` start parameter to choose the `user://` folder](#add-a---user-dir-start-parameter-to-choose-the-user-folder)<br>
-&emsp;14.2\. [Add an `ApplicationParameterServer` to read the start parameters](#add-an-applicationparameterserver-to-read-the-start-parameters)<br>
-15\. [Tests](#tests)<br>
-&emsp;15.1\. [Add unit tests in code with `@test` and `[Test]`](#add-unit-tests-in-code-with-test-and-test)<br>
-&emsp;15.2\. [Fix misleading `class_name` errors in headless and check-only runs](#fix-misleading-class_name-errors-in-headless-and-check-only-runs)
-<!-- /toc -->
+| Phase | Status | Feature |
+|---|---|---|
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/865) | [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919) [Load and save large data files in the background](#load-and-save-large-data-files-in-the-background) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1110) | [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916) [Store data field after field, with Apache Parquet as a new format](#store-data-field-after-field-with-apache-parquet-as-a-new-format) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1412) | [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) [Fix silent failures when reading `res://` files missing from the export](#fix-silent-failures-when-reading-res-files-missing-from-the-export) |
+
+### Network
+
+| Phase | Status | Feature |
+|---|---|---|
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1126) | [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925) [Make `HTTPRequest` and `HTTPResponse` usable as resources](#make-httprequest-and-httpresponse-usable-as-resources) |
+
+### Audio
+
+| Phase | Status | Feature |
+|---|---|---|
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1150) | [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) [Add an `AudioStreamPlayerServer` to manage all players](#add-an-audiostreamplayerserver-to-manage-all-players) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1349) | [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) [Add `AudioStreamTransition` for changes between streams](#add-audiostreamtransition-for-changes-between-streams) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1587) | [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) [Add next, previous and any track to audio playlists](#add-next-previous-and-any-track-to-audio-playlists) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1599) | [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) [Run audio commands on a player or a speaker](#run-audio-commands-on-a-player-or-a-speaker) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1466) | [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926) [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1176) | [#928](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928) [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1362) | [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) [Add a mute button node for games](#add-a-mute-button-node-for-games) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1189) | [#929](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/929) [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1373) | [#955](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955) [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1384) | [#1239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1239) [Add an `EventPad` that sends events](#add-an-eventpad-that-sends-events) |
+| 0 Idea | - | [#930](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/930) [Add playback of `.mid` files](#add-playback-of-mid-files) |
+| 0 Idea | - | [#956](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/956) [Add MIDI output to devices](#add-midi-output-to-devices) |
+
+### Images and video
+
+| Phase | Status | Feature |
+|---|---|---|
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1404) | [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) [Stream a video into a `DrawableTexture2D`](#stream-a-video-into-a-drawabletexture2d) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1222) | [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931) [Add support for animated PNG (APNG) and GIF](#add-support-for-animated-png-apng-and-gif) |
+| 0 Idea | - | [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958) [Add recording of GIF and WebM in the editor and at runtime](#add-recording-of-gif-and-webm-in-the-editor-and-at-runtime) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1431) | [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959) [Add info overlays to screenshots (version, date, system info)](#add-info-overlays-to-screenshots-version-date-system-info) |
+| 1 Planning | [REVIEW PLAN](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1531) | [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) [Add `VideoStreamTransition` for changes between videos](#add-videostreamtransition-for-changes-between-videos) |
+| 1 Planning | [REVIEW PLAN](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1573) | [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564) [Add `VideoStreamPlaylist` for videos one after the other](#add-videostreamplaylist-for-videos-one-after-the-other) |
+| 1 Planning | [REVIEW PLAN](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1611) | [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602) [Run video commands on a film player](#run-video-commands-on-a-film-player) |
+
+### 2D
+
+| Phase | Status | Feature |
+|---|---|---|
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1526) | [#932](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/932) [Add a node that draws thousands of Y-sorted sprites](#add-a-node-that-draws-thousands-of-y-sorted-sprites) |
+
+### TileMaps
+
+| Phase | Status | Feature |
+|---|---|---|
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1014) | [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786) [Share painted tile cells between `TileMapLayer` nodes](#share-painted-tile-cells-between-tilemaplayer-nodes) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1236) | [#933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933) [Add a path graph node for free paths in 2D](#add-a-path-graph-node-for-free-paths-in-2d) |
+
+### Navigation
+
+| Phase | Status | Feature |
+|---|---|---|
+| 0 Idea | - | [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960) [Add a data-oriented `Graph` with pathfinding algorithms](#add-a-data-oriented-graph-with-pathfinding-algorithms) |
+
+### Physics (2D and 3D)
+
+| Phase | Status | Feature |
+|---|---|---|
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1209) | [#934](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934) [Merge static 2D colliders into chunks for faster physics](#merge-static-2d-colliders-into-chunks-for-faster-physics) |
+| 1 Planning | [REVIEW PLAN](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1102) ⏸️ on hold | [#945](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/945) [Increase collision layers from 32 to 64](#increase-collision-layers-from-32-to-64) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1528) | [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961) [Add `CollisionChunk3D` for merged static colliders](#add-collisionchunk3d-for-merged-static-colliders) |
+
+### Rendering (2D and 3D)
+
+| Phase | Status | Feature |
+|---|---|---|
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1262) | [#935](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/935) [Send many draw commands to the GPU as one batch](#send-many-draw-commands-to-the-gpu-as-one-batch) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1489) | [#954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954) [Add `TexturePath2D` and `TexturePath3D` for a texture band along a path](#add-texturepath2d-and-texturepath3d-for-a-texture-band-along-a-path) |
+
+### Maps
+
+| Phase | Status | Feature |
+|---|---|---|
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1530) | [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936) [Add support for OpenStreetMap data and map nodes](#add-support-for-openstreetmap-data-and-map-nodes) |
+
+### GUI
+
+| Phase | Status | Feature |
+|---|---|---|
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/999) | [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) [Add a date and time picker control](#add-a-date-and-time-picker-control) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1302) | [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937) [Add a chart control that draws data points as a graph](#add-a-chart-control-that-draws-data-points-as-a-graph) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1272) | [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938) [Add named color tokens with light, dark and high-contrast variants](#add-named-color-tokens-with-light-dark-and-high-contrast-variants) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1348) | [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962) [Add a container that adapts its layout to the screen size](#add-a-container-that-adapts-its-layout-to-the-screen-size) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1394) | [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) [Use transition screens from tweens](#use-transition-screens-from-tweens) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1249) | [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939) [Add toast notifications](#add-toast-notifications) |
+| 0 Idea | - | [#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115) [Send notifications of the device](#send-notifications-of-the-device) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1083) | [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946) [Add a `BitmaskEdit` control for bit flags](#add-a-bitmaskedit-control-for-bit-flags) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1326) | [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) [Add a range slider with two handles](#add-a-range-slider-with-two-handles) |
+
+### Editor
+
+| Phase | Status | Feature |
+|---|---|---|
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1288) | [#940](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/940) [Add a paint tool for `DrawableTexture2D`](#add-a-paint-tool-for-drawabletexture2d) |
+| 0 Idea | - | [#957](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/957) [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock) |
+
+### Parameters
+
+| Phase | Status | Feature |
+|---|---|---|
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1455) | [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949) [Add a `--user-dir` start parameter to choose the `user://` folder](#add-a---user-dir-start-parameter-to-choose-the-user-folder) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1561) | [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) [Add an `ApplicationParameterServer` to read the start parameters](#add-an-applicationparameterserver-to-read-the-start-parameters) |
+
+### Tests
+
+| Phase | Status | Feature |
+|---|---|---|
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1136) | [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924) [Add unit tests in code with `@test` and `[Test]`](#add-unit-tests-in-code-with-test-and-test) |
+| 2 Implementation | [CODE](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1479) | [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) [Fix misleading `class_name` errors in headless and check-only runs](#fix-misleading-class_name-errors-in-headless-and-check-only-runs) |
+
+## Feature Descriptions
 
 ## Core
 
@@ -232,6 +239,8 @@ Every `Node` can carry up to 64 named tags, next to its string groups. One check
 
 A static `Callable` bound to a node crashed the game while it closed (exit code 134). The research shows that a fix in Godot 4.8 solved it, so release 0.3.1 and later are fine. New is a check in the test project, in GDScript and C#, so it stays solved.
 
+---
+
 ## File formats
 
 ### Load and save large data files in the background
@@ -261,6 +270,8 @@ Today a [`BinaryLayout`](Class-BinaryLayout) file holds one record after the oth
 
 In the editor `res://credits.txt` opens, in the exported game the text is empty and the console says nothing. This is true for `FileAccess`, `ConfigFile` and `DirAccess`. New: the exported game prints one warning per missing file, with the reason and the fix.
 
+---
+
 ## Network
 
 ### Make `HTTPRequest` and `HTTPResponse` usable as resources
@@ -270,6 +281,8 @@ In the editor `res://credits.txt` opens, in the exported game the text is empty 
 <a href="Saved-HTTP-Responses"><img src="images/Saved-HTTP-Responses/game.png" alt="Sketch of the game: the board online, offline with the saved list, without a file and with a broken file" width="100%"></a>
 
 [`HTTPResponse`](Class-HTTPResponse) becomes a resource that holds only the data. Save the last answer of your server and show it without a network, or write one by hand to test "server is down". The request has been a resource since 0.3.1: [`HTTPRequestTarget`](Class-HTTPRequestTarget). [`HTTPRequest`](Class-HTTPRequest) sends it, as today.
+
+---
 
 ## Audio
 
@@ -371,6 +384,8 @@ Play `.mid` files. It needs a SoundFont synthesizer.
 
 Send MIDI to devices. MIDI input exists as `InputEventMIDI`, the output is missing.
 
+---
+
 ## Images and video
 
 ### Stream a video into a `DrawableTexture2D`
@@ -427,6 +442,8 @@ A [`VideoStreamPlaylist`](Class-VideoStreamPlaylist) shows several films one aft
 
 A [`VideoCommand`](Class-VideoCommand) is one film action as data: play, stop, pause, seek, next film, lower the film sound with a fade, change the speed. `execute()` runs it on a [`VideoStreamPlayer`](Class-VideoStreamPlayer), a [`VideoCommands`](Class-VideoCommands) list runs several. The four buttons of a TV remote need no script of their own, and a cutscene can skip to the next film from an `AnimationPlayer` track. It comes after the playlists ([#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)), the changes between films ([#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)) and the audio commands ([#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)).
 
+---
+
 ## 2D
 
 ### Add a node that draws thousands of Y-sorted sprites
@@ -434,6 +451,8 @@ A [`VideoCommand`](Class-VideoCommand) is one film action as data: play, stop, p
 **State:** 🔵 Frozen · **Guide:** [Free Sprites](Free-Sprites) · **Issue:** [#932](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/932)
 
 A `SpriteLayer` draws thousands of sprites at free positions, for example a forest with an army. Each one is sorted by its feet with tiles and other nodes, exact to 1 pixel. A `SpriteSet` says what can be drawn, and `PlacedSprites` says what stands where. A dock places and scatters them, each sprite can play its own animation, and parts of the map can be turned off.
+
+---
 
 ## TileMaps
 
@@ -453,6 +472,8 @@ Painted cells and their path data live in a resource, [`TileMapCells`](Class-Til
 
 [`PathGraph2D`](Class-PathGraph2D) is a node with points and connections that you draw in the 2D view. It finds the way between two positions. [`WaypointGraph2D`](Class-WaypointGraph2D) is the resource that holds the points. The overlay is the one of the [tile path graph](Tile-Map-Pathfinding).
 
+---
+
 ## Navigation
 
 ### Add a data-oriented `Graph` with pathfinding algorithms
@@ -466,6 +487,8 @@ One general graph for scripts, stored in packed arrays and saved as a resource: 
 **Decided:** there is no `NavigationGraph`. Graphs with positions exist already: `PathGraph2D` and `WaypointGraph2D` ([#933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933)) in 2D, `AStar2D` and `AStar3D` in code.
 
 **Open question:** does `FlowGraph` already cover skill trees and quests?
+
+---
 
 ## Physics (2D and 3D)
 
@@ -489,6 +512,8 @@ One general graph for scripts, stored in packed arrays and saved as a resource: 
 
 [`CollisionChunk3D`](Class-CollisionChunk3D) is a node with an area. It joins the boxes of the static bodies inside into larger boxes, other shapes stay single. That pays off on floors and walls made of many boxes, and balls bump less at the seams. A list of groups gives each group its own collider, as in 2D. In 2D, [`CollisionChunk2D`](#merge-static-2d-colliders-into-chunks-for-faster-physics) does the same job.
 
+---
+
 ## Rendering (2D and 3D)
 
 ### Send many draw commands to the GPU as one batch
@@ -508,6 +533,8 @@ Put your shapes between `draw_batch_start()` and `draw_batch_end()`, and they go
 
 A texture lies as a band along a path: an audio line, a conveyor belt or rails. The band is a child of `Path2D` or `Path3D` and follows every change of it. The texture lies there once or repeats, closed paths have no seam, and it can move at the speed of the boxes on the belt. In 3D the band lies flat with the tilt of the path, or it faces the camera.
 
+---
+
 ## Maps
 
 ### Add support for OpenStreetMap data and map nodes
@@ -520,6 +547,8 @@ The engine reads `.osm` and `.osm.pbf` files, and `OpenStreetMap2D` shows a part
 - Colors of roads, buildings, grass and lakes are set at the node, like theme overrides. A style changes everything else.
 - Latitude and longitude become positions in the game, and back.
 - Not part of it: 3D (later), a control to move and zoom, maps from the internet.
+
+---
 
 ## GUI
 
@@ -604,6 +633,8 @@ A `NotificationServer` shows a notification of the phone or the desktop, now or 
 
 A slider with two handles, as shops use it to filter by price: the range goes from 0 € to 100,000 €, the handles pick 1,000 € to 25,000 €. [`HRangeSlider`](Class-HRangeSlider) lies, [`VRangeSlider`](Class-VRangeSlider) stands. `lower_value` and `upper_value` are the two handles, `min_value` and `max_value` stay the whole range. [`Interval`](Class-Interval) is the base for your own controls.
 
+---
+
 ## Editor
 
 ### Add a paint tool for `DrawableTexture2D`
@@ -619,6 +650,8 @@ A slider with two handles, as shops use it to filter by price: the range goes fr
 **State:** ⚪ Idea · **Issue:** [#957](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/957)
 
 A `PianoRoll` control and a read-only MIDI dock in the editor. Nice to have.
+
+---
 
 ## Parameters
 
@@ -636,6 +669,8 @@ The engine forgets the start parameters it used itself, such as `--headless`. Th
 
 - Classes: [ApplicationParameterServer](Class-ApplicationParameterServer), [ApplicationParameter](Class-ApplicationParameter)
 - Read only. `OS.get_cmdline_args()` and `OS.get_cmdline_user_args()` stay as they are.
+
+---
 
 ## Tests
 
