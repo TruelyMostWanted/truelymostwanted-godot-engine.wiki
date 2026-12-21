@@ -369,15 +369,13 @@ flowchart LR
     P1["1 · Feature<br>planning"] --> P2["2 · Task<br>planning"] --> P3["3 · Task<br>implementation"]
     P3 ==>|"ping"| P4["4 · Task<br>validation"]
     P4 ==>|"pong"| P3
-    P4 -->|"all tasks<br>merged"| P5["5 · Feature<br>validation"] --> P6["6 · Feature<br>completion"]
+    P3 -->|"no task left"| P5["5 · Feature<br>validation"] --> P6["6 · Feature<br>completion"]
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
-    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
     class P1,P2 plan
-    class P3 build
+    class P3,P6 build
     class P4,P5 check
-    class P6 top
 ```
 
 | Phase | Question | Runs | Ends when |
@@ -389,7 +387,10 @@ flowchart LR
 | 5 · Feature validation | Does it all work together? | once per feature | the person approves the feature |
 | 6 · Feature completion | Is anything left over? | once per feature | the feature is closed |
 
-🟦 planning, 🟩 building, 🟧 checking, 🟪 the person decides.
+How to read the diagrams:
+
+- 🟦 planning, 🟩 building and finishing, 🟧 checking, 🟪 the person decides, ⬛ where you come from and where you go next.
+- A solid arrow is the normal way. A dotted arrow is the way back.
 
 ### Phase 1: feature planning
 
@@ -420,66 +421,142 @@ This diagram is frozen: steps, order and questions stay as they are. Only the la
 ### Phase 2: task planning
 
 ```mermaid
-flowchart LR
-    A["PLAN TASKS<br>In which small steps<br>do we build it?"] --> B["REVIEW TASKS<br>Does the human<br>approve the steps?"]
+flowchart TD
+    IN["From phase 1<br>The plan is approved"] --> A["PLAN TASKS<br>In which small steps do we build it?"]
+    NEW["From phase 5<br>Something is missing"] --> A
+    A --> B["ORDER TASKS<br>Which task needs which?"]
+    B --> R["REVIEW TASKS<br>Does the human approve the steps?"]
+    R -->|"Done"| GO["Phase 3<br>Task implementation"]
+    R -.->|"change it"| A
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
-    class A plan
-    class B person
+    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
+    class A,B plan
+    class R person
+    class IN,NEW,GO top
 ```
 
-- One task is one pull request: one topic, small enough to review.
-- Tasks build on each other: the class first, then the UI that uses it.
+| Step | What comes out | Who leads |
+|---|---|---|
+| PLAN TASKS | The feature cut into tasks. One task is one topic and one pull request, small enough to review. | AI |
+| ORDER TASKS | The list in working order: the class first, then the UI that uses it. | AI |
+| REVIEW TASKS | Yes or no to the list. | Person |
 
 ### Phase 3: task implementation
 
 ```mermaid
-flowchart LR
-    A["UNIT TESTS<br>How do we<br>prove it?"] --> B["CODE 💻<br>Does it do what the<br>contract says?"] --> C["ASSETS 🧱<br>Which images and<br>sounds are needed?"] --> D["UI 🎨<br>Does it look like<br>the mockup?"] --> E["TEST PROJECT<br>How is it used in<br>GDScript and C#?"] --> F["BUILD<br>Does it compile?"]
-    X["FIX 🔨<br>What is wrong,<br>and why?"] --> F
+flowchart TD
+    IN["From phase 2<br>The tasks are approved"] --> S["SELECT NEXT TASK<br>Which one is next in the order?"]
+    MG["From phase 4<br>The last task is merged"] --> S
+    S -->|"no task left"| P5["Phase 5<br>Feature validation"]
+    S -->|"next task"| T["UNIT TESTS<br>How do we prove it?"]
+    T --> C["CODE 💻<br>Does it do what the contract says?"]
+    C -->|"needs assets or UI"| A["ASSETS 🧱<br>Which images and sounds are needed?"]
+    A --> U["UI 🎨<br>Does it look like the mockup?"]
+    U --> TP["TEST PROJECT<br>How is it used in GDScript and C#?"]
+    C -->|"needs neither"| TP
+    TP --> B["BUILD<br>Does it compile?"]
+    PO["From phase 4<br>Pong: findings"] --> X["FIX 🔨<br>What is wrong, and why?"]
+    X --> B
+    B -->|"yes: ping"| P4["Phase 4<br>Task validation"]
+    B -.->|"no"| X
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
-    class A,B,C,D,E,F,X build
+    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
+    class S,T,C,A,U,TP,B,X build
+    class IN,MG,P5,PO,P4 top
 ```
 
-- The first round runs the whole chain. A step the task does not need is left out.
-- After a pong only FIX and BUILD run, in the same pull request.
+| Step | What comes out | Who leads |
+|---|---|---|
+| SELECT NEXT TASK | The first open task of the list whose needed tasks are merged. Nobody picks freely. | AI |
+| UNIT TESTS | Tests written from the contract. They fail until the code is there. | AI |
+| CODE 💻 | The classes of this task. | AI |
+| ASSETS 🧱 | Icons, images, sounds or models, each with its license. | AI |
+| UI 🎨 | The screens of this task. | AI |
+| TEST PROJECT | Examples and checks in GDScript and C#. | AI |
+| BUILD | An engine that starts. | AI |
+| FIX 🔨 | All findings of the round fixed together, in the same pull request. | AI |
 
 ### Phase 4: task validation
 
 ```mermaid
-flowchart LR
-    A["RUN TESTS<br>Is everything<br>green?"] --> B["PLAYTEST 🎮<br>Does it work when<br>somebody uses it?"] --> C["REVIEW CODE 📝<br>Is the code<br>correct?"] --> D["COMPARE<br>Is it what<br>we planned?"] --> E["FEEDBACK<br>What does the human<br>want to change?"] --> F["MERGE"]
+flowchart TD
+    IN["From phase 3<br>Ping: it builds"] --> T["RUN TESTS<br>Is everything green?"]
+    T --> P["PLAYTEST 🎮<br>Does it work when somebody uses it?"]
+    P --> R["REVIEW CODE 📝<br>Is the code correct?"]
+    R --> C["COMPARE WITH PLAN<br>Is it what we planned?"]
+    C -->|"nothing found"| F["FEEDBACK<br>What does the human want to change?"]
+    C -.->|"findings of all steps"| X["Pong: phase 3<br>FIX, same task"]
+    F -.->|"change it"| X
+    F -.->|"the plan must change"| P1["Phase 1<br>Change the text first"]
+    F -->|"nothing"| M["MERGE<br>One task, one pull request"]
+    M --> GO["Phase 3<br>SELECT NEXT TASK"]
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class A,B,C,D check
-    class E person
-    class F top
+    class T,P,R,C,M check
+    class F person
+    class IN,X,P1,GO top
 ```
 
-- The AI checks first. The person sees the task only when the AI has no findings left.
-- All findings of a round go back to phase 3 together.
-- The same thing fails twice: the AI stops and asks.
+| Step | What comes out | Who leads |
+|---|---|---|
+| RUN TESTS | Unit tests and test project, all green, no errors in the console. | AI |
+| PLAYTEST 🎮 | A report: step, expected, seen. A task without UI needs only the tests. | AI |
+| REVIEW CODE 📝 | A list of mistakes in the code. | AI |
+| COMPARE WITH PLAN | Every difference to requirements, mockup, data model and contract. | AI |
+| FEEDBACK | Yes, or a list of changes. The person sees the task only when the AI found nothing more. | Person |
+| MERGE | The merged pull request. | AI |
+
+The same thing fails twice: the AI stops and asks.
 
 ### Phase 5: feature validation
 
 ```mermaid
-flowchart LR
-    A["PLAYTEST 🎮<br>Do all tasks<br>work together?"] --> B["PERFORMANCE ⚡<br>Is it fast and<br>small enough?"] --> C["UXREVIEW 👀<br>Does it feel<br>right?"] --> D["REVIEW FEATURE<br>Does the human<br>approve it?"]
+flowchart TD
+    IN["From phase 3<br>No task left"] --> P["PLAYTEST 🎮<br>Do all tasks work together?"]
+    P --> F["PERFORMANCE ⚡<br>Is it fast and small enough?"]
+    F --> U["UXREVIEW 👀<br>Does it feel right?"]
+    U -->|"nothing found"| R["REVIEW FEATURE<br>Does the human approve it?"]
+    U -.->|"findings of all steps"| N["Phase 2<br>A new task"]
+    R -.->|"change it"| N
+    R -->|"Done"| GO["Phase 6<br>Feature completion"]
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
-    class A,B,C check
-    class D person
+    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
+    class P,F,U check
+    class R person
+    class IN,N,GO top
 ```
+
+| Step | What comes out | Who leads |
+|---|---|---|
+| PLAYTEST 🎮 | A report on the whole feature, from start to end. | AI |
+| PERFORMANCE ⚡ | A table: expected against measured. | AI |
+| UXREVIEW 👀 | Findings per screen: seen, wanted. Left out without UI. | AI |
+| REVIEW FEATURE | Yes, or a list of changes. | Person |
 
 ### Phase 6: feature completion
 
 ```mermaid
-flowchart LR
-    A["CLEANUP<br>Is anything<br>left over?"] --> B["CHECK DOCS 📚<br>Do the docs match<br>the result?"] --> C["CHANGELOG<br>What is new for<br>the user?"] --> D["CLOSE 🏁"]
+flowchart TD
+    IN["From phase 5<br>The feature is approved"] --> A["CLEANUP<br>Is anything left over?"]
+    A --> B["CHECK DOCS 📚<br>Do the docs match the result?"]
+    B --> C["CHANGELOG<br>What is new for the user?"]
+    C --> D["CLOSE 🏁<br>Is every issue closed?"]
+    D --> GO["Next feature<br>of the tracker"]
+    classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class A,B,C,D top
+    class A,B,C,D build
+    class IN,GO top
 ```
+
+| Step | What comes out | Who leads |
+|---|---|---|
+| CLEANUP | No leftover files, branches in order, glossary updated. | AI |
+| CHECK DOCS 📚 | Guide and class pages match the result, with screenshots and numbers. | AI |
+| CHANGELOG | One line for the release notes. | AI |
+| CLOSE 🏁 | The closed feature with all its issues. | AI |
 
 ### Where does feedback go?
 
