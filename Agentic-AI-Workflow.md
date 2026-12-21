@@ -1,9 +1,10 @@
 # Agentic AI Workflow: Human in the Loop
 
-AI agents do most of the work BUT the human person stays in control of every aspect and decision that matters.
-Everything is documented across the GitHub repository itsself, building a human friendly knowledge base
+**The Problem:** If you are using Full Agentic Coding, you'll experience that you've successfully taken yourself out of the development loop entirely. Full Agentic Development may "immitate" the feeling of you being highly productive but the bottleneck results in the review times. You're looking at architectures, classes and logic in which you werent really involved. But can actually call something your project if you no longer know how it works? how its structed? what conventions it has? and what exactly was done?
 
-> **The idea:** Take SCRUM as base. Think of EPICs. Split it into Features. Take any Feature. Split each into small linear steps and decide everything on paper first and only then implement and check the result against that paper.
+**The Idea:** The following approach lets AI agents do most of the work, BUT you as human stay in control of every aspect and decision that really influences your project. As the process evolves, every note, knowledge and decision gathered will be documented as a human friendly knowledge base in this repository.
+
+> **The idea:** Think of SCRUM as a base. A Project goes through phases like "Planning", "Implementation" and "Evaluation/Playtest". You need to think in the structures of EPICs. These are things that you want to split it into several Features. Then you can take any Feature you want to have and split them into small linear Tasks. But on the way there you already decide everything. Plan "On paper" first and only then implement and check the result against that paper.
 
 <!-- toc -->
 **Contents**
