@@ -32,7 +32,7 @@ AI agents do most of the work. A person stays in control of every decision that 
 flowchart LR
     P1["1 · Feature planning<br>🟪 REVIEW PLAN"] --> P2["2 · Task planning<br>🟪 REVIEW TASKS"] --> P3["3 · Task<br>implementation"]
     P3 --> P5["5 · Feature validation<br>🟪 REVIEW FEATURE"] --> P6["6 · Feature<br>completion"]
-    P3 <==>|"ping-pong"| P4["4 · Task validation<br>🟪 FEEDBACK"]
+    P3 <==> P4["4 · Task validation<br>🟪 FEEDBACK"]
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
@@ -52,7 +52,7 @@ flowchart LR
 | [5 · Feature validation](#phase-5-feature-validation) | Build once, then try the whole feature. |
 | [6 · Feature completion](#phase-6-feature-completion) | Clean up, check the docs, close. |
 
-Phases 3 and 4 play **ping-pong**: one does the work, the other checks it, until nothing is found.
+The thick arrow: phases 3 and 4 play **ping-pong**: one does the work, the other checks it, until nothing is found.
 
 ---
 
