@@ -490,7 +490,7 @@ flowchart TD
 
 | Step | What comes out | Who leads |
 |---|---|---|
-| PLAN TASKS | The feature cut into tasks. One task is one topic and one pull request, small enough to review. | AI |
+| PLAN TASKS | The feature cut into tasks. One task is one topic, one kind (CODE, ART or UI) and one pull request, small enough to review. | AI |
 | ORDER TASKS | The list in working order: the class first, then the UI that uses it. | AI |
 | REVIEW TASKS | Yes or no to the list. | Person |
 
@@ -501,37 +501,41 @@ This phase gives orders, not questions. Everything is decided in phase 1 and 2, 
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
-    IN["From phase 2<br>The tasks are approved"] --> S["SELECT NEXT TASK<br>Take the first open one in the order."]
+    IN["From phase 2<br>The tasks are approved"] --> S["SELECT NEXT TASK"]
     MG["From phase 4<br>The last task is merged"] --> S
+    S -->|"CODE task"| T["UNIT TESTS"]
+    T --> C["CODE 💻"]
+    S -->|"ART task"| A2["2D 🖼️"]
+    S -->|"ART task"| A3["3D 🧊"]
+    S -->|"ART task"| AU["AUDIO 🔊"]
+    S -->|"UI task"| U["UI 🎨"]
     S -->|"no task left"| P5["Phase 5<br>Feature validation"]
-    S -->|"next task"| T["UNIT TESTS<br>Write them from the CONTRACT and REQUIREMENTS."]
-    T --> C["CODE 💻<br>Build it exactly as the CONTRACT and DOCS say."]
-    C -->|"needs assets"| A["ASSETS 🧱<br>Make what the MOCKUP and DOCS show."]
-    A --> U["UI 🎨<br>Build it exactly as the MOCKUP and DOCS show."]
-    U --> TP["TEST PROJECT<br>Use it as the DOCS say, in GDScript and C#."]
-    C -->|"needs only UI"| U
-    C -->|"needs neither"| TP
-    TP --> B["BUILD<br>Compile it."]
-    PO["From phase 4<br>Pong: findings"] --> X["FIX 🔨<br>Fix every finding of the round."]
+    C & A2 & A3 & AU & U --> TP["TEST PROJECT"]
+    TP --> B["BUILD"]
+    PO["From phase 4<br>Pong: findings"] --> X["FIX 🔨"]
     X --> B
-    B -->|"it compiles: ping"| P4["Phase 4<br>Task validation"]
+    B -->|"it works: ping"| P4["Phase 4<br>Task validation"]
     B -.->|"it fails"| X
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class S,T,C,A,U,TP,B,X build
+    class S,T,C,A2,A3,AU,U,TP,B,X build
     class IN,MG,P5,PO,P4 top
 ```
 
-| Step | What comes out | Who leads |
+| Step | Order | What comes out |
 |---|---|---|
-| SELECT NEXT TASK | The first open task of the list whose needed tasks are merged. Nobody picks freely. | AI |
-| UNIT TESTS | Tests written from the contract. They fail until the code is there. | AI |
-| CODE 💻 | The part of the contract that belongs to this task, as working classes. Phase 4 checks it. | AI |
-| ASSETS 🧱 | Icons, images, sounds or models, each with its license. | AI |
-| UI 🎨 | The screens of the mockup that belong to this task. Phase 4 checks them. | AI |
-| TEST PROJECT | Examples and checks in GDScript and C#. | AI |
-| BUILD | An engine that starts. | AI |
-| FIX 🔨 | All findings of the round fixed together, in the same pull request. | AI |
+| SELECT NEXT TASK | Take the first open one in the order. | The first open task of the list whose needed tasks are merged. Nobody picks freely. |
+| UNIT TESTS | Write them from the CONTRACT and REQUIREMENTS. | Tests that fail until the code is there. |
+| CODE 💻 | Build it exactly as the CONTRACT and DOCS say. | The part of the contract that belongs to this task, as working classes. |
+| 2D 🖼️ | Make what the MOCKUP and DOCS show. | Icons, images or textures, each with its license. |
+| 3D 🧊 | Make what the MOCKUP and DOCS show, for example in Blender over MCP. | Models, materials or animations, each with its license. |
+| AUDIO 🔊 | Make what the DOCS describe. | Sounds or music, each with its license. |
+| UI 🎨 | Build it exactly as the MOCKUP and DOCS show. | The screens of the mockup that belong to this task. |
+| TEST PROJECT | Use it as the DOCS say, in GDScript and C#. | Examples and checks. Art is shown in a scene. |
+| BUILD | Compile the code, import the art. | An engine and a test project that start. |
+| FIX 🔨 | Fix every finding of the round. | All findings fixed together, in the same pull request. |
+
+**Every task has one kind: CODE, ART or UI.** It takes only its own way through the diagram. A feature that needs all three gets several tasks, and phase 2 puts them in order: a UI task comes after the code and the art it uses. The AI leads every step of this phase.
 
 ### Phase 4: task validation
 
