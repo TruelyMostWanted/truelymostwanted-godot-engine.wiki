@@ -16,9 +16,10 @@
 &emsp;&emsp;4.1.1\. [How big should a feature be?](#how-big-should-a-feature-be)<br>
 &emsp;4.2\. [Phase 2: task planning](#phase-2-task-planning)<br>
 &emsp;&emsp;4.2.1\. [In which order?](#in-which-order)<br>
-&emsp;&emsp;4.2.2\. [Only translate, never invent](#only-translate-never-invent)<br>
-&emsp;&emsp;4.2.3\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
-&emsp;&emsp;4.2.4\. [How the branches work](#how-the-branches-work)<br>
+&emsp;&emsp;4.2.2\. [What is in a task?](#what-is-in-a-task)<br>
+&emsp;&emsp;4.2.3\. [Only translate, never invent](#only-translate-never-invent)<br>
+&emsp;&emsp;4.2.4\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
+&emsp;&emsp;4.2.5\. [How the branches work](#how-the-branches-work)<br>
 &emsp;4.3\. [Phase 3: task implementation](#phase-3-task-implementation)<br>
 &emsp;4.4\. [Phase 4: task validation](#phase-4-task-validation)<br>
 &emsp;4.5\. [Phase 5: feature validation](#phase-5-feature-validation)<br>
@@ -106,7 +107,9 @@ The thick arrow: phases 3 and 4 play **ping-pong**: one does the work, the other
 |---|---|
 | **Person** | Decides at the gates. "Human in the loop" is the normal case. |
 | **Orchestrator** | The AI that starts the agents, publishes their texts, builds and merges. It writes no feature itself. |
-| **Role agent** | An AI with one job and fixed rules, for example researcher or code reviewer. |
+| **Role agent** | An AI with one job and fixed rules. There is one for every step, for example researcher or code reviewer. |
+| **Phase agent** | An AI that does all steps of one phase in one go. Phases 3 and 4 never share one: who builds a task does not check it. |
+| **Advisor** | A strong AI that gives a second opinion on hard decisions and knows which model fits which work. It changes nothing itself. |
 | **Human agent** | An AI that answers for the person while they are away. |
 
 </details>
@@ -341,11 +344,11 @@ flowchart TD
 | ORDER TASKS | Which task needs which? | The task issues in working order. The PRs are merged in the same order. |
 | REVIEW TASKS | Does the human approve the steps? | Yes or no to the list. |
 
-**Every task has one topic, one main kind and one pull request.**
+**Every task has one domain, one kind and one pull request.** A domain is one part of the feature, for example its schema, its editor or its windows. The same domain never gets two tasks of the same kind.
 
 Keep together what belongs together. Split only for a reason:
 
-- **Too big:** together it would be more than 🟨 L.
+- **Too big:** together it would be more than 🟨 L. Then the domain is cut into smaller parts.
 - **Useful alone:** other features need this part too.
 - **Others wait for it:** the part blocks more tasks and should be done early.
 
@@ -357,18 +360,32 @@ From the inside to the outside. Every task needs only the ones before it, so one
 
 | Order | Kind | What | Example title |
 |---|---|---|---|
-| 1 | CODE 💻 | Data types and resource classes | `CODE 💻 Implement the resource class VideoCommand` |
-| 2 | CODE 💻 | Servers and logic | `CODE 💻 Implement the server class SceneNotificationServer` |
-| 3 | CODE 💻 | Node classes | `CODE 💻 Implement the node class CollisionChunk3D` |
-| 4 | ART 🧱 | 2D, 3D, audio, video, one task per kind | `ART 🧱 Create the icons of the PianoRoll control` |
-| 5 | UI/UX 🎨 | Control classes | `UI/UX 🎨 Implement the control class TimeSpanPicker` |
-| 6 | UI/UX 🎨 | Inspectors, docks and windows | `UI/UX 🎨 Implement the PianoRoll dock according to the mockup` |
-| 7 | FILES 📁 | Scenes and resources that use all of it | `FILES 📁 Create the example scene of the TimeSpanPicker` |
+| 1 | CODE 💻 | Data types and resource classes | `CODE 💻 Add the video commands` |
+| 2 | CODE 💻 | Servers and logic | `CODE 💻 Extend the scene notifications with priorities` |
+| 3 | CODE 💻 | Node classes | `CODE 💻 Add the 3D collision chunks` |
+| 4 | ART 🧱 | 2D, 3D, audio, video, one task per kind | `ART 🧱 Add the piano roll icons` |
+| 5 | UI/UX 🎨 | Control classes | `UI/UX 🎨 Add the time span picker` |
+| 6 | UI/UX 🎨 | Inspectors, docks and windows | `UI/UX 🎨 Redesign the piano roll dock` |
+| 7 | FILES 📁 | Scenes and resources that use all of it | `FILES 📁 Add the time span picker examples` |
 
 - **The number of tasks is free.** A step can have several tasks or none.
-- **The title says what is built**, with the class name of the contract. The requirements say how it is checked.
+- **The title is kind + verb + domain.** The verb is Add, Extend, Adjust, Refactor or Redesign. The classes stand in the task text, the requirements say how it is checked.
 - **Unit tests** are part of each CODE task and come first. A big set of tests can be its own CODE task.
 - A file that another task needs moves up in the order.
+
+### What is in a task?
+
+The goal in one or two lines, then four steps with checkboxes:
+
+| Step | CODE 💻 | UI/UX 🎨 | ART 🧱 | FILES 📁 |
+|---|---|---|---|---|
+| **Step 1: Read** | links to the exact parts of the plan | the same | the same | the same |
+| **Step 2** | Write the unit tests | Build the scene tree | Make the assets | List the files |
+| **Step 3: Implement** | one box per function | one box per screen part | one box per asset | one box per file |
+| **Step 4: Check** | compiles, tests green, same as the plan, FEEDBACK, MERGE | the same | the same | the same |
+
+- The unit tests of step 2 fail at first. Step 3 makes them green.
+- Every box of step 3 names its requirements, for example `REQ-1`.
 
 ### Only translate, never invent
 
@@ -760,7 +777,7 @@ It never publishes a release, never deletes something for good, never changes a 
 - It takes the recommended option, unless a rule or an earlier decision says otherwise.
 - It thinks like a careless user: nothing may behave unpredictably.
 - It asks back when a question is unclear, instead of guessing.
-- Hard design questions can go to a stronger **advisor** model.
+- Hard design questions go to the **advisor** first.
 - Nothing is skipped because nobody watches.
 - An API and its UI stay one feature, like `TimeSpan` and `TimeSpanPicker` ([#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)). A neighbour idea becomes its own feature, like `Stopwatch` ([#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942)).
 - Each answer is written into its issue, marked "Decided by the human agent".
