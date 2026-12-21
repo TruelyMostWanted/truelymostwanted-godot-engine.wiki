@@ -29,14 +29,13 @@ Every issue title starts with a role word and its symbol, then the title: `TASK 
 | `TASK 📌` | Task | phases 3 and 4: one small part of the feature, one pull request. Its label tells the kind: `type: ui` (UI/UX), `type: code` (CODING) or `type: asset` (ART) | `TASK 📌 Load tables in the background in the Data Table dock` |
 | `PLAYTEST 🎮` | Playtest | phase 5: the whole feature, played by the AI with a report | `PLAYTEST 🎮 Playtest row headers and matrix tables` |
 | `BUGFIX 🔨` | Bugfix | found after the merge: wrong behaviour, error message or crash | `BUGFIX 🔨 Fix duplicate keys not shown in the row header` |
-| `PERFORMANCE ⚡` | Measurement | phase 5: expected vs. measured numbers | `PERFORMANCE ⚡ Measure loading a table with 100 000 rows` |
-| `UXREVIEW 👀` | UI/UX review | phase 5: the UI against mockup and concept | `UXREVIEW 👀 Review the Data Table dock against its mockup` |
+| `PERFORMANCE ⚡` | Measurement | phase 5: expected against measured, optimized until the goal is reached | `PERFORMANCE ⚡ Measure loading a table with 100 000 rows` |
 | `REVIEW FEATURE 📝` | Feature review | phase 5: does the human approve the whole feature? | `REVIEW FEATURE 📝 Check the result of TimeSpan` |
 | `FINALIZE 🏁` | Finalize | phase 6: cleanup, docs checked, changelog line | `FINALIZE 🏁 Finalize large data tables` |
 
 Every task is a real sub-issue of its feature, and every feature of its tracker. Tasks are done in the order they are listed. Why the issues are split this way: [Agentic AI Workflow](Agentic-AI-Workflow).
 
-Older issues may still carry `CODE 💻`, `UI 🎨` or `ASSET 🧱` (now `TASK 📌` with a kind), `REVIEW CODE 📝` (now a step of each task), `ITERATE 🔁` (now a new `TASK 📌`), `TESTS ✅` (the test plan, now `REQUIREMENTS ✅`), `MILESTONE 🎯` (a goal that groups features) or `ERROR ❌` (an error message or crash, now `BUGFIX 🔨`). `REVIEW 📝` without a second word is a code review.
+Older issues may still carry `CODE 💻`, `UI 🎨` or `ASSET 🧱` (now `TASK 📌` with a kind), `REVIEW CODE 📝` (now a step of each task), `ITERATE 🔁` (now a new `TASK 📌`), `UXREVIEW 👀` (now part of each UI/UX task), `TESTS ✅` (the test plan, now `REQUIREMENTS ✅`), `MILESTONE 🎯` (a goal that groups features) or `ERROR ❌` (an error message or crash, now `BUGFIX 🔨`). `REVIEW 📝` without a second word is a code review.
 
 ## In release posts
 

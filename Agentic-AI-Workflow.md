@@ -71,7 +71,7 @@ flowchart TD
     P4 --> G3{{"Gate<br>FEEDBACK"}}
     G3 -.->|"change it"| P3
     G3 -->|"yes: MERGE, next task"| P3
-    P3 -->|"no task left"| P5["Phase 5 · Feature validation<br>BUILD PROJECT to UXREVIEW"]
+    P3 -->|"no task left"| P5["Phase 5 · Feature validation<br>BUILD PROJECT to MEASURE"]
     P5 --> G4{{"Gate<br>REVIEW FEATURE"}}
     G4 -.->|"change it: new task"| P2
     G4 -->|"yes"| P6["Phase 6 · Feature completion<br>CLEANUP to CLOSE"]
@@ -144,6 +144,8 @@ How to read the diagrams:
 
 - 🟦 planning, 🟩 building and finishing, 🟧 checking, 🟪 the person decides, ⬛ where you come from and where you go next.
 - A solid arrow is the normal way. A dotted arrow is the way back.
+
+> 🔵 **Frozen.** Steps, order and names of all six diagrams stay as they are. Only the person changes them.
 
 ### Phase 1: feature planning
 
@@ -314,7 +316,7 @@ flowchart TD
 | COMPILE | Does the changed code compile? | Only what changed is compiled, no full build. An ART task is only imported. | AI |
 | RUN TESTS | Are the tests of this task green? | The unit tests of this task, no exceptions and no errors in the console. | AI |
 | REVIEW CODE 📝 | Is the code correct? | A list of mistakes in the code. | AI |
-| COMPARE WITH PLAN | Does it match contract and mockup? | Every difference to requirements, mockup, data model and contract. | AI |
+| COMPARE WITH PLAN | Does it match contract and mockup? | Every difference to requirements, mockup, data model and contract. A UI/UX task is compared by screenshots, screen by screen. | AI |
 | FEEDBACK | What does the human want to change? | Yes, or a list of changes. The person sees the task only when the AI found nothing more. | Person |
 | MERGE | One task, one pull request | The merged pull request. | AI |
 
@@ -332,16 +334,17 @@ flowchart TD
     IN["From phase 3<br>No task left"] --> B["BUILD PROJECT"]
     B --> TP["TEST PROJECT"]
     TP --> P["PLAYTEST 🎮"]
-    P --> F["PERFORMANCE ⚡"]
-    F --> U["UXREVIEW 👀"]
-    U -->|"nothing found"| R["REVIEW FEATURE"]
-    U -.->|"findings of all steps"| N["Phase 2<br>A new task"]
+    P -->|"nothing found"| ME["MEASURE ⚡"]
+    P -.->|"findings"| N["Phase 2<br>A new task"]
+    ME -->|"too slow"| O["OPTIMIZE ⚡"]
+    O -->|"measure again"| ME
+    ME -->|"goal reached"| R["REVIEW FEATURE"]
     R -.->|"change it"| N
     R -->|"Done"| GO["Phase 6<br>Feature completion"]
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class B,TP,P,F,U check
+    class B,TP,P,ME,O check
     class R person
     class IN,N,GO top
 ```
@@ -351,11 +354,20 @@ flowchart TD
 | BUILD PROJECT | Does the whole feature build? | One full build with the C# packages. | AI |
 | TEST PROJECT | Can it be used as the DOCS say? | Examples and checks in GDScript and C#, all green. Art is shown in a scene. | AI |
 | PLAYTEST 🎮 | Do all tasks work together? | A report on the whole feature, from start to end. | AI |
-| PERFORMANCE ⚡ | Is it fast and small enough? | A table: expected against measured. | AI |
-| UXREVIEW 👀 | Does it feel right? | Findings per screen: seen, wanted. Left out without UI. | AI |
-| REVIEW FEATURE | Does the human approve it? | Yes, or a list of changes. | Person |
+| MEASURE ⚡ | Is it fast and small enough? | A table: expected against measured. Expected is the number from the REQUIREMENTS. | AI |
+| OPTIMIZE ⚡ | Where is it lost, and how do we get it back? | A faster inside in its own pull request, then a new measurement. | AI |
+| REVIEW FEATURE | Does the human approve it? | Yes, or a list of changes. The person sees the playtest report with its screenshots and the measurements. | Person |
 
 **One build is enough:** once per feature, after its last task. The person can also say "one build for X issues": then several finished features share one build, and phase 5 starts for all of them together.
+
+**Measuring and optimizing:**
+
+- The goal is reached: go on. Nobody optimizes further without a reason.
+- No number in the requirements: only measure and show it. The person decides if it needs to be faster.
+- OPTIMIZE changes only the inside, never the contract. After it, the code is compiled and all tests run again.
+- The same goal is missed twice: the AI stops and asks.
+
+**There is no extra UI review here.** Phase 4 compares every screen with the mockup, and the person judges how it feels in FEEDBACK and REVIEW FEATURE.
 
 ### Phase 6: feature completion
 
