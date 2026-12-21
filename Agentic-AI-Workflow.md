@@ -1,16 +1,15 @@
 # Agentic AI Workflow: Human in the Loop
 
-**The Problem:** If you are using Full Agentic Coding, you'll experience that you've successfully taken yourself out of the development loop entirely. Full Agentic Development may "immitate" the feeling of you being highly productive but the bottleneck results in the review times. You're looking at architectures, classes and logic in which you werent really involved. But can actually call something your project if you no longer know how it works? how its structed? what conventions it has? and what exactly was done?
-
-**The Idea:** The following approach lets AI agents do most of the work, BUT you as human stay in control of every aspect and decision that really influences your project. As the process evolves, every note, knowledge and decision gathered will be documented as a human friendly knowledge base in this repository.
-
-> **The idea:** Think of SCRUM as a base. A Project goes through phases like "Planning", "Implementation" and "Evaluation/Playtest". You need to think in the structures of EPICs. These are things that you want to split it into several Features. Then you can take any Feature you want to have and split them into small linear Tasks. But on the way there you already decide everything. Plan "On paper" first and only then implement and check the result against that paper.
+**Abstract.** AI agents can write a whole feature while you get a coffee. The hard part comes after: you have to review, understand and maintain code you never really had a part in. This page describes a workflow in which agents do most of the work, but a person makes the decisions that shape the project. Every feature is planned on paper first, built in small tasks and then checked against that plan. What you get is a feature you can still explain, and a written record of why it looks the way it does.
 
 <!-- toc -->
 **Contents**
 
-1\. [At a glance](#at-a-glance)<br>
-2\. [Why split at all](#why-split-at-all)<br>
+1\. [Introduction](#introduction)<br>
+&emsp;1.1\. [Motivation](#motivation)<br>
+&emsp;1.2\. [The problem](#the-problem)<br>
+&emsp;1.3\. [The idea](#the-idea)<br>
+2\. [At a glance](#at-a-glance)<br>
 3\. [The words we use](#the-words-we-use)<br>
 4\. [The six phases](#the-six-phases)<br>
 &emsp;4.1\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
@@ -26,6 +25,32 @@
 7\. [The Action-Decision-Dashboard](#the-action-decision-dashboard)<br>
 8\. [How the texts are written](#how-the-texts-are-written)
 <!-- /toc -->
+
+---
+
+## Introduction
+
+### Motivation
+
+Working with AI agents feels great at first. You describe what you want, and a little later there is code. It makes you feel highly productive.
+
+But can you still call it your project if you no longer know how it works? How it is structured, which conventions it follows, and what exactly was done? We want to use the speed of the agents and still be able to answer these questions.
+
+### The problem
+
+With full agentic coding, you take yourself out of the development loop. An agent that gets "build feature X" decides hundreds of things alone: names, data, UI, edge cases. You see them for the first time in a 3000-line pull request, full of classes and logic you were never involved in.
+
+Nobody reviews that well. The work did not disappear, it moved: from writing code to reviewing it. And there it becomes the bottleneck.
+
+### The idea
+
+Agents do most of the work, you keep the decisions. Think of Scrum as a base: a project goes through planning, implementation and evaluation. A big goal is an epic, an epic is split into features, and a feature into small tasks that are done one after another.
+
+- **Decide early**, in short issues you can read in two minutes.
+- **Build** only what was decided.
+- **Review** the result against those decisions.
+
+Ten small looks at the right moment instead of one huge look too late. Along the way, every decision and everything we learn is written down in this repository, so you can look up later why something was built the way it is.
 
 ---
 
@@ -57,20 +82,6 @@ flowchart LR
 | [6 · Feature completion](#phase-6-feature-completion) | Clean up, check the docs, close. |
 
 The thick arrow: phases 3 and 4 play **ping-pong**: one does the work, the other checks it, until nothing is found.
-
----
-
-## Why split at all
-
-An agent that gets "build feature X" decides hundreds of things alone: names, data, UI, edge cases. You see them for the first time in a 3000-line pull request. Nobody reviews that well.
-
-So we split:
-
-- **Decide early**, in short issues you can read in two minutes.
-- **Build** only what was decided.
-- **Review** the result against those decisions.
-
-Ten small looks at the right moment instead of one huge look too late.
 
 ---
 
