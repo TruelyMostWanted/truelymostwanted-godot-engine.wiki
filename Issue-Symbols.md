@@ -36,7 +36,7 @@ Every issue title starts with a role word and its symbol, then the title: `CODE 
 | `ITERATE 🔁` | Iteration | chapter 3: a change wanted after seeing the result | `ITERATE 🔁 Rework the column picker after the playtest` |
 | `FINALIZE 🏁` | Finalize | chapter 3: cleanup, glossary, changelog line | `FINALIZE 🏁 Finalize large data tables` |
 
-Every task is a real sub-issue of its feature, and every feature of its tracker. Tasks are done in the order they are listed. Why the issues are split this way: [AI-Agent Strategy](AI-Agent-Strategy).
+Every task is a real sub-issue of its feature, and every feature of its tracker. Tasks are done in the order they are listed. Why the issues are split this way: [Agentic AI Workflow](Agentic-AI-Workflow).
 
 Older issues may still carry `TESTS ✅` (the test plan, now `REQUIREMENTS ✅`), `MILESTONE 🎯` (a goal that groups features) or `ERROR ❌` (an error message or crash, now `BUGFIX 🔨`). `REVIEW 📝` without a second word is a code review, now `REVIEW CODE 📝`.
 

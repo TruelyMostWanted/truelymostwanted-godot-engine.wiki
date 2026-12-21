@@ -85,7 +85,7 @@ New here? [Make your own fork](Go-Fork-Yourself), [build it](How-To-Build-Locall
 <summary><b>Rules and templates</b></summary>
 
 - Rules: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/CONVENTIONS.md), architecture: [`truely/ARCHITECTURE.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/ARCHITECTURE.md), CI rules: [`truely/PIPELINE-CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/PIPELINE-CONVENTIONS.md), workflow per issue: [`truely/FEATURE-WORKFLOW.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md), order of work: [tracker #32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/32).
-- [AI-Agent Strategy](AI-Agent-Strategy): how features are split into small issues (planning, implementation, validation) so a person stays in control of what AI agents build.
+- [Agentic AI Workflow](Agentic-AI-Workflow): how a feature goes through six phases in small, reviewable tasks so a person stays in control of what AI agents build.
 - [Issue-Symbols](Issue-Symbols): what TRACKER ⏱️, FEATURE 📦, CONCEPT 💡, CONTRACT 🤝, CODE 💻, BUGFIX 🔨 and the other issue title prefixes mean.
 - [Design-Decisions](Design-Decisions): results of the concept issues.
 - [Template-Guide](Template-Guide) and [Template-Class-Reference](Template-Class-Reference): copy for a new page.
