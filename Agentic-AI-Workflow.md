@@ -180,7 +180,7 @@ flowchart TD
     DC --> PA["PATHS 📂<br>Where do the files go?"]
     PA --> RP["APPROVE FEATURE 📝<br>Does the human approve it?"]
     RP -->|"Done"| GO["Phase 2<br>Task planning"]
-    RP -.->|"change it"| C
+    RP -.->|"change it"| RQ
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef part fill:#0a3069,stroke:#54aeff,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
