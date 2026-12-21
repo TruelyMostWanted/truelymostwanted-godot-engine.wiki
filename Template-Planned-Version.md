@@ -48,7 +48,7 @@
 
 *What is planned for {{0.4.0}}. Nothing of it can be downloaded yet. The pictures are sketches.*
 
-After [Version {{0.3.3}}](Whats-New-{{0.3.3}})
+After [Version {{0.3.3}}](Whats-New-0.3.3)
 
 | State | Meaning |
 |---|---|

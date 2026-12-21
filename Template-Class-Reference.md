@@ -22,8 +22,8 @@
 # {{Class}}
 
 > [!IMPORTANT]
-> **CREATED IN:** [{{0.2.0}}](Whats-New-{{0.2.0}})<br>
-> **LAST UPDATED IN:** [{{0.3.0}}](Whats-New-{{0.3.0}})<br>
+> **CREATED IN:** [{{0.2.0}}](Whats-New-0.2.0)<br>
+> **LAST UPDATED IN:** [{{0.3.0}}](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#{{N}}]({{repo}}/issues/{{N}}) [!{{PR}}]({{repo}}/pull/{{PR}})
 
