@@ -272,10 +272,34 @@ flowchart TD
 
 **Every task has one topic, one kind and one pull request.**
 
-<details>
-<summary><b>How big is a task, and what comes first?</b></summary>
+### How big should a pull request be?
 
-- One sentence says what it is about, and it changes about 400 lines without tests and docs. Bigger means two tasks.
+Small enough that a person can really read it. One task is one pull request, so this is also the size of a task.
+
+| | Changed lines of code | Code files | What to do |
+|---|---|---|---|
+| 🟢 **Goal** | up to 200 | up to 5 | Fine. |
+| 🟡 **Limit** | up to 400 | up to 10 | Still fine. |
+| 🟠 **Exception** | up to 600 | up to 15 | Say in one sentence why it cannot be split. |
+| 🔴 **Too big** | more | more | Split it into two tasks. |
+
+The higher color of the two columns counts.
+
+<details>
+<summary><b>What counts, and why these numbers</b></summary>
+
+- **Counted:** added and deleted lines of code.
+- **Not counted:** unit tests, docs, generated files, scene files and art. Screens and art are checked by looking at them.
+- **Review quality:** in a very big pull request the attention drops, and the review becomes a rubber stamp.
+- **Merge speed:** a small one is read today, a big one waits.
+- **Context still wins:** one topic stays together. Never cut in the middle of a thought only to reach a number, and never add a second topic because there is room.
+- The app [Pull Request Size](https://github.com/marketplace/pull-request-size) uses similar classes: `M` up to 99 lines, `L` up to 499, `XL` up to 999.
+
+</details>
+
+<details>
+<summary><b>What comes first, and what if the list changes?</b></summary>
+
 - First the classes and the art, then the UI that uses them.
 - A task turns out too big while building: the AI splits it and says so.
 - A task is added or dropped: the AI asks first.
