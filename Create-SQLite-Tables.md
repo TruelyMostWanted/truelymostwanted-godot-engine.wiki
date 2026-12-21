@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1616](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1616)
 
 The New Table window makes a table for an SQLite database: from one of your classes, by hand in a list, or from a `CREATE TABLE` statement you paste. Related: [SQLite](SQLite), [Class-SQLiteDatabase](Class-SQLiteDatabase).
