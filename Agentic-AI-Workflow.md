@@ -232,14 +232,15 @@ These texts are reviewed, by an AI reviewer and by the person. Phase 1 and the t
 flowchart TD
     IN["From phase 1<br>The plan is approved"] --> A["PLAN TASKS"]
     NEW["From phase 5<br>Something is missing"] --> A
-    A --> B["ORDER TASKS"]
+    A --> KU["UI/UX 🎨"] & KC["CODING 💻"] & KA["ART 🧱"]
+    KU & KC & KA --> B["ORDER TASKS"]
     B --> R["REVIEW TASKS"]
     R -->|"Done"| GO["Phase 3<br>Task implementation"]
     R -.->|"change it"| A
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class A,B plan
+    class A,KU,KC,KA,B plan
     class R person
     class IN,NEW,GO top
 ```
@@ -247,7 +248,10 @@ flowchart TD
 | Step | Question | What comes out | Who leads |
 |---|---|---|---|
 | PLAN TASKS | In which small steps do we build it? | The feature cut into tasks. One task is one topic, one kind (UI/UX, CODING or ART) and one pull request, small enough to review. | AI |
-| ORDER TASKS | Which task needs which? | The list in working order: the class first, then the UI that uses it. | AI |
+| UI/UX 🎨 | Which screens and controls? | Tasks from the MOCKUP. | AI |
+| CODING 💻 | Which classes? | Tasks from the CONTRACT and DATAMODEL. | AI |
+| ART 🧱 | Which images, models and sounds? | Tasks from the MOCKUP and DOCS. | AI |
+| ORDER TASKS | Which task needs which? | One list of all three kinds in working order: first the classes and the art, then the UI that uses them. | AI |
 | REVIEW TASKS | Does the human approve the steps? | Yes or no to the list. | Person |
 
 - The code tasks come from the contract: a class before the classes that use it.
