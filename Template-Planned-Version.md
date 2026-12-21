@@ -2,7 +2,41 @@
 >
 > - **Form.** Banner, one intro line, the link to the version before, the state legend, then contents (`wiki/toc.py` fills it), `## Tracker`, `## Features`, `## Feature Descriptions`. Keep this order.
 > - **Tracker.** Two bullets: the milestone and the tracker issue of the version.
-> - **Features.** One `### <Group>` per area or resource kind (Core, File formats, Audio, Images, Video, Models, PackedScenes, 2D, 3D, GUI, Editor, ...). Only groups that have features. Each feature is one bullet: `- [#N](issue url) [Title](#anchor)`, the anchor points to its `####` heading below.
+> - **Features.** One `### <Group>` per area or resource kind. Only groups that have features, in the order of this list (names are fixed, one per area; areas follow Godot's 4.8 changelog topics):
+>   1. Core: base types, memory, OS, time, threads (topic core)
+>   2. File formats: readers, writers, serializers, packs (topic import)
+>   3. Network: sockets, HTTP, protocols (topic network)
+>   4. Multiplayer: sync, RPC, peers (topic multiplayer)
+>   5. Audio: playback, buses, streams (topic audio)
+>   6. Images: image and texture data
+>   7. Video: video streams and playback
+>   8. Models: meshes, skeletons, 3D model files
+>   9. PackedScenes: scene files and instancing
+>   10. 2D: 2D nodes and canvas (topic 2d)
+>   11. 3D: 3D nodes and space (topic 3d)
+>   12. TileMaps: tile sets and maps
+>   13. Maps: map data, grids, world maps
+>   14. Navigation: pathfinding, avoidance (topic navigation)
+>   15. Physics: bodies, shapes, queries (topic physics)
+>   16. Animation: players, trees, tweens (topic animation)
+>   17. Particles: particle systems (topics particles, vfx)
+>   18. Rendering: renderers, materials, viewports (topic rendering)
+>   19. Shaders: shader language and shader resources (topic shaders)
+>   20. XR (AR/VR): OpenXR, tracking, AR and VR (topic xr)
+>   21. GUI: Control nodes, themes (topic gui)
+>   22. Input: devices, actions, events (topic input)
+>   23. Localization: translations, i18n (topic i18n)
+>   24. Editor: docks, inspector, tools (topic editor)
+>   25. Plugins: editor plugins, asset library (topics plugin, assetlib)
+>   26. Export: export presets, templates (topic export)
+>   27. Platforms: per-OS and web specifics (topic platforms)
+>   28. Build system: SCons, build options, third party (topics buildsystem, thirdparty)
+>   29. Parameters: project settings, arguments, options
+>   30. GDScript: language and runtime (topic gdscript)
+>   31. C#: .NET bindings (topic dotnet)
+>   32. GDExtension: native extension API (topic gdextension)
+>   33. Tests: unit tests and test project (topic tests)
+>   Each feature is one bullet: `- [#N](issue url) [Title](#anchor)`, the anchor points to its `####` heading below.
 > - **Red thread.** Inside a group, top to bottom: what other features build on comes first.
 > - **Feature Descriptions.** Same groups, same order. Per feature: `#### <Title>`, then `**State:** ... · **Guide:** ... · **Issue:** ...`, then `**Needs:** [Title](#anchor), ...` only if it builds on other features of this version, then a short humanized description (what it is, why it comes in this place, who uses it).
 > - **Separators.** `---` between features inside a group and between groups. None before the first feature of a group.
