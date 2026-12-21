@@ -276,14 +276,16 @@ flowchart TD
 
 Small enough that a person can really read it. One task is one pull request, so this is also the size of a task.
 
-| | Changed lines of code | Code files | What to do |
+| Size | Changed lines of code | Code files | What it means |
 |---|---|---|---|
-| 🟢 **Goal** | up to 200 | up to 5 | Fine. |
-| 🟡 **Limit** | up to 400 | up to 10 | Still fine. |
-| 🟠 **Exception** | up to 600 | up to 15 | Say in one sentence why it cannot be split. |
-| 🔴 **Too big** | more | more | Split it into two tasks. |
+| 🟪 **XS** | up to 25 | up to 2 | Very relaxed. |
+| 🟦 **S** | up to 100 | up to 3 | Relaxed. |
+| 🟩 **M** | up to 200 | up to 5 | **Just right.** |
+| 🟨 **L** | up to 400 | up to 10 | Still fine. |
+| 🟧 **XL** | up to 600 | up to 15 | Only with one sentence why it cannot be split. |
+| 🟥 **XXL** | more | more | Too big: split it. |
 
-The higher color of the two columns counts.
+Lines and files give two sizes: the bigger one counts.
 
 <details>
 <summary><b>What counts, and why these numbers</b></summary>
@@ -293,7 +295,7 @@ The higher color of the two columns counts.
 - **Review quality:** in a very big pull request the attention drops, and the review becomes a rubber stamp.
 - **Merge speed:** a small one is read today, a big one waits.
 - **Context still wins:** one topic stays together. Never cut in the middle of a thought only to reach a number, and never add a second topic because there is room.
-- The app [Pull Request Size](https://github.com/marketplace/pull-request-size) uses similar classes: `M` up to 99 lines, `L` up to 499, `XL` up to 999.
+- The names come from the app [Pull Request Size](https://github.com/marketplace/pull-request-size). The limits are our own: there, `L` goes from 100 to 499 lines, which is too wide for us.
 
 </details>
 
