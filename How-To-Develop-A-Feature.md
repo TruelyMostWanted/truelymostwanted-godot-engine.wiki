@@ -28,7 +28,7 @@ The red thread from idea to merge. Every change to this engine goes this way: is
 4. **Build** with Mono, regenerate the C# glue, run the unit tests.
 5. **Test** in the test project: Example and Test, in GDScript and C#.
 6. **Document**: class reference XML, wiki, glossary.
-7. Tick the five **acceptance checks**, then **squash-merge**. Keep the branch.
+7. Tick the five **acceptance checks**, then **merge**. Keep the branch.
 
 ## Where the files go
 | What | Where |
@@ -119,7 +119,7 @@ python3 modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin 
 <sub>[`truely/CONVENTIONS.md`, lines 226–230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/truely/CONVENTIONS.md#L226-L230)</sub>
 <!-- /embed -->
 - Local green = build without errors or warnings, unit tests, Example and Test in both languages, `--doctool` without diff.
-- Merge one commit per feature, and **keep the branch** (same on all systems):
+- **Keep the branch.** A feature with tasks: each task is squashed into the feature branch, the feature goes in with a merge commit. See [How the branches work](Agentic-AI-Workflow#how-the-branches-work). A small change without tasks is one squash:
 ```bash
 gh pr create --base truely-godot-engine --head 03-feature-path-prefix-server --fill
 gh pr merge --squash
@@ -151,6 +151,6 @@ gh pr merge --squash
 - [ ] Mono build, glue, assemblies, unit tests, doctool clean.
 - [ ] Example and Test in GDScript and C#, result in the issue.
 - [ ] XML, wiki, glossary.
-- [ ] Five checks ticked, squash-merged, branch kept.
+- [ ] Five checks ticked, merged, branch kept.
 
 See also: [How-To-Test-And-Check](How-To-Test-And-Check), [How-To-Update-Documentation](How-To-Update-Documentation), [How-To-Sync-With-Godot](How-To-Sync-With-Godot), [How-To-Create-A-Release](How-To-Create-A-Release)

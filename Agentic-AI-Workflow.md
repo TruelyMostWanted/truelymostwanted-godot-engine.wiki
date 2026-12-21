@@ -15,7 +15,10 @@
 &emsp;4.1\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
 &emsp;&emsp;4.1.1\. [How big should a feature be?](#how-big-should-a-feature-be)<br>
 &emsp;4.2\. [Phase 2: task planning](#phase-2-task-planning)<br>
-&emsp;&emsp;4.2.1\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
+&emsp;&emsp;4.2.1\. [In which order?](#in-which-order)<br>
+&emsp;&emsp;4.2.2\. [Only translate, never invent](#only-translate-never-invent)<br>
+&emsp;&emsp;4.2.3\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
+&emsp;&emsp;4.2.4\. [How the branches work](#how-the-branches-work)<br>
 &emsp;4.3\. [Phase 3: task implementation](#phase-3-task-implementation)<br>
 &emsp;4.4\. [Phase 4: task validation](#phase-4-task-validation)<br>
 &emsp;4.5\. [Phase 5: feature validation](#phase-5-feature-validation)<br>
@@ -307,7 +310,7 @@ A later part may change an earlier one, so all three are finished together. A fe
 | In this workflow | On GitHub | On GitLab |
 |---|---|---|
 | Feature | issue with sub-issues | issue with child items |
-| **Task** | **one `TASK 📌` issue + one pull request (PR)** | **one `TASK 📌` issue + one merge request (MR)** |
+| **Task** | **one issue (`CODE 💻`, `UI/UX 🎨`, `ART 🧱` or `FILES 📁`) + one pull request (PR)** | **one issue + one merge request (MR)** |
 | Order of the tasks | order of the sub-issues | order of the child items |
 
 ```mermaid
@@ -315,15 +318,15 @@ A later part may change an earlier one, so all three are finished together. A fe
 flowchart TD
     IN["From phase 1<br>The plan is approved"] --> A["PLAN TASKS"]
     NEW["From phase 5<br>Something is missing"] --> A
-    A --> KU["UI/UX 🎨<br>PackedScenes, Controls, layout,<br>styling, theme, localized texts, ..."] & KC["CODING 💻<br>Unit tests, data types, API,<br>inspector, docks, ..."] & KA["ART 🧱<br>Images, 3D models, audio,<br>video, VFX, ..."]
-    KU & KC & KA --> B["ORDER TASKS"]
+    A --> KU["UI/UX 🎨<br>PackedScenes, Controls, layout,<br>styling, theme, localized texts, ..."] & KC["CODE 💻<br>Unit tests, data types, API,<br>inspector, docks, ..."] & KA["ART 🧱<br>Images, 3D models, audio,<br>video, VFX, ..."] & KF["FILES 📁<br>Scenes, resources, ..."]
+    KU & KC & KA & KF --> B["ORDER TASKS"]
     B --> R["REVIEW TASKS"]
     R -->|"Done"| GO["Phase 3<br>Task implementation"]
     R -.->|"change it"| A
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class A,KU,KC,KA,B plan
+    class A,KU,KC,KA,KF,B plan
     class R person
     class IN,NEW,GO top
 ```
@@ -332,9 +335,10 @@ flowchart TD
 |---|---|---|
 | PLAN TASKS | In which small steps? | The feature cut into tasks. |
 | UI/UX 🎨 | Which screens and controls? | Tasks from the mockup. |
-| CODING 💻 | Which classes? | Tasks from the contract and the data model. |
+| CODE 💻 | Which classes? | Tasks from the contract and the data model. |
 | ART 🧱 | Which images, models and sounds? | Tasks from the mockup and the docs. |
-| ORDER TASKS | Which task needs which? | The `TASK 📌` issues in working order. The PRs are merged in the same order. |
+| FILES 📁 | Which scenes and resources? | Tasks from the docs and the data model. |
+| ORDER TASKS | Which task needs which? | The task issues in working order. The PRs are merged in the same order. |
 | REVIEW TASKS | Does the human approve the steps? | Yes or no to the list. |
 
 **Every task has one topic, one main kind and one pull request.**
@@ -345,7 +349,41 @@ Keep together what belongs together. Split only for a reason:
 - **Useful alone:** other features need this part too.
 - **Others wait for it:** the part blocks more tasks and should be done early.
 
-Example: a new data type, its inspector and a small control, 200 lines together. That is **one** CODING task. Its reviewer sees the type and how it is used at the same time.
+Example: a new data type, its inspector and a small control, 200 lines together. That is **one** CODE task. Its reviewer sees the type and how it is used at the same time.
+
+### In which order?
+
+From the inside to the outside. Every task needs only the ones before it, so one AI can build them from top to bottom.
+
+| Order | Kind | What | Example title |
+|---|---|---|---|
+| 1 | CODE 💻 | Data types and resource classes | `CODE 💻 Implement the resource class VideoCommand` |
+| 2 | CODE 💻 | Servers and logic | `CODE 💻 Implement the server class SceneNotificationServer` |
+| 3 | CODE 💻 | Node classes | `CODE 💻 Implement the node class CollisionChunk3D` |
+| 4 | ART 🧱 | 2D, 3D, audio, video, one task per kind | `ART 🧱 Create the icons of the PianoRoll control` |
+| 5 | UI/UX 🎨 | Control classes | `UI/UX 🎨 Implement the control class TimeSpanPicker` |
+| 6 | UI/UX 🎨 | Inspectors, docks and windows | `UI/UX 🎨 Implement the PianoRoll dock according to the mockup` |
+| 7 | FILES 📁 | Scenes and resources that use all of it | `FILES 📁 Create the example scene of the TimeSpanPicker` |
+
+- **The number of tasks is free.** A step can have several tasks or none.
+- **The title says what is built**, with the class name of the contract. The requirements say how it is checked.
+- **Unit tests** are part of each CODE task and come first. A big set of tests can be its own CODE task.
+- A file that another task needs moves up in the order.
+
+### Only translate, never invent
+
+Phase 3 reads and builds. It does not think up anything.
+
+| Kind | Stays as close as possible to |
+|---|---|
+| CODE 💻 | DOCS, CONTRACT and REQUIREMENTS |
+| UI/UX 🎨 | MOCKUP, without any difference |
+| ART 🧱 | MOCKUP and DOCS |
+| FILES 📁 | DOCS and DATAMODEL |
+
+- Every task links the REQUIREMENTS issue with its numbers, and the CONTRACT.
+- The contract names every class and function with its signature, also the internal ones.
+- A name or a behaviour is missing: stop, complete phase 1, then go on.
 
 ### How big should a pull request be?
 
@@ -392,9 +430,71 @@ So a pull request with 50 resource files, 30 images, 20 songs or 10 3D character
 <details>
 <summary><b>What comes first, and what if the list changes?</b></summary>
 
-- First the classes and the art, then the UI that uses them.
+- The order stands in [In which order?](#in-which-order)
 - A task turns out too big while building: the AI splits it and says so.
 - A task is added or dropped: the AI asks first.
+
+</details>
+
+### How the branches work
+
+A feature has its own branch, and every task has a branch that starts from it.
+
+```mermaid
+%%{init: {"gitGraph": {"mainBranchName": "main", "rotateCommitLabel": false}}}%%
+gitGraph TB:
+    commit id: "last feature"
+    branch "1616-feature"
+    commit id: "Phase 2: tasks approved"
+    branch "1627-code"
+    commit id: "Phase 3: tests"
+    commit id: "Phase 3: class"
+    commit id: "Phase 4: fix"
+    checkout "1616-feature"
+    merge "1627-code" id: "Phase 4: task 1 (squash)" type: HIGHLIGHT
+    branch "1630-ui"
+    commit id: "Phase 3: control"
+    commit id: "Phase 4: feedback"
+    checkout "1616-feature"
+    merge "1630-ui" id: "Phase 4: task 2 (squash)" type: HIGHLIGHT
+    checkout "main"
+    commit id: "another feature"
+    checkout "1616-feature"
+    merge "main" id: "Before phase 5: get the news"
+    commit id: "Phase 6: cleanup, docs"
+    checkout "main"
+    merge "1616-feature" id: "Phase 6: merge commit"
+```
+
+`main` stands for our main branch `truely-godot-engine`. The squares are the tasks. Each one holds all commits of its task branch as **one** commit.
+
+What happens in the issues at the same time:
+
+| Workflow | Git |
+|---|---|
+| Phase 2: the tasks are approved | The feature branch starts from `truely-godot-engine`. |
+| Phase 3: SELECT NEXT TASK | The task branch starts from the feature branch. |
+| Phase 3: PERFORM TASK, FIX | As many commits as you like on the task branch. |
+| Phase 4: MERGE | **Squash** into the feature branch: one task = one commit. |
+| Before phase 5 | `truely-godot-engine` is merged into the feature branch once, so it is up to date. |
+| Phase 5: a new task | Again a task branch from the feature branch. |
+| Phase 6: CLOSE | **Merge commit** into `truely-godot-engine`. The task commits stay. |
+
+The rules:
+
+1. **Names:** `<issue number>-<kind>-<short name>`, for example `1616-feature-create-table-window` and `1627-code-table-spec`.
+2. **A task goes only into its feature branch**, never directly into `truely-godot-engine`.
+3. **N tasks = N commits**, plus a few for cleanup and docs. That is why the last merge is never a squash.
+4. **`truely-godot-engine` gets only finished features**, after the yes in REVIEW FEATURE.
+5. **No branch is deleted.**
+6. **Closing:** GitHub closes issues by itself only when a pull request goes into the main branch. The AI closes the task issues.
+
+<details>
+<summary><b>Why not a squash for the whole feature?</b></summary>
+
+- One commit for everything hides which task brought a bug.
+- With the merge commit both views work: `git log --first-parent` shows one line per feature, `git log` shows every task.
+- The whole feature can still be taken back with one command: `git revert -m 1 <merge commit>`.
 
 </details>
 
@@ -430,8 +530,9 @@ flowchart TD
 What PERFORM TASK means for each kind:
 
 - **UI/UX:** build what the MOCKUP and DOCS show.
-- **CODING:** write the unit tests first, then build what the CONTRACT and DOCS say.
+- **CODE:** write the unit tests first, then build what the CONTRACT and DOCS say.
 - **ART:** make what the MOCKUP and DOCS show, for example a 3D model in Blender. Note its license.
+- **FILES:** make the scenes and resources that the DOCS and DATAMODEL describe.
 
 > **Something is unclear or cannot work?** Stop, change the text in phase 1 first, then go on.
 
@@ -469,7 +570,7 @@ flowchart TD
 | RUN TESTS | Are the tests of this task green? | Green tests, no errors in the console. |
 | COMPARE WITH PLAN | Does it match contract and mockup? | A list of differences. Screens are compared by screenshot. |
 | FEEDBACK | What does the human want to change? | Yes, or a list of changes. |
-| MERGE | Did the human say yes? | The merged pull request. |
+| MERGE | Did the human say yes? | The pull request is one commit in the [feature branch](#how-the-branches-work). |
 
 - The person sees a task only when the AI finds nothing more.
 - The same thing fails twice: the AI stops and asks.
@@ -591,7 +692,7 @@ flowchart TD
 | CLEANUP | Is anything left over? | No leftover files, glossary up to date. |
 | CHECK DOCS 📚 | Do the docs match the result? | Checked pages with real screenshots and numbers. |
 | CHANGELOG | What is new for the user? | One line for the release notes. |
-| CLOSE 🏁 | Is every issue closed? | The closed feature. |
+| CLOSE 🏁 | Is every issue closed? | The feature branch is merged into the [main branch](#how-the-branches-work), the feature is closed. |
 
 ---
 
