@@ -48,7 +48,7 @@ These words mean the same everywhere in this project:
 | **Phase** | One part of the workflow with one job: plan, build, check or finish. Phases 1, 2, 5 and 6 run once per feature, phases 3 and 4 once per round. | phase 3, task implementation |
 | **Step** | One box of a phase. It takes the result of the step before and has one role. | DATAMODEL 🔢 |
 | **Task** | One small part of the feature that a person can review. One task is one pull request. | the class `TimeSpan`, later its `TimeSpanPicker` |
-| **Round** | One ping-pong of a task: phase 3 builds (ping), phase 4 sends findings back (pong). A task takes as many rounds as it needs. | round 2: 3 findings, 3 fixed |
+| **Round** | One ping-pong of a task: phase 3 does the work (ping), phase 4 checks it and sends findings back (pong). A task takes as many rounds as it needs. | round 2: 3 findings, 3 fixed |
 | **Gate** | A point that opens only with a yes. There are four. | REVIEW PLAN 📝 after phase 1 |
 | **Orchestrator** | The AI that starts the agents, publishes their texts, builds and merges. It writes no feature itself. | selects the next task |
 | **Role agent** | An AI with one job and fixed rules. | researcher, code reviewer |
@@ -65,8 +65,8 @@ flowchart TD
     G1 -.->|"change it"| P1
     P2 --> G2{{"Gate<br>REVIEW TASKS"}}
     G2 -.->|"change it"| P2
-    G2 -->|"yes"| P3["Phase 3 · Task implementation<br>SELECT NEXT TASK to BUILD"]
-    P3 ==>|"ping"| P4["Phase 4 · Task validation<br>RUN TESTS to COMPARE WITH PLAN"]
+    G2 -->|"yes"| P3["Phase 3 · Task implementation<br>SELECT NEXT TASK, PERFORM TASK"]
+    P3 ==>|"ping"| P4["Phase 4 · Task validation<br>BUILD to COMPARE WITH PLAN"]
     P4 ==>|"pong"| P3
     P4 --> G3{{"Gate<br>FEEDBACK"}}
     G3 -.->|"change it"| P3
@@ -135,7 +135,7 @@ flowchart LR
 |---|---|---|---|
 | 1 · Feature planning | What do we want? | once per feature | the person approves the plan |
 | 2 · Task planning | In which small steps? | once per feature | the person approves the list of tasks |
-| 3 · Task implementation | Build it. | per task | it builds |
+| 3 · Task implementation | Do it. | per task | the task is done as planned |
 | 4 · Task validation | Is this task right? | per task | the person says yes, the pull request is merged |
 | 5 · Feature validation | Does it all work together? | once per feature | the person approves the feature |
 | 6 · Feature completion | Is anything left over? | once per feature | the feature is closed |
@@ -270,15 +270,11 @@ flowchart TD
     MG["From phase 4<br>The last task is merged"] --> S
     S -->|"next task"| W["PERFORM TASK"]
     S -->|"no task left"| P5["Phase 5<br>Feature validation"]
-    W --> TP["TEST PROJECT"]
-    TP --> B["BUILD"]
     PO["From phase 4<br>Pong: findings"] --> X["FIX 🔨"]
-    X --> B
-    B -->|"it works: ping"| P4["Phase 4<br>Task validation"]
-    B -.->|"it fails"| X
+    W & X -->|"ping"| P4["Phase 4<br>Task validation"]
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class S,W,TP,B,X build
+    class S,W,X build
     class IN,MG,P5,PO,P4 top
 ```
 
@@ -286,8 +282,6 @@ flowchart TD
 |---|---|---|
 | SELECT NEXT TASK | Take the first open one in the order. | The first open task of the list whose needed tasks are merged. Nobody picks freely. |
 | PERFORM TASK | **UI/UX:** build it exactly as the MOCKUP and DOCS show.<br>**CODING:** write the unit tests first, from the CONTRACT and REQUIREMENTS, then build it exactly as the CONTRACT and DOCS say.<br>**ART:** make what the MOCKUP and DOCS show, for example a 3D model in Blender over MCP. | The part of the plan that belongs to this task. Art comes with its license. |
-| TEST PROJECT | Use it as the DOCS say, in GDScript and C#. | Examples and checks. Art is shown in a scene. |
-| BUILD | Compile the code, import the art. | An engine and a test project that start. |
 | FIX 🔨 | Fix every finding of the round. | All findings fixed together, in the same pull request. |
 
 The kind of the task (UI/UX, CODING or ART) is set in phase 2. The AI leads every step of this phase.
@@ -297,7 +291,9 @@ The kind of the task (UI/UX, CODING or ART) is set in phase 2. The AI leads ever
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
-    IN["From phase 3<br>Ping: it builds"] --> T["RUN TESTS"]
+    IN["From phase 3<br>Ping: please check"] --> B["BUILD"]
+    B --> TP["TEST PROJECT"]
+    TP --> T["RUN TESTS"]
     T --> P["PLAYTEST 🎮"]
     P --> R["REVIEW CODE 📝"]
     R --> C["COMPARE WITH PLAN"]
@@ -310,13 +306,15 @@ flowchart TD
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class T,P,R,C,M check
+    class B,TP,T,P,R,C,M check
     class F person
     class IN,X,P1,GO top
 ```
 
 | Step | Question | What comes out | Who leads |
 |---|---|---|---|
+| BUILD | Does it compile, does the art import? | An engine that starts. It fails: straight back to phase 3. | AI |
+| TEST PROJECT | Can it be used as the DOCS say? | Examples and checks in GDScript and C#. Art is shown in a scene. | AI |
 | RUN TESTS | Is everything green? | Unit tests and test project, all green, no errors in the console. | AI |
 | PLAYTEST 🎮 | Does it work when somebody uses it? | A report: step, expected, seen. A task without UI needs only the tests. | AI |
 | REVIEW CODE 📝 | Is the code correct? | A list of mistakes in the code. | AI |
@@ -417,8 +415,8 @@ sequenceDiagram
     P-->>O: Done, the tasks are approved
     loop phases 3 and 4, task by task
         O->>A: build the task
-        A-->>O: ping: it builds
-        O->>A: test, play, review, compare with the plan
+        A-->>O: ping: please check
+        O->>A: build, test, play, review, compare with the plan
         A-->>O: pong: findings, until nothing is found
         O->>P: FEEDBACK, please try it
         P-->>O: yes, or a list of changes
@@ -502,7 +500,7 @@ A reader who knows Godot should understand any issue without opening the code.
 | | 1 · Feature planning | 2 · Task planning | 3 · Task implementation | 4 · Task validation | 5 · Feature validation | 6 · Feature completion |
 |---|---|---|---|---|---|---|
 | Question | What and why? | In which steps? | Build it. | Is this task right? | Does it all work together? | Is anything left over? |
-| Starts when | the person picks the feature | REVIEW PLAN is Done | REVIEW TASKS is Done, or the last task is merged | it builds | no task is left | REVIEW FEATURE is Done |
+| Starts when | the person picks the feature | REVIEW PLAN is Done | REVIEW TASKS is Done, or the last task is merged | the task is done | no task is left | REVIEW FEATURE is Done |
 | Output | finished issues, planned wiki pages | the ordered list of tasks | one pull request per task | findings, then the merge | findings, measurements | checked docs, closed feature |
 | Issues | one per step | REVIEW TASKS with the list | one TASK per pull request | the same TASK, as a checklist | one per step | FINALIZE with a checklist |
 | Person | decides in an interview, approves the plan | approves the list | watches | tries each task: FEEDBACK | approves the feature | watches |
