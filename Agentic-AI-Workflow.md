@@ -28,25 +28,21 @@ AI agents do most of the work. A person stays in control of every decision that 
 ## At a glance
 
 ```mermaid
-%%{init: {"themeVariables": {"fontSize": "11px"}, "flowchart": {"nodeSpacing": 12, "rankSpacing": 10, "padding": 3, "wrappingWidth": 200}}}%%
-flowchart TD
-    P1["1 · Feature planning"] --> G1(["REVIEW PLAN"]) --> P2["2 · Task planning"] --> G2(["REVIEW TASKS"]) --> P3["3 · Task implementation"]
-    P3 ==>|"ping"| P4["4 · Task validation"]
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 6, "wrappingWidth": 200}}}%%
+flowchart LR
+    P1["1 · Feature planning<br>🟪 REVIEW PLAN"] --> P2["2 · Task planning<br>🟪 REVIEW TASKS"] --> P3["3 · Task<br>implementation"]
+    P3 ==>|"ping"| P4["4 · Task validation<br>🟪 FEEDBACK"]
     P4 ==>|"pong"| P3
-    P4 --> G3(["FEEDBACK"])
-    G3 -->|"next task"| P3
-    P3 -->|"all tasks done"| P5["5 · Feature validation"] --> G4(["REVIEW FEATURE"]) --> P6["6 · Feature completion"]
+    P3 --> P5["5 · Feature validation<br>🟪 REVIEW FEATURE"] --> P6["6 · Feature<br>completion"]
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
-    classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     class P1,P2 plan
     class P3,P6 build
     class P4,P5 check
-    class G1,G2,G3,G4 person
 ```
 
-🟦 planning · 🟩 building · 🟧 checking · 🟪 **the person decides**
+🟦 planning · 🟩 building · 🟧 checking · 🟪 **gate: the person decides**
 
 | Phase | In one sentence |
 |---|---|
@@ -360,7 +356,7 @@ flowchart TD
 | REVIEW CODE 📝 | Is the code correct? | A list of mistakes. |
 | COMPARE WITH PLAN | Does it match contract and mockup? | A list of differences. Screens are compared by screenshot. |
 | FEEDBACK | What does the human want to change? | Yes, or a list of changes. |
-| MERGE | | The merged pull request. |
+| MERGE | Did the human say yes? | The merged pull request. |
 
 - The person sees a task only when the AI finds nothing more.
 - The same thing fails twice: the AI stops and asks.
