@@ -12,6 +12,7 @@ AI agents do most of the work. A person stays in control of every decision that 
 3\. [The words we use](#the-words-we-use)<br>
 4\. [The six phases](#the-six-phases)<br>
 &emsp;4.1\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
+&emsp;&emsp;4.1.1\. [How big should a feature be?](#how-big-should-a-feature-be)<br>
 &emsp;4.2\. [Phase 2: task planning](#phase-2-task-planning)<br>
 &emsp;&emsp;4.2.1\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
 &emsp;4.3\. [Phase 3: task implementation](#phase-3-task-implementation)<br>
@@ -169,7 +170,7 @@ flowchart TD
 | Issue | Question | What comes out |
 |---|---|---|
 | FEATURE 📦 | What do we want? | One goal in plain words. |
-| BRAINSTORM 🧠 | What comes to mind? | Ideas, sorted into must, nice and out. |
+| BRAINSTORM 🧠 | What comes to mind? | Ideas, sorted into must, nice and out. Sometimes also: "these are two features". |
 | RESEARCH ✒️ | What does already exist? | Classes and APIs that already help. |
 | REQUIREMENTS ✅ | What does it need to pass? | Numbered sentences in user words, each with its proof. No solution yet. |
 | CONCEPT 💡 | What does it consist of? | How it works, step by step. |
@@ -178,6 +179,35 @@ flowchart TD
 | CONTRACT 🤝 | What class declarations are needed? | One wiki page per class with every public name. |
 | DOCS 📚 | How do you use it? | The guide in the wiki, written before the code. |
 | REVIEW PLAN 📝 | Does the human approve it? | Yes or no to the whole plan. |
+
+### How big should a feature be?
+
+**One feature is one thing that people can use on its own.** Small features make small pull requests, so the splitting starts here and not in the code.
+
+| Sign | Example | Result |
+|---|---|---|
+| It needs an "and" to explain it | "Plays videos one after another **and** blends between them" | Two features: playlist and transition |
+| People would use one part without the other | Audio commands without an audio playlist | Two features |
+| It is one thing, but needs more than about 6 tasks | A very large editor | One epic with smaller features |
+
+**Do not split** when a part is of no use alone. A data type and its own control or inspector stay one feature.
+
+<details>
+<summary><b>When do we notice it?</b></summary>
+
+No step gets a new question for this. "These are two things" is a **result** that can come out of a step:
+
+| Step | Its question stays | Possible result | Splitting now costs |
+|---|---|---|---|
+| BRAINSTORM 🧠 | What comes to mind? | The ideas belong to two things. | almost nothing |
+| CONCEPT 💡 | What does it consist of? | Two parts work without each other. | little |
+| ORDER TASKS | Which task needs which? | The list is too long, or falls into two groups. | more: finished texts have to move |
+
+- The AI says what it noticed and proposes the split. **The person decides.**
+- Each new feature gets its own phase 1. The features link each other, so nothing is lost.
+- The 6 tasks are a first estimate. We adjust the number when we have measured our own features.
+
+</details>
 
 <details>
 <summary><b>What REVIEW PLAN means</b></summary>
