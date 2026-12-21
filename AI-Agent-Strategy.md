@@ -444,22 +444,24 @@ flowchart TD
 
 ### Phase 3: task implementation
 
+This phase gives orders, not questions. Everything is decided in phase 1 and 2, here it is only done. Something is unclear or cannot work as planned: stop, change the text in phase 1 first, then go on.
+
 ```mermaid
 flowchart TD
-    IN["From phase 2<br>The tasks are approved"] --> S["SELECT NEXT TASK<br>Which one is next in the order?"]
+    IN["From phase 2<br>The tasks are approved"] --> S["SELECT NEXT TASK<br>Take the first open one in the order."]
     MG["From phase 4<br>The last task is merged"] --> S
     S -->|"no task left"| P5["Phase 5<br>Feature validation"]
-    S -->|"next task"| T["UNIT TESTS<br>How do we prove it?"]
-    T --> C["CODE 💻<br>How do we build what the contract declares?"]
-    C -->|"needs assets or UI"| A["ASSETS 🧱<br>Which images and sounds are needed?"]
-    A --> U["UI 🎨<br>How do we build what the mockup shows?"]
-    U --> TP["TEST PROJECT<br>How is it used in GDScript and C#?"]
+    S -->|"next task"| T["UNIT TESTS<br>Write them from the CONTRACT and REQUIREMENTS."]
+    T --> C["CODE 💻<br>Build it exactly as the CONTRACT and DOCS say."]
+    C -->|"needs assets or UI"| A["ASSETS 🧱<br>Make what the MOCKUP and DOCS show."]
+    A --> U["UI 🎨<br>Build it exactly as the MOCKUP and DOCS show."]
+    U --> TP["TEST PROJECT<br>Use it as the DOCS say, in GDScript and C#."]
     C -->|"needs neither"| TP
-    TP --> B["BUILD<br>Does it compile?"]
-    PO["From phase 4<br>Pong: findings"] --> X["FIX 🔨<br>What is wrong, and why?"]
+    TP --> B["BUILD<br>Compile it."]
+    PO["From phase 4<br>Pong: findings"] --> X["FIX 🔨<br>Fix every finding of the round."]
     X --> B
-    B -->|"yes: ping"| P4["Phase 4<br>Task validation"]
-    B -.->|"no"| X
+    B -->|"it compiles: ping"| P4["Phase 4<br>Task validation"]
+    B -.->|"it fails"| X
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
     class S,T,C,A,U,TP,B,X build
