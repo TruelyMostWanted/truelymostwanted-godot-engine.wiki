@@ -278,7 +278,7 @@ Small enough that a person can really read it. One task is one pull request, so 
 
 | Size | Changed lines of code | Code files | What it means |
 |---|---|---|---|
-| 🟪 **XS** | up to 25 | up to 2 | Very relaxed. |
+| 🟪 **XS** | up to 50 | up to 2 | Very relaxed. |
 | 🟦 **S** | up to 100 | up to 3 | Relaxed. |
 | 🟩 **M** | up to 200 | up to 5 | **Just right.** |
 | 🟨 **L** | up to 400 | up to 10 | Still fine. |
