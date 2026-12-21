@@ -365,6 +365,7 @@ Every decision, by anyone, is on the [Action-Decision-Dashboard](#the-action-dec
 > 🟡 **Proposal, not decided yet.** It would replace the three chapters. The text above still holds.
 
 ```mermaid
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart LR
     P1["1 · Feature<br>planning"] --> P2["2 · Task<br>planning"] --> P3["3 · Task<br>implementation"]
     P3 ==>|"ping"| P4["4 · Task<br>validation"]
@@ -395,6 +396,7 @@ How to read the diagrams:
 ### Phase 1: feature planning
 
 ```mermaid
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
     F["FEATURE 📦<br>What do we want?"] --> B["BRAINSTORM 🧠<br>What comes to mind?"]
     B --> R["RESEARCH ✒️<br>What does already exist?"]
@@ -421,6 +423,7 @@ This diagram is frozen: steps, order and questions stay as they are. Only the la
 ### Phase 2: task planning
 
 ```mermaid
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
     IN["From phase 1<br>The plan is approved"] --> A["PLAN TASKS<br>In which small steps do we build it?"]
     NEW["From phase 5<br>Something is missing"] --> A
@@ -447,6 +450,7 @@ flowchart TD
 This phase gives orders, not questions. Everything is decided in phase 1 and 2, here it is only done. Something is unclear or cannot work as planned: stop, change the text in phase 1 first, then go on.
 
 ```mermaid
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
     IN["From phase 2<br>The tasks are approved"] --> S["SELECT NEXT TASK<br>Take the first open one in the order."]
     MG["From phase 4<br>The last task is merged"] --> S
@@ -482,6 +486,7 @@ flowchart TD
 ### Phase 4: task validation
 
 ```mermaid
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
     IN["From phase 3<br>Ping: it builds"] --> T["RUN TESTS<br>Is everything green?"]
     T --> P["PLAYTEST 🎮<br>Does it work when somebody uses it?"]
@@ -515,6 +520,7 @@ The same thing fails twice: the AI stops and asks.
 ### Phase 5: feature validation
 
 ```mermaid
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
     IN["From phase 3<br>No task left"] --> P["PLAYTEST 🎮<br>Do all tasks work together?"]
     P --> F["PERFORMANCE ⚡<br>Is it fast and small enough?"]
@@ -541,6 +547,7 @@ flowchart TD
 ### Phase 6: feature completion
 
 ```mermaid
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
     IN["From phase 5<br>The feature is approved"] --> A["CLEANUP<br>Is anything left over?"]
     A --> B["CHECK DOCS 📚<br>Do the docs match the result?"]
