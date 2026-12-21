@@ -490,7 +490,7 @@ flowchart TD
 
 | Step | What comes out | Who leads |
 |---|---|---|
-| PLAN TASKS | The feature cut into tasks. One task is one topic, one kind (CODE, ART or UI) and one pull request, small enough to review. | AI |
+| PLAN TASKS | The feature cut into tasks. One task is one topic, one kind (UI/UX, CODING or ART) and one pull request, small enough to review. | AI |
 | ORDER TASKS | The list in working order: the class first, then the UI that uses it. | AI |
 | REVIEW TASKS | Yes or no to the list. | Person |
 
@@ -503,22 +503,22 @@ This phase gives orders, not questions. Everything is decided in phase 1 and 2, 
 flowchart TD
     IN["From phase 2<br>The tasks are approved"] --> S["SELECT NEXT TASK"]
     MG["From phase 4<br>The last task is merged"] --> S
-    S -->|"CODE task"| T["UNIT TESTS"]
-    T --> C["CODE 💻"]
-    S -->|"ART task"| A2["2D 🖼️"]
-    S -->|"ART task"| A3["3D 🧊"]
-    S -->|"ART task"| AU["AUDIO 🔊"]
-    S -->|"UI task"| U["UI 🎨"]
+    S --> KU(["UI/UX"]) ---> U["UI 🎨"]
+    S --> KC(["CODING"]) --> T["UNIT TESTS"] --> C["CODE 💻"]
+    S --> KA(["ART"])
+    KA ---> A2["2D 🖼️"] & A3["3D 🧊"] & AU["AUDIO 🔊"]
     S -->|"no task left"| P5["Phase 5<br>Feature validation"]
-    C & A2 & A3 & AU & U --> TP["TEST PROJECT"]
+    U & C & A2 & A3 & AU --> TP["TEST PROJECT"]
     TP --> B["BUILD"]
     PO["From phase 4<br>Pong: findings"] --> X["FIX 🔨"]
     X --> B
     B -->|"it works: ping"| P4["Phase 4<br>Task validation"]
     B -.->|"it fails"| X
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
+    classDef kind fill:#0b4a1e,stroke:#3fb950,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
     class S,T,C,A2,A3,AU,U,TP,B,X build
+    class KU,KC,KA kind
     class IN,MG,P5,PO,P4 top
 ```
 
@@ -535,7 +535,7 @@ flowchart TD
 | BUILD | Compile the code, import the art. | An engine and a test project that start. |
 | FIX 🔨 | Fix every finding of the round. | All findings fixed together, in the same pull request. |
 
-**Every task has one kind: CODE, ART or UI.** It takes only its own way through the diagram. A feature that needs all three gets several tasks, and phase 2 puts them in order: a UI task comes after the code and the art it uses. The AI leads every step of this phase.
+**Every task has one kind: UI/UX, CODING or ART.** It takes only its own way through the diagram. A feature that needs all three gets several tasks, and phase 2 puts them in order: a UI task comes after the code and the art it uses. The AI leads every step of this phase.
 
 ### Phase 4: task validation
 
