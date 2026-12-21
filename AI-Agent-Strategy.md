@@ -506,9 +506,10 @@ flowchart TD
     S -->|"no task left"| P5["Phase 5<br>Feature validation"]
     S -->|"next task"| T["UNIT TESTS<br>Write them from the CONTRACT and REQUIREMENTS."]
     T --> C["CODE 💻<br>Build it exactly as the CONTRACT and DOCS say."]
-    C -->|"needs assets or UI"| A["ASSETS 🧱<br>Make what the MOCKUP and DOCS show."]
+    C -->|"needs assets"| A["ASSETS 🧱<br>Make what the MOCKUP and DOCS show."]
     A --> U["UI 🎨<br>Build it exactly as the MOCKUP and DOCS show."]
     U --> TP["TEST PROJECT<br>Use it as the DOCS say, in GDScript and C#."]
+    C -->|"needs only UI"| U
     C -->|"needs neither"| TP
     TP --> B["BUILD<br>Compile it."]
     PO["From phase 4<br>Pong: findings"] --> X["FIX 🔨<br>Fix every finding of the round."]
