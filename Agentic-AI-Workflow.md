@@ -277,7 +277,15 @@ flowchart TD
 | ORDER TASKS | Which task needs which? | The `TASK 📌` issues in working order. The PRs are merged in the same order. |
 | REVIEW TASKS | Does the human approve the steps? | Yes or no to the list. |
 
-**Every task has one topic, one kind and one pull request.**
+**Every task has one topic, one main kind and one pull request.**
+
+Keep together what belongs together. Split only for a reason:
+
+- **Too big:** together it would be more than 🟨 L.
+- **Useful alone:** other features need this part too.
+- **Others wait for it:** the part blocks more tasks and should be done early.
+
+Example: a new data type, its inspector and a small control, 200 lines together. That is **one** CODING task. Its reviewer sees the type and how it is used at the same time.
 
 ### How big should a pull request be?
 
@@ -285,14 +293,16 @@ Small enough that a person can really read it. One task is one pull request, so 
 
 | Size | Changed lines of code | Code files | What it means |
 |---|---|---|---|
-| 🟪 **XS** | up to 50 | up to 2 | Very relaxed. |
-| 🟦 **S** | up to 100 | up to 3 | Relaxed. |
-| 🟩 **M** | up to 200 | up to 5 | **Just right.** |
-| 🟨 **L** | up to 400 | up to 10 | Still fine. |
-| 🟧 **XL** | up to 600 | up to 15 | Only with one sentence why it cannot be split. |
+| 🟪 **XS** | up to 100 | up to 3 | Very relaxed. |
+| 🟦 **S** | up to 200 | up to 6 | Relaxed. |
+| 🟩 **M** | up to 400 | up to 12 | **Just right.** |
+| 🟨 **L** | up to 600 | up to 18 | Still fine. |
+| 🟧 **XL** | up to 800 | up to 24 | Only with one sentence why it cannot be split. |
 | 🟥 **XXL** | more | more | Too big: split it. |
 
-Lines and files give two sizes: the bigger one counts.
+- Lines and files give two sizes: the bigger one counts.
+- The `.h` and the `.cpp` of one class count as **one** file.
+- Many files with only a few lines each: at most 🟧 **XL**, as long as the lines stay within 🟨 **L**.
 
 *The sizes are derived from [Pull Request Size](https://github.com/marketplace/pull-request-size) and adapted for this project.*
 
@@ -313,8 +323,9 @@ So a pull request with 50 resource files, 30 images, 20 songs or 10 3D character
 - **Changed lines** are the added and the deleted ones together.
 - **Review quality:** in a very big pull request the attention drops, and the review becomes a rubber stamp.
 - **Merge speed:** a small one is read today, a big one waits.
+- **The limits are for people.** An AI reads 800 lines as easily as 100.
 - **Context still wins:** one topic stays together. Never cut in the middle of a thought only to reach a number, and never add a second topic because there is room.
-- **Adapted:** in the original, `L` goes from 100 to 499 lines. That is too wide for us, so our limits are closer together, and we also count files.
+- **Adapted:** in the original, `L` goes from 100 to 499 lines. Our steps are more even, and we also count files.
 
 </details>
 
