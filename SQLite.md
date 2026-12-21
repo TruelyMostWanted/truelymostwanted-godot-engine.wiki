@@ -47,6 +47,8 @@ Rows, tables and views are edited in the [Data Tables dock](Data-Docks#databases
 
 ![The Data Tables dock with the table items of items.db (3 rows, 2 columns); the Inspector shows "1 table, 8.00 KiB"](images/Database-Dock/database-dock.png)
 
+Planned for 0.4.0: make a table from a class, a list or a pasted `CREATE TABLE`, see [Create SQLite tables](Create-SQLite-Tables).
+
 The saved data is ordinary SQLite data, so a game reads it as usual:
 
 **GDScript**
