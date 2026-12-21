@@ -364,6 +364,55 @@ Every decision, by anyone, is on the [Action-Decision-Dashboard](#the-action-dec
 
 > 🟡 **Proposal, not decided yet.** It would replace the three chapters. The text above still holds.
 
+### Workflow, phase, step, gate
+
+These words mean the same everywhere in this project:
+
+| Word | What it means | Example |
+|---|---|---|
+| **Workflow** | The whole way of one feature, from the idea to the closed feature. It runs through six phases. | the workflow of `TimeSpan` |
+| **Phase** | One part of the workflow with one job: plan, build, check or finish. Phases 1, 2, 5 and 6 run once per feature, phases 3 and 4 once per round. | phase 3, task implementation |
+| **Step** | One box of a phase. It takes the result of the step before and has one role. | DATAMODEL 🔢 |
+| **Task** | One small part of the feature that a person can review. One task is one pull request. | the class `TimeSpan`, later its `TimeSpanPicker` |
+| **Round** | One ping-pong of a task: phase 3 builds (ping), phase 4 sends findings back (pong). A task takes as many rounds as it needs. | round 2: 3 findings, 3 fixed |
+| **Gate** | A point that opens only with a yes. There are four. | REVIEW PLAN 📝 after phase 1 |
+| **Orchestrator** | The AI that starts the agents, publishes their texts, builds and merges. It writes no feature itself. | selects the next task |
+| **Role agent** | An AI with one job and fixed rules. | researcher, code reviewer |
+| **Human in the loop** | A person decides at the gates. This is the normal case. | you try the task and say yes |
+| **Autonomous mode** | Nobody is there and the person allowed it, for example over night. The AI opens the gates itself and leaves a note. | `Mode=Auto` |
+
+**Workflow of one feature**
+
+```mermaid
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
+flowchart TD
+    P1["Phase 1 · Feature planning<br>BRAINSTORM to DOCS"] --> G1{{"Gate<br>REVIEW PLAN 📝"}}
+    G1 -->|"yes"| P2["Phase 2 · Task planning<br>PLAN TASKS, ORDER TASKS"]
+    G1 -.->|"change it"| P1
+    P2 --> G2{{"Gate<br>REVIEW TASKS"}}
+    G2 -.->|"change it"| P2
+    G2 -->|"yes"| P3["Phase 3 · Task implementation<br>SELECT NEXT TASK to BUILD"]
+    P3 ==>|"ping"| P4["Phase 4 · Task validation<br>RUN TESTS to COMPARE WITH PLAN"]
+    P4 ==>|"pong"| P3
+    P4 --> G3{{"Gate<br>FEEDBACK"}}
+    G3 -.->|"change it"| P3
+    G3 -->|"yes: MERGE, next task"| P3
+    P3 -->|"no task left"| P5["Phase 5 · Feature validation<br>PLAYTEST to UXREVIEW"]
+    P5 --> G4{{"Gate<br>REVIEW FEATURE"}}
+    G4 -.->|"change it: new task"| P2
+    G4 -->|"yes"| P6["Phase 6 · Feature completion<br>CLEANUP to CLOSE"]
+    classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
+    classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
+    classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
+    classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
+    class P1,P2 plan
+    class P3,P6 build
+    class P4,P5 check
+    class G1,G2,G3,G4 person
+```
+
+### The six phases at a glance
+
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart LR
