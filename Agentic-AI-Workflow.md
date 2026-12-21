@@ -332,8 +332,7 @@ What PERFORM TASK means for each kind:
 flowchart TD
     IN["From phase 3<br>Ping: please check"] --> B["COMPILE"]
     B --> T["RUN TESTS"]
-    T --> R["REVIEW CODE 📝"]
-    R --> C["COMPARE WITH PLAN"]
+    T --> C["COMPARE WITH PLAN"]
     C -->|"nothing found"| F["FEEDBACK"]
     C -.->|"findings of all steps"| X["Pong: phase 3<br>FIX, same task"]
     F -.->|"change it"| X
@@ -343,7 +342,7 @@ flowchart TD
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class B,T,R,C,M check
+    class B,T,C,M check
     class F person
     class IN,X,P1,GO top
 ```
@@ -352,7 +351,6 @@ flowchart TD
 |---|---|---|
 | COMPILE | Does the changed code compile? | Only the changes are compiled. Art is imported. |
 | RUN TESTS | Are the tests of this task green? | Green tests, no errors in the console. |
-| REVIEW CODE 📝 | Is the code correct? | A list of mistakes. |
 | COMPARE WITH PLAN | Does it match contract and mockup? | A list of differences. Screens are compared by screenshot. |
 | FEEDBACK | What does the human want to change? | Yes, or a list of changes. |
 | MERGE | Did the human say yes? | The merged pull request. |
@@ -376,8 +374,8 @@ flowchart TD
 <details>
 <summary><b>More about the checks</b></summary>
 
-- The question is not "do I like this code?" but **"does it match phase 1?"** A difference is a finding, even if the code is good.
-- There is no full build here: six tasks would mean six builds. It comes once, in phase 5.
+- The only question is **"does it match phase 1?"** A difference is a finding, even if the code is good.
+- There is no full build and no code review here. Both come once per feature, in phase 5.
 - While the person looks at a task, the next one may already be built. Merging keeps the order.
 
 </details>
@@ -398,15 +396,16 @@ flowchart TD
     TP --> P["PLAYTEST 🎮"]
     P -->|"nothing found"| ME["MEASURE ⚡"]
     P -.->|"findings"| N["Phase 2<br>A new task"]
-    ME -->|"too slow"| O["OPTIMIZE ⚡"]
+    ME --> RC["REVIEW CODE 📝"]
+    RC -->|"too slow, or mistakes"| O["OPTIMIZE ⚡"]
     O -->|"measure again"| ME
-    ME -->|"goal reached"| R["REVIEW FEATURE"]
+    RC -->|"nothing found"| R["REVIEW FEATURE"]
     R -.->|"change it"| N
     R -->|"Done"| GO["Phase 6<br>Feature completion"]
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class B,TP,P,ME,O check
+    class B,TP,P,ME,RC,O check
     class R person
     class IN,N,GO top
 ```
@@ -417,7 +416,8 @@ flowchart TD
 | TEST PROJECT | Can it be used as the docs say? | Working examples in GDScript and C#. |
 | PLAYTEST 🎮 | Do all tasks work together? | A report with screenshots. |
 | MEASURE ⚡ | Is it fast and small enough? | A table: expected against measured. |
-| OPTIMIZE ⚡ | Where is it lost? | A faster version, then a new measurement. |
+| REVIEW CODE 📝 | Is the code correct, and where is time lost? | A list of mistakes and slow places. |
+| OPTIMIZE ⚡ | How do we fix it? | A better version, then a new measurement. |
 | REVIEW FEATURE | Does the human approve it? | Yes, or a list of changes. |
 
 <details>
@@ -425,6 +425,16 @@ flowchart TD
 
 - The full build runs once, after the last task.
 - The person can also say "one build for X issues". Then several finished features share it.
+
+</details>
+
+<details>
+<summary><b>Why the code is reviewed here, and always once</b></summary>
+
+- Tests and the comparison with the plan do not see everything: a memory leak or a rare crash stands in no plan.
+- The review knows the measurements, so it looks at the slow places first.
+- One review sees the whole feature and how its parts work together, instead of six small ones.
+- Something needs a new decision: it becomes a new task or a change in phase 1.
 
 </details>
 

@@ -30,12 +30,13 @@ Every issue title starts with a role word and its symbol, then the title: `TASK 
 | `PLAYTEST 🎮` | Playtest | phase 5: the whole feature, played by the AI with a report | `PLAYTEST 🎮 Playtest row headers and matrix tables` |
 | `BUGFIX 🔨` | Bugfix | found after the merge: wrong behaviour, error message or crash | `BUGFIX 🔨 Fix duplicate keys not shown in the row header` |
 | `PERFORMANCE ⚡` | Measurement | phase 5: expected against measured, optimized until the goal is reached | `PERFORMANCE ⚡ Measure loading a table with 100 000 rows` |
+| `REVIEW CODE 📝` | Code review | phase 5: once per feature, mistakes and slow places | `REVIEW CODE 📝 Review row headers and matrix tables` |
 | `REVIEW FEATURE 📝` | Feature review | phase 5: does the human approve the whole feature? | `REVIEW FEATURE 📝 Check the result of TimeSpan` |
 | `FINALIZE 🏁` | Finalize | phase 6: cleanup, docs checked, changelog line | `FINALIZE 🏁 Finalize large data tables` |
 
 Every task is a real sub-issue of its feature, and every feature of its tracker. Tasks are done in the order they are listed. Why the issues are split this way: [Agentic AI Workflow](Agentic-AI-Workflow).
 
-Older issues may still carry `CODE 💻`, `UI 🎨` or `ASSET 🧱` (now `TASK 📌` with a kind), `REVIEW CODE 📝` (now a step of each task), `ITERATE 🔁` (now a new `TASK 📌`), `UXREVIEW 👀` (now part of each UI/UX task), `TESTS ✅` (the test plan, now `REQUIREMENTS ✅`), `MILESTONE 🎯` (a goal that groups features) or `ERROR ❌` (an error message or crash, now `BUGFIX 🔨`). `REVIEW 📝` without a second word is a code review.
+Older issues may still carry `CODE 💻`, `UI 🎨` or `ASSET 🧱` (now `TASK 📌` with a kind), `ITERATE 🔁` (now a new `TASK 📌`), `UXREVIEW 👀` (now part of each UI/UX task), `TESTS ✅` (the test plan, now `REQUIREMENTS ✅`), `MILESTONE 🎯` (a goal that groups features) or `ERROR ❌` (an error message or crash, now `BUGFIX 🔨`). `REVIEW 📝` without a second word is a code review.
 
 ## In release posts
 
