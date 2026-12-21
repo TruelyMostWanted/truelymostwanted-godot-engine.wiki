@@ -19,7 +19,8 @@ The idea in one sentence: **split each feature into small issues, decide everyth
 7\. [When no person is there](#when-no-person-is-there)<br>
 8\. [The Action-Decision-Dashboard](#the-action-decision-dashboard)<br>
 9\. [How the texts are written](#how-the-texts-are-written)<br>
-10\. [In short](#in-short)
+10\. [In short](#in-short)<br>
+11\. [Proposal: building and checking as ping-pong](#proposal-building-and-checking-as-ping-pong)
 <!-- /toc -->
 
 ## Why split at all
@@ -358,5 +359,105 @@ A reader who knows Godot should understand any issue without opening the code.
 | Measured against | The goal of the feature | Chapter 1 | Chapter 1 |
 
 Every decision, by anyone, is on the [Action-Decision-Dashboard](#the-action-decision-dashboard).
+
+## Proposal: building and checking as ping-pong
+
+> 🟡 **Proposal, not decided yet.** It would change chapters 2 and 3. The text above still holds.
+
+**The whole way of one feature**
+
+```mermaid
+flowchart TD
+    subgraph P1["Chapter 1 · Planning, once per feature"]
+        direction TB
+        A1["FEATURE 📦"] --> A2["BRAINSTORM 🧠"] --> A3["RESEARCH ✒️"] --> A4["REQUIREMENTS ✅"] --> A5["CONCEPT 💡"]
+        A5 --> A6["MOCKUP 📐"] & A7["DATAMODEL 🔢"] & A8["CONTRACT 🤝"]
+        A6 & A7 & A8 --> A9["DOCS 📚"] --> A10{"REVIEW PLAN 📝<br>person"}
+        A10 -.->|"change it"| A5
+        A10 -->|"yes"| A11["PLAN TASKS<br>cut into small pull requests"] --> A12{"REVIEW TASKS<br>person"}
+        A12 -.->|"cut it differently"| A11
+    end
+    subgraph LOOP["One round trip per task, one task = one pull request"]
+        direction LR
+        B["Chapter 2 · Implementation<br>build it"] -->|"ping: please check"| C["Chapter 3 · Validation<br>check it"]
+        C -->|"pong: findings"| B
+    end
+    A12 -->|"yes, first task"| B
+    C -->|"all good"| M["MERGE"]
+    M -->|"next task"| B
+    M -->|"last task merged"| E1
+    subgraph P4["Closing, once per feature"]
+        direction TB
+        E1["PLAYTEST FEATURE 🎮"] --> E2["PERFORMANCE ⚡"] --> E3["UXREVIEW 👀"] --> E4["FINALIZE 🏁"] --> E5{"REVIEW FEATURE<br>person"}
+    end
+    E5 -->|"yes"| Z["Feature closed"]
+    classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
+    classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
+    classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
+    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
+    classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
+    class A2,A3,A4,A5,A6,A7,A8,A9,A11 plan
+    class B build
+    class C,E1,E2,E3,E4 check
+    class A1,M,Z top
+    class A10,A12,E5 person
+```
+
+🟦 planning, 🟩 implementation, 🟧 validation, 🟪 the person decides.
+
+**The ping-pong of one task**
+
+```mermaid
+flowchart TD
+    S["Next task of the list"] --> T1
+    subgraph P2["Chapter 2 · Implementation"]
+        direction TB
+        T1["UNIT TESTS<br>from the contract, still red"] --> T2["CODE 💻"] --> T3["ASSETS 🧱<br>if needed"] --> T4["UI 🎨<br>if needed"] --> T5["TEST PROJECT<br>GDScript and C#"] --> T6["BUILD"]
+        FX["FIX 🔨<br>all findings of the round"] --> T6
+    end
+    subgraph P3["Chapter 3 · Validation"]
+        direction TB
+        V1["RUN TESTS"] --> V2["PLAYTEST 🎮<br>by the AI"] --> V3["REVIEW CODE 📝"] --> V4["COMPARE WITH PLAN<br>requirements, mockup, contract"] --> V5{"Findings?"}
+        V5 -->|"none"| V6{"FEEDBACK<br>person tries it"}
+    end
+    T6 ==>|"ping"| V1
+    V5 ==>|"pong: findings"| FX
+    V6 ==>|"pong: no, change this"| FX
+    V6 -->|"yes"| M["MERGE<br>then the next task"]
+    classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
+    classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
+    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
+    classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
+    class T1,T2,T3,T4,T5,T6,FX build
+    class V1,V2,V3,V4,V5 check
+    class S,M top
+    class V6 person
+```
+
+- The person sees a task only when the AI has no findings left.
+- All findings of a round go back together, in the same pull request.
+- The same thing fails twice: the AI stops and asks.
+
+**Where does feedback go?**
+
+```mermaid
+flowchart LR
+    Q{"What is it?"}
+    Q -->|"bug, or not as planned"| R1["Chapter 2<br>same pull request"]
+    Q -->|"a wish, the plan stays"| R1
+    Q -->|"the plan must change"| R2["Chapter 1<br>change the text, person says yes"] --> R1
+    Q -->|"a new idea"| R3["New task<br>at the end of the list"]
+    Q -->|"found in the closing"| R3
+    classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
+    classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
+    classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
+    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
+    class Q check
+    class R1 build
+    class R2 plan
+    class R3 top
+```
+
+---
 
 See also: [Develop a feature from A to Z](How-To-Develop-A-Feature) for the technical steps (branch, build, tests, merge) and [Issue Symbols](Issue-Symbols) for all title prefixes.
