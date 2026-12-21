@@ -375,7 +375,7 @@ Four buttons as on a music player, `[<] [<<] [>>] [>]`: start the song again, th
 
 #### Run audio commands on a player or a speaker
 
-**State:** 🟡 In review · **Guide:** [Audio Commands On Players](Audio-Commands-On-Players) · **Issue:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
+**State:** 🔵 Frozen · **Guide:** [Audio Commands On Players](Audio-Commands-On-Players) · **Issue:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 **Needs:** [Add an `AudioStreamPlayerServer` to manage all players](#add-an-audiostreamplayerserver-to-manage-all-players), [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers), [Add next, previous and any track to audio playlists](#add-next-previous-and-any-track-to-audio-playlists)
 

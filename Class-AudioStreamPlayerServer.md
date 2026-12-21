@@ -337,7 +337,7 @@ AudioStreamPlayerServer.RestartTrack(pattern: "Music");
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 `execute()` runs the playlist moves on every player that fits: "Play Next", "Play Previous", "Set Queue Index", and the new "Restart Track" and "Finish Track" of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers). They call the five methods above with one track. Players without a playlist are passed over; if none fits, an error that says "needs a playlist" and `ERR_UNAVAILABLE`. "Enqueue", "Dequeue", "Clear" and "Play One Shot" still give an error that names `AudioMixerServer`. This replaces the error of these three moves in the table above. A single player node runs the same with its own [`execute()`](Class-AudioStreamPlayer#audio-commands).

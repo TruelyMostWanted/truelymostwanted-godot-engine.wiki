@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 An audio command is one action as data: play, next song, fade a speaker down. This page runs commands right where the sound is: on a jukebox player, on its playlist, and on the speakers of a car radio. Every name is explained in [[Class-AudioCommand]], [[Class-AudioStreamPlayer]] and [[Class-AudioSpeaker]].
@@ -133,7 +133,7 @@ void Jukebox::_on_next_pressed() {
 
 ### 3. Move the playlist
 
-"Play Next", "Play Previous", "Set Queue Index", "Restart Track" and "Finish Track" move the playlist by one track, like the buttons `[<] [<<] [>>] [>]`. "Set Queue Index" takes the track number from **Queue Index**. How the change sounds is set by the playlist, not by the command. Several commands in a row run with `execute_commands()`:
+"Play Next", "Play Previous", "Set Queue Index", "Restart Track" and "Finish Track" move the playlist by one track, like the buttons `[<] [<<] [>>] [>]`. "Set Queue Index" takes the track number from **Queue Index**. How the change sounds is set by the playlist, not by the command. On a mixer channel, "Restart Track" plays the current entry again and "Finish Track" goes to the next entry, as at its end; there the command reads **Channel**, **Fade Time** and **Loop Mode** (`AudioMixerServer.execute()`). Several commands in a row run with `execute_commands()`:
 
 **GDScript**
 ```gdscript

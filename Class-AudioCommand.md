@@ -288,7 +288,7 @@ AudioMixerServer::get_singleton()->execute(forest);
 
 ### Version 0.4.0
 
-Features: [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) (Frozen), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Planned). When a feature is released, its rows and texts move into the sections above.
+Features: [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) (Frozen), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen). When a feature is released, its rows and texts move into the sections above.
 
 #### Enumerations
 
@@ -330,7 +330,7 @@ A negative `fade_time` acts at once. `loop_mode` is not used, because the stream
 #### Commands on players and speakers
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 Two new values, and the three players and three speakers run commands too. Saved files keep their numbers.

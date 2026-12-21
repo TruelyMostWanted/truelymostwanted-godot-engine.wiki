@@ -492,7 +492,7 @@ music->fade_in(2.0f);
 
 ### Version 0.4.0
 
-Features: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) (Frozen), [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Planned), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Planned). When a feature is released, its rows and texts move into the sections above.
+Features: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) (Frozen), [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Planned), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen). When a feature is released, its rows and texts move into the sections above.
 
 #### Properties
 
@@ -532,7 +532,7 @@ The own list of this player. It is asked before the list of the project setting 
 ##### execute
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 `Error` **execute**(command: `AudioCommand`)
@@ -557,7 +557,7 @@ On invalid input, nothing changes:
 ##### execute_commands
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 `Error` **execute_commands**(commands: `AudioCommands`)
@@ -767,7 +767,7 @@ jukebox.FinishTrack(); // As at the end of the track.
 #### Audio commands
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 The player runs an [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers) on itself, the same way as [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute) does for each player that fits. A radio or a jukebox can then keep its actions as data. Guide: [Audio Commands On Players](Audio-Commands-On-Players).
