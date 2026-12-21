@@ -697,7 +697,7 @@ flowchart TD
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
-    IN["From phase 5<br>The feature is approved"] --> A["CLEANUP"]
+    IN["From phase 5<br>The result is approved"] --> A["CLEANUP"]
     A --> B["CHECK DOCS 📚"]
     B --> C["CHANGELOG"]
     C --> D["CLOSE 🏁"]
@@ -741,7 +741,7 @@ sequenceDiagram
         O->>O: set the issue to Done
     end
     O->>P: APPROVE FEATURE, links to all issues and wiki pages
-    P-->>O: Done, the plan is approved
+    P-->>O: Done, the feature is approved
     O->>P: APPROVE TASKS, the list of tasks in order
     P-->>O: Done, the tasks are approved
     loop phases 3 and 4, task by task
