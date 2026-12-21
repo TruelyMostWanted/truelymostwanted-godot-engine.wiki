@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.2.2](Whats-New-0.2.2)<br>
-> **LAST UPDATED IN:** [0.2.2](Whats-New-0.2.2)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#323](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/323) [#324](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/324) [!430](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/430)
 
@@ -62,8 +62,8 @@ The label writes `RichTextLabel.text` itself: the text is not saved with the sce
 | 0.2.2 | `HorizontalAlignment` | [horizontal_alignment](#horizontal_alignment) | `1` |
 | 0.2.2 | `Control.MouseFilter` | [mouse_filter](#mouse_filter) | `2` |
 | 0.2.2 | `NodePath` | [player](#player) | `NodePath("")` |
-| 0.2.2 | `StringName` | [preview_speaker](#preview_speaker) | `&"Speaker"` |
-| 0.2.2 | `String` | [preview_text](#preview_text) | `"The subtitle line appears here."` |
+| 0.3.0 | `StringName` | [preview_speaker](#preview_speaker) | `&"Speaker"` |
+| 0.3.0 | `String` | [preview_text](#preview_text) | `"The subtitle line appears here."` |
 | 0.2.2 | `bool` | [show_speaker_names](#show_speaker_names) | `true` |
 
 ## Methods

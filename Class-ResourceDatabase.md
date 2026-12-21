@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.2.2](Whats-New-0.2.2)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#9](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/9)
 

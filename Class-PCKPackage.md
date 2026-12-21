@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#99](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/99)
 
@@ -101,9 +101,9 @@ ResourceSaver::get_singleton()->save(description, "user://textures.pck");
 | 0.1.0 | `bool` | [is_description](#is_description)() const |
 | 0.1.0 | `Error` | [remove_file](#remove_file)(path: `String`) |
 | 0.1.0 | `Error` | [rename_file](#rename_file)(from: `String`, to: `String`) |
-| 0.1.0 | `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
+| 0.3.0 | `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
 | 0.1.0 | `Error` | [set_key](#set_key)(key: `String`) |
-| 0.1.0 | `DataTable` | [to_data_table](#to_data_table)() const |
+| 0.3.0 | `DataTable` | [to_data_table](#to_data_table)() const |
 
 ## Enumerations
 

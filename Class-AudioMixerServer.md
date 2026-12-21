@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.2.2](Whats-New-0.2.2)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#74](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/74)
 
@@ -117,7 +117,7 @@ Channels can also be controlled by data: an [AudioCommand](Class-AudioCommand) d
 | 0.1.0 | `void` | [duck](#duck)(channel: `StringName`, volume_db: `float`, fade_time: `float` = `-1.0`) |
 | 0.1.0 | `void` | [enqueue](#enqueue)(channel: `StringName`, stream: `Variant`, at: `int` = `-1`) |
 | 0.1.0 | `Error` | [execute](#execute)(command: `AudioCommand`) |
-| 0.1.0 | `Error` | [execute_commands](#execute_commands)(commands: `AudioCommands`) |
+| 0.2.2 | `Error` | [execute_commands](#execute_commands)(commands: `AudioCommands`) |
 | 0.1.0 | `Error` | [execute_group](#execute_group)(group: `StringName`) |
 | 0.1.0 | `Error` | [execute_named](#execute_named)(command_name: `StringName`) |
 | 0.1.0 | `void` | [fade_in](#fade_in)(channel: `StringName`, time: `float`, curve: `FadeCurve` = `0`) |

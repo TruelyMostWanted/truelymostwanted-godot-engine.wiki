@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
-> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.3.3](Whats-New-0.3.3)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#537](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/537) [!560](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/560)
 
@@ -43,11 +43,11 @@ reader->close();
 |---|---|---|
 | 0.3.0 | `void` | `close()` |
 | 0.3.0 | `int` | `get_line()` |
-| 0.3.0 | `DataResult` | `get_result()` |
+| 0.3.3 | `DataResult` | `get_result()` |
 | 0.3.0 | `bool` | `is_eof()` |
 | 0.3.0 | `bool` | `is_open()` |
 | 0.3.0 | `YAMLReader` | `open(path: String, options: YAMLOptions = null)` static |
-| 0.3.0 | `Array` | `read_documents()` |
+| 0.3.3 | `Array` | `read_documents()` |
 | 0.3.0 | `Variant` | `read_record()` |
 | 0.3.0 | `Array` | `read_records()` |
 

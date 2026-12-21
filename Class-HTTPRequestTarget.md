@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.1](Whats-New-0.3.1)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#100](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/100) [!767](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/767)
 
@@ -59,7 +59,7 @@ Placeholders written as `{name}` in `url`, `headers`, `query`, `body_text` and `
 | 0.1.0 | `Dictionary` | [body_fields](#body_fields) | `{}` |
 | 0.1.0 | `String` | [body_text](#body_text) | `""` |
 | 0.1.0 | `BodyType` | [body_type](#body_type) | `0` |
-| 0.1.0 | `GzipMode` | [gzip](#gzip) | `0` |
+| 0.3.1 | `GzipMode` | [gzip](#gzip) | `0` |
 | 0.1.0 | `Dictionary` | [headers](#headers) | `{}` |
 | 0.1.0 | `int` | [max_redirects](#max_redirects) | `-2` |
 | 0.1.0 | `HTTPClient.Method` | [method](#method) | `0` |
@@ -95,9 +95,9 @@ Placeholders written as `{name}` in `url`, `headers`, `query`, `body_text` and `
 
 | Version | Constant | Value | Description |
 |---|---|---|---|
-| 0.1.0 | `GZIP_MODE_INHERIT` | 0 | The `HTTPRequest.accept_gzip` value of the node that sends the request is used. |
-| 0.1.0 | `GZIP_MODE_ON` | 1 | The request accepts compressed response bodies, whatever the node says. |
-| 0.1.0 | `GZIP_MODE_OFF` | 2 | The request does not ask for compressed response bodies, whatever the node says. |
+| 0.3.1 | `GZIP_MODE_INHERIT` | 0 | The `HTTPRequest.accept_gzip` value of the node that sends the request is used. |
+| 0.3.1 | `GZIP_MODE_ON` | 1 | The request accepts compressed response bodies, whatever the node says. |
+| 0.3.1 | `GZIP_MODE_OFF` | 2 | The request does not ask for compressed response bodies, whatever the node says. |
 
 ## Property Descriptions
 

@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.2.0](Whats-New-0.2.0)<br>
-> **LAST UPDATED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#341](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/341)
 
@@ -112,15 +112,15 @@ Saved as `.tres` or `.res`, a catalog stores all locales in one block (no loadin
 | 0.2.0 | `Error` | [load_from_file](#load_from_file)(path: `String`) |
 | 0.2.0 | `Error` | [load_from_text](#load_from_text)(text: `String`, format: `LocalizationCatalog.TextFormat`) |
 | 0.2.0 | `Error` | [load_locale](#load_locale)(locale: `String`) |
-| 0.2.0 | `void` | [move_key](#move_key)(key: `StringName`, to_row: `int`, context: `StringName` = `&""`) |
+| 0.3.0 | `void` | [move_key](#move_key)(key: `StringName`, to_row: `int`, context: `StringName` = `&""`) |
 | 0.2.0 | `void` | [remove_key](#remove_key)(key: `StringName`, context: `StringName` = `&""`) |
 | 0.2.0 | `void` | [remove_locale](#remove_locale)(locale: `String`) |
-| 0.2.0 | `void` | [rename_key](#rename_key)(key: `StringName`, new_key: `StringName`, context: `StringName` = `&""`, new_context: `StringName` = `&""`) |
+| 0.2.1 | `void` | [rename_key](#rename_key)(key: `StringName`, new_key: `StringName`, context: `StringName` = `&""`, new_context: `StringName` = `&""`) |
 | 0.2.0 | `Error` | [save_to_file](#save_to_file)(path: `String`) |
 | 0.2.0 | `void` | [set_entry](#set_entry)(key: `StringName`, entry: `Dictionary`, context: `StringName` = `&""`) |
-| 0.2.0 | `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
+| 0.3.0 | `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
 | 0.2.0 | `void` | [set_note](#set_note)(key: `StringName`, note: `String`, context: `StringName` = `&""`, column: `StringName` = `&"notes"`) |
-| 0.2.0 | `DataTable` | [to_data_table](#to_data_table)() const |
+| 0.3.0 | `DataTable` | [to_data_table](#to_data_table)() const |
 | 0.2.0 | `String` | [to_text](#to_text)(format: `LocalizationCatalog.TextFormat`) const |
 | 0.2.0 | `void` | [unload_locale](#unload_locale)(locale: `String`) |
 | 0.2.0 | `DataResult` | [validate](#validate)(missing_translations: `bool` = `true`) const |

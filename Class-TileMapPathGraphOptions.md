@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.1](Whats-New-0.3.1)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#282](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/282)
 
@@ -42,14 +42,14 @@ Changes take effect at the next [`TileMapPathGraph.update_all()`](Class-TileMapP
 
 | Version | Type | Name | Default |
 |---|---|---|---|
-| 0.1.0 | `bool` | [auto_update](#auto_update) | `false` |
+| 0.3.1 | `bool` | [auto_update](#auto_update) | `false` |
 | 0.1.0 | `String` | [blocked_data_layer](#blocked_data_layer) | `""` |
 | 0.1.0 | `String` | [cost_data_layer](#cost_data_layer) | `""` |
 | 0.1.0 | `float` | [default_cost](#default_cost) | `1.0` |
 | 0.1.0 | `AStarGrid2D.DiagonalMode` | [diagonal_mode](#diagonal_mode) | `3` |
 | 0.1.0 | `bool` | [empty_cells_blocked](#empty_cells_blocked) | `true` |
 | 0.1.0 | `NeighborMode` | [neighbor_mode](#neighbor_mode) | `0` |
-| 0.1.0 | `String` | [neighbors_data_layer](#neighbors_data_layer) | `"path_neighbors"` |
+| 0.3.0 | `String` | [neighbors_data_layer](#neighbors_data_layer) | `"path_neighbors"` |
 
 ## Enumerations
 

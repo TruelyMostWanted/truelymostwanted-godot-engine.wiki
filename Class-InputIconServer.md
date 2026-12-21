@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#198](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/198) [!769](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/769)
 
@@ -61,10 +61,10 @@ The editor's Input Map uses the same icons when they are set and the theme icons
 | 0.1.0 | `InputIconFamily` | [get_family_for_joy_name](#get_family_for_joy_name)(joy_name: `String`, vendor_id: `int` = `-1`) static |
 | 0.1.0 | `Texture2D` | [get_icon](#get_icon)(event: `InputEvent`, family: `InputIconFamily` = `-1`) |
 | 0.1.0 | `Texture2D` | [get_icon_for_text](#get_icon_for_text)(text: `String`, family: `InputIconFamily` = `-1`) |
-| 0.1.0 | `InputIconTheme` | [get_icon_theme](#get_icon_theme)(family: `InputIconFamily`) |
-| 0.1.0 | `bool` | [has_icon_theme_override](#has_icon_theme_override)(family: `InputIconFamily`) const |
-| 0.1.0 | `void` | [reset_icon_theme](#reset_icon_theme)(family: `InputIconFamily`) |
-| 0.1.0 | `void` | [set_icon_theme](#set_icon_theme)(family: `InputIconFamily`, theme: `InputIconTheme`) |
+| 0.3.0 | `InputIconTheme` | [get_icon_theme](#get_icon_theme)(family: `InputIconFamily`) |
+| 0.3.0 | `bool` | [has_icon_theme_override](#has_icon_theme_override)(family: `InputIconFamily`) const |
+| 0.3.0 | `void` | [reset_icon_theme](#reset_icon_theme)(family: `InputIconFamily`) |
+| 0.3.0 | `void` | [set_icon_theme](#set_icon_theme)(family: `InputIconFamily`, theme: `InputIconTheme`) |
 
 ## Signals
 

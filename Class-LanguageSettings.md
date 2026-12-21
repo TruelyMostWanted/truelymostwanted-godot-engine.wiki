@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.2.0](Whats-New-0.2.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#17](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/17)
 
@@ -37,13 +37,13 @@ It can also be used as the project defaults of the domain: save a `LanguageSetti
 
 | Version | Type | Name | Default |
 |---|---|---|---|
-| 0.1.0 | `String` | [audio_locale](#audio_locale) | `""` |
-| 0.1.0 | `String` | [interface_locale](#interface_locale) | `""` |
+| 0.2.0 | `String` | [audio_locale](#audio_locale) | `""` |
+| 0.2.0 | `String` | [interface_locale](#interface_locale) | `""` |
 | 0.1.0 | `int` | [layout_direction](#layout_direction) | `0` |
 | 0.1.0 | `String` | [locale](#locale) | `""` |
 | 0.1.0 | `bool` | [pseudolocalization_enabled](#pseudolocalization_enabled) | `false` |
 | 0.1.0 | `int` | [root_auto_translate_mode](#root_auto_translate_mode) | `1` |
-| 0.1.0 | `String` | [subtitles_locale](#subtitles_locale) | `""` |
+| 0.2.0 | `String` | [subtitles_locale](#subtitles_locale) | `""` |
 
 ## Property Descriptions
 

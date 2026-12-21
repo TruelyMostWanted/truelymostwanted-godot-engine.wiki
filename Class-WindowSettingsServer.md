@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.1](Whats-New-0.3.1)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243)
 
@@ -108,8 +108,8 @@ window->confirm_changes(); // Keep the new mode and size; saved now.
 | 0.1.0 | `float` | [get_content_scale_factor](#get_content_scale_factor)() const |
 | 0.1.0 | `Window.ContentScaleMode` | [get_content_scale_mode](#get_content_scale_mode)() const |
 | 0.1.0 | `Window.ContentScaleStretch` | [get_content_scale_stretch](#get_content_scale_stretch)() const |
-| 0.1.0 | `int` | [get_gpu_index](#get_gpu_index)() const |
-| 0.1.0 | `String` | [get_gpu_name](#get_gpu_name)() const |
+| 0.3.1 | `int` | [get_gpu_index](#get_gpu_index)() const |
+| 0.3.1 | `String` | [get_gpu_name](#get_gpu_name)() const |
 | 0.1.0 | `float` | [get_hdr_max_luminance](#get_hdr_max_luminance)() const |
 | 0.1.0 | `float` | [get_hdr_reference_luminance](#get_hdr_reference_luminance)() const |
 | 0.1.0 | `int` | [get_screen](#get_screen)() const |
@@ -133,7 +133,7 @@ window->confirm_changes(); // Keep the new mode and size; saved now.
 | 0.1.0 | `void` | [set_content_scale_factor](#set_content_scale_factor)(factor: `float`) |
 | 0.1.0 | `void` | [set_content_scale_mode](#set_content_scale_mode)(mode: `Window.ContentScaleMode`) |
 | 0.1.0 | `void` | [set_content_scale_stretch](#set_content_scale_stretch)(stretch: `Window.ContentScaleStretch`) |
-| 0.1.0 | `void` | [set_gpu_index](#set_gpu_index)(index: `int`) |
+| 0.3.1 | `void` | [set_gpu_index](#set_gpu_index)(index: `int`) |
 | 0.1.0 | `void` | [set_hdr_max_luminance](#set_hdr_max_luminance)(luminance: `float`) |
 | 0.1.0 | `void` | [set_hdr_output_requested](#set_hdr_output_requested)(requested: `bool`) |
 | 0.1.0 | `void` | [set_hdr_reference_luminance](#set_hdr_reference_luminance)(luminance: `float`) |

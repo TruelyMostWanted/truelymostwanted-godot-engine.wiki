@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
-> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.3.3](Whats-New-0.3.3)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#537](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/537) [!560](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/560)
 
@@ -38,7 +38,7 @@ Reads an XML file record by record.
 |---|---|---|
 | 0.3.0 | `void` | [close](#close)() |
 | 0.3.0 | `int` | [get_line](#get_line)() const |
-| 0.3.0 | `DataResult` | [get_result](#get_result)() const |
+| 0.3.3 | `DataResult` | [get_result](#get_result)() const |
 | 0.3.0 | `bool` | [is_eof](#is_eof)() |
 | 0.3.0 | `bool` | [is_open](#is_open)() const |
 | 0.3.0 | `XMLReader` | [open](#open)(path: String, options: XMLOptions = null) static |

@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.1](Whats-New-0.3.1)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#259](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/259)
 
@@ -54,15 +54,15 @@ At runtime the node waits (`FlowGraphPlayback.ENTER_RESULT_WAIT`). The game's di
 
 | Version | Type | Name | Default |
 |---|---|---|---|
-| 0.1.0 | `float` | [advance_delay](#advance_delay) | `0.0` |
-| 0.1.0 | `AdvanceMode` | [advance_mode](#advance_mode) | `0` |
-| 0.1.0 | `StringName` | [count_variable](#count_variable) | `&""` |
-| 0.1.0 | `String` | [portrait_path](#portrait_path) | `""` |
+| 0.3.0 | `float` | [advance_delay](#advance_delay) | `0.0` |
+| 0.3.0 | `AdvanceMode` | [advance_mode](#advance_mode) | `0` |
+| 0.3.0 | `StringName` | [count_variable](#count_variable) | `&""` |
+| 0.3.0 | `String` | [portrait_path](#portrait_path) | `""` |
 | 0.1.0 | `StringName` | [speaker](#speaker) | `&""` |
-| 0.1.0 | `String` | [subtitle_path](#subtitle_path) | `""` |
+| 0.3.1 | `String` | [subtitle_path](#subtitle_path) | `""` |
 | 0.1.0 | `String` | [text](#text) | `""` |
 | 0.1.0 | `StringName` | [translation_context](#translation_context) | `&""` |
-| 0.1.0 | `String` | [voice_path](#voice_path) | `""` |
+| 0.3.0 | `String` | [voice_path](#voice_path) | `""` |
 
 ## Methods
 
@@ -70,10 +70,10 @@ At runtime the node waits (`FlowGraphPlayback.ENTER_RESULT_WAIT`). The game's di
 |---|---|---|
 | 0.1.0 | `String` | [get_translated_speaker_name](#get_translated_speaker_name)() const |
 | 0.1.0 | `String` | [get_translated_text](#get_translated_text)(blackboard: `FlowBlackboard` = `null`) const |
-| 0.1.0 | `VoiceSource` | [get_voice_source](#get_voice_source)() const |
-| 0.1.0 | `Subtitle` | [load_subtitle](#load_subtitle)() const |
-| 0.1.0 | `AudioStream` | [load_voice](#load_voice)() const |
-| 0.1.0 | `Subtitle` | [to_subtitle](#to_subtitle)(duration: `float` = `-1.0`) const |
+| 0.3.0 | `VoiceSource` | [get_voice_source](#get_voice_source)() const |
+| 0.3.1 | `Subtitle` | [load_subtitle](#load_subtitle)() const |
+| 0.3.0 | `AudioStream` | [load_voice](#load_voice)() const |
+| 0.3.0 | `Subtitle` | [to_subtitle](#to_subtitle)(duration: `float` = `-1.0`) const |
 
 ## Enumerations
 
@@ -81,18 +81,18 @@ At runtime the node waits (`FlowGraphPlayback.ENTER_RESULT_WAIT`). The game's di
 
 | Version | Constant | Value | Description |
 |---|---|---|---|
-| 0.1.0 | `VOICE_SOURCE_NONE` | 0 | The line has no voice: text only. |
-| 0.1.0 | `VOICE_SOURCE_STREAM` | 1 | The recorded [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) of `voice_path`. |
-| 0.1.0 | `VOICE_SOURCE_TTS` | 2 | Text to speech with the speaker's persona: `TTSServer.speak_with_persona()` with the speaker id. Without a speech engine on the platform the line stays text only. |
-| 0.1.0 | `VOICE_SOURCE_MAX` | 3 | Represents the size of the `VoiceSource` enum. |
+| 0.3.0 | `VOICE_SOURCE_NONE` | 0 | The line has no voice: text only. |
+| 0.3.0 | `VOICE_SOURCE_STREAM` | 1 | The recorded [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) of `voice_path`. |
+| 0.3.0 | `VOICE_SOURCE_TTS` | 2 | Text to speech with the speaker's persona: `TTSServer.speak_with_persona()` with the speaker id. Without a speech engine on the platform the line stays text only. |
+| 0.3.0 | `VOICE_SOURCE_MAX` | 3 | Represents the size of the `VoiceSource` enum. |
 
 ### enum AdvanceMode
 
 | Version | Constant | Value | Description |
 |---|---|---|---|
-| 0.1.0 | `ADVANCE_MODE_INPUT` | 0 | The line waits until the game calls `FlowGraphPlayback.advance()`. |
-| 0.1.0 | `ADVANCE_MODE_AFTER_VOICE` | 1 | The line continues by itself `advance_delay` seconds after its voice ends (the stream's `finished` signal or `TTSServer.utterance_ended`); a line without voice waits `advance_delay`. The end of the voice is known only when a [FlowGraphPlayer](https://docs.godotengine.org/en/stable/classes/class_flowgraphplayer.html) voices the line; otherwise only `advance_delay` counts. A line without voice and with a delay of `0` continues on the next frame (the node shows a configuration warning, unless a `subtitle_path` file times the line). A looping voice never ends: the line then waits for `FlowGraphPlayback.advance()`. `FlowGraphPlayback.advance()` still continues at once. |
-| 0.1.0 | `ADVANCE_MODE_MAX` | 2 | Represents the size of the `AdvanceMode` enum. |
+| 0.3.0 | `ADVANCE_MODE_INPUT` | 0 | The line waits until the game calls `FlowGraphPlayback.advance()`. |
+| 0.3.0 | `ADVANCE_MODE_AFTER_VOICE` | 1 | The line continues by itself `advance_delay` seconds after its voice ends (the stream's `finished` signal or `TTSServer.utterance_ended`); a line without voice waits `advance_delay`. The end of the voice is known only when a [FlowGraphPlayer](https://docs.godotengine.org/en/stable/classes/class_flowgraphplayer.html) voices the line; otherwise only `advance_delay` counts. A line without voice and with a delay of `0` continues on the next frame (the node shows a configuration warning, unless a `subtitle_path` file times the line). A looping voice never ends: the line then waits for `FlowGraphPlayback.advance()`. `FlowGraphPlayback.advance()` still continues at once. |
+| 0.3.0 | `ADVANCE_MODE_MAX` | 2 | Represents the size of the `AdvanceMode` enum. |
 
 ## Property Descriptions
 

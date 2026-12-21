@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** Godot<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#35](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/35) [#70](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/70) [#95](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/95)
 
@@ -49,7 +49,7 @@ A singleton for saving resource files.
 | Godot | `void` | [remove_resource_format_saver](#remove_resource_format_saver)(format_saver: `ResourceFormatSaver`) *(changed: thread-safe)* |
 | Godot | `Error` | [save](#save)(resource: `Resource`, path: `String` = `""`, flags: `SaverFlags` = `0`) |
 | 0.1.0 | `ResourceSaveResult` | [save_result](#save_result)(resource: `Resource`, path: `String` = "", flags: `BitField[SaverFlags]` = 0) |
-| 0.1.0 | `SaveRequest` | [save_threaded_request](#save_threaded_request)(resource: `Resource`, path: `String` = `""`, flags: `SaverFlags` = `0`) |
+| 0.3.0 | `SaveRequest` | [save_threaded_request](#save_threaded_request)(resource: `Resource`, path: `String` = `""`, flags: `SaverFlags` = `0`) |
 | Godot | `Error` | [set_uid](#set_uid)(resource: `String`, uid: `int`) |
 | 0.1.0 | `Error` | [unregister_extension_saver](#unregister_extension_saver)(extension: `String`) |
 

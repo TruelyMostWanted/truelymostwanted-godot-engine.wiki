@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.1](Whats-New-0.3.1)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#256](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/256)
 
@@ -78,8 +78,8 @@ void Dialogue::_on_event(const StringName &p_name, const Array &p_arguments) {
 | 0.1.0 | `FlowBlackboard` | [blackboard](#blackboard) |  |
 | 0.1.0 | `CallbackModeProcess` | [callback_mode_process](#callback_mode_process) | `1` |
 | 0.1.0 | `FlowGraph` | [graph](#graph) |  |
-| 0.1.0 | `NodePath` | [subtitle_player](#subtitle_player) | `NodePath("")` |
-| 0.1.0 | `NodePath` | [voice_player](#voice_player) | `NodePath("")` |
+| 0.3.1 | `NodePath` | [subtitle_player](#subtitle_player) | `NodePath("")` |
+| 0.3.0 | `NodePath` | [voice_player](#voice_player) | `NodePath("")` |
 
 ## Methods
 
@@ -88,9 +88,9 @@ void Dialogue::_on_event(const StringName &p_name, const Array &p_arguments) {
 |---|---|---|
 | 0.1.0 | `FlowGraphPlayback` | [get_playback](#get_playback)() const |
 | 0.1.0 | `bool` | [is_playing](#is_playing)() const |
-| 0.1.0 | `bool` | [is_voicing](#is_voicing)() const |
+| 0.3.0 | `bool` | [is_voicing](#is_voicing)() const |
 | 0.1.0 | `Error` | [play](#play)(from_id: `int` = `-1`) |
-| 0.1.0 | `void` | [process](#process)(delta: `float`) |
+| 0.3.0 | `void` | [process](#process)(delta: `float`) |
 | 0.1.0 | `void` | [stop](#stop)() |
 
 ## Signals

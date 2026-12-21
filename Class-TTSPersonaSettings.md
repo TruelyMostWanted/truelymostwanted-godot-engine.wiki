@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#29](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/29)
 
@@ -43,7 +43,7 @@ for (int i = 0; i < personas.size(); i++) {
 
 | Version | Type | Name | Default |
 |---|---|---|---|
-| 0.1.0 | `TTSPersonaSetting[]` | [personas](#personas) | `[]` |
+| 0.3.0 | `TTSPersonaSetting[]` | [personas](#personas) | `[]` |
 
 
 ## Property Descriptions

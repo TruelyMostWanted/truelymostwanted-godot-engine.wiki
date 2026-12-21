@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.2.2](Whats-New-0.2.2)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#27](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/27)
 
@@ -111,7 +111,7 @@ Settings server for accessibility: UI scale, font size, color scheme, focus outl
 | 0.1.0 | `String` | [get_speech_persona](#get_speech_persona)() const |
 | 0.1.0 | `float` | [get_subtitle_scale](#get_subtitle_scale)() const |
 | 0.1.0 | `float` | [get_ui_scale](#get_ui_scale)() const |
-| 0.1.0 | `bool` | [is_captions_enabled](#is_captions_enabled)() const |
+| 0.2.2 | `bool` | [is_captions_enabled](#is_captions_enabled)() const |
 | 0.1.0 | `bool` | [is_reducing_motion](#is_reducing_motion)() const |
 | 0.1.0 | `bool` | [is_reducing_transparency](#is_reducing_transparency)() const |
 | 0.1.0 | `bool` | [is_screen_reader_active](#is_screen_reader_active)() const |
@@ -119,7 +119,7 @@ Settings server for accessibility: UI scale, font size, color scheme, focus outl
 | 0.1.0 | `bool` | [is_subtitles_enabled](#is_subtitles_enabled)() const |
 | 0.1.0 | `int` | [scale_font_size](#scale_font_size)(size: `int`) const |
 | 0.1.0 | `int` | [scale_subtitle_font_size](#scale_subtitle_font_size)(size: `int`) const |
-| 0.1.0 | `void` | [set_captions_enabled](#set_captions_enabled)(enabled: `bool`) |
+| 0.2.2 | `void` | [set_captions_enabled](#set_captions_enabled)(enabled: `bool`) |
 | 0.1.0 | `void` | [set_color_scheme](#set_color_scheme)(scheme: `ColorScheme`) |
 | 0.1.0 | `void` | [set_colorblind_mode](#set_colorblind_mode)(mode: `ColorblindMode`) |
 | 0.1.0 | `void` | [set_custom_color_scheme_path](#set_custom_color_scheme_path)(path: `String`) |

@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.2.0](Whats-New-0.2.0)<br>
-> **LAST UPDATED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#342](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/342)
 
@@ -85,9 +85,9 @@ TextInsertionServer::get_singleton()->add_values(values);
 | 0.2.0 | `Variant` | [get_value](#get_value)(name: `StringName`, default: `Variant` = null) const |
 | 0.2.0 | `bool` | [has_value](#has_value)(name: `StringName`) const |
 | 0.2.0 | `void` | [remove_value](#remove_value)(name: `StringName`) |
-| 0.2.0 | `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
+| 0.3.0 | `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
 | 0.2.0 | `void` | [set_value](#set_value)(name: `StringName`, value: `Variant`) |
-| 0.2.0 | `DataTable` | [to_data_table](#to_data_table)() const |
+| 0.3.0 | `DataTable` | [to_data_table](#to_data_table)() const |
 
 
 ## Property Descriptions

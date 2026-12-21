@@ -34,10 +34,10 @@ Playback component of [AudioStreamPlaylist](Class-AudioStreamPlaylist). Handles 
 
 | Version | Return | Signature |
 |---|---|---|
-| Godot | `int` | [get_current_index](#get_current_index)() const |
-| Godot | `AudioStream` | [get_current_stream](#get_current_stream)() const |
-| Godot | `float` | [get_position_in_playlist](#get_position_in_playlist)() const |
-| Godot | `float` | [get_position_in_stream](#get_position_in_stream)() const |
+| 0.2.0 | `int` | [get_current_index](#get_current_index)() const |
+| 0.2.0 | `AudioStream` | [get_current_stream](#get_current_stream)() const |
+| 0.2.0 | `float` | [get_position_in_playlist](#get_position_in_playlist)() const |
+| 0.2.0 | `float` | [get_position_in_stream](#get_position_in_stream)() const |
 
 ## Method Descriptions
 

@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
-> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.3.1](Whats-New-0.3.1)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#638](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/638) [!763](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/763)
 
@@ -42,8 +42,8 @@ A set of `Statistic` definitions of a game, loaded into `StatisticsServer`. See 
 |---|---|---|
 | 0.3.0 | `StringName` | `get_prefixed_id(local_id: StringName) const` |
 | 0.3.0 | `Error` | `parse_json(text: String)` |
-| 0.3.0 | `Error` | `set_from_data_table(table: DataTable)` |
-| 0.3.0 | `DataTable` | `to_data_table() const` |
+| 0.3.1 | `Error` | `set_from_data_table(table: DataTable)` |
+| 0.3.1 | `DataTable` | `to_data_table() const` |
 | 0.3.0 | `String` | `to_json() const` |
 
 - `get_prefixed_id`: returns `local_id` with the prefix `id`, or `local_id` itself if `id` is empty.

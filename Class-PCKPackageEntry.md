@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#99](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/99)
 
@@ -51,7 +51,7 @@ for (int i = 0; i < entries.size(); i++) {
 | Version | Type | Name | Default |
 |---|---|---|---|
 | 0.1.0 | `bool` | [delta](#delta) | `false` |
-| 0.1.0 | `String` | [destination_path](#destination_path) | `""` |
+| 0.3.0 | `String` | [destination_path](#destination_path) | `""` |
 | 0.1.0 | `bool` | [encrypted](#encrypted) | `false` |
 | 0.1.0 | `String` | [md5](#md5) | `""` |
 | 0.1.0 | `int` | [offset](#offset) | `0` |

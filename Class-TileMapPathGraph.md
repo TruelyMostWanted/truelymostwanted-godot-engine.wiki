@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#282](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/282)
 
@@ -90,17 +90,17 @@ To see the graph, use `draw_debug()` at runtime, or the path graph toggle in the
 | 0.1.0 | `AStar2D` | [get_astar](#get_astar)() const |
 | 0.1.0 | `AStarGrid2D` | [get_astar_grid](#get_astar_grid)() const |
 | 0.1.0 | `Backend` | [get_backend](#get_backend)() const |
-| 0.1.0 | `TileSet.CellNeighbor` | [get_bit_neighbor](#get_bit_neighbor)(bit: `Neighbors`) const |
+| 0.3.0 | `TileSet.CellNeighbor` | [get_bit_neighbor](#get_bit_neighbor)(bit: `Neighbors`) const |
 | 0.1.0 | `float` | [get_cell_cost](#get_cell_cost)(cell: `Vector2i`) const |
-| 0.1.0 | `Neighbors` | [get_cell_neighbors](#get_cell_neighbors)(cell: `Vector2i`) const |
+| 0.3.0 | `Neighbors` | [get_cell_neighbors](#get_cell_neighbors)(cell: `Vector2i`) const |
 | 0.1.0 | `Vector2i[]` | [get_cell_path](#get_cell_path)(from: `Vector2i`, to: `Vector2i`, allow_partial_path: `bool` = `false`) |
 | 0.1.0 | `TileMapLayer` | [get_layer](#get_layer)() const |
-| 0.1.0 | `Neighbors` | [get_neighbor_bit](#get_neighbor_bit)(neighbor: `TileSet.CellNeighbor`) const |
+| 0.3.0 | `Neighbors` | [get_neighbor_bit](#get_neighbor_bit)(neighbor: `TileSet.CellNeighbor`) const |
 | 0.1.0 | `PackedVector2Array` | [get_point_path](#get_point_path)(from: `Vector2i`, to: `Vector2i`, allow_partial_path: `bool` = `false`) |
 | 0.1.0 | `Rect2i` | [get_region](#get_region)() const |
 | 0.1.0 | `bool` | [is_cell_blocked](#is_cell_blocked)(cell: `Vector2i`) const |
 | 0.1.0 | `Vector2i` | [point_id_to_cell](#point_id_to_cell)(id: `int`) static |
-| 0.1.0 | `void` | [set_cell_neighbors](#set_cell_neighbors)(cell: `Vector2i`, neighbors: `Neighbors`) |
+| 0.3.0 | `void` | [set_cell_neighbors](#set_cell_neighbors)(cell: `Vector2i`, neighbors: `Neighbors`) |
 | 0.1.0 | `void` | [set_layer](#set_layer)(layer: `TileMapLayer`) |
 | 0.1.0 | `Error` | [update_all](#update_all)() |
 | 0.1.0 | `void` | [update_cells](#update_cells)(cells: `Vector2i[]`) |
@@ -127,15 +127,15 @@ Flags, a bitfield. A cell mask: the neighbors a cell can be left towards. Bit `i
 
 | Version | Constant | Value | Description |
 |---|---|---|---|
-| 0.1.0 | `NEIGHBOR_0` | 1 | The first existing neighbor of the tile shape in `TileSet.CellNeighbor` order (square tiles: right). |
-| 0.1.0 | `NEIGHBOR_1` | 2 | The second existing neighbor of the tile shape (square tiles: bottom right corner). |
-| 0.1.0 | `NEIGHBOR_2` | 4 | The third existing neighbor of the tile shape (square tiles: bottom). |
-| 0.1.0 | `NEIGHBOR_3` | 8 | The fourth existing neighbor of the tile shape (square tiles: bottom left corner). |
-| 0.1.0 | `NEIGHBOR_4` | 16 | The fifth existing neighbor of the tile shape (square tiles: left). |
-| 0.1.0 | `NEIGHBOR_5` | 32 | The sixth existing neighbor of the tile shape (square tiles: top left corner). |
-| 0.1.0 | `NEIGHBOR_6` | 64 | The seventh existing neighbor of the tile shape (square tiles: top). Unused by half-offset square and hexagon tiles. |
-| 0.1.0 | `NEIGHBOR_7` | 128 | The eighth existing neighbor of the tile shape (square tiles: top right corner). Unused by half-offset square and hexagon tiles. |
-| 0.1.0 | `NEIGHBORS_ALL` | 255 | All neighbors, the default of every cell. |
+| 0.3.0 | `NEIGHBOR_0` | 1 | The first existing neighbor of the tile shape in `TileSet.CellNeighbor` order (square tiles: right). |
+| 0.3.0 | `NEIGHBOR_1` | 2 | The second existing neighbor of the tile shape (square tiles: bottom right corner). |
+| 0.3.0 | `NEIGHBOR_2` | 4 | The third existing neighbor of the tile shape (square tiles: bottom). |
+| 0.3.0 | `NEIGHBOR_3` | 8 | The fourth existing neighbor of the tile shape (square tiles: bottom left corner). |
+| 0.3.0 | `NEIGHBOR_4` | 16 | The fifth existing neighbor of the tile shape (square tiles: left). |
+| 0.3.0 | `NEIGHBOR_5` | 32 | The sixth existing neighbor of the tile shape (square tiles: top left corner). |
+| 0.3.0 | `NEIGHBOR_6` | 64 | The seventh existing neighbor of the tile shape (square tiles: top). Unused by half-offset square and hexagon tiles. |
+| 0.3.0 | `NEIGHBOR_7` | 128 | The eighth existing neighbor of the tile shape (square tiles: top right corner). Unused by half-offset square and hexagon tiles. |
+| 0.3.0 | `NEIGHBORS_ALL` | 255 | All neighbors, the default of every cell. |
 
 In C#: `TileMapPathGraph.Neighbors.Neighbor0` ... `Neighbor7`, `TileMapPathGraph.Neighbors.NeighborsAll`.
 

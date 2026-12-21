@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
-> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.3.3](Whats-New-0.3.3)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#439](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/439) [!454](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/454)
 
@@ -43,10 +43,10 @@ The cells stay text. [CSVDeserializer](Class-CSVDeserializer) types them. To rea
 | Version | Return | Method |
 |---|---|---|
 | 0.3.0 | void | [close](#close)() |
-| 0.3.0 | PackedStringArray | [get_column_names](#get_column_names)() const |
+| 0.3.3 | PackedStringArray | [get_column_names](#get_column_names)() const |
 | 0.3.0 | int | [get_line](#get_line)() const |
-| 0.3.0 | DataResult | [get_result](#get_result)() const |
-| 0.3.0 | String | [get_separator](#get_separator)() const |
+| 0.3.3 | DataResult | [get_result](#get_result)() const |
+| 0.3.3 | String | [get_separator](#get_separator)() const |
 | 0.3.0 | bool | [is_eof](#is_eof)() const |
 | 0.3.0 | bool | [is_open](#is_open)() const |
 | 0.3.0 | static CSVReader | [open](#open)(path: String, options: CSVOptions = null) |

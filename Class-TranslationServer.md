@@ -95,7 +95,7 @@ Translations are stored in [TranslationDomain](https://docs.godotengine.org/en/s
 | Godot | `PackedStringArray` | [get_all_languages](#get_all_languages)() const |
 | Godot | `PackedStringArray` | [get_all_scripts](#get_all_scripts)() const |
 | Godot | `String` | [get_country_name](#get_country_name)(country: `String`) const |
-| 0.1.0 | `String` | [get_fallback_locale](#get_fallback_locale)() const |
+| 0.2.0 | `String` | [get_fallback_locale](#get_fallback_locale)() const |
 | Godot | `String` | [get_language_name](#get_language_name)(language: `String`) const |
 | Godot | `PackedStringArray` | [get_loaded_locales](#get_loaded_locales)() const |
 | Godot | `String` | [get_locale](#get_locale)() const |
@@ -117,7 +117,7 @@ Translations are stored in [TranslationDomain](https://docs.godotengine.org/en/s
 | Godot | `void` | [reload_pseudolocalization](#reload_pseudolocalization)() |
 | Godot | `void` | [remove_domain](#remove_domain)(domain: `StringName`) |
 | Godot | `void` | [remove_translation](#remove_translation)(translation: `Translation`) |
-| 0.1.0 | `void` | [set_fallback_locale](#set_fallback_locale)(locale: `String`) |
+| 0.2.0 | `void` | [set_fallback_locale](#set_fallback_locale)(locale: `String`) |
 | Godot | `void` | [set_locale](#set_locale)(locale: `String`) |
 | 0.2.0 | `void` | [set_locale_for](#set_locale_for)(channel: `StringName`, locale: `String`) |
 | Godot | `String` | [standardize_locale](#standardize_locale)(locale: `String`, add_defaults: `bool` = `false`) const |

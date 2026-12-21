@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#227](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/227) [!231](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/231)
 
@@ -75,7 +75,7 @@ Signals are emitted on the main thread, from `play()`, `seek()`, `stop()` and on
 |---|---|---|---|
 | 0.1.0 | `bool` | [captions_enabled](#captions_enabled) |  |
 | 0.1.0 | `bool` | [enabled](#enabled) |  |
-| 0.1.0 | [DialogueSpeakers](Class-DialogueSpeakers) | [speakers](#speakers) |  |
+| 0.3.0 | [DialogueSpeakers](Class-DialogueSpeakers) | [speakers](#speakers) |  |
 
 ## Methods
 
@@ -83,7 +83,7 @@ Signals are emitted on the main thread, from `play()`, `seek()`, `stop()` and on
 | Version | Return | Signature |
 |---|---|---|
 | 0.1.0 | `SubtitleSegment[]` | [get_active_segments](#get_active_segments)(track_id: `int`) const |
-| 0.1.0 | `String` | [get_display_speaker](#get_display_speaker)(subtitle: `Subtitle`, segment: `SubtitleSegment`) const |
+| 0.3.0 | `String` | [get_display_speaker](#get_display_speaker)(subtitle: `Subtitle`, segment: `SubtitleSegment`) const |
 | 0.1.0 | `String` | [get_display_text](#get_display_text)(subtitle: `Subtitle`, segment: `SubtitleSegment`, bbcode: `bool` = `false`) const |
 | 0.1.0 | `PackedInt32Array` | [get_track_ids](#get_track_ids)() const |
 | 0.1.0 | `Subtitle` | [get_track_subtitle](#get_track_subtitle)(track_id: `int`) const |
@@ -91,7 +91,7 @@ Signals are emitted on the main thread, from `play()`, `seek()`, `stop()` and on
 | 0.1.0 | `float` | [get_track_time](#get_track_time)(track_id: `int`) const |
 | 0.1.0 | `bool` | [is_paused](#is_paused)(track_id: `int`) const |
 | 0.1.0 | `bool` | [is_playing](#is_playing)(track_id: `int`) const |
-| 0.1.0 | `void` | [load_project_speakers](#load_project_speakers)() |
+| 0.3.0 | `void` | [load_project_speakers](#load_project_speakers)() |
 | 0.1.0 | `void` | [pause](#pause)(track_id: `int`) |
 | 0.1.0 | `int` | [play](#play)(subtitle: `Subtitle`, time_source: `Callable` = `Callable()`, from_time: `float` = `0.0`) |
 | 0.1.0 | `void` | [resume](#resume)(track_id: `int`) |

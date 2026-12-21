@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#227](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/227) [!231](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/231)
 
@@ -40,7 +40,7 @@ Each list holds indices into [`Subtitle.segments`](Class-Subtitle#segments). A s
 | 0.1.0 | `PackedInt32Array` | [fast_reading_segments](#fast_reading_segments) | `PackedInt32Array()` |
 | 0.1.0 | `PackedInt32Array` | [invalid_time_segments](#invalid_time_segments) | `PackedInt32Array()` |
 | 0.1.0 | `PackedInt32Array` | [overlapping_segments](#overlapping_segments) | `PackedInt32Array()` |
-| 0.1.0 | `PackedInt32Array` | [unknown_speaker_segments](#unknown_speaker_segments) | `PackedInt32Array()` |
+| 0.3.0 | `PackedInt32Array` | [unknown_speaker_segments](#unknown_speaker_segments) | `PackedInt32Array()` |
 | 0.1.0 | `bool` | [valid](#valid) | `true` |
 
 ## Methods

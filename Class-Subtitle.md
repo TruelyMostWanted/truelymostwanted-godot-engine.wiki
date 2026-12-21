@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#227](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/227) [!231](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/231)
 
@@ -84,18 +84,18 @@ Subtitle files load as `Subtitle` through [ResourceLoader](Class-ResourceLoader)
 | 0.1.0 | `int` | [get_segment_count](#get_segment_count)() const |
 | 0.1.0 | `SubtitleSegment[]` | [get_segments_at](#get_segments_at)(time: `float`) const |
 | 0.1.0 | `float` | [get_start_time](#get_start_time)() const |
-| 0.1.0 | `PackedStringArray[]` | [get_translatable_strings](#get_translatable_strings)() const |
+| 0.2.2 | `PackedStringArray[]` | [get_translatable_strings](#get_translatable_strings)() const |
 | 0.1.0 | `Error` | [load_from_file](#load_from_file)(path: `String`) |
 | 0.1.0 | `Error` | [load_from_text](#load_from_text)(text: `String`, format: `Format`) |
-| 0.1.0 | `Error` | [merge_segments](#merge_segments)(index: `int`, count: `int` = `2`) |
+| 0.3.0 | `Error` | [merge_segments](#merge_segments)(index: `int`, count: `int` = `2`) |
 | 0.1.0 | `void` | [remove_segment](#remove_segment)(index: `int`) |
 | 0.1.0 | `Error` | [save_to_file](#save_to_file)(path: `String`) const |
-| 0.1.0 | `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
+| 0.3.0 | `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
 | 0.1.0 | `void` | [shift_times](#shift_times)(seconds: `float`) |
 | 0.1.0 | `void` | [sort_segments](#sort_segments)() |
-| 0.1.0 | `int` | [split_segment](#split_segment)(index: `int`, time: `float`) |
-| 0.1.0 | `void` | [sync_times](#sync_times)(first_time: `float`, first_target: `float`, second_time: `float`, second_target: `float`) |
-| 0.1.0 | `DataTable` | [to_data_table](#to_data_table)() const |
+| 0.3.0 | `int` | [split_segment](#split_segment)(index: `int`, time: `float`) |
+| 0.3.0 | `void` | [sync_times](#sync_times)(first_time: `float`, first_target: `float`, second_time: `float`, second_target: `float`) |
+| 0.3.0 | `DataTable` | [to_data_table](#to_data_table)() const |
 | 0.1.0 | `String` | [to_text](#to_text)(format: `Format`) const |
 | 0.1.0 | `SubtitleValidation` | [validate](#validate)(max_characters_per_second: `float` = `20.0`) const |
 

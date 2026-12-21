@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** Godot<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#1](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1) [#37](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/37) [#7](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/7)
 
@@ -78,7 +78,7 @@ A singleton for loading resource files.
 | Godot | `Resource` | [load](#load)(path: `String`, type_hint: `String` = `""`, cache_mode: `CacheMode` = `1`) |
 | 0.1.0 | `Dictionary` | [load_manifest](#load_manifest)(manifest: `FilesManifest`, cache_mode: `CacheMode` = 1) |
 | 0.1.0 | `ResourceLoadResult` | [load_result](#load_result)(path: `String`, type_hint: `String` = "", cache_mode: `CacheMode` = 1) |
-| 0.1.0 | `Dictionary` | [load_threaded_get_manifest](#load_threaded_get_manifest)(manifest: `FilesManifest`) |
+| 0.3.0 | `Dictionary` | [load_threaded_get_manifest](#load_threaded_get_manifest)(manifest: `FilesManifest`) |
 | 0.1.0 | `ResourceLoadResult` | [load_threaded_get_result](#load_threaded_get_result)(path: `String`) |
 | Godot | `ThreadLoadStatus` | [load_threaded_get_status](#load_threaded_get_status)(path: `String`, progress: `Array` = `[]`) |
 | Godot | `Error` | [load_threaded_request](#load_threaded_request)(path: `String`, type_hint: `String` = `""`, use_sub_threads: `bool` = `false`, cache_mode: `CacheMode` = `1`) |

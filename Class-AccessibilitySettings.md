@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.2.2](Whats-New-0.2.2)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#27](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/27)
 
@@ -46,7 +46,7 @@ It can also be used as the project defaults of the domain: save an `Accessibilit
 
 | Version | Type | Name |
 |---|---|---|
-| 0.1.0 | `bool` | [captions_enabled](#captions_enabled) = `true` |
+| 0.2.2 | `bool` | [captions_enabled](#captions_enabled) = `true` |
 | 0.1.0 | `int` | [color_scheme](#color_scheme) = `0` |
 | 0.1.0 | `int` | [colorblind_mode](#colorblind_mode) = `0` |
 | 0.1.0 | `String` | [custom_color_scheme_path](#custom_color_scheme_path) = `""` |

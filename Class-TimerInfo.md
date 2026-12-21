@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.2.2](Whats-New-0.2.2)<br>
-> **LAST UPDATED IN:** [0.2.2](Whats-New-0.2.2)<br>
+> **LAST UPDATED IN:** [0.3.2](Whats-New-0.3.2)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#379](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/379)
 
@@ -42,7 +42,7 @@ A shareable description of a timer.
 | Version | Type | Name | Default |
 |---|---|---|---|
 | 0.2.2 | PackedFloat64Array | `alerts` | `PackedFloat64Array()` |
-| 0.2.2 | StringName | `clock` | `&""` |
+| 0.3.2 | StringName | `clock` | `&""` |
 | 0.2.2 | String | `description` | `""` |
 | 0.2.2 | bool | `ignore_time_scale` | `false` |
 | 0.2.2 | bool | `loop` | `false` |

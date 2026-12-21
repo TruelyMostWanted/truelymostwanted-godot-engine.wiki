@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#99](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/99)
 
@@ -114,9 +114,9 @@ Values of the project setting `application/packs/replaced_resources`.
 
 | Version | Constant | Value | Description |
 |---|---|---|---|
-| 0.1.0 | `REPLACED_KEEP` | 0 | Cached resources keep their old content when a pack replaces their file. |
-| 0.1.0 | `REPLACED_RELOAD` | 1 | Cached resources are reloaded in place with `Resource.reload_from_file()` (default). |
-| 0.1.0 | `REPLACED_EVICT` | 2 | Cached resources are removed from the cache (their path is cleared), so the next `ResourceLoader.load()` reads the new file. |
+| 0.3.0 | `REPLACED_KEEP` | 0 | Cached resources keep their old content when a pack replaces their file. |
+| 0.3.0 | `REPLACED_RELOAD` | 1 | Cached resources are reloaded in place with `Resource.reload_from_file()` (default). |
+| 0.3.0 | `REPLACED_EVICT` | 2 | Cached resources are removed from the cache (their path is cleared), so the next `ResourceLoader.load()` reads the new file. |
 
 ## Method Descriptions
 

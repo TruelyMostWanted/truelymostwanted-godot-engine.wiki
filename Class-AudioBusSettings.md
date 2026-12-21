@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#16](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/16)
 
@@ -31,7 +31,7 @@ Saved as a `.tres` file in `res://`, it is a preset for [`AudioBusSettingsServer
 
 | Version | Type | Name | Default |
 |---|---|---|---|
-| 0.1.0 | `AudioBusSetting[]` | [buses](#buses) | `[]` |
+| 0.3.0 | `AudioBusSetting[]` | [buses](#buses) | `[]` |
 
 ## Property Descriptions
 

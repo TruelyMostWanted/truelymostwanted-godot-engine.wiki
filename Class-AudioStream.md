@@ -98,7 +98,7 @@ Every stream also carries optional track information such as `title`, `artist`, 
 | Godot | `float` | [_get_length](#_get_length)() virtual const |
 | Godot | `Dictionary[]` | [_get_parameter_list](#_get_parameter_list)() virtual const |
 | Godot | `String` | [_get_stream_name](#_get_stream_name)() virtual const |
-| 0.2.0 | `Dictionary` | [_get_tags](#_get_tags)() virtual const |
+| Godot | `Dictionary` | [_get_tags](#_get_tags)() virtual const |
 | Godot | `bool` | [_has_loop](#_has_loop)() virtual const |
 | Godot | `AudioStreamPlayback` | [_instantiate_playback](#_instantiate_playback)() virtual required const |
 | Godot | `bool` | [_is_monophonic](#_is_monophonic)() virtual const |

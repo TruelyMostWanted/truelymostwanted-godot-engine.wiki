@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#5](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/5)
 
@@ -34,10 +34,10 @@ The writer writes to `<path>.tmp` and renames the file on `close`. A writer free
 
 | Version | Return | Method |
 |---|---|---|
-| 0.1.0 | `Error` | [close](#close)() |
-| 0.1.0 | `XMLWriter` | [open](#open)(path: String, options: XMLOptions = null) static |
-| 0.1.0 | `Error` | [write_record](#write_record)(record: Variant) |
-| 0.1.0 | `Error` | [write_records](#write_records)(records: Array) |
+| 0.3.0 | `Error` | [close](#close)() |
+| 0.3.0 | `XMLWriter` | [open](#open)(path: String, options: XMLOptions = null) static |
+| 0.3.0 | `Error` | [write_record](#write_record)(record: Variant) |
+| 0.3.0 | `Error` | [write_records](#write_records)(records: Array) |
 
 ## Method Descriptions
 

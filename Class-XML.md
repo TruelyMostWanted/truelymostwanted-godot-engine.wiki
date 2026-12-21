@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.3](Whats-New-0.3.3)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#73](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/73)
 
@@ -48,7 +48,7 @@ if (file.is_valid()) {
 | Version | Type | Name | Default |
 |---|---|---|---|
 | 0.1.0 | `Variant` | [data](#data) | read-only |
-| 0.1.0 | `String` | [text](#text) | `""` |
+| 0.3.3 | `String` | [text](#text) | `""` |
 
 ## Property Descriptions
 

@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.2.2](Whats-New-0.2.2)<br>
-> **LAST UPDATED IN:** [0.2.2](Whats-New-0.2.2)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#399](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/399)
 
@@ -80,16 +80,16 @@ To show the progress, add a [LoadRequestObserver](Class-LoadRequestObserver) wit
 
 | Version | Type | Name | Default |
 |---|---|---|---|
-| 0.2.2 | `NodePath` | [animation_player](#animation_player) | `NodePath("")` |
+| 0.3.0 | `NodePath` | [animation_player](#animation_player) | `NodePath("")` |
 | 0.2.2 | `bool` | [auto_finish](#auto_finish) | `true` |
 | 0.2.2 | `float` | [fade_in_duration](#fade_in_duration) | `0.3` |
 | 0.2.2 | `float` | [fade_out_duration](#fade_out_duration) | `0.3` |
 | 0.2.2 | `bool` | [free_current_scene_before_loading](#free_current_scene_before_loading) | `false` |
-| 0.2.2 | `StringName` | [intro_animation](#intro_animation) | `&""` |
+| 0.3.0 | `StringName` | [intro_animation](#intro_animation) | `&""` |
 | 0.2.2 | `int` | [layer](#layer) | `100` |
 | 0.2.2 | `float` | [min_duration](#min_duration) | `0.0` |
 | 0.2.2 | `String` | [next_scene](#next_scene) | `""` |
-| 0.2.2 | `StringName` | [outro_animation](#outro_animation) | `&""` |
+| 0.3.0 | `StringName` | [outro_animation](#outro_animation) | `&""` |
 | 0.2.2 | `Preloads` | [preload_assets](#preload_assets) |  |
 | 0.2.2 | `Node.ProcessMode` | [process_mode](#process_mode) | `3` |
 | 0.2.2 | `bool` | [skippable](#skippable) | `false` |
@@ -99,11 +99,11 @@ To show the progress, add a [LoadRequestObserver](Class-LoadRequestObserver) wit
 | Version | Return | Signature |
 |---|---|---|
 | 0.2.2 | `void` | [_update_fade](#_update_fade)(fade: `float`) virtual |
-| 0.2.2 | `PackedScene` | [create_template](#create_template)(template: `Template`) static |
+| 0.3.0 | `PackedScene` | [create_template](#create_template)(template: `Template`) static |
 | 0.2.2 | `void` | [finish](#finish)() |
 | 0.2.2 | `float` | [get_fade](#get_fade)() const |
 | 0.2.2 | `Error` | [get_load_error](#get_load_error)() const |
-| 0.2.2 | `LoadRequest` | [get_load_progress](#get_load_progress)() const |
+| 0.3.0 | `LoadRequest` | [get_load_progress](#get_load_progress)() const |
 | 0.2.2 | `State` | [get_state](#get_state)() const |
 
 ## Signals
@@ -145,9 +145,9 @@ Emitted on the first frame of the screen in the tree, when loading starts and th
 
 | Version | Constant | Value | Description |
 |---|---|---|---|
-| 0.2.2 | `TEMPLATE_SPLASH` | 0 | A splash screen: [SplashScreen](Class-SplashScreen) root that looks like Godot's boot splash (boot image or Godot logo, background color, stretch mode, filter). |
-| 0.2.2 | `TEMPLATE_LOADING` | 1 | A loading screen: [LoadingScreen](Class-LoadingScreen) root with the logo, tips, a progress bar and a count label, each with a [LoadRequestObserver](Class-LoadRequestObserver). |
-| 0.2.2 | `TEMPLATE_MAX` | 2 | Represents the size of the `Template` enum. |
+| 0.3.0 | `TEMPLATE_SPLASH` | 0 | A splash screen: [SplashScreen](Class-SplashScreen) root that looks like Godot's boot splash (boot image or Godot logo, background color, stretch mode, filter). |
+| 0.3.0 | `TEMPLATE_LOADING` | 1 | A loading screen: [LoadingScreen](Class-LoadingScreen) root with the logo, tips, a progress bar and a count label, each with a [LoadRequestObserver](Class-LoadRequestObserver). |
+| 0.3.0 | `TEMPLATE_MAX` | 2 | Represents the size of the `Template` enum. |
 
 ## Property Descriptions
 

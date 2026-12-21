@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.1](Whats-New-0.3.1)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243)
 
@@ -67,8 +67,8 @@ UtilityFunctions::print("Mode: ", applied->get_window_mode(), ", size: ", applie
 | 0.1.0 | `float` | [content_scale_factor](#content_scale_factor) | `1.0` |
 | 0.1.0 | `Window.ContentScaleMode` | [content_scale_mode](#content_scale_mode) | `0` |
 | 0.1.0 | `Window.ContentScaleStretch` | [content_scale_stretch](#content_scale_stretch) | `0` |
-| 0.1.0 | `int` | [gpu_index](#gpu_index) | `-1` |
-| 0.1.0 | `String` | [gpu_name](#gpu_name) | `""` |
+| 0.3.1 | `int` | [gpu_index](#gpu_index) | `-1` |
+| 0.3.1 | `String` | [gpu_name](#gpu_name) | `""` |
 | 0.1.0 | `float` | [hdr_max_luminance](#hdr_max_luminance) | `-1.0` |
 | 0.1.0 | `bool` | [hdr_output_requested](#hdr_output_requested) | `false` |
 | 0.1.0 | `float` | [hdr_reference_luminance](#hdr_reference_luminance) | `-1.0` |

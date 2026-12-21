@@ -126,7 +126,7 @@ The schema methods (`get_table_names()`, `has_table()`, `get_columns()`, `get_co
 | 0.1.0 | `bool` | [is_open](#is_open)() const |
 | 0.1.0 | `Error` | [open](#open)(path: `String` = `""`, mode: `OpenMode` = `2`) |
 | 0.1.0 | `SQLiteStatement` | [prepare](#prepare)(sql: `String`) |
-| 0.3.3 | `Dictionary[]` | [query](#query)(sql: `String`, params: `Variant` = `null`) |
+| 0.1.0 | `Dictionary[]` | [query](#query)(sql: `String`, params: `Variant` = `null`) |
 | 0.1.0 | `Error` | [rollback](#rollback)() |
 
 ## Enumerations

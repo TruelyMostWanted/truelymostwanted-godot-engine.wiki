@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#19](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/19)
 
@@ -97,10 +97,10 @@ All other values (sensitivity, inversion, deadzone, smoothing, vibration, toggle
 |---|---|---|
 | 0.1.0 | `Vector2` | [apply_to_mouse_motion](#apply_to_mouse_motion)(relative: `Vector2`) |
 | 0.1.0 | `Vector2` | [apply_to_stick](#apply_to_stick)(axis: `Vector2`) const |
-| 0.1.0 | `Vector2` | [apply_to_direction](#apply_to_direction)(device: `Device`, vector: `Vector2`) const |
+| 0.3.0 | `Vector2` | [apply_to_direction](#apply_to_direction)(device: `Device`, vector: `Vector2`) const |
 | 0.1.0 | `int` | [get_first_player_device_id](#get_first_player_device_id)() const |
 | 0.1.0 | `float` | [get_gamepad_deadzone](#get_gamepad_deadzone)() const |
-| 0.1.0 | `Vector2` | [get_look_direction](#get_look_direction)(event: `InputEvent`) |
+| 0.3.0 | `Vector2` | [get_look_direction](#get_look_direction)(event: `InputEvent`) |
 | 0.1.0 | `float` | [get_mouse_smoothing](#get_mouse_smoothing)() const |
 | 0.1.0 | `float` | [get_sensitivity](#get_sensitivity)(device: `Device`) const |
 | 0.1.0 | `PackedStringArray` | [get_toggle_actions](#get_toggle_actions)() const |

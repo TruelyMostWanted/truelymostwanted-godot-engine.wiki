@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** Godot<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.3.1](Whats-New-0.3.1)<br>
 > **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#100](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/100) [!767](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/767)
 
@@ -39,7 +39,7 @@ In C# the class is `HttpRequest`; the method is `RequestTarget()` and the signal
 
 | Version | Type | Name | Default |
 |---|---|---|---|
-| 0.1.0 | `HTTPRequestTarget` | [target](#target) | `null` |
+| 0.3.1 | `HTTPRequestTarget` | [target](#target) | `null` |
 
 ## Methods
 
