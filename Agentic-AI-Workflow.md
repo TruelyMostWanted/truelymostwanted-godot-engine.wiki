@@ -321,7 +321,7 @@ A later part may change an earlier one, so all three are finished together. A fe
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
-    IN["From phase 1<br>The plan is approved"] --> A["PLAN TASKS"]
+    IN["From phase 1<br>The feature is approved"] --> A["PLAN TASKS"]
     NEW["From phase 5<br>Something is missing"] --> A
     A --> KU["UI/UX 🎨<br>PackedScenes, Controls, layout,<br>styling, theme, localized texts, ..."] & KC["CODE 💻<br>Unit tests, data types, API,<br>inspector, docks, ..."] & KA["ART 🧱<br>Images, 3D models, audio,<br>video, VFX, ..."] & KF["FILES 📁<br>Scenes, resources, ..."]
     KU & KC & KA & KF --> B["ORDER TASKS"]
