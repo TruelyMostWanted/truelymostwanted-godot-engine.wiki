@@ -450,9 +450,9 @@ flowchart TD
     MG["From phase 4<br>The last task is merged"] --> S
     S -->|"no task left"| P5["Phase 5<br>Feature validation"]
     S -->|"next task"| T["UNIT TESTS<br>How do we prove it?"]
-    T --> C["CODE 💻<br>Does it do what the contract says?"]
+    T --> C["CODE 💻<br>How do we build what the contract declares?"]
     C -->|"needs assets or UI"| A["ASSETS 🧱<br>Which images and sounds are needed?"]
-    A --> U["UI 🎨<br>Does it look like the mockup?"]
+    A --> U["UI 🎨<br>How do we build what the mockup shows?"]
     U --> TP["TEST PROJECT<br>How is it used in GDScript and C#?"]
     C -->|"needs neither"| TP
     TP --> B["BUILD<br>Does it compile?"]
@@ -470,9 +470,9 @@ flowchart TD
 |---|---|---|
 | SELECT NEXT TASK | The first open task of the list whose needed tasks are merged. Nobody picks freely. | AI |
 | UNIT TESTS | Tests written from the contract. They fail until the code is there. | AI |
-| CODE 💻 | The classes of this task. | AI |
+| CODE 💻 | The part of the contract that belongs to this task, as working classes. Phase 4 checks it. | AI |
 | ASSETS 🧱 | Icons, images, sounds or models, each with its license. | AI |
-| UI 🎨 | The screens of this task. | AI |
+| UI 🎨 | The screens of the mockup that belong to this task. Phase 4 checks them. | AI |
 | TEST PROJECT | Examples and checks in GDScript and C#. | AI |
 | BUILD | An engine that starts. | AI |
 | FIX 🔨 | All findings of the round fixed together, in the same pull request. | AI |
@@ -484,7 +484,7 @@ flowchart TD
     IN["From phase 3<br>Ping: it builds"] --> T["RUN TESTS<br>Is everything green?"]
     T --> P["PLAYTEST 🎮<br>Does it work when somebody uses it?"]
     P --> R["REVIEW CODE 📝<br>Is the code correct?"]
-    R --> C["COMPARE WITH PLAN<br>Is it what we planned?"]
+    R --> C["COMPARE WITH PLAN<br>Does it match contract and mockup?"]
     C -->|"nothing found"| F["FEEDBACK<br>What does the human want to change?"]
     C -.->|"findings of all steps"| X["Pong: phase 3<br>FIX, same task"]
     F -.->|"change it"| X
