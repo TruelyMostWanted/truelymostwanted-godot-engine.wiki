@@ -66,12 +66,12 @@ flowchart TD
     P2 --> G2{{"Gate<br>REVIEW TASKS"}}
     G2 -.->|"change it"| P2
     G2 -->|"yes"| P3["Phase 3 · Task implementation<br>SELECT NEXT TASK, PERFORM TASK"]
-    P3 ==>|"ping"| P4["Phase 4 · Task validation<br>BUILD to COMPARE WITH PLAN"]
+    P3 ==>|"ping"| P4["Phase 4 · Task validation<br>COMPILE to COMPARE WITH PLAN"]
     P4 ==>|"pong"| P3
     P4 --> G3{{"Gate<br>FEEDBACK"}}
     G3 -.->|"change it"| P3
     G3 -->|"yes: MERGE, next task"| P3
-    P3 -->|"no task left"| P5["Phase 5 · Feature validation<br>PLAYTEST to UXREVIEW"]
+    P3 -->|"no task left"| P5["Phase 5 · Feature validation<br>BUILD PROJECT to UXREVIEW"]
     P5 --> G4{{"Gate<br>REVIEW FEATURE"}}
     G4 -.->|"change it: new task"| P2
     G4 -->|"yes"| P6["Phase 6 · Feature completion<br>CLEANUP to CLOSE"]
@@ -291,11 +291,9 @@ The kind of the task (UI/UX, CODING or ART) is set in phase 2. The AI leads ever
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
-    IN["From phase 3<br>Ping: please check"] --> B["BUILD"]
-    B --> TP["TEST PROJECT"]
-    TP --> T["RUN TESTS"]
-    T --> P["PLAYTEST 🎮"]
-    P --> R["REVIEW CODE 📝"]
+    IN["From phase 3<br>Ping: please check"] --> B["COMPILE"]
+    B --> T["RUN TESTS"]
+    T --> R["REVIEW CODE 📝"]
     R --> C["COMPARE WITH PLAN"]
     C -->|"nothing found"| F["FEEDBACK"]
     C -.->|"findings of all steps"| X["Pong: phase 3<br>FIX, same task"]
@@ -306,17 +304,15 @@ flowchart TD
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class B,TP,T,P,R,C,M check
+    class B,T,R,C,M check
     class F person
     class IN,X,P1,GO top
 ```
 
 | Step | Question | What comes out | Who leads |
 |---|---|---|---|
-| BUILD | Does it compile, does the art import? | An engine that starts. It fails: straight back to phase 3. | AI |
-| TEST PROJECT | Can it be used as the DOCS say? | Examples and checks in GDScript and C#. Art is shown in a scene. | AI |
-| RUN TESTS | Is everything green? | Unit tests and test project, all green, no errors in the console. | AI |
-| PLAYTEST 🎮 | Does it work when somebody uses it? | A report: step, expected, seen. A task without UI needs only the tests. | AI |
+| COMPILE | Does the changed code compile? | Only what changed is compiled, no full build. An ART task is only imported. | AI |
+| RUN TESTS | Are the tests of this task green? | The unit tests of this task, no exceptions and no errors in the console. | AI |
 | REVIEW CODE 📝 | Is the code correct? | A list of mistakes in the code. | AI |
 | COMPARE WITH PLAN | Does it match contract and mockup? | Every difference to requirements, mockup, data model and contract. | AI |
 | FEEDBACK | What does the human want to change? | Yes, or a list of changes. The person sees the task only when the AI found nothing more. | Person |
@@ -326,13 +322,16 @@ The same thing fails twice: the AI stops and asks.
 
 - The reviews do not ask "do I like this code?". They ask **"does this match phase 1?"**: the names from the contract, the fields from the data model, every requirement number, every screen of the mockup. A difference is a finding, even if the code is good.
 - While the person looks at a task, the next one may already be built. Merging keeps the order.
+- No full build and no test project here: six tasks would mean six builds. Both come once, in phase 5.
 
 ### Phase 5: feature validation
 
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
-    IN["From phase 3<br>No task left"] --> P["PLAYTEST 🎮"]
+    IN["From phase 3<br>No task left"] --> B["BUILD PROJECT"]
+    B --> TP["TEST PROJECT"]
+    TP --> P["PLAYTEST 🎮"]
     P --> F["PERFORMANCE ⚡"]
     F --> U["UXREVIEW 👀"]
     U -->|"nothing found"| R["REVIEW FEATURE"]
@@ -342,17 +341,21 @@ flowchart TD
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class P,F,U check
+    class B,TP,P,F,U check
     class R person
     class IN,N,GO top
 ```
 
 | Step | Question | What comes out | Who leads |
 |---|---|---|---|
+| BUILD PROJECT | Does the whole feature build? | One full build with the C# packages. | AI |
+| TEST PROJECT | Can it be used as the DOCS say? | Examples and checks in GDScript and C#, all green. Art is shown in a scene. | AI |
 | PLAYTEST 🎮 | Do all tasks work together? | A report on the whole feature, from start to end. | AI |
 | PERFORMANCE ⚡ | Is it fast and small enough? | A table: expected against measured. | AI |
 | UXREVIEW 👀 | Does it feel right? | Findings per screen: seen, wanted. Left out without UI. | AI |
 | REVIEW FEATURE | Does the human approve it? | Yes, or a list of changes. | Person |
+
+**One build is enough:** once per feature, after its last task. The person can also say "one build for X issues": then several finished features share one build, and phase 5 starts for all of them together.
 
 ### Phase 6: feature completion
 
@@ -416,13 +419,13 @@ sequenceDiagram
     loop phases 3 and 4, task by task
         O->>A: build the task
         A-->>O: ping: please check
-        O->>A: build, test, play, review, compare with the plan
+        O->>A: compile, test, review, compare with the plan
         A-->>O: pong: findings, until nothing is found
         O->>P: FEEDBACK, please try it
         P-->>O: yes, or a list of changes
         O->>O: merge
     end
-    O->>A: check the whole feature
+    O->>A: build once, check the whole feature
     O->>P: REVIEW FEATURE
     P-->>O: Done
     O->>A: clean up, check the docs, close
