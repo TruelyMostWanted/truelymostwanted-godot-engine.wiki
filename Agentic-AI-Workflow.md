@@ -31,9 +31,8 @@ AI agents do most of the work. A person stays in control of every decision that 
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 6, "wrappingWidth": 200}}}%%
 flowchart LR
     P1["1 · Feature planning<br>🟪 REVIEW PLAN"] --> P2["2 · Task planning<br>🟪 REVIEW TASKS"] --> P3["3 · Task<br>implementation"]
-    P3 ==>|"ping"| P4["4 · Task validation<br>🟪 FEEDBACK"]
-    P4 ==>|"pong"| P3
     P3 --> P5["5 · Feature validation<br>🟪 REVIEW FEATURE"] --> P6["6 · Feature<br>completion"]
+    P3 <==>|"ping-pong"| P4["4 · Task validation<br>🟪 FEEDBACK"]
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
