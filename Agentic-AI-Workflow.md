@@ -11,12 +11,13 @@ AI agents do most of the work. A person stays in control of every decision that 
 2\. [Why split at all](#why-split-at-all)<br>
 3\. [The words we use](#the-words-we-use)<br>
 4\. [The six phases](#the-six-phases)<br>
-&emsp;[Phase 1: feature planning](#phase-1-feature-planning)<br>
-&emsp;[Phase 2: task planning](#phase-2-task-planning)<br>
-&emsp;[Phase 3: task implementation](#phase-3-task-implementation)<br>
-&emsp;[Phase 4: task validation](#phase-4-task-validation)<br>
-&emsp;[Phase 5: feature validation](#phase-5-feature-validation)<br>
-&emsp;[Phase 6: feature completion](#phase-6-feature-completion)<br>
+&emsp;4.1\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
+&emsp;4.2\. [Phase 2: task planning](#phase-2-task-planning)<br>
+&emsp;&emsp;4.2.1\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
+&emsp;4.3\. [Phase 3: task implementation](#phase-3-task-implementation)<br>
+&emsp;4.4\. [Phase 4: task validation](#phase-4-task-validation)<br>
+&emsp;4.5\. [Phase 5: feature validation](#phase-5-feature-validation)<br>
+&emsp;4.6\. [Phase 6: feature completion](#phase-6-feature-completion)<br>
 5\. [Who leads](#who-leads)<br>
 6\. [When no person is there](#when-no-person-is-there)<br>
 7\. [The Action-Decision-Dashboard](#the-action-decision-dashboard)<br>
