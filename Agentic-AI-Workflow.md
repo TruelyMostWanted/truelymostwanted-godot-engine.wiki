@@ -78,7 +78,7 @@ Ten small looks at the right moment instead of one huge look too late.
 | **Workflow** | The whole way of one feature, from the idea to the closed feature. |
 | **Phase** | One part of the workflow with one job: plan, build, check or finish. |
 | **Step** | One box of a phase. |
-| **Task** | One small part of the feature. One task is one pull request. |
+| **Task** | One small part of the feature: one issue and one pull request (GitLab: merge request). |
 | **Round** | One ping-pong of a task: do it, check it, send findings back. |
 | **Gate** | A point that opens only with a yes. There are four, shown in 🟪. |
 
@@ -242,7 +242,13 @@ A later part may change an earlier one, so all three are finished together. A fe
 
 > **Runs:** once per feature · **Leads:** AI · **Ends with:** REVIEW TASKS
 
-**In which small steps do we build it?**
+**In which small steps do we build it?** Here we plan the issues and the pull requests of the feature:
+
+| In this workflow | On GitHub | On GitLab |
+|---|---|---|
+| Feature | issue with sub-issues | issue with child items |
+| **Task** | **one `TASK 📌` issue + one pull request (PR)** | **one `TASK 📌` issue + one merge request (MR)** |
+| Order of the tasks | order of the sub-issues | order of the child items |
 
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
@@ -268,7 +274,7 @@ flowchart TD
 | UI/UX 🎨 | Which screens and controls? | Tasks from the mockup. |
 | CODING 💻 | Which classes? | Tasks from the contract and the data model. |
 | ART 🧱 | Which images, models and sounds? | Tasks from the mockup and the docs. |
-| ORDER TASKS | Which task needs which? | One list in working order. |
+| ORDER TASKS | Which task needs which? | The `TASK 📌` issues in working order. The PRs are merged in the same order. |
 | REVIEW TASKS | Does the human approve the steps? | Yes or no to the list. |
 
 **Every task has one topic, one kind and one pull request.**
