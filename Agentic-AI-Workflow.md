@@ -287,6 +287,8 @@ Small enough that a person can really read it. One task is one pull request, so 
 
 Lines and files give two sizes: the bigger one counts.
 
+*The sizes are derived from [Pull Request Size](https://github.com/marketplace/pull-request-size) and adapted for this project.*
+
 > [!IMPORTANT]
 > **Only code files count**, because only code has to be read line by line.
 
@@ -305,7 +307,7 @@ So a pull request with 50 resource files, 30 images, 20 songs or 10 3D character
 - **Review quality:** in a very big pull request the attention drops, and the review becomes a rubber stamp.
 - **Merge speed:** a small one is read today, a big one waits.
 - **Context still wins:** one topic stays together. Never cut in the middle of a thought only to reach a number, and never add a second topic because there is room.
-- The names come from the app [Pull Request Size](https://github.com/marketplace/pull-request-size). The limits are our own: there, `L` goes from 100 to 499 lines, which is too wide for us.
+- **Adapted:** in the original, `L` goes from 100 to 499 lines. That is too wide for us, so our limits are closer together, and we also count files.
 
 </details>
 
