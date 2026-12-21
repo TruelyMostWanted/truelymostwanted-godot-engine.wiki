@@ -65,7 +65,7 @@ Ten small looks at the right moment instead of one huge look too late. Along the
 flowchart LR
     P1["1 · Feature planning<br>🟪 APPROVE FEATURE"] --> P2["2 · Task planning<br>🟪 APPROVE TASKS"] --> P3["3 · Task<br>implementation"]
     P3 --> P5["5 · Feature validation<br>🟪 REVIEW FEATURE"] --> P6["6 · Feature<br>completion"]
-    P3 <==> P4["4 · Task validation<br>🟪 FEEDBACK"]
+    P3 <==> P4["4 · Task validation<br>🟪 REVIEW TASK"]
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
@@ -384,7 +384,7 @@ The goal in one or two lines, then four steps with checkboxes:
 | **Step 1: Read** | links to the exact parts of the plan | the same | the same | the same |
 | **Step 2** | Write the unit tests | Build the scene tree | Make the assets | List the files |
 | **Step 3: Implement** | one box per function | one box per screen part | one box per asset | one box per file |
-| **Step 4: Check** | compiles, tests green, same as the plan, FEEDBACK, MERGE | the same | the same | the same |
+| **Step 4: Check** | compiles, tests green, same as the plan, REVIEW TASK, MERGE | the same | the same | the same |
 
 - The unit tests of step 2 fail at first. Step 3 makes them green.
 - Every box of step 3 names its requirements, for example `REQ-1`.
@@ -559,7 +559,7 @@ What PERFORM TASK means for each kind:
 
 ## Phase 4: task validation
 
-> **Runs:** per task · **Leads:** AI, then the person · **Ends with:** FEEDBACK and the merge
+> **Runs:** per task · **Leads:** AI, then the person · **Ends with:** REVIEW TASK and the merge
 
 **Is this task right?**
 
@@ -569,7 +569,7 @@ flowchart TD
     IN["From phase 3<br>Ping: please check"] --> B["COMPILE"]
     B --> T["RUN TESTS"]
     T --> C["COMPARE WITH PLAN"]
-    C -->|"nothing found"| F["FEEDBACK"]
+    C -->|"nothing found"| F["REVIEW TASK"]
     C -.->|"findings of all steps"| X["Pong: phase 3<br>FIX, same task"]
     F -.->|"change it"| X
     F -.->|"the plan must change"| P1["Phase 1<br>Change the text first"]
@@ -588,7 +588,7 @@ flowchart TD
 | COMPILE | Does the changed code compile? | Only the changes are compiled. Art is imported. |
 | RUN TESTS | Are the tests of this task green? | Green tests, no errors in the console. |
 | COMPARE WITH PLAN | Does it match contract and mockup? | A list of differences. Screens are compared by screenshot. |
-| FEEDBACK | What does the human want to change? | Yes, or a list of changes. |
+| REVIEW TASK | What does the human want to change? | Yes, or a list of changes. |
 | MERGE | Did the human say yes? | The pull request is one commit in the [feature branch](#how-the-branches-work). |
 
 - The person sees a task only when the AI finds nothing more.
@@ -747,7 +747,7 @@ sequenceDiagram
         A-->>O: ping: please check
         O->>A: compile, test, review, compare with the plan
         A-->>O: pong: findings, until nothing is found
-        O->>P: FEEDBACK, please try it
+        O->>P: REVIEW TASK, please try it
         P-->>O: yes, or a list of changes
         O->>O: merge
     end
@@ -769,7 +769,7 @@ The work does not have to stop. A **human agent** answers the questions for the 
 |---|---|---|
 | Questions | human agent | human agent |
 | APPROVE FEATURE, APPROVE TASKS, REVIEW FEATURE | wait for the person | accepted by the AI, with a note |
-| FEEDBACK | decided by the AI reviewers | decided by the AI reviewers |
+| REVIEW TASK | decided by the AI reviewers | decided by the AI reviewers |
 
 It never publishes a release, never deletes something for good, never changes a frozen decision and never loosens a test. The person can reopen every answer later.
 
