@@ -183,8 +183,10 @@ flowchart TD
     RP -.->|"change it"| RQ
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef part fill:#0a3069,stroke:#54aeff,color:#ffffff
+    classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class B,R,RQ,C,DC,PA,RP plan
+    class B,R,RQ,C,DC,PA plan
+    class RP person
     class M,D,K part
     class F,X,GO top
 ```
