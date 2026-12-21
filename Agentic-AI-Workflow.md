@@ -232,7 +232,7 @@ These texts are reviewed, by an AI reviewer and by the person. Phase 1 and the t
 flowchart TD
     IN["From phase 1<br>The plan is approved"] --> A["PLAN TASKS"]
     NEW["From phase 5<br>Something is missing"] --> A
-    A --> KU["UI/UX 🎨"] & KC["CODING 💻"] & KA["ART 🧱"]
+    A --> KU["UI/UX 🎨<br>PackedScenes, Controls, layout,<br>styling, theme, localized texts, ..."] & KC["CODING 💻<br>Unit tests, data types, API,<br>inspector, docks, ..."] & KA["ART 🧱<br>Images, 3D models, audio,<br>video, VFX, ..."]
     KU & KC & KA --> B["ORDER TASKS"]
     B --> R["REVIEW TASKS"]
     R -->|"Done"| GO["Phase 3<br>Task implementation"]
@@ -248,15 +248,16 @@ flowchart TD
 | Step | Question | What comes out | Who leads |
 |---|---|---|---|
 | PLAN TASKS | In which small steps do we build it? | The feature cut into tasks. One task is one topic, one kind (UI/UX, CODING or ART) and one pull request, small enough to review. | AI |
-| UI/UX 🎨 | Which screens and controls? | Tasks from the MOCKUP. | AI |
-| CODING 💻 | Which classes? | Tasks from the CONTRACT and DATAMODEL. | AI |
-| ART 🧱 | Which images, models and sounds? | Tasks from the MOCKUP and DOCS. | AI |
+| UI/UX 🎨 | Which screens and controls? | Tasks from the MOCKUP: PackedScenes, Controls, layout, styling, theme, localized texts. | AI |
+| CODING 💻 | Which classes? | Tasks from the CONTRACT and DATAMODEL: data types, API, inspector, docks, each with its unit tests. | AI |
+| ART 🧱 | Which images, models and sounds? | Tasks from the MOCKUP and DOCS: images, 3D models, audio, video, VFX. | AI |
 | ORDER TASKS | Which task needs which? | One list of all three kinds in working order: first the classes and the art, then the UI that uses them. | AI |
 | REVIEW TASKS | Does the human approve the steps? | Yes or no to the list. | Person |
 
 - The code tasks come from the contract: a class before the classes that use it.
 - A good size: one sentence says what the task is about, and about 400 changed lines without tests and docs. Bigger means two tasks.
 - A task turns out too big while building: the AI splits it and says so. A task is added or dropped: the AI asks first.
+- **Every task has one kind: UI/UX, CODING or ART.** A feature that needs all three gets several tasks.
 
 ### Phase 3: task implementation
 
@@ -267,11 +268,9 @@ This phase gives orders, not questions. Everything is decided in phases 1 and 2,
 flowchart TD
     IN["From phase 2<br>The tasks are approved"] --> S["SELECT NEXT TASK"]
     MG["From phase 4<br>The last task is merged"] --> S
-    S --> U["UI/UX 🎨<br>PackedScenes, Controls, layout,<br>styling, theme, localized texts, ..."]
-    S --> C["CODING 💻<br>Unit tests, data types, API,<br>inspector, docks, ..."]
-    S --> A["ART 🧱<br>Images, 3D models, audio,<br>video, VFX, ..."]
+    S -->|"next task"| W["PERFORM TASK"]
     S -->|"no task left"| P5["Phase 5<br>Feature validation"]
-    U & C & A --> TP["TEST PROJECT"]
+    W --> TP["TEST PROJECT"]
     TP --> B["BUILD"]
     PO["From phase 4<br>Pong: findings"] --> X["FIX 🔨"]
     X --> B
@@ -279,21 +278,19 @@ flowchart TD
     B -.->|"it fails"| X
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class S,U,C,A,TP,B,X build
+    class S,W,TP,B,X build
     class IN,MG,P5,PO,P4 top
 ```
 
 | Step | Order | What comes out |
 |---|---|---|
 | SELECT NEXT TASK | Take the first open one in the order. | The first open task of the list whose needed tasks are merged. Nobody picks freely. |
-| UI/UX 🎨 | Build it exactly as the MOCKUP and DOCS show. | The screens of the mockup that belong to this task: PackedScenes, Controls, layout, styling, theme, localized texts. |
-| CODING 💻 | Write the unit tests first, from the CONTRACT and REQUIREMENTS. Then build it exactly as the CONTRACT and DOCS say. | The part of the contract that belongs to this task, as working classes: data types, API, inspector, docks. Its unit tests. |
-| ART 🧱 | Make what the MOCKUP and DOCS show, for example a 3D model in Blender over MCP. | Images, 3D models, audio, video or VFX, each with its license. |
+| PERFORM TASK | **UI/UX:** build it exactly as the MOCKUP and DOCS show.<br>**CODING:** write the unit tests first, from the CONTRACT and REQUIREMENTS, then build it exactly as the CONTRACT and DOCS say.<br>**ART:** make what the MOCKUP and DOCS show, for example a 3D model in Blender over MCP. | The part of the plan that belongs to this task. Art comes with its license. |
 | TEST PROJECT | Use it as the DOCS say, in GDScript and C#. | Examples and checks. Art is shown in a scene. |
 | BUILD | Compile the code, import the art. | An engine and a test project that start. |
 | FIX 🔨 | Fix every finding of the round. | All findings fixed together, in the same pull request. |
 
-**Every task has one kind: UI/UX, CODING or ART.** It takes only its own way through the diagram. A feature that needs all three gets several tasks, and phase 2 puts them in order: a UI task comes after the code and the art it uses. The AI leads every step of this phase.
+The kind of the task (UI/UX, CODING or ART) is set in phase 2. The AI leads every step of this phase.
 
 ### Phase 4: task validation
 
