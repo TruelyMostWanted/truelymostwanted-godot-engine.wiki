@@ -1,8 +1,9 @@
 # Agentic AI Workflow: Human in the Loop
 
-AI agents do most of the work. A person stays in control of every decision that matters.
+AI agents do most of the work BUT the human person stays in control of every aspect and decision that matters.
+Everything is documented across the GitHub repository itsself, building a human friendly knowledge base
 
-> **The idea:** split each feature into small steps, decide everything on paper first, and check the result against that paper.
+> **The idea:** Take SCRUM as base. Think of EPICs. Split it into Features. Take any Feature. Split each into small linear steps and decide everything on paper first and only then implement and check the result against that paper.
 
 <!-- toc -->
 **Contents**
