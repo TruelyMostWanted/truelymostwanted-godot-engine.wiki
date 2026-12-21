@@ -101,7 +101,8 @@ Ten small looks at the right moment instead of one huge look too late.
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
-    T["TRACKER ⏱️<br>one version: goal, date"] --> F1["FEATURE 📦 1"] & F2["FEATURE 📦 2"] & F3["EPIC 🧩 3"]
+    T["TRACKER ⏱️<br>one version: goal, date"] --> F1["FEATURE 📦 1"] & E["EPIC 🧩<br>one big thing"]
+    E --> F2["FEATURE 📦 2"] & F3["FEATURE 📦 3"]
     F1 --> P["Planning issues<br>phases 1 and 2"] & K1["TASK 1<br>phases 3 and 4"] & K2["TASK 2<br>phases 3 and 4"] & V["Closing issues<br>phases 5 and 6"]
     K1 --> R1["Pull request 1"]
     K2 --> R2["Pull request 2"]
@@ -109,7 +110,7 @@ flowchart TD
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class T,F1,F2,F3 top
+    class T,E,F1,F2,F3 top
     class P plan
     class K1,K2,R1,R2 build
     class V check
@@ -118,7 +119,8 @@ flowchart TD
 | Level | What it is | Done when |
 |---|---|---|
 | **Tracker** | One version with its goal, its date and its features. | All its features are closed. |
-| **Feature / Epic** | One goal in plain words. An epic is a very big feature. | All its issues are closed. |
+| **Epic** (only when needed) | One big thing, always split into at least two features. | All its features are closed. |
+| **Feature** | One goal in plain words, useful on its own. | All its issues are closed. |
 | **Task** | One small part of the feature, one pull request. | The pull request is merged. |
 
 The issues of a feature stand in working order. Read them from top to bottom and you know its whole story.
@@ -188,9 +190,24 @@ flowchart TD
 |---|---|---|
 | It needs an "and" to explain it | "Plays videos one after another **and** blends between them" | Two features: playlist and transition |
 | People would use one part without the other | Audio commands without an audio playlist | Two features |
-| It is one thing, but needs more than about 6 tasks | A very large editor | One epic with smaller features |
+| It is one thing, but needs more than about 6 tasks | A very large editor | One epic, split into features |
 
 **Do not split** when a part is of no use alone. A data type and its own control or inspector stay one feature.
+
+<details>
+<summary><b>What is an epic?</b></summary>
+
+**An epic holds only features, never tasks or pull requests.**
+
+- It has **at least two features**. Only one left? Then it is a feature, not an epic.
+- It plans only roughly: the goal, a BRAINSTORM 🧠 and the list of features in order. Everything else is planned in each feature, with its own six phases.
+- **Every feature is useful alone.** The first one is the smallest useful version, the next ones build on it.
+- The playtest of the last feature also checks how all of them work together.
+- There is no epic inside an epic.
+
+Nobody has to know it from the start: a feature becomes an epic when its brainstorm shows one big thing with several parts. Epics that were already planned before this rule stay as they are.
+
+</details>
 
 <details>
 <summary><b>When do we notice it?</b></summary>

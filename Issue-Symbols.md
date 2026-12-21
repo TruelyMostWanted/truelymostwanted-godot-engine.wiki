@@ -15,7 +15,7 @@ Every issue title starts with a role word and its symbol, then the title: `TASK 
 |---|---|---|---|
 | `TRACKER ⏱️` | Tracker | top: one version with its goal, date and features in order | `TRACKER ⏱️ Track release 0.2.3: data docks, load progress, dialogue` |
 | `FEATURE 📦` | Feature | child of the tracker: one goal in plain words, tracks its tasks | `FEATURE 📦 Support large data tables in the editor` |
-| `EPIC 🧩` | Epic | child of the tracker: a goal too large for one feature text | `EPIC 🧩 Support data-driven content from tables to dialogue` |
+| `EPIC 🧩` | Epic | child of the tracker: one big thing, always split into at least two features, no tasks of its own | `EPIC 🧩 Support data-driven content from tables to dialogue` |
 | `BRAINSTORM 🧠` | Idea collection | phase 1: ideas, wishes and limits, no decision yet | `BRAINSTORM 🧠 Collect ideas for an in-game inventory UI` |
 | `RESEARCH ✒️` | Research | phase 1: does it exist already, which parts help | `RESEARCH ✒️ Research how other engines load large tables` |
 | `REQUIREMENTS ✅` | Requirements | phase 1: what must be true, numbered, each with its proof | `REQUIREMENTS ✅ Define what must work for row headers and matrix tables` |
