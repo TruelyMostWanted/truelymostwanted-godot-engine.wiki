@@ -287,11 +287,21 @@ Small enough that a person can really read it. One task is one pull request, so 
 
 Lines and files give two sizes: the bigger one counts.
 
-<details>
-<summary><b>What counts, and why these numbers</b></summary>
+> [!IMPORTANT]
+> **Only code files count**, because only code has to be read line by line.
 
-- **Counted:** added and deleted lines of code.
-- **Not counted:** unit tests, docs, generated files, scene files and art. Screens and art are checked by looking at them.
+| Counts | Does not count |
+|---|---|
+| `.h`, `.cpp`, `.cs`, `.gd`, `.gdshader` | Resources and scenes: `.tres`, `.tscn` |
+| Build and CI scripts: `SCsub`, `.py`, `.yml` | Images, music, sounds, 3D models, videos |
+| Code inside a scene or resource | Unit tests, docs, generated files |
+
+So a pull request with 50 resource files, 30 images, 20 songs or 10 3D characters is still 🟪 **XS**. Nobody reads them line by line: you open them, look or listen, and say yes or no.
+
+<details>
+<summary><b>Why these numbers</b></summary>
+
+- **Changed lines** are the added and the deleted ones together.
 - **Review quality:** in a very big pull request the attention drops, and the review becomes a rubber stamp.
 - **Merge speed:** a small one is read today, a big one waits.
 - **Context still wins:** one topic stays together. Never cut in the middle of a thought only to reach a number, and never add a second topic because there is room.
