@@ -263,34 +263,28 @@ This phase gives orders, not questions. Everything is decided in phases 1 and 2,
 flowchart TD
     IN["From phase 2<br>The tasks are approved"] --> S["SELECT NEXT TASK"]
     MG["From phase 4<br>The last task is merged"] --> S
-    S --> KU(["UI/UX"]) ---> U["UI 🎨"]
-    S --> KC(["CODING"]) --> T["UNIT TESTS"] --> C["CODE 💻"]
-    S --> KA(["ART"])
-    KA ---> A2["2D 🖼️"] & A3["3D 🧊"] & AU["AUDIO 🔊"]
+    S --> U["UI/UX 🎨<br>PackedScenes, Controls, layout,<br>styling, theme, localized texts, ..."]
+    S --> C["CODING 💻<br>Unit tests, data types, API,<br>inspector, docks, ..."]
+    S --> A["ART 🧱<br>Images, 3D models, audio,<br>video, VFX, ..."]
     S -->|"no task left"| P5["Phase 5<br>Feature validation"]
-    U & C & A2 & A3 & AU --> TP["TEST PROJECT"]
+    U & C & A --> TP["TEST PROJECT"]
     TP --> B["BUILD"]
     PO["From phase 4<br>Pong: findings"] --> X["FIX 🔨"]
     X --> B
     B -->|"it works: ping"| P4["Phase 4<br>Task validation"]
     B -.->|"it fails"| X
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
-    classDef kind fill:#0b4a1e,stroke:#3fb950,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class S,T,C,A2,A3,AU,U,TP,B,X build
-    class KU,KC,KA kind
+    class S,U,C,A,TP,B,X build
     class IN,MG,P5,PO,P4 top
 ```
 
 | Step | Order | What comes out |
 |---|---|---|
 | SELECT NEXT TASK | Take the first open one in the order. | The first open task of the list whose needed tasks are merged. Nobody picks freely. |
-| UNIT TESTS | Write them from the CONTRACT and REQUIREMENTS. | Tests that fail until the code is there. |
-| CODE 💻 | Build it exactly as the CONTRACT and DOCS say. | The part of the contract that belongs to this task, as working classes. |
-| 2D 🖼️ | Make what the MOCKUP and DOCS show. | Icons, images or textures, each with its license. |
-| 3D 🧊 | Make what the MOCKUP and DOCS show, for example in Blender over MCP. | Models, materials or animations, each with its license. |
-| AUDIO 🔊 | Make what the DOCS describe. | Sounds or music, each with its license. |
-| UI 🎨 | Build it exactly as the MOCKUP and DOCS show. | The screens of the mockup that belong to this task. |
+| UI/UX 🎨 | Build it exactly as the MOCKUP and DOCS show. | The screens of the mockup that belong to this task: PackedScenes, Controls, layout, styling, theme, localized texts. |
+| CODING 💻 | Write the unit tests first, from the CONTRACT and REQUIREMENTS. Then build it exactly as the CONTRACT and DOCS say. | The part of the contract that belongs to this task, as working classes: data types, API, inspector, docks. Its unit tests. |
+| ART 🧱 | Make what the MOCKUP and DOCS show, for example a 3D model in Blender over MCP. | Images, 3D models, audio, video or VFX, each with its license. |
 | TEST PROJECT | Use it as the DOCS say, in GDScript and C#. | Examples and checks. Art is shown in a scene. |
 | BUILD | Compile the code, import the art. | An engine and a test project that start. |
 | FIX 🔨 | Fix every finding of the round. | All findings fixed together, in the same pull request. |
