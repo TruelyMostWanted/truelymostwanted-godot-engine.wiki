@@ -63,7 +63,7 @@ Ten small looks at the right moment instead of one huge look too late. Along the
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 6, "wrappingWidth": 200}}}%%
 flowchart LR
-    P1["1 · Feature planning<br>🟪 REVIEW PLAN"] --> P2["2 · Task planning<br>🟪 REVIEW TASKS"] --> P3["3 · Task<br>implementation"]
+    P1["1 · Feature planning<br>🟪 APPROVE FEATURE"] --> P2["2 · Task planning<br>🟪 APPROVE TASKS"] --> P3["3 · Task<br>implementation"]
     P3 --> P5["5 · Feature validation<br>🟪 REVIEW FEATURE"] --> P6["6 · Feature<br>completion"]
     P3 <==> P4["4 · Task validation<br>🟪 FEEDBACK"]
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
@@ -161,7 +161,7 @@ Every phase below looks the same: a short card, the diagram, a table of its step
 
 ## Phase 1: feature planning
 
-> **Runs:** once per feature · **Leads:** person and AI together · **Ends with:** REVIEW PLAN
+> **Runs:** once per feature · **Leads:** person and AI together · **Ends with:** APPROVE FEATURE
 
 **What do we want, and why?** Everything is decided here, on paper. No code yet.
 
@@ -177,13 +177,14 @@ flowchart TD
     C --> D["DATAMODEL 🔢<br>What data does it need?"]
     C --> K["CONTRACT 🤝<br>What class declarations are needed?"]
     M & D & K --> DC["DOCS 📚<br>How do you use it?"]
-    DC --> RP["REVIEW PLAN 📝<br>Does the human approve it?"]
+    DC --> PA["PATHS 📂<br>Where do the files go?"]
+    PA --> RP["APPROVE FEATURE 📝<br>Does the human approve it?"]
     RP -->|"Done"| GO["Phase 2<br>Task planning"]
     RP -.->|"change it"| C
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef part fill:#0a3069,stroke:#54aeff,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class B,R,RQ,C,DC,RP plan
+    class B,R,RQ,C,DC,PA,RP plan
     class M,D,K part
     class F,X,GO top
 ```
@@ -199,7 +200,8 @@ flowchart TD
 | DATAMODEL 🔢 | What data does it need? | Every variable with its C++ type and size, and an example. |
 | CONTRACT 🤝 | What class declarations are needed? | One wiki page per class with every public name. |
 | DOCS 📚 | How do you use it? | The guide in the wiki, written before the code. |
-| REVIEW PLAN 📝 | Does the human approve it? | Yes or no to the whole plan. |
+| PATHS 📂 | Where do the files go? | Every file the feature adds, edits or removes, folder by folder. |
+| APPROVE FEATURE 📝 | Does the human approve it? | Yes or no to the whole plan. |
 
 ### How big should a feature be?
 
@@ -246,11 +248,11 @@ No step gets a new question for this. "These are two things" is a **result** tha
 </details>
 
 <details>
-<summary><b>What REVIEW PLAN means</b></summary>
+<summary><b>What APPROVE FEATURE means</b></summary>
 
 - The issue holds only links: to the issues of this phase and to the wiki pages. So everybody looks at the work itself.
 - **Marking it as Done is enough.** No comment and no message is needed, phase 2 starts.
-- Something should change: the issue it belongs to is changed, REVIEW PLAN stays open.
+- Something should change: the issue it belongs to is changed, APPROVE FEATURE stays open.
 
 </details>
 
@@ -306,7 +308,7 @@ A later part may change an earlier one, so all three are finished together. A fe
 
 ## Phase 2: task planning
 
-> **Runs:** once per feature · **Leads:** AI · **Ends with:** REVIEW TASKS
+> **Runs:** once per feature · **Leads:** AI · **Ends with:** APPROVE TASKS
 
 **In which small steps do we build it?** Here we plan the issues and the pull requests of the feature:
 
@@ -323,7 +325,7 @@ flowchart TD
     NEW["From phase 5<br>Something is missing"] --> A
     A --> KU["UI/UX 🎨<br>PackedScenes, Controls, layout,<br>styling, theme, localized texts, ..."] & KC["CODE 💻<br>Unit tests, data types, API,<br>inspector, docks, ..."] & KA["ART 🧱<br>Images, 3D models, audio,<br>video, VFX, ..."] & KF["FILES 📁<br>Scenes, resources, ..."]
     KU & KC & KA & KF --> B["ORDER TASKS"]
-    B --> R["REVIEW TASKS"]
+    B --> R["APPROVE TASKS"]
     R -->|"Done"| GO["Phase 3<br>Task implementation"]
     R -.->|"change it"| A
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
@@ -342,7 +344,7 @@ flowchart TD
 | ART 🧱 | Which images, models and sounds? | Tasks from the mockup and the docs. |
 | FILES 📁 | Which scenes and resources? | Tasks from the docs and the data model. |
 | ORDER TASKS | Which task needs which? | The task issues in working order. The PRs are merged in the same order. |
-| REVIEW TASKS | Does the human approve the steps? | Yes or no to the list. |
+| APPROVE TASKS | Does the human approve the steps? | Yes or no to the list. |
 
 **Every task has one domain, one kind and one pull request.** A domain is one part of the feature, for example its schema, its editor or its windows. The same domain never gets two tasks of the same kind.
 
@@ -736,9 +738,9 @@ sequenceDiagram
         O->>A: write the draft, review the text
         O->>O: set the issue to Done
     end
-    O->>P: REVIEW PLAN, links to all issues and wiki pages
+    O->>P: APPROVE FEATURE, links to all issues and wiki pages
     P-->>O: Done, the plan is approved
-    O->>P: REVIEW TASKS, the list of tasks in order
+    O->>P: APPROVE TASKS, the list of tasks in order
     P-->>O: Done, the tasks are approved
     loop phases 3 and 4, task by task
         O->>A: build the task
@@ -766,7 +768,7 @@ The work does not have to stop. A **human agent** answers the questions for the 
 | | The person is away | Fully automatic |
 |---|---|---|
 | Questions | human agent | human agent |
-| REVIEW PLAN, REVIEW TASKS, REVIEW FEATURE | wait for the person | accepted by the AI, with a note |
+| APPROVE FEATURE, APPROVE TASKS, REVIEW FEATURE | wait for the person | accepted by the AI, with a note |
 | FEEDBACK | decided by the AI reviewers | decided by the AI reviewers |
 
 It never publishes a release, never deletes something for good, never changes a frozen decision and never loosens a test. The person can reopen every answer later.
