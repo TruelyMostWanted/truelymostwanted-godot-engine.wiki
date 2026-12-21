@@ -230,7 +230,7 @@ player->play();
 
 ### Version 0.4.0
 
-Features: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) (Frozen), [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Planned). When a feature is released, its rows and texts move into the sections above.
+Features: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) (Frozen), [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Frozen). When a feature is released, its rows and texts move into the sections above.
 
 #### Properties
 
@@ -244,7 +244,7 @@ Features: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engi
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 `bool` **loop_track** = `false`
@@ -290,10 +290,10 @@ The tracks of a playlist can flow into each other. The player looks for an [Audi
 #### Next and previous track
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
-A script can start the track again, go to the previous or next one, end the track, or go to any other. The calls are at the players, because one playlist can play in several of them: [`restart_track()`, `play_previous_track()`, `play_next_track()`, `finish_track()` and `play_track()`](Class-AudioStreamPlayer#next-and-previous-track). [`AudioStreamPlayerServer`](Class-AudioStreamPlayerServer#planned-changes) has them for many players. No name is new here. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
+A script can start the track again, go to the previous or next one, end the track, or go to any other. The calls are at the players, because one playlist can play in several of them: [`restart_track()`, `play_previous_track()`, `play_next_track()`, `finish_track()` and `play_track()`](Class-AudioStreamPlayer#next-and-previous-track). [`AudioStreamPlayerServer`](Class-AudioStreamPlayerServer#planned-changes) has them for many players. One name is new: [`loop_track`](#loop_track). Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
 
 - **Does:** holds the tracks, and says if their order is random, if the list repeats and if one track repeats.
 - **Does not:** know which track plays. Each player has its own place in the list.

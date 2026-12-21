@@ -363,7 +363,7 @@ The player enters a fight, and the calm music turns into fight music. [`AudioStr
 
 #### Add next, previous and any track to audio playlists
 
-**State:** 🟡 In review · **Guide:** [Audio Playlist Navigation](Audio-Playlist-Navigation) · **Issue:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
+**State:** 🔵 Frozen · **Guide:** [Audio Playlist Navigation](Audio-Playlist-Navigation) · **Issue:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 **Needs:** [Add `AudioStreamTransition` for changes between streams](#add-audiostreamtransition-for-changes-between-streams)
 

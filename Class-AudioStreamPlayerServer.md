@@ -143,7 +143,7 @@ Returns every player that fits, or an empty array without an error. The array is
 ### finish_track
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 `int` **finish_track**(pattern: `String`)
@@ -186,7 +186,7 @@ On invalid input: an empty pattern, one that can never fit or a negative `from_p
 ### play_next_track
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 `int` **play_next_track**(pattern: `String`, amount: `int` = 1)
@@ -196,7 +196,7 @@ Calls the method of the same name on every player that fits [pattern](#patterns)
 ### play_previous_track
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 `int` **play_previous_track**(pattern: `String`, amount: `int` = 1)
@@ -206,7 +206,7 @@ Calls the method of the same name on every player that fits [pattern](#patterns)
 ### play_track
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 `int` **play_track**(pattern: `String`, index: `int`)
@@ -216,7 +216,7 @@ Calls the method of the same name on every player that fits [pattern](#patterns)
 ### restart_track
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 `int` **restart_track**(pattern: `String`)
@@ -285,7 +285,7 @@ public void EndCutscene()
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 The five playlist calls of the players, for every player that fits a [pattern](#patterns). A radio in every room goes to the next song with one call. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).

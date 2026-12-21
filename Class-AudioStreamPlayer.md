@@ -393,7 +393,7 @@ music->fade_in(2.0f);
 
 ### Version 0.4.0
 
-Features: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) (Frozen), [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Planned), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen). When a feature is released, its rows and texts move into the sections above.
+Features: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) (Frozen), [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Frozen), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen). When a feature is released, its rows and texts move into the sections above.
 
 #### Properties
 
@@ -472,7 +472,7 @@ Runs all commands in order on this player. If one fails, the others still run. R
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 `void` **finish_track**()
@@ -491,7 +491,7 @@ On invalid input: a `stream` that is no playlist, a playlist without a track tha
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 `void` **play_next_track**(amount: `int` = 1)
@@ -512,7 +512,7 @@ On invalid input: with 0, nothing changes. A negative `amount`, a playlist witho
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 `void` **play_previous_track**(amount: `int` = 1)
@@ -528,7 +528,7 @@ Goes `amount` tracks back. With `shuffle`, these are the tracks that were heard 
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 `void` **play_track**(index: `int`)
@@ -539,7 +539,7 @@ Goes to the track at `index` of the playlist, as in [`AudioStreamPlaylist.stream
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 `void` **restart_track**()
@@ -616,7 +616,7 @@ Members: [transitions](#transitions), [transition_to](#transition_to).
 #### Next and previous track
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 With an [AudioStreamPlaylist](Class-AudioStreamPlaylist) as `stream`, the player can start the track again, go to the previous or the next one, end the track, or go to any other. The buttons of a music player: `[<] [<<] [>>] [>]`. The change sounds as at the end of a track. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).

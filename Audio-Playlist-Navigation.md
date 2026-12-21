@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 An audio player can go to the next song of a playlist, to the previous one, or to any other. It can also start the song again or end it. This page builds a radio for a game, with the four buttons of a music player `[<] [<<] [>>] [>]` and a list of songs. Every name is explained in [[Class-AudioStreamPlayer]] and [[Class-AudioStreamPlaylist]].
@@ -48,7 +48,7 @@ The player of the game presses **>>**, or clicks on a title. The old song fades 
 
 ## Data model and files
 
-Nothing new is saved. The radio uses a normal playlist. This is `res://music/radio.tres`:
+Only one setting is new: `loop_track`, and its default `false` is not written. The radio uses a normal playlist. This is `res://music/radio.tres`:
 
 ```
 [gd_resource type="AudioStreamPlaylist" format=3]
@@ -163,7 +163,7 @@ void Radio::_on_track_changed(int p_index, const Ref<AudioStream> &p_stream) {
 }
 ```
 
-Both calls take a number. `play_next_track(2)` goes two songs forward. Two quick presses do the same, because the second one counts from the song that comes in:
+Next and previous take a number. `play_next_track(2)` goes two songs forward. Two quick presses do the same, because the second one counts from the song that comes in:
 
 ![Sketch of nine cases: one forward, two back, around the end, after the last song, before the first song, random order, start again, end the song, end the last song](images/Audio-Playlist-Navigation/next-and-previous.png)
 
