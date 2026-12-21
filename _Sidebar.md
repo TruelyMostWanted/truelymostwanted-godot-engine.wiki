@@ -821,7 +821,7 @@
 </details>
 
 <details>
-<summary><b>YAML</b> (7)</summary>
+<summary><b>YAML</b> (6)</summary>
 
 - [YAML](Class-YAML)
 - [YAMLDeserializer](Class-YAMLDeserializer)

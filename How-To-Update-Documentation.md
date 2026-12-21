@@ -35,7 +35,7 @@ Every change to the API has docs in three places: the **class reference XML** (t
 | Class reference of a module | `modules/<module>/doc_classes/`, e.g. [`modules/toml/doc_classes/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/modules/toml/doc_classes) | same, for module classes |
 | Usage, examples | the wiki: a separate git repo, `truelymostwanted-godot-engine.wiki.git` | a feature is added or its use changes |
 | Terms of the fork, file index | [`GLOSSARY.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/GLOSSARY.md) | a new public term or feature area |
-| Wiki templates | `Template-Class-Reference.md`, `Template-Guide.md` in the wiki | never per feature |
+| Wiki templates | `Template-Class-Reference.md`, `Template-Guide.md`, `Template-Planned-Version.md` in the wiki | never per feature |
 | Wiki tools | [`truely/wiki-embed.py`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/wiki-embed.py), [`truely/wiki-toc.py`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/wiki-toc.py) | never per feature |
 
 A module tells the build where its XML lives in `config.py`:
@@ -136,6 +136,7 @@ git clone https://github.com/TruelyMostWanted/truelymostwanted-godot-engine.wiki
 ```
 - **Class page:** copy `Template-Class-Reference.md` to `Class-<Class>.md`. Order: Responsibility, Description, Constructors, Properties, Methods, Operators, Signals, Enumerations, Constants, Theme Properties, the descriptions (Property, Method, Signal), Decisions, Example (optional, one minimal case), Guides (every How-To guide page that links the class), Planned Changes.
 - **Planned changes of a released class:** the sections at the top show only what is released, with the `Version` column (`Godot` or our version). Everything planned stands in ONE section `## Planned Changes`, always the last one, grouped by version (`### Version 0.4.0`, later `### Version 0.4.1`): Properties, Methods, Signals, Enumerations, Constants (tables), then their descriptions (each with the box of its feature), then the notes and decisions of each feature. A class that is new (no released version yet) gets a normal class page as always, with no Planned Changes section. When a feature is released, its rows and texts move into the sections at the top, and the box at the top gets `LAST UPDATED IN` and the issue and PR under `FEATURES`. The box at the top: `CREATED IN` (`Godot` for Godot's classes), `LAST UPDATED IN`, `STATUS`, `FEATURES`.
+- **Planned version page:** copy [Template-Planned-Version](Template-Planned-Version) to `Planned-Version-<version>.md`.
 - **Guide page:** copy `Template-Guide.md`. What it is for, how it works, then one heading per task, each with **GDScript**, **C#** and **C++ (GDExtension)** code. No method tables: they belong on the class page.
 - **C# examples use named arguments**, so the code explains itself: `cells.SetCell(coords: new Vector2I(x: 2, y: 3))`, not `cells.SetCell(new Vector2I(2, 3))`. The only exception is a call where a name is not possible or says nothing, such as `GD.Print(text)`.
 - Hot paths get a `## Measurements` section at the bottom (time, memory, platforms), the same numbers as in the issue.
