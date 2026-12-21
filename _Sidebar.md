@@ -821,7 +821,7 @@
 </details>
 
 <details>
-<summary><b>YAML</b> (6)</summary>
+<summary><b>YAML</b> (7)</summary>
 
 - [YAML](Class-YAML)
 - [YAMLDeserializer](Class-YAMLDeserializer)
@@ -878,4 +878,5 @@
 - [Design-Decisions](Design-Decisions)
 - [Template-Guide](Template-Guide)
 - [Template-Class-Reference](Template-Class-Reference)
+- [Template-Planned-Version](Template-Planned-Version)
 - [Tracker #32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/32)
