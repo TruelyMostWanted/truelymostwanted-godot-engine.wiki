@@ -394,19 +394,34 @@ flowchart LR
 ### Phase 1: feature planning
 
 ```mermaid
-flowchart LR
-    A["BRAINSTORM 🧠"] --> B["RESEARCH ✒️"] --> C["REQUIREMENTS ✅"] --> D["CONCEPT 💡"] --> E["MOCKUP 📐<br>DATAMODEL 🔢<br>CONTRACT 🤝"] --> F["DOCS 📚"] --> G["REVIEW PLAN 📝"]
+flowchart TD
+    F["FEATURE 📦<br>What do we want?"] --> B["BRAINSTORM 🧠<br>What comes to mind?"]
+    B --> R["RESEARCH ✒️<br>What does already exist?"]
+    R -->|"all of it"| X["Feature closed,<br>with a link to what exists"]
+    R -->|"nothing, or only parts"| RQ["REQUIREMENTS ✅<br>What does it need to pass?"]
+    RQ --> C["CONCEPT 💡<br>What does it consist of?"]
+    C --> M["MOCKUP 📐<br>How does the design look?"]
+    C --> D["DATAMODEL 🔢<br>What data does it need?"]
+    C --> K["CONTRACT 🤝<br>What class declarations are needed?"]
+    M & D & K --> DC["DOCS 📚<br>How do you use it?"]
+    DC --> RP["REVIEW PLAN 📝<br>Does the human approve it?"]
+    RP -->|"Done"| GO["Phase 2<br>Task planning"]
+    RP -.->|"change it"| C
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
-    classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
-    class A,B,C,D,E,F plan
-    class G person
+    classDef part fill:#0a3069,stroke:#54aeff,color:#ffffff
+    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
+    class B,R,RQ,C,DC,RP plan
+    class M,D,K part
+    class F,X,GO top
 ```
+
+This diagram is frozen: steps, order and questions stay as they are. Only the last box is new, it leads to phase 2.
 
 ### Phase 2: task planning
 
 ```mermaid
 flowchart LR
-    A["PLAN TASKS<br>cut and order"] --> B["REVIEW TASKS"]
+    A["PLAN TASKS<br>In which small steps<br>do we build it?"] --> B["REVIEW TASKS<br>Does the human<br>approve the steps?"]
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     class A plan
@@ -420,8 +435,8 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A["UNIT TESTS"] --> B["CODE 💻"] --> C["ASSETS 🧱"] --> D["UI 🎨"] --> E["TEST PROJECT"] --> F["BUILD"]
-    X["FIX 🔨"] --> F
+    A["UNIT TESTS<br>How do we<br>prove it?"] --> B["CODE 💻<br>Does it do what the<br>contract says?"] --> C["ASSETS 🧱<br>Which images and<br>sounds are needed?"] --> D["UI 🎨<br>Does it look like<br>the mockup?"] --> E["TEST PROJECT<br>How is it used in<br>GDScript and C#?"] --> F["BUILD<br>Does it compile?"]
+    X["FIX 🔨<br>What is wrong,<br>and why?"] --> F
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
     class A,B,C,D,E,F,X build
 ```
@@ -433,7 +448,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A["RUN TESTS"] --> B["PLAYTEST 🎮"] --> C["REVIEW CODE 📝"] --> D["COMPARE<br>WITH PLAN"] --> E["FEEDBACK"] --> F["MERGE"]
+    A["RUN TESTS<br>Is everything<br>green?"] --> B["PLAYTEST 🎮<br>Does it work when<br>somebody uses it?"] --> C["REVIEW CODE 📝<br>Is the code<br>correct?"] --> D["COMPARE<br>Is it what<br>we planned?"] --> E["FEEDBACK<br>What does the human<br>want to change?"] --> F["MERGE"]
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
@@ -450,7 +465,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A["PLAYTEST<br>FEATURE 🎮"] --> B["PERFORMANCE ⚡"] --> C["UXREVIEW 👀"] --> D["REVIEW<br>FEATURE"]
+    A["PLAYTEST 🎮<br>Do all tasks<br>work together?"] --> B["PERFORMANCE ⚡<br>Is it fast and<br>small enough?"] --> C["UXREVIEW 👀<br>Does it feel<br>right?"] --> D["REVIEW FEATURE<br>Does the human<br>approve it?"]
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     class A,B,C check
@@ -461,7 +476,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A["CLEANUP"] --> B["CHECK DOCS 📚"] --> C["CHANGELOG"] --> D["CLOSE 🏁"]
+    A["CLEANUP<br>Is anything<br>left over?"] --> B["CHECK DOCS 📚<br>Do the docs match<br>the result?"] --> C["CHANGELOG<br>What is new for<br>the user?"] --> D["CLOSE 🏁"]
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
     class A,B,C,D top
 ```
