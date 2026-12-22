@@ -12,15 +12,6 @@ Godot with the parts that many games build again and again: data files, loading 
 
 <p align="center"><a href="https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/releases/latest">Download</a> · <a href="Whats-New-0.3.3">New in 0.3.3</a> · <a href="Building">Build it yourself</a></p>
 
-<!-- toc -->
-**Contents**
-
-1\. [Topics](#topics)<br>
-2\. [Versions](#versions)<br>
-3\. [Change the engine](#change-the-engine)<br>
-4\. [All classes](#all-classes)
-<!-- /toc -->
-
 ## Topics
 
 Choose what you want to work on. Each topic opens a page with its guides.
