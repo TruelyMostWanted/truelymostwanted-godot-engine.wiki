@@ -35,7 +35,7 @@ flowchart LR
 | **In one sentence** | The AI builds, you decide at every step. | You approve the plan, the AI delivers. |
 | **Phases** | 4 | 2 |
 | **Gates of the person** | 5 | 1 |
-| **Planning** | 10 issues, decided together | 4 issues, you look at the pictures, the docs and the requirements |
+| **Planning** | 9 issues, decided together | 4 issues, you look at the pictures, the docs and the requirements |
 | **Setting** | `WORKFLOW=HumanInTheLoop` | `WORKFLOW=FullAgentic` |
 | **Who plans the tasks** | AI, you approve them | AI |
 | **Who builds and checks** | Different agents, task by task | Developers build, scripts check, a reviewer reads the whole feature once |

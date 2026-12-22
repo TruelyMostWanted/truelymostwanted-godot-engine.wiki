@@ -273,15 +273,14 @@ flowchart TD
     C --> D["DATAMODEL 🔢<br>What data does it need?"]
     C --> K["CONTRACT 🤝<br>What class declarations are needed?"]
     M & D & K --> DC["DOCS 📚<br>How do you use it?"]
-    DC --> PA["PATHS 📂<br>Where do the files go?"]
-    PA --> RP["🟪 APPROVE FEATURE 📝<br>Does the human approve it?"]
+    DC --> RP["🟪 APPROVE FEATURE 📝<br>Does the human approve it?"]
     RP -->|"Done"| GO["Phase 2<br>Task planning"]
     RP -.->|"change it"| RQ
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef part fill:#0a3069,stroke:#54aeff,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class B,R,RQ,C,DC,PA plan
+    class B,R,RQ,C,DC plan
     class RP person
     class M,D,K part
     class F,X,GO top
@@ -293,12 +292,11 @@ flowchart TD
 | BRAINSTORM 🧠 | What comes to mind? | Ideas: must, nice, out. |
 | RESEARCH ✒️ | What does already exist? | Classes and libraries that already help. |
 | REQUIREMENTS ✅ | What does it need to pass? | Numbered sentences, each with its proof. |
-| CONCEPT 💡 | What does it consist of? | How it works, step by step. |
+| CONCEPT 💡 | What does it consist of? | How it works, step by step. New folders and classes. |
 | MOCKUP 📐 | How does the design look? | A picture of every screen in every state. |
 | DATAMODEL 🔢 | What data does it need? | Every variable with its C++ type, size and an example. |
 | CONTRACT 🤝 | What class declarations are needed? | One wiki page per class with every public name. |
 | DOCS 📚 | How do you use it? | The guide in the wiki, written before the code. |
-| PATHS 📂 | Where do the files go? | Every file the feature adds, edits or removes. |
 | 🟪 APPROVE FEATURE 📝 | Does the human approve it? | Yes, or a list of changes. |
 
 - **The AI asks, you answer.** One question at a time, in plain words, with a recommendation.
@@ -431,7 +429,7 @@ First the goal in one or two lines, the size, and what must be built before. The
 | **7** | Check and hand over | | | Check and hand over |
 
 - A step that is not needed falls away.
-- Each step names its requirements and files.
+- Each step names its requirements and files. There is no list of all files to read first: an agent needs only the ones of its task.
 - The last step holds REVIEW TASK and the merge.
 
 ---

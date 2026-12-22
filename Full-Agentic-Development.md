@@ -373,7 +373,7 @@ BRAINSTORM, RESEARCH, REQUIREMENTS and CONCEPT stand under the FEATURE. One page
 
 All other comments are for talking.
 
-**No DATAMODEL, CONTRACT or PATHS issue here:** the data stands in the CONCEPT, the names on the class pages, the files in the tasks.
+**No DATAMODEL or CONTRACT issue here:** the data stands in the CONCEPT, the names on the class pages, the files in the tasks.
 
 #### 3.2.3. Questions and decisions
 
