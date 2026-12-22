@@ -50,6 +50,8 @@ Today's strong AI models do more than write code. They read a whole engine, plan
 
 We want to use what these models can do. And we still want to say at the end: this is our project, we know what is in it and why.
 
+---
+
 ### 1.2. The problem
 
 Letting the AI simply run does not work either. "Build feature X" ends in three ways we know too well:
@@ -57,6 +59,8 @@ Letting the AI simply run does not work either. "Build feature X" ends in three 
 - **The wrong thing.** The AI decides hundreds of details alone: names, looks, edge cases. You see them when everything is finished.
 - **A black box.** One huge pull request that nobody reads, and nobody can say later why something was built that way.
 - **Wasted work.** Many agents read the same texts again and again, check each other, and the bill grows faster than the feature.
+
+---
 
 ### 1.3. The idea
 
@@ -77,6 +81,8 @@ So you give away the work, but not the control. You can look at any part later, 
 
 Five things that the rest of this page builds on.
 
+---
+
 ### 2.1. Words you need
 
 | Word | Meaning |
@@ -86,6 +92,8 @@ Five things that the rest of this page builds on.
 | **Pull request** | The changes of one task, shown line by line, so that anyone can read them. |
 | **Agent** | An AI with one job. It starts with an empty memory and knows only what it reads. |
 | **Gate** | A point where the work waits for the yes of a person. |
+
+---
 
 ### 2.2. Why size matters
 
@@ -97,6 +105,8 @@ The size of a task decides almost everything that comes later:
 - **It can be planned.** The sizes tell the development director whether one developer is enough: [Alone or in parallel?](#313-alone-or-in-parallel)
 
 But one topic stays together. A task is never cut in the middle of a thought just to reach a number.
+
+---
 
 ### 2.3. GitHub rules
 
@@ -144,6 +154,8 @@ gitGraph
 
 More about it, with every step: [How the branches work](Agentic-AI-Workflow#how-the-branches-work)
 
+---
+
 ### 2.4. Optimal pull request size for humans
 
 An AI reads 3000 lines at once. You do not. So the limits are made for people:
@@ -161,6 +173,8 @@ An AI reads 3000 lines at once. You do not. So the limits are made for people:
 - **While building:** at 800 lines or 18 code files the AI stops and splits the task itself.
 - **Only code counts.** Images, sounds, scenes, unit tests and docs do not. The exact rules: [How big should a pull request be?](Agentic-AI-Workflow#how-big-should-a-pull-request-be)
 
+---
+
 ### 2.5. What makes an AI expensive
 
 Writing code is the smaller part. **Reading costs more:** with every step an AI goes through its whole memory again. When we measured one day of work on this engine, about three quarters of the cost of the agents was reading.
@@ -176,6 +190,8 @@ Three habits follow from that:
 ## 3. Methodology
 
 This chapter shows how the work is done: first the whole way in one picture and who takes part, then the two phases step by step.
+
+---
 
 ### 3.1. Overview
 
@@ -318,6 +334,8 @@ More rules for everybody:
 - **Bad news first.** The reporter puts what is red or untested at the top.
 - **Every agent notes the source and license** of an image, a model or a sound it did not make itself.
 
+---
+
 ### 3.2. Phase 1: feature planning
 
 > **Runs:** once per feature · **Leads:** AI, the person decides · **Ends with:** APPROVE FEATURE
@@ -414,6 +432,8 @@ The REQUIREMENTS are a short list: `REQ-1`, `REQ-2` and so on. Each one is a sen
 - The tests take their expected values from this list and from the docs, never from the code. Otherwise a test only proves that the code does what the code does.
 - The tasks, the second look and the playtest name the same numbers, so nothing is forgotten.
 - That is why the person should read this list: a wrong value here is built and tested exactly as it stands.
+
+---
 
 ### 3.3. Phase 2: autonomous delivery
 
