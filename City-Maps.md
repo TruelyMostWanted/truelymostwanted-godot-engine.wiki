@@ -330,7 +330,9 @@ private void UpdateLook()
 // Also needs <godot_cpp/classes/resource_loader.hpp>.
 // Members of Game: Ref<Resource> night; bool is_night = false;
 void Game::set_night(bool p_night) {
-	night = ResourceLoader::get_singleton()->load("res://maps/night_style.tres");
+	if (night.is_null()) {
+		night = ResourceLoader::get_singleton()->load("res://maps/night_style.tres");
+	}
 	is_night = p_night;
 	update_look();
 }
