@@ -91,9 +91,12 @@ flowchart LR
 
 *The models are a first guess. The first features built this way will show which ones are good enough.*
 
+> [!NOTE]
+> **The art director can be the artist too.** For a small job, such as two icons, it plays the 2D, 3D or audio artist itself, like a mimic. That saves a handover. For bigger work it starts the artists. What it made itself is checked by the UI/UX designer, sounds by the person.
+
 The rules between them:
 
-- **Nobody checks their own work.** The reviewer never built the feature, the UI/UX designer builds no user interface, the art director makes no art. A mimic never reviews what it built.
+- **Nobody checks their own work.** The reviewer never built the feature, the UI/UX designer builds no user interface. A mimic never reviews what it built.
 - **Scripts first.** A script counts, compiles, compares and measures. An agent explains and repairs.
 - **The style guide belongs to the person.** It counts only after their yes. Where Godot already has a style, for example for editor icons, that one is used.
 - **Sounds are judged by ear.** The AI can check volume, length and clean loops. Whether it sounds good, the person decides.
@@ -237,7 +240,7 @@ flowchart TD
 | Step | Runs | Who | What comes out |
 |---|---|---|---|
 | PLAN TASKS | once per feature | task planner | One issue per task with everything needed to build it: requirements, signatures, files, tests, size. |
-| BUILD TASK | per task | a fresh builder, for ART the art director with an artist | The code with its unit tests and its class reference. |
+| BUILD TASK | per task | a fresh builder, for ART the art director, alone or with an artist | The code with its unit tests and its class reference. |
 | CHECK TASK | per task | scripts | The changed files compile, the pre-commit hooks pass, size, files and names match the task. |
 | MERGE TASK | per task | script | One pull request, squashed into the feature branch. |
 | TEST RUN | once for several features | script | One full build and all unit tests. |
