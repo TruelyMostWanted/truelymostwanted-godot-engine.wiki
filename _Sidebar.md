@@ -4,6 +4,11 @@
 
 **[Planned: Version 0.4.0](Planned-Version-0.4.0)**
 
+# Workflows
+
+- [Human in the loop](Agentic-AI-Workflow)
+- [Full agentic](Full-Agentic-Development)
+
 # Versions
 
 <details>
@@ -873,7 +878,6 @@
   - [Create a release](How-To-Create-A-Release)
 
 **Contributing**
-- [Agentic AI Workflow: Human in the Loop](Agentic-AI-Workflow)
 - [Issue Symbols](Issue-Symbols)
 - [Design-Decisions](Design-Decisions)
 - [Template-Guide](Template-Guide)

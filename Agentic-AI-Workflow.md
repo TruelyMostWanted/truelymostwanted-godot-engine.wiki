@@ -2,6 +2,8 @@
 
 **Abstract.** AI agents can write a whole feature while you get a coffee. The hard part comes after: you have to review, understand and maintain code you never really had a part in. This page describes a workflow in which agents do most of the work, but a person makes the decisions that shape the project. Every feature is planned on paper first, built in small tasks and then checked against that plan. What you get is a feature you can still explain, and a written record of why it looks the way it does.
 
+---
+
 <!-- toc -->
 **Contents**
 
@@ -11,26 +13,25 @@
 &emsp;1.3\. [The idea](#the-idea)<br>
 2\. [At a glance](#at-a-glance)<br>
 3\. [The words we use](#the-words-we-use)<br>
+&emsp;3.1\. [What does the status of an issue say?](#what-does-the-status-of-an-issue-say)<br>
 4\. [The six phases](#the-six-phases)<br>
-&emsp;4.1\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
-&emsp;&emsp;4.1.1\. [How big should a feature be?](#how-big-should-a-feature-be)<br>
-&emsp;4.2\. [Phase 2: task planning](#phase-2-task-planning)<br>
-&emsp;&emsp;4.2.1\. [In which order?](#in-which-order)<br>
-&emsp;&emsp;4.2.2\. [What is in a task?](#what-is-in-a-task)<br>
-&emsp;&emsp;4.2.3\. [Only translate, never invent](#only-translate-never-invent)<br>
-&emsp;&emsp;4.2.4\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
-&emsp;&emsp;4.2.5\. [How the branches work](#how-the-branches-work)<br>
-&emsp;4.3\. [Phase 3: task implementation](#phase-3-task-implementation)<br>
-&emsp;4.4\. [Phase 4: task validation](#phase-4-task-validation)<br>
-&emsp;4.5\. [Phase 5: feature validation](#phase-5-feature-validation)<br>
-&emsp;4.6\. [Phase 6: feature completion](#phase-6-feature-completion)<br>
-5\. [Who leads](#who-leads)<br>
-6\. [When no person is there](#when-no-person-is-there)<br>
-7\. [The Action-Decision-Dashboard](#the-action-decision-dashboard)<br>
-8\. [How the texts are written](#how-the-texts-are-written)
+5\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
+&emsp;5.1\. [How big should a feature be?](#how-big-should-a-feature-be)<br>
+6\. [Phase 2: task planning](#phase-2-task-planning)<br>
+&emsp;6.1\. [In which order?](#in-which-order)<br>
+&emsp;6.2\. [What is in a task?](#what-is-in-a-task)<br>
+&emsp;6.3\. [Only translate, never invent](#only-translate-never-invent)<br>
+&emsp;6.4\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
+&emsp;6.5\. [How the branches work](#how-the-branches-work)<br>
+7\. [Phase 3: task implementation](#phase-3-task-implementation)<br>
+8\. [Phase 4: task validation](#phase-4-task-validation)<br>
+9\. [Phase 5: feature validation](#phase-5-feature-validation)<br>
+10\. [Phase 6: feature completion](#phase-6-feature-completion)<br>
+11\. [Who leads](#who-leads)<br>
+12\. [When no person is there](#when-no-person-is-there)<br>
+13\. [The Action-Decision-Dashboard](#the-action-decision-dashboard)<br>
+14\. [How the texts are written](#how-the-texts-are-written)
 <!-- /toc -->
-
----
 
 ## Introduction
 
@@ -838,4 +839,4 @@ Whoever knows Godot should understand any issue without opening the code.
 
 ---
 
-**See also:** [Develop a feature from A to Z](How-To-Develop-A-Feature) for the technical steps · [Issue Symbols](Issue-Symbols) for all title prefixes
+**See also:** [Full Agentic Development](Full-Agentic-Development), the sister workflow with one gate · [Develop a feature from A to Z](How-To-Develop-A-Feature) for the technical steps · [Issue Symbols](Issue-Symbols) for all title prefixes
