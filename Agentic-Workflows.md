@@ -17,7 +17,7 @@
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 6, "wrappingWidth": 220}}}%%
 flowchart LR
     P["Feature planning"] --> G["🟪 APPROVE FEATURE"]
-    G --> H["Human in the Loop<br>the person approves tasks,<br>every result and the feature"]
+    G --> H["Human in the Loop<br>the person approves tasks, every<br>result, the feature and its completion"]
     G --> A["Full Agentic<br>the AI works alone<br>and reports at the end"]
     H & A --> D["Finished feature"]
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
@@ -33,8 +33,8 @@ flowchart LR
 | | [Human in the Loop](Agentic-AI-Workflow) | [Full Agentic](Full-Agentic-Development) (draft) |
 |---|---|---|
 | **In one sentence** | The AI builds, you decide at every step. | You approve the plan, the AI delivers. |
-| **Phases** | 6 | 2 |
-| **Gates of the person** | 4 | 1 |
+| **Phases** | 4 | 2 |
+| **Gates of the person** | 5 | 1 |
 | **Planning** | 10 issues, decided together | 4 issues, you look at the pictures, the docs and the requirements |
 | **Setting** | `WORKFLOW=HumanInTheLoop` | `WORKFLOW=FullAgentic` |
 | **Who plans the tasks** | AI, you approve them | AI |
@@ -62,8 +62,8 @@ The project has a default, the setting `WORKFLOW`. A single feature can choose d
 ## The same in both
 
 - **The plan comes first.** Nothing is built before APPROVE FEATURE.
-- **Small steps.** One task is one issue and one pull request, [small enough to read](Agentic-AI-Workflow#how-big-should-a-pull-request-be).
-- **Nothing gets lost.** Every decision stands in its issue and on the [Action-Decision-Dashboard](Agentic-AI-Workflow#the-action-decision-dashboard).
+- **Small steps.** One task is one issue and one pull request, [small enough to read](Agentic-AI-Workflow#23-optimal-pull-request-size-for-humans).
+- **Nothing gets lost.** Every decision stands in its issue and on the [Action-Decision-Dashboard](Agentic-AI-Workflow#5-the-action-decision-dashboard).
 - **Only green work gets in.** Tests are never loosened.
 - **A release is published only by the person.**
 

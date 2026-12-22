@@ -1,184 +1,265 @@
 # Agentic AI Workflow: Human in the Loop
 
-**Abstract.** AI agents can write a whole feature while you get a coffee. The hard part comes after: you have to review, understand and maintain code you never really had a part in. This page describes a workflow in which agents do most of the work, but a person makes the decisions that shape the project. Every feature is planned on paper first, built in small tasks and then checked against that plan. What you get is a feature you can still explain, and a written record of why it looks the way it does.
+**Abstract.** The AI does most of the work, you make the decisions. Every feature is planned on paper, built in small tasks and checked against the plan. The work has four phases, and each one ends with your yes. What you get is a feature you can still explain.
 
----
+> [!NOTE]
+> Features that are already being built finish with their old issues.
 
+<!-- toc: manual -->
 <!-- toc -->
 **Contents**
 
-1\. [Introduction](#introduction)<br>
-&emsp;1.1\. [Motivation](#motivation)<br>
-&emsp;1.2\. [The problem](#the-problem)<br>
-&emsp;1.3\. [The idea](#the-idea)<br>
-2\. [At a glance](#at-a-glance)<br>
-3\. [The words we use](#the-words-we-use)<br>
-&emsp;3.1\. [What does the status of an issue say?](#what-does-the-status-of-an-issue-say)<br>
-4\. [The six phases](#the-six-phases)<br>
-5\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
-&emsp;5.1\. [How big should a feature be?](#how-big-should-a-feature-be)<br>
-6\. [Phase 2: task planning](#phase-2-task-planning)<br>
-&emsp;6.1\. [In which order?](#in-which-order)<br>
-&emsp;6.2\. [What is in a task?](#what-is-in-a-task)<br>
-&emsp;6.3\. [Only translate, never invent](#only-translate-never-invent)<br>
-&emsp;6.4\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
-&emsp;6.5\. [How the branches work](#how-the-branches-work)<br>
-7\. [Phase 3: task implementation](#phase-3-task-implementation)<br>
-8\. [Phase 4: task validation](#phase-4-task-validation)<br>
-9\. [Phase 5: feature validation](#phase-5-feature-validation)<br>
-10\. [Phase 6: feature completion](#phase-6-feature-completion)<br>
-11\. [Who leads](#who-leads)<br>
-12\. [When no person is there](#when-no-person-is-there)<br>
-13\. [The Action-Decision-Dashboard](#the-action-decision-dashboard)<br>
-14\. [How the texts are written](#how-the-texts-are-written)
+1\. [Introduction](#1-introduction)<br>
+&emsp;1.1\. [Motivation](#11-motivation)<br>
+&emsp;1.2\. [The problem](#12-the-problem)<br>
+&emsp;1.3\. [The idea](#13-the-idea)<br>
+2\. [Basics](#2-basics)<br>
+&emsp;2.1\. [Words you need](#21-words-you-need)<br>
+&emsp;2.2\. [GitHub rules](#22-github-rules)<br>
+&emsp;2.3\. [Optimal pull request size for humans](#23-optimal-pull-request-size-for-humans)<br>
+3\. [Methodology](#3-methodology)<br>
+&emsp;3.1\. [Overview](#31-overview)<br>
+&emsp;&emsp;3.1.1\. [The five gates](#311-the-five-gates)<br>
+&emsp;&emsp;3.1.2\. [Roles](#312-roles)<br>
+&emsp;3.2\. [Phase 1: feature planning](#32-phase-1-feature-planning)<br>
+&emsp;&emsp;3.2.1\. [How to read a plan](#321-how-to-read-a-plan)<br>
+&emsp;&emsp;3.2.2\. [How big should a feature be?](#322-how-big-should-a-feature-be)<br>
+&emsp;3.3\. [Phase 2: task planning](#33-phase-2-task-planning)<br>
+&emsp;&emsp;3.3.1\. [In which order?](#331-in-which-order)<br>
+&emsp;&emsp;3.3.2\. [What is in a task?](#332-what-is-in-a-task)<br>
+&emsp;3.4\. [Phase 3: building](#34-phase-3-building)<br>
+&emsp;&emsp;3.4.1\. [Only translate, never invent](#341-only-translate-never-invent)<br>
+&emsp;&emsp;3.4.2\. [Where does feedback go?](#342-where-does-feedback-go)<br>
+&emsp;3.5\. [Phase 4: completion](#35-phase-4-completion)<br>
+&emsp;&emsp;3.5.1\. [Why two gates at the end?](#351-why-two-gates-at-the-end)<br>
+4\. [When no person is there](#4-when-no-person-is-there)<br>
+5\. [The Action-Decision-Dashboard](#5-the-action-decision-dashboard)<br>
+6\. [How the texts are written](#6-how-the-texts-are-written)
 <!-- /toc -->
 
-## Introduction
 
-### Motivation
+## 1. Introduction
 
-Working with AI agents feels great at first. You describe what you want, and a little later there is code. It makes you feel highly productive.
+### 1.1. Motivation
 
-But can you still call it your project if you no longer know how it works? How it is structured, which conventions it follows, and what exactly was done? We want to use the speed of the agents and still be able to answer these questions.
+Working with AI agents feels great at first. You describe what you want, and a little later there is code.
 
-### The problem
+But is it still your project if you no longer know how it works? We want the speed of the agents, and still know what was built and why.
 
-With full agentic coding, you take yourself out of the development loop. An agent that gets "build feature X" decides hundreds of things alone: names, data, UI, edge cases. You see them for the first time in a 3000-line pull request, full of classes and logic you were never involved in.
+---
 
-Nobody reviews that well. The work did not disappear, it moved: from writing code to reviewing it. And there it becomes the bottleneck.
+### 1.2. The problem
 
-### The idea
+An agent that gets "build feature X" decides hundreds of things alone: names, data, looks, edge cases. You see them for the first time in a 3000-line pull request.
 
-Agents do most of the work, you keep the decisions. Think of Scrum as a base: a project goes through planning, implementation and evaluation. A big goal is an epic, an epic is split into features, and a feature into small tasks that are done one after another.
+Nobody reviews that well. The work did not disappear, it moved from writing to reviewing.
+
+---
+
+### 1.3. The idea
+
+The agents work, you decide.
 
 - **Decide early**, in short issues you can read in two minutes.
 - **Build** only what was decided.
-- **Review** the result against those decisions.
+- **Review** small results against those decisions.
 
-Ten small looks at the right moment instead of one huge look too late. Along the way, every decision and everything we learn is written down in this repository, so you can look up later why something was built the way it is.
-
----
-
-## At a glance
-
-```mermaid
-%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 6, "wrappingWidth": 200}}}%%
-flowchart LR
-    P1["1 · Feature planning<br>🟪 APPROVE FEATURE"] --> P2["2 · Task planning<br>🟪 APPROVE TASKS"] --> P3["3 · Task<br>implementation"]
-    P3 --> P5["5 · Feature validation<br>🟪 REVIEW FEATURE"] --> P6["6 · Feature<br>completion"]
-    P3 <==> P4["4 · Task validation<br>🟪 REVIEW TASK"]
-    classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
-    classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
-    classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
-    class P1,P2 plan
-    class P3,P6 build
-    class P4,P5 check
-```
-
-🟦 planning · 🟩 building · 🟧 checking · 🟪 **gate: the person decides**
-
-| Phase | In one sentence |
-|---|---|
-| [1 · Feature planning](#phase-1-feature-planning) | Decide everything on paper. |
-| [2 · Task planning](#phase-2-task-planning) | Cut the plan into small, ordered tasks. |
-| [3 · Task implementation](#phase-3-task-implementation) | Do the next task exactly as planned. |
-| [4 · Task validation](#phase-4-task-validation) | Check it, send findings back, merge it. |
-| [5 · Feature validation](#phase-5-feature-validation) | Build once, then try the whole feature. |
-| [6 · Feature completion](#phase-6-feature-completion) | Clean up, check the docs, close. |
-
-The thick arrow: phases 3 and 4 play **ping-pong**: one does the work, the other checks it, until nothing is found.
+Many small looks at the right moment, instead of one huge look too late.
 
 ---
 
-## The words we use
+## 2. Basics
 
-| Word | What it means |
+### 2.1. Words you need
+
+| Word | Meaning |
 |---|---|
-| **Workflow** | The whole way of one feature, from the idea to the closed feature. |
-| **Phase** | One part of the workflow with one job: plan, build, check or finish. |
-| **Step** | One box of a phase. |
-| **Task** | One small part of the feature: one issue and one pull request (GitLab: merge request). |
-| **Round** | One ping-pong of a task: do it, check it, send findings back. |
-| **Gate** | A point that opens only with a yes. There are four, shown in 🟪. |
+| **Feature** | Something a user can do afterwards, for example pick a date. |
+| **Task** | One small part of a feature: one issue, one pull request (GitLab: merge request). |
+| **Pull request** | The changes of one task, line by line. |
+| **Agent** | An AI with one job. It knows only what it reads. |
+| **Phase** | One part of the way, with one job. |
+| **Gate** | The work waits for your yes. Shown in 🟪. |
 
-<details>
-<summary><b>Who takes part</b></summary>
+---
 
-| Who | What they do |
-|---|---|
-| **Person** | Decides at the gates. "Human in the loop" is the normal case. |
-| **Orchestrator** | The AI that starts the agents, publishes their texts, builds and merges. It writes no feature itself. |
-| **Role agent** | An AI with one job and fixed rules. There is one for every step, for example researcher or code reviewer. |
-| **Phase agent** | An AI that does all steps of one phase in one go. Phases 3 and 4 never share one: who builds a task does not check it. |
-| **Advisor** | A strong AI that gives a second opinion on hard decisions and knows which model fits which work. It changes nothing itself. |
-| **Human agent** | An AI that answers for the person while they are away. |
+### 2.2. GitHub rules
 
-</details>
-
-<details>
-<summary><b>Tracker, feature, task: how the issues are nested</b></summary>
+An **issue** says what is wanted, a **branch** holds the work, a **pull request** shows what changed.
 
 ```mermaid
-%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
-flowchart TD
-    T["TRACKER ⏱️<br>one version: goal, date"] --> F1["FEATURE 📦 1"] & E["EPIC 🧩<br>one big thing"]
-    E --> F2["FEATURE 📦 2"] & F3["FEATURE 📦 3"]
-    F1 --> P["Planning issues<br>phases 1 and 2"] & K1["TASK 1<br>phases 3 and 4"] & K2["TASK 2<br>phases 3 and 4"] & V["Closing issues<br>phases 5 and 6"]
-    K1 --> R1["Pull request 1"]
-    K2 --> R2["Pull request 2"]
-    classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
-    classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
-    classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
-    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class T,E,F1,F2,F3 top
-    class P plan
-    class K1,K2,R1,R2 build
-    class V check
+%%{init: {"gitGraph": {"mainBranchName": "main", "rotateCommitLabel": false}}}%%
+gitGraph
+    commit id: "last feature"
+    branch "920-feature"
+    commit id: "plan approved"
+    branch "2101-code"
+    commit id: "class"
+    commit id: "tests"
+    checkout "920-feature"
+    merge "2101-code" id: "task 1 (squash)" type: HIGHLIGHT
+    branch "2102-ui"
+    commit id: "control"
+    checkout "920-feature"
+    merge "2102-ui" id: "task 2 (squash)" type: HIGHLIGHT
+    checkout "main"
+    merge "920-feature" id: "merge commit"
 ```
+
+*`main` stands for our main branch `truely-godot-engine`. The task numbers are examples.*
+
+**Issues**
+
+- No work without an issue.
+- The FEATURE is the parent. Its steps and tasks are sub-issues, in working order.
+- Decisions go into the issue text. Comments are for talking.
+- A label shows the size of a task, from `merge-request: xs` to `merge-request: xxl`. The issue keeps the estimate, the pull request gets the real size.
+
+**Branches**
+
+- Name: `<issue number>-<kind>-<short name>`, for example `920-feature-date-time`.
+- Every feature has a branch. Every task has its own, which starts from it.
+- Only finished features reach the main branch.
+- No branch is ever deleted.
+
+**Pull requests**
+
+- One task, one pull request, one topic. It links its issue.
+- A task is **squashed** into the feature branch: one task, one commit.
+- A finished feature gets a **merge commit**. So one command can take it back: `git revert -m 1 <merge commit>`.
+- GitHub closes issues by itself only for the main branch. The AI closes the task issues.
+
+<details>
+<summary><b>Tracker, epic, feature, task: how the issues are nested</b></summary>
 
 | Level | What it is | Done when |
 |---|---|---|
-| **Tracker** | One version with its goal, its date and its features. | All its features are closed. |
-| **Epic** (only when needed) | One big thing, always split into at least two features. | All its features are closed. |
-| **Feature** | One goal in plain words, useful on its own. | All its issues are closed. |
-| **Task** | One small part of the feature, one pull request. | The pull request is merged. |
+| **Tracker** | One version with its goal, date and features. | All its features are closed. |
+| **Epic**, only when needed | One big thing, split into at least two features. | All its features are closed. |
+| **Feature** | One goal, useful on its own. | All its issues are closed. |
+| **Task** | One small part, one pull request. | The pull request is merged. |
 
-The issues of a feature stand in working order. Read them from top to bottom and you know its whole story.
+On GitLab, sub-issues are called child items.
 
 </details>
 
----
-
-### What does the status of an issue say?
-
-GitHub shows a status next to the title of every issue. It means the same for every kind of issue:
+<details>
+<summary><b>What does the status of an issue say?</b></summary>
 
 | Status | Meaning |
 |---|---|
 | `Backlog` | On hold. |
-| `Todo` | Still open, nobody works on it. |
-| `In progress` | It is planned, built, tested or repaired. A feature with all tasks closed stays here until its test is done. |
-| `In review` | Any APPROVE or REVIEW waits for the person. |
-| `Done` | Closed. A feature only when all its tasks, the playtest, the reviews and the approvals are done. |
+| `Todo` | Open, nobody works on it. |
+| `In progress` | It is planned, built, tested or repaired. |
+| `In review` | A gate waits for you. |
+| `Done` | Closed. A feature only after its last gate. |
 
-A pull request has boxes only for what is proven when it is merged. What the whole feature must still show is a box in its PLAYTEST issue.
-
-## The six phases
-
-Every phase below looks the same: a short card, the diagram, a table of its steps, then the details to fold out.
-
-- A solid arrow is the normal way, a dotted arrow is the way back.
-- Dark grey boxes show where you come from and where you go next.
-
-> 🔵 **Frozen:** steps, order and names of the six diagrams change only when the person says so.
+</details>
 
 ---
 
-## Phase 1: feature planning
+### 2.3. Optimal pull request size for humans
 
-> **Runs:** once per feature · **Leads:** person and AI together · **Ends with:** APPROVE FEATURE
+Small enough that you really read it. One task is one pull request, so this is also the size of a task.
 
-**What do we want, and why?** Everything is decided here, on paper. No code yet.
+| Size | Changed lines of code | Code files | What it means |
+|---|---|---|---|
+| 🟪 **XS** | up to 150 | up to 4 | Very relaxed. |
+| 🟦 **S** | up to 250 | up to 8 | Relaxed. |
+| 🟩 **M** | up to 500 | up to 12 | **Just right.** |
+| 🟨 **L** | up to 800 | up to 18 | Still fine. |
+| 🟧 **XL** | up to 1200 | up to 24 | Only with one sentence why it cannot be split. |
+| 🟥 **XXL** | more | more | Too big: split it. |
+
+- **Planned:** at most 600 lines. Aim for 🟩 **M**, code always grows a little.
+- **While building:** at 800 lines or 18 code files the AI stops, and the task is split.
+- **Lines and files give two sizes.** The bigger one counts.
+- **One topic stays together.** Never cut in the middle of a thought to reach a number.
+
+> [!IMPORTANT]
+> **Only code files count**, because only code has to be read line by line.
+
+| Counts | Does not count |
+|---|---|
+| `.h`, `.cpp`, `.cs`, `.gd`, `.gdshader` | Resources and scenes: `.tres`, `.tscn` |
+| Build and CI scripts: `SCsub`, `.py`, `.yml` | Images, music, sounds, 3D models, videos |
+| Code inside a scene or resource | Unit tests, docs, generated files |
+
+So a pull request with 30 images or 10 3D characters is still 🟪 **XS**. You look at them and say yes or no.
+
+<details>
+<summary><b>More about the numbers</b></summary>
+
+- **Changed lines** are the added and the deleted ones together.
+- The `.h` and the `.cpp` of one class count as **one** file.
+- Many files with only a few lines each: at most 🟧 **XL**, as long as the lines stay within 🟨 **L**.
+- The sizes are based on [Pull Request Size](https://github.com/marketplace/pull-request-size). Our steps are more even, and we also count files.
+
+</details>
+
+---
+
+## 3. Methodology
+
+### 3.1. Overview
+
+```mermaid
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 6, "wrappingWidth": 200}}}%%
+flowchart LR
+    P1["1 · Feature planning"] --> G1["🟪 APPROVE<br>FEATURE"] --> P2["2 · Task planning"] --> G2["🟪 APPROVE<br>TASKS"] --> P3["3 · Building<br>task by task"] --> G3["🟪 REVIEW<br>TASK"]
+    G3 -->|"next task"| P3
+    G3 -->|"no task left"| P4["4 · Completion"] --> G4["🟪 REVIEW<br>FEATURE"] --> G5["🟪 APPROVE<br>COMPLETION"]
+    classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
+    classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
+    classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
+    classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
+    class P1,P2 plan
+    class P3 build
+    class P4 check
+    class G1,G2,G3,G4,G5 person
+```
+
+| Phase | In one sentence | Ends with |
+|---|---|---|
+| **1 · Feature planning** | Decide everything on paper. | 🟪 APPROVE FEATURE |
+| **2 · Task planning** | Cut the plan into small, ordered tasks. | 🟪 APPROVE TASKS |
+| **3 · Building** | Build and check one task after another. | 🟪 REVIEW TASK, for each task |
+| **4 · Completion** | Test the whole feature, then finish it. | 🟪 REVIEW FEATURE, then 🟪 APPROVE COMPLETION |
+
+#### 3.1.1. The five gates
+
+| Gate | Your question | After your yes |
+|---|---|---|
+| 🟪 **APPROVE FEATURE** | Is this what I want? | The plan is frozen. |
+| 🟪 **APPROVE TASKS** | Are these the right steps? | Building starts. |
+| 🟪 **REVIEW TASK** | Is this part right? | The task is merged into the feature branch. |
+| 🟪 **REVIEW FEATURE** | Does the whole feature work and feel right? | The last cleanup starts. |
+| 🟪 **APPROVE COMPLETION** | Is everything finished? | The feature goes into the main branch. |
+
+- **Setting the issue to Done is enough.** No comment, no message.
+- **Something should change?** Write it down. The gate stays open until it is fixed.
+
+#### 3.1.2. Roles
+
+The team is the same as in [Full Agentic](Full-Agentic-Development#311-roles). Only the gates are different.
+
+| Department | Agents |
+|---|---|
+| **Planning** | Feature director, feature planner, UI/UX designer, task planner |
+| **Development** | Development director, developer |
+| **Art** | Art director, 2D artist, 3D artist, audio artist |
+| **Quality Assurance (QA)** | QA director, unit tester, reviewer, playtester, finalizer |
+| **Service** | Mimic, reporter, analyzer |
+
+The **orchestrator** stands above them, starts the directors and merges. Nobody checks their own work.
+
+---
+
+### 3.2. Phase 1: feature planning
+
+> **Runs:** once per feature · **Leads:** you and the AI together · **Ends with:** 🟪 APPROVE FEATURE
+
+**What do we want, and why?** Everything is decided on paper. No code yet.
 
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
@@ -193,7 +274,7 @@ flowchart TD
     C --> K["CONTRACT 🤝<br>What class declarations are needed?"]
     M & D & K --> DC["DOCS 📚<br>How do you use it?"]
     DC --> PA["PATHS 📂<br>Where do the files go?"]
-    PA --> RP["APPROVE FEATURE 📝<br>Does the human approve it?"]
+    PA --> RP["🟪 APPROVE FEATURE 📝<br>Does the human approve it?"]
     RP -->|"Done"| GO["Phase 2<br>Task planning"]
     RP -.->|"change it"| RQ
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
@@ -209,75 +290,53 @@ flowchart TD
 | Issue | Question | What comes out |
 |---|---|---|
 | FEATURE 📦 | What do we want? | One goal in plain words. |
-| BRAINSTORM 🧠 | What comes to mind? | Ideas, sorted into must, nice and out. Sometimes also: "these are two features". |
-| RESEARCH ✒️ | What does already exist? | Classes and APIs that already help. |
-| REQUIREMENTS ✅ | What does it need to pass? | Numbered sentences in user words, each with its proof. No solution yet. |
+| BRAINSTORM 🧠 | What comes to mind? | Ideas: must, nice, out. |
+| RESEARCH ✒️ | What does already exist? | Classes and libraries that already help. |
+| REQUIREMENTS ✅ | What does it need to pass? | Numbered sentences, each with its proof. |
 | CONCEPT 💡 | What does it consist of? | How it works, step by step. |
-| MOCKUP 📐 | How does the design look? | A finished picture of every screen in every state. |
-| DATAMODEL 🔢 | What data does it need? | Every variable with its C++ type and size, and an example. |
+| MOCKUP 📐 | How does the design look? | A picture of every screen in every state. |
+| DATAMODEL 🔢 | What data does it need? | Every variable with its C++ type, size and an example. |
 | CONTRACT 🤝 | What class declarations are needed? | One wiki page per class with every public name. |
 | DOCS 📚 | How do you use it? | The guide in the wiki, written before the code. |
-| PATHS 📂 | Where do the files go? | Every file the feature adds, edits or removes, folder by folder. |
-| APPROVE FEATURE 📝 | Does the human approve it? | Yes or no to the whole plan. |
+| PATHS 📂 | Where do the files go? | Every file the feature adds, edits or removes. |
+| 🟪 APPROVE FEATURE 📝 | Does the human approve it? | Yes, or a list of changes. |
 
-### How big should a feature be?
+- **The AI asks, you answer.** One question at a time, in plain words, with a recommendation.
+- **Answers are kept.** They go into the issue they belong to and into the table of questions and decisions in the FEATURE.
+- **It exists already?** Then the feature is closed with a link. Parts of it go into the concept.
 
-**One feature is one thing that people can use on its own.** Small features make small pull requests, so the splitting starts here and not in the code.
+#### 3.2.1. How to read a plan
+
+APPROVE FEATURE links everything. Three looks are enough, in this order:
+
+| Look at | Ask yourself |
+|---|---|
+| **1. MOCKUP** | Can I picture it? |
+| **2. DOCS** and CONTRACT | Do I want to use it like this? |
+| **3. REQUIREMENTS** | Is something missing or wrong? |
+
+#### 3.2.2. How big should a feature be?
+
+**One thing that people can use on its own.**
 
 | Sign | Example | Result |
 |---|---|---|
-| It needs an "and" to explain it | "Plays videos one after another **and** blends between them" | Two features: playlist and transition |
-| People would use one part without the other | Audio commands without an audio playlist | Two features |
-| It is one thing, but needs more than about 6 tasks | A very large editor | One epic, split into features |
+| It needs an "and" to explain it | "Plays videos one after another **and** blends between them" | Two features |
+| People would use one part alone | Audio commands without an audio playlist | Two features |
+| One thing, but more than about 6 tasks | A very large editor | One epic, split into features |
 
-**Do not split** when a part is of no use alone. A data type and its own control or inspector stay one feature.
+**Do not split** when a part is of no use alone. A data type and its own control stay one feature.
 
 <details>
 <summary><b>What is an epic?</b></summary>
 
-**An epic holds only features, never tasks or pull requests.**
-
-- It has **at least two features**. Only one left? Then it is a feature, not an epic.
-- It plans only roughly: the goal, a BRAINSTORM 🧠 and the list of features in order. Everything else is planned in each feature, with its own six phases.
-- **Every feature is useful alone.** The first one is the smallest useful version, the next ones build on it.
-- The playtest of the last feature also checks how all of them work together.
+- It holds only features, at least two. Never tasks or pull requests.
+- It plans roughly: the goal, a BRAINSTORM 🧠 and the features in order. Each feature is then planned on its own.
+- Every feature is useful alone. The first one is the smallest useful version.
+- The playtest of the last feature checks how all of them work together.
 - There is no epic inside an epic.
 
-Nobody has to know it from the start: a feature becomes an epic when its brainstorm shows one big thing with several parts. Epics that were already planned before this rule stay as they are.
-
-</details>
-
-<details>
-<summary><b>When do we notice it?</b></summary>
-
-No step gets a new question for this. "These are two things" is a **result** that can come out of a step:
-
-| Step | Its question stays | Possible result | Splitting now costs |
-|---|---|---|---|
-| BRAINSTORM 🧠 | What comes to mind? | The ideas belong to two things. | almost nothing |
-| CONCEPT 💡 | What does it consist of? | Two parts work without each other. | little |
-| ORDER TASKS | Which task needs which? | The list is too long, or falls into two groups. | more: finished texts have to move |
-
-- The AI says what it noticed and proposes the split. **The person decides.**
-- Each new feature gets its own phase 1. The features link each other, so nothing is lost.
-- The 6 tasks are a first estimate. We adjust the number when we have measured our own features.
-
-</details>
-
-<details>
-<summary><b>What APPROVE FEATURE means</b></summary>
-
-- The issue holds only links: to the issues of this phase and to the wiki pages. So everybody looks at the work itself.
-- **Marking it as Done is enough.** No comment and no message is needed, phase 2 starts.
-- Something should change: the issue it belongs to is changed, APPROVE FEATURE stays open.
-
-</details>
-
-<details>
-<summary><b>Research: what if it exists already?</b></summary>
-
-- All of it exists: the issue links it, the feature is closed.
-- Parts exist: they go into the concept, so nothing is built twice.
+The AI proposes a split as soon as it notices one. You decide. The earlier, the cheaper.
 
 </details>
 
@@ -289,112 +348,77 @@ No step gets a new question for this. "These are two things" is a **result** tha
 | REQ-1 | Cancelling a save leaves the old file unchanged | unit test |
 | REQ-2 | Loading a large file shows its progress | playtest |
 
-- Requirements come before the concept, because the concept is the answer to them.
-- Each task names the numbers it fulfils. Phases 4 and 5 tick them off.
-- **What** the feature must do is decided here, **how** it is solved in the concept.
+They say **what** the feature must do. The concept says **how**. Tasks and tests use the same numbers.
 
 </details>
 
 <details>
 <summary><b>Mockup, data model, contract: where to start?</b></summary>
 
-Start with the part you already have an idea for:
-
-| You already have | Order |
+| You already have an idea of | Order |
 |---|---|
-| a rough idea of the classes | CONTRACT → DATAMODEL → MOCKUP |
-| an idea of the design | MOCKUP → CONTRACT → DATAMODEL |
-| an idea of the data | DATAMODEL → CONTRACT → MOCKUP |
+| the classes | CONTRACT → DATAMODEL → MOCKUP |
+| the design | MOCKUP → CONTRACT → DATAMODEL |
+| the data | DATAMODEL → CONTRACT → MOCKUP |
 
-A later part may change an earlier one, so all three are finished together. A feature without UI still gets a mockup: it shows where a user meets it.
-
-</details>
-
-<details>
-<summary><b>How the AI asks, and where the answers live</b></summary>
-
-- The AI interviews the person: one question at a time, in plain words, with options and a recommendation.
-- In the contract, every single name is confirmed.
-- The wiki holds the class pages and the guide, first 🟡 Planned, then 🔵 Frozen.
-- Everything else is the text of its own issue. The text is what holds now, comments only show how it came to that.
-- These texts are reviewed by an AI reviewer and by the person.
+A later part may change an earlier one, so all three are finished together. A feature without a user interface still gets a mockup: it shows where a user meets it.
 
 </details>
 
 ---
 
-## Phase 2: task planning
+### 3.3. Phase 2: task planning
 
-> **Runs:** once per feature · **Leads:** AI · **Ends with:** APPROVE TASKS
+> **Runs:** once per feature · **Leads:** AI · **Ends with:** 🟪 APPROVE TASKS
 
-**In which small steps do we build it?** Here we plan the issues and the pull requests of the feature:
-
-| In this workflow | On GitHub | On GitLab |
-|---|---|---|
-| Feature | issue with sub-issues | issue with child items |
-| **Task** | **one issue (`CODE 💻`, `UI/UX 🎨`, `ART 🧱` or `FILES 📁`) + one pull request (PR)** | **one issue + one merge request (MR)** |
-| Order of the tasks | order of the sub-issues | order of the child items |
+**In which small steps do we build it?**
 
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
     IN["From phase 1<br>The feature is approved"] --> A["PLAN TASKS"]
-    NEW["From phase 5<br>Something is missing"] --> A
     A --> KU["UI/UX 🎨<br>PackedScenes, Controls, layout,<br>styling, theme, localized texts, ..."] & KC["CODE 💻<br>Unit tests, data types, API,<br>inspector, docks, ..."] & KA["ART 🧱<br>Images, 3D models, audio,<br>video, VFX, ..."] & KF["FILES 📁<br>Scenes, resources, ..."]
     KU & KC & KA & KF --> B["ORDER TASKS"]
-    B --> R["APPROVE TASKS"]
-    R -->|"Done"| GO["Phase 3<br>Task implementation"]
+    B --> R["🟪 APPROVE TASKS"]
+    R -->|"Done"| GO["Phase 3<br>Building"]
     R -.->|"change it"| A
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
     class A,KU,KC,KA,KF,B plan
     class R person
-    class IN,NEW,GO top
+    class IN,GO top
 ```
 
-| Step | Question | What comes out |
-|---|---|---|
-| PLAN TASKS | In which small steps? | The feature cut into tasks. |
-| UI/UX 🎨 | Which screens and controls? | Tasks from the mockup. |
-| CODE 💻 | Which classes? | Tasks from the contract and the data model. |
-| ART 🧱 | Which images, models and sounds? | Tasks from the mockup and the docs. |
-| FILES 📁 | Which scenes and resources? | Tasks from the docs and the data model. |
-| ORDER TASKS | Which task needs which? | The task issues in working order. The PRs are merged in the same order. |
-| APPROVE TASKS | Does the human approve the steps? | Yes or no to the list. |
+| Step | What comes out |
+|---|---|
+| PLAN TASKS | The feature cut into tasks. Each has one topic, one kind and one pull request. |
+| ORDER TASKS | The tasks in working order. They are merged in the same order. |
+| 🟪 APPROVE TASKS | Yes to the list, or changes. |
 
-**Every task has one domain, one kind and one pull request.** A domain is one part of the feature, for example its schema, its editor or its windows. The same domain never gets two tasks of the same kind.
+**Keep together what belongs together.** Split only when a task gets bigger than 🟨 L, is useful alone, or blocks many others.
 
-Keep together what belongs together. Split only for a reason:
+#### 3.3.1. In which order?
 
-- **Too big:** together it would be more than 🟨 L. Then the domain is cut into smaller parts.
-- **Useful alone:** other features need this part too.
-- **Others wait for it:** the part blocks more tasks and should be done early.
-
-Example: a new data type, its inspector and a small control, 200 lines together. That is **one** CODE task. Its reviewer sees the type and how it is used at the same time.
-
-### In which order?
-
-From the inside to the outside. Every task needs only the ones before it, so one AI can build them from top to bottom.
+From the inside to the outside. Every task needs only the ones before it.
 
 | Order | Kind | What | Example title |
 |---|---|---|---|
 | 1 | CODE 💻 | Data types and resource classes | `CODE 💻 Add the video commands` |
 | 2 | CODE 💻 | Servers and logic | `CODE 💻 Extend the scene notifications with priorities` |
 | 3 | CODE 💻 | Node classes | `CODE 💻 Add the 3D collision chunks` |
-| 4 | ART 🧱 | Icons, then 2D, 3D, audio, video, one task per kind | `ART 🧱 Add the piano roll icons` |
+| 4 | ART 🧱 | Icons, 2D, 3D, audio, video | `ART 🧱 Add the piano roll icons` |
 | 5 | UI/UX 🎨 | Control classes | `UI/UX 🎨 Add the time span picker` |
 | 6 | UI/UX 🎨 | Inspectors, docks and windows | `UI/UX 🎨 Redesign the piano roll dock` |
-| 7 | FILES 📁 | The test project, then scenes and resources, the example of the guide last | `FILES 📁 Add the time span picker examples` |
+| 7 | FILES 📁 | Test project, scenes, resources, examples | `FILES 📁 Add the time span picker examples` |
 
-- **The number of tasks is free.** A step can have several tasks or none.
-- **The title is kind + verb + domain.** The verb is Add, Extend, Adjust, Refactor or Redesign. The classes stand in the task text, the requirements say how it is checked.
-- **Unit tests** are part of each CODE task, after its functions. A big set of tests can be its own CODE task.
-- A file that another task needs moves up in the order.
+- **The number of tasks is free.** A row can have several or none.
+- **The title** is kind, verb, topic. The verb is Add, Extend, Adjust, Refactor or Redesign.
+- **Unit tests** belong to their CODE task.
 
-### What is in a task?
+#### 3.3.2. What is in a task?
 
-The goal in one or two lines with the size and what must be built before. Then steps with checkboxes, in the order a person would work in. Every step uses what the one before made.
+First the goal in one or two lines, the size, and what must be built before. Then the steps:
 
 | Step | CODE 💻 | UI/UX 🎨 | ART 🧱 | FILES 📁 |
 |---|---|---|---|---|
@@ -403,440 +427,173 @@ The goal in one or two lines with the size and what must be built before. Then s
 | **3** | Implement | Look | Make | Resources |
 | **4** | Write the unit tests | Behavior | Import | Scenes |
 | **5** | Document it | Try it | Look at it in the editor | Scripts |
-| **6** | Try it in the test project repository | Check and hand over | Check and hand over | Play through |
+| **6** | Try it in the test project | Check and hand over | Check and hand over | Play through |
 | **7** | Check and hand over | | | Check and hand over |
 
-- **A step that is not needed falls away.** Only the first and the last one are always there.
-- **Create the class** means: header, empty functions, registered, and it compiles.
-- **The unit tests** follow the functions. Their expected values come from the CONTRACT, never from the code.
-- **Every box** names its requirements, for example `REQ-1`, and its files.
-- **The last step** holds the two boxes of the person, REVIEW TASK and REVIEW MERGE-REQUEST, and the MERGE.
+- A step that is not needed falls away.
+- Each step names its requirements and files.
+- The last step holds REVIEW TASK and the merge.
 
-### Only translate, never invent
+---
 
-Phase 3 reads and builds. It does not think up anything.
+### 3.4. Phase 3: building
 
-| Kind | Stays as close as possible to |
+> **Runs:** per task · **Leads:** AI, then you · **Ends with:** 🟪 REVIEW TASK
+
+**Build it, check it, show it.** One task after another, exactly as planned.
+
+```mermaid
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
+flowchart TD
+    IN["From phase 2<br>The tasks are approved"] --> B["BUILD TASK"]
+    NEW["From phase 4<br>A new task"] --> B
+    B --> C["CHECK TASK<br>Compile, test, compare with the plan"]
+    C -.->|"findings"| X["FIX 🔨<br>Same pull request"]
+    X --> C
+    C -->|"nothing found"| R["🟪 REVIEW TASK<br>Does the human want changes?"]
+    R -.->|"change it"| X
+    R -.->|"the plan must change"| P1["Phase 1<br>Change the text first"]
+    R -->|"Done"| M["MERGE TASK<br>Into the feature branch"]
+    M -->|"next task"| B
+    M -->|"no task left"| GO["Phase 4<br>Completion"]
+    classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
+    classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
+    classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
+    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
+    class B,X,M build
+    class C check
+    class R person
+    class IN,NEW,P1,GO top
+```
+
+| Step | What comes out |
+|---|---|
+| BUILD TASK | The task, exactly as planned, with its unit tests. |
+| CHECK TASK | The changes compile, the tests are green, and it matches the plan. Screens are compared by screenshot. |
+| FIX 🔨 | All findings fixed, in the same pull request. |
+| 🟪 REVIEW TASK | Yes, or a list of changes. |
+| MERGE TASK | One commit in the feature branch. |
+
+- **You see a task only when the AI finds nothing more.**
+- **Building goes on while you look.** The next task may already start, merging keeps the order.
+- **The same thing fails twice?** The AI stops and asks.
+- **No full build here.** It comes once, in phase 4.
+
+#### 3.4.1. Only translate, never invent
+
+| Kind | Follows |
 |---|---|
 | CODE 💻 | DOCS, CONTRACT and REQUIREMENTS |
 | UI/UX 🎨 | MOCKUP, without any difference |
 | ART 🧱 | MOCKUP and DOCS |
 | FILES 📁 | DOCS and DATAMODEL |
 
-- Every task links the REQUIREMENTS issue with its numbers, and the CONTRACT.
-- The contract names every class and function with its signature, also the internal ones.
-- A name or a behaviour is missing: stop, complete phase 1, then go on.
+- **Something is missing or cannot work?** Stop, change the plan first, then go on.
+- **Tests take their values from the plan**, never from the code.
+- **Art from outside** gets its source and license noted.
 
-### How big should a pull request be?
+#### 3.4.2. Where does feedback go?
 
-Small enough that a person can really read it. One task is one pull request, so this is also the size of a task.
-
-| Size | Changed lines of code | Code files | What it means |
-|---|---|---|---|
-| 🟪 **XS** | up to 150 | up to 4 | Very relaxed. |
-| 🟦 **S** | up to 250 | up to 8 | Relaxed. |
-| 🟩 **M** | up to 500 | up to 12 | **Just right.** |
-| 🟨 **L** | up to 800 | up to 18 | Still fine. |
-| 🟧 **XL** | up to 1200 | up to 24 | Only with one sentence why it cannot be split. |
-| 🟥 **XXL** | more | more | Too big: split it. |
-
-- Lines and files give two sizes: the bigger one counts.
-- The `.h` and the `.cpp` of one class count as **one** file.
-- Many files with only a few lines each: at most 🟧 **XL**, as long as the lines stay within 🟨 **L**.
-
-Two limits keep a task readable:
-
-- **Planned:** at most 600 lines. The aim is 🟩 **M**, 🟧 **XL** is never planned. Code always grows a little while it is built.
-- **While building:** at 800 lines or 18 code files the AI stops and reports, and the task is split.
-
-The size is also a label, from `merge-request: xs` to `merge-request: xxl`. An open task has the estimate. After the merge it gets the real size.
-
-*The sizes are derived from [Pull Request Size](https://github.com/marketplace/pull-request-size) and adapted for this project.*
-
-> [!IMPORTANT]
-> **Only code files count**, because only code has to be read line by line.
-
-| Counts | Does not count |
+| What it is | Where it goes |
 |---|---|
-| `.h`, `.cpp`, `.cs`, `.gd`, `.gdshader` | Resources and scenes: `.tres`, `.tscn` |
-| Build and CI scripts: `SCsub`, `.py`, `.yml` | Images, music, sounds, 3D models, videos |
-| Code inside a scene or resource | Unit tests, docs, generated files |
-
-So a pull request with 50 resource files, 30 images, 20 songs or 10 3D characters is still 🟪 **XS**. Nobody reads them line by line: you open them, look or listen, and say yes or no.
-
-<details>
-<summary><b>Why these numbers</b></summary>
-
-- **Changed lines** are the added and the deleted ones together.
-- **Review quality:** in a very big pull request the attention drops, and the review becomes a rubber stamp.
-- **Merge speed:** a small one is read today, a big one waits.
-- **The limits are for people.** An AI reads 800 lines as easily as 100.
-- **Context still wins:** one topic stays together. Never cut in the middle of a thought only to reach a number, and never add a second topic because there is room.
-- **Adapted:** in the original, `L` goes from 100 to 499 lines. Our steps are more even, and we also count files.
-
-</details>
-
-<details>
-<summary><b>What comes first, and what if the list changes?</b></summary>
-
-- The order stands in [In which order?](#in-which-order)
-- A task turns out too big while building: the AI splits it and says so.
-- A task is added or dropped: the AI asks first.
-
-</details>
-
-### How the branches work
-
-A feature has its own branch, and every task has a branch that starts from it.
-
-```mermaid
-%%{init: {"gitGraph": {"mainBranchName": "main", "rotateCommitLabel": false}}}%%
-gitGraph TB:
-    commit id: "last feature"
-    branch "1616-feature"
-    commit id: "Phase 2: tasks approved"
-    branch "1627-code"
-    commit id: "Phase 3: tests"
-    commit id: "Phase 3: class"
-    commit id: "Phase 4: fix"
-    checkout "1616-feature"
-    merge "1627-code" id: "Phase 4: task 1 (squash)" type: HIGHLIGHT
-    branch "1630-ui"
-    commit id: "Phase 3: control"
-    commit id: "Phase 4: feedback"
-    checkout "1616-feature"
-    merge "1630-ui" id: "Phase 4: task 2 (squash)" type: HIGHLIGHT
-    checkout "main"
-    commit id: "another feature"
-    checkout "1616-feature"
-    merge "main" id: "Before phase 5: get the news"
-    commit id: "Phase 6: cleanup, docs"
-    checkout "main"
-    merge "1616-feature" id: "Phase 6: merge commit"
-```
-
-`main` stands for our main branch `truely-godot-engine`. The squares are the tasks. Each one holds all commits of its task branch as **one** commit.
-
-What happens in the issues at the same time:
-
-| Workflow | Git |
-|---|---|
-| Phase 2: the tasks are approved | The feature branch starts from `truely-godot-engine`. |
-| Phase 3: SELECT NEXT TASK | The task branch starts from the feature branch. |
-| Phase 3: PERFORM TASK, FIX | As many commits as you like on the task branch. |
-| Phase 4: MERGE | **Squash** into the feature branch: one task = one commit. |
-| Before phase 5 | `truely-godot-engine` is merged into the feature branch once, so it is up to date. |
-| Phase 5: a new task | Again a task branch from the feature branch. |
-| Phase 6: CLOSE | **Merge commit** into `truely-godot-engine`. The task commits stay. |
-
-The rules:
-
-1. **Names:** `<issue number>-<kind>-<short name>`, for example `1616-feature-create-table-window` and `1627-code-table-spec`.
-2. **A task goes only into its feature branch**, never directly into `truely-godot-engine`.
-3. **N tasks = N commits**, plus a few for cleanup and docs. That is why the last merge is never a squash.
-4. **`truely-godot-engine` gets only finished features**, after the yes in REVIEW FEATURE.
-5. **No branch is deleted.**
-6. **Closing:** GitHub closes issues by itself only when a pull request goes into the main branch. The AI closes the task issues.
-
-<details>
-<summary><b>Why not a squash for the whole feature?</b></summary>
-
-- One commit for everything hides which task brought a bug.
-- With the merge commit both views work: `git log --first-parent` shows one line per feature, `git log` shows every task.
-- The whole feature can still be taken back with one command: `git revert -m 1 <merge commit>`.
-
-</details>
+| A bug, or not as planned | FIX, same pull request |
+| A wish, the plan stays the same | FIX, same pull request |
+| The plan must change | Phase 1 first, then building goes on |
+| A new idea, or something found in phase 4 | A new task at the end of the list |
 
 ---
 
-## Phase 3: task implementation
+### 3.5. Phase 4: completion
 
-> **Runs:** per task · **Leads:** AI · **Ends with:** a ping to phase 4
+> **Runs:** once per feature · **Leads:** AI, then you · **Ends with:** 🟪 REVIEW FEATURE and 🟪 APPROVE COMPLETION
 
-**Do it.** This phase gives orders, not questions. Everything is already decided.
+**Does it all work together, and is it really finished?**
 
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
-    IN["From phase 2<br>The tasks are approved"] --> S["SELECT NEXT TASK"]
-    MG["From phase 4<br>The last task is merged"] --> S
-    S -->|"next task"| W["PERFORM TASK"]
-    S -->|"no task left"| P5["Phase 5<br>Feature validation"]
-    PO["From phase 4<br>Pong: findings"] --> X["FIX 🔨"]
-    W & X -->|"ping"| P4["Phase 4<br>Task validation"]
+    IN["From phase 3<br>No task left"] --> T["TEST RUN<br>Full build, all unit tests"]
+    T --> L["SECOND LOOK<br>Another agent reads the whole feature"]
+    L -->|"findings or red tests"| X["FIX 🔨"]
+    L -->|"nothing found"| P["PLAYTEST 🎮<br>Examples, screenshots, measurements"]
+    X --> P
+    P -.->|"findings"| X
+    P -->|"all green"| R["🟪 REVIEW FEATURE<br>Does it feel right?"]
+    R -.->|"change it"| N["Phase 3<br>A new task"]
+    R -->|"Done"| C["CLEANUP<br>Docs, release line, leftovers"]
+    C --> A["🟪 APPROVE COMPLETION<br>Is everything finished?"]
+    A -.->|"something is left"| C
+    A -->|"Done"| E["CLOSE 🏁<br>Into the main branch"]
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
-    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class S,W,X build
-    class IN,MG,P5,PO,P4 top
-```
-
-| Step | Order |
-|---|---|
-| SELECT NEXT TASK | Take the first open one in the order. |
-| PERFORM TASK | Build it exactly as the plan says. |
-| FIX 🔨 | Fix all findings of the round, in the same pull request. |
-
-What PERFORM TASK means for each kind:
-
-- **UI/UX:** build what the MOCKUP and DOCS show.
-- **CODE:** create the class, build what the CONTRACT and DOCS say, then write the unit tests.
-- **ART:** make what the MOCKUP and DOCS show, for example a 3D model in Blender. Note its license.
-- **FILES:** make the scenes and resources that the DOCS and DATAMODEL describe.
-
-> **Something is unclear or cannot work?** Stop, change the text in phase 1 first, then go on.
-
----
-
-## Phase 4: task validation
-
-> **Runs:** per task · **Leads:** AI, then the person · **Ends with:** REVIEW TASK and the merge
-
-**Is this task right?**
-
-```mermaid
-%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
-flowchart TD
-    IN["From phase 3<br>Ping: please check"] --> B["COMPILE"]
-    B --> T["RUN TESTS"]
-    T --> C["COMPARE WITH PLAN"]
-    C -->|"nothing found"| F["REVIEW TASK"]
-    C -.->|"findings of all steps"| X["Pong: phase 3<br>FIX, same task"]
-    F -.->|"change it"| X
-    F -.->|"the plan must change"| P1["Phase 1<br>Change the text first"]
-    F -->|"nothing"| M["MERGE"]
-    M --> GO["Phase 3<br>SELECT NEXT TASK"]
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class B,T,C,M check
-    class F person
-    class IN,X,P1,GO top
+    class X,C,E build
+    class T,L,P check
+    class R,A person
+    class IN,N top
 ```
 
-| Step | Question | What comes out |
-|---|---|---|
-| COMPILE | Does the changed code compile? | Only the changes are compiled. Art is imported. |
-| RUN TESTS | Are the tests of this task green? | Green tests, no errors in the console. |
-| COMPARE WITH PLAN | Does it match contract and mockup? | A list of differences. Screens are compared by screenshot. |
-| REVIEW TASK | What does the human want to change? | Yes, or a list of changes. |
-| MERGE | Did the human say yes? | The pull request is one commit in the [feature branch](#how-the-branches-work). |
-
-- The person sees a task only when the AI finds nothing more.
-- The same thing fails twice: the AI stops and asks.
-
-<details>
-<summary><b>Where does feedback go?</b></summary>
-
-| What it is | Goes to |
+| Step | What comes out |
 |---|---|
-| A bug, or not as planned | Phase 3, same pull request |
-| A wish, the plan stays the same | Phase 3, same pull request |
-| The plan must change | Phase 1 first, then phase 3 |
-| A new idea | Phase 2: a new task at the end of the list |
-| Something found in phase 5 | Phase 2: a new task |
+| TEST RUN | One full build and all unit tests. |
+| SECOND LOOK | A list of mistakes and slow places in the whole feature. |
+| FIX 🔨 | A BUGFIX with a test for each mistake. |
+| PLAYTEST 🎮 | Examples in GDScript and C#, screenshots, expected against measured. |
+| 🟪 REVIEW FEATURE | Yes, or a list of changes. |
+| CLEANUP | No leftovers, checked docs with real screenshots, one line for the release notes. |
+| 🟪 APPROVE COMPLETION | Yes, or what is still missing. |
+| CLOSE 🏁 | The feature is in the main branch, all its issues are closed. |
 
-</details>
+- **One build for several features.** About five finished ones can share it.
+- **One review sees the whole feature.** It finds what no single task shows, for example a memory leak.
+- **Fast enough?** The requirements have the number. Without one, the AI measures and you decide.
+- **Making it faster** never changes the public names. All tests run again.
+- **Tests are never loosened.**
 
-<details>
-<summary><b>More about the checks</b></summary>
+#### 3.5.1. Why two gates at the end?
 
-- The only question is **"does it match phase 1?"** A difference is a finding, even if the code is good.
-- There is no full build and no code review here. Both come once per feature, in phase 5.
-- While the person looks at a task, the next one may already be built. Merging keeps the order.
-
-</details>
+- **REVIEW FEATURE is about the result.** You try it out. Changes are still normal here.
+- **APPROVE COMPLETION is about the rest.** Docs, release line and open issues are done, and nothing reaches the main branch without you.
 
 ---
 
-## Phase 5: feature validation
+## 4. When no person is there
 
-> **Runs:** once per feature · **Leads:** AI, then the person · **Ends with:** REVIEW FEATURE
+The work does not have to stop:
 
-**Does it all work together?**
-
-```mermaid
-%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
-flowchart TD
-    IN["From phase 3<br>No task left"] --> B["BUILD PROJECT"]
-    B --> TP["TEST PROJECT"]
-    TP --> P["PLAYTEST 🎮"]
-    P -->|"nothing found"| ME["MEASURE ⚡"]
-    P -.->|"findings"| N["Phase 2<br>A new task"]
-    ME --> RC["REVIEW CODE 📝"]
-    RC -->|"too slow, or mistakes"| O["OPTIMIZE ⚡"]
-    O -->|"measure again"| ME
-    RC -->|"nothing found"| R["REVIEW FEATURE"]
-    R -.->|"change it"| N
-    R -->|"Done"| GO["Phase 6<br>Feature completion"]
-    classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
-    classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
-    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class B,TP,P,ME,RC,O check
-    class R person
-    class IN,N,GO top
-```
-
-| Step | Question | What comes out |
+| | You are away | Fully automatic |
 |---|---|---|
-| BUILD PROJECT | Does the whole feature build? | One full build with the C# packages. |
-| TEST PROJECT | Can it be used as the docs say? | Working examples in GDScript and C#. |
-| PLAYTEST 🎮 | Do all tasks work together? | A report with screenshots. |
-| MEASURE ⚡ | Is it fast and small enough? | A table: expected against measured. |
-| REVIEW CODE 📝 | Is the code correct, and where is time lost? | A list of mistakes and slow places. |
-| OPTIMIZE ⚡ | How do we fix it? | A better version, then a new measurement. |
-| REVIEW FEATURE | Does the human approve it? | Yes, or a list of changes. |
-
-<details>
-<summary><b>One build is enough</b></summary>
-
-- The full build runs once, after the last task.
-- The person can also say "one build for X issues". Then several finished features share it.
-
-</details>
-
-<details>
-<summary><b>Why the code is reviewed here, and always once</b></summary>
-
-- Tests and the comparison with the plan do not see everything: a memory leak or a rare crash stands in no plan.
-- The review knows the measurements, so it looks at the slow places first.
-- One review sees the whole feature and how its parts work together, instead of six small ones.
-- Something needs a new decision: it becomes a new task or a change in phase 1.
-
-</details>
-
-<details>
-<summary><b>When is it fast enough?</b></summary>
-
-- The goal is the number in the requirements. Reached: go on.
-- No number there: only measure and show it. The person decides.
-- OPTIMIZE changes only the inside, never the contract. All tests run again.
-- The same goal is missed twice: the AI stops and asks.
-
-</details>
-
----
-
-## Phase 6: feature completion
-
-> **Runs:** once per feature · **Leads:** AI · **Ends with:** the closed feature
-
-**Is anything left over?**
-
-```mermaid
-%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
-flowchart TD
-    IN["From phase 5<br>The result is approved"] --> A["CLEANUP"]
-    A --> B["CHECK DOCS 📚"]
-    B --> C["CHANGELOG"]
-    C --> D["CLOSE 🏁"]
-    D --> GO["Next feature<br>of the tracker"]
-    classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
-    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class A,B,C,D build
-    class IN,GO top
-```
-
-| Step | Question | What comes out |
-|---|---|---|
-| CLEANUP | Is anything left over? | No leftover files, glossary up to date. |
-| CHECK DOCS 📚 | Do the docs match the result? | Checked pages with real screenshots and numbers. |
-| CHANGELOG | What is new for the user? | One line for the release notes. |
-| CLOSE 🏁 | Is every issue closed? | The feature branch is merged into the [main branch](#how-the-branches-work), the feature is closed. |
-
----
-
-## Who leads
-
-- **The AI leads:** it delivers a result, the person confirms or corrects it.
-- **The person leads:** the AI asks good questions until the answer is on the table, then writes it down.
-
-<details>
-<summary><b>One feature as a conversation</b></summary>
-
-```mermaid
-sequenceDiagram
-    participant P as Person
-    participant O as Orchestrator (AI)
-    participant A as Role agents (AI)
-    O->>P: brainstorm, one question at a time
-    P-->>O: idea, must, nice, out
-    O->>A: research: does it exist?
-    A-->>O: facts, useful classes
-    loop rest of phase 1, issue by issue
-        O->>P: one question, options, recommendation
-        P-->>O: decision
-        O->>A: write the draft, review the text
-        O->>O: set the issue to Done
-    end
-    O->>P: APPROVE FEATURE, links to all issues and wiki pages
-    P-->>O: Done, the feature is approved
-    O->>P: APPROVE TASKS, the list of tasks in order
-    P-->>O: Done, the tasks are approved
-    loop phases 3 and 4, task by task
-        O->>A: build the task
-        A-->>O: ping: please check
-        O->>A: compile, test, review, compare with the plan
-        A-->>O: pong: findings, until nothing is found
-        O->>P: REVIEW TASK, please try it
-        P-->>O: yes, or a list of changes
-        O->>O: merge
-    end
-    O->>A: build once, check the whole feature
-    O->>P: REVIEW FEATURE
-    P-->>O: Done
-    O->>A: clean up, check the docs, close
-```
-
-</details>
-
----
-
-## When no person is there
-
-The work does not have to stop. A **human agent** answers the questions for the person.
-
-| | The person is away | Fully automatic |
-|---|---|---|
-| Questions | human agent | human agent |
-| APPROVE FEATURE, APPROVE TASKS, REVIEW FEATURE | wait for the person | accepted by the AI, with a note |
+| Questions | the AI answers | the AI answers |
 | REVIEW TASK | decided by the AI reviewers | decided by the AI reviewers |
+| All other gates | wait for you | accepted by the AI, with a note |
 
-It never publishes a release, never deletes something for good, never changes a frozen decision and never loosens a test. The person can reopen every answer later.
+- The AI takes the recommended option and marks the answer as its own. You can reopen it later.
+- It never publishes a release, deletes something for good, changes the frozen plan or loosens a test.
 
-<details>
-<summary><b>How the human agent decides</b></summary>
-
-- It takes the recommended option, unless a rule or an earlier decision says otherwise.
-- It thinks like a careless user: nothing may behave unpredictably.
-- It asks back when a question is unclear, instead of guessing.
-- Hard design questions go to the **advisor** first.
-- Nothing is skipped because nobody watches.
-- An API and its UI stay one feature, like `TimeSpan` and `TimeSpanPicker` ([#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)). A neighbour idea becomes its own feature, like `Stopwatch` ([#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942)).
-- Each answer is written into its issue, marked "Decided by the human agent".
-
-</details>
+You want the AI to work alone from the start? Then take [Full Agentic](Full-Agentic-Development).
 
 ---
 
-## The Action-Decision-Dashboard
+## 5. The Action-Decision-Dashboard
 
-Every decision lands on one page: when, who, the question, the answer, the issue and the pull request.
+Every decision on one page: when, who, the question, the answer, the issue and the pull request.
 
-- The newest decisions come first. What was decided without the person stands out in color.
+- The newest come first. What was decided without you stands out in color.
 - The issue is the record, the dashboard is the overview.
-- It is a private page for the person, not part of this wiki.
+- It is a private page for you, not part of this wiki.
 
 ---
 
-## How the texts are written
+## 6. How the texts are written
 
-- Short and direct: bullets, small paragraphs, one thread from top to bottom.
-- Built with the template of its type.
-- Titled `TYPE symbol Title`, for example `CONTRACT 🤝 Name the API of DataTableReader`. All types: [Issue Symbols](Issue-Symbols).
-- Something is open: it is asked, not hidden.
+- Short and direct, with one thread from top to bottom.
+- Built with the template of their type.
+- Titled `TYPE symbol Title`, for example `CONTRACT 🤝 Name the API of DataTableReader`.
+- Something is open? It is asked, not hidden.
 
 Whoever knows Godot should understand any issue without opening the code.
 
 ---
 
-**See also:** [Agentic Workflows](Agentic-Workflows) for the choice between the workflows · [Develop a feature from A to Z](How-To-Develop-A-Feature) for the technical steps · [Issue Symbols](Issue-Symbols) for all title prefixes
+**See also:** [Agentic Workflows](Agentic-Workflows) · [Develop a feature from A to Z](How-To-Develop-A-Feature) · [Issue Symbols](Issue-Symbols)

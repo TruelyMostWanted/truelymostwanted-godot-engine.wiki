@@ -119,7 +119,7 @@ python3 modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin 
 <sub>[`truely/CONVENTIONS.md`, lines 226–230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/truely/CONVENTIONS.md#L226-L230)</sub>
 <!-- /embed -->
 - Local green = build without errors or warnings, unit tests, Example and Test in both languages, `--doctool` without diff.
-- **Keep the branch.** A feature with tasks: each task is squashed into the feature branch, the feature goes in with a merge commit. See [How the branches work](Agentic-AI-Workflow#how-the-branches-work). A small change without tasks is one squash:
+- **Keep the branch.** A feature with tasks: each task is squashed into the feature branch, the feature goes in with a merge commit. See [GitHub rules](Agentic-AI-Workflow#22-github-rules). A small change without tasks is one squash:
 ```bash
 gh pr create --base truely-godot-engine --head 03-feature-path-prefix-server --fill
 gh pr merge --squash

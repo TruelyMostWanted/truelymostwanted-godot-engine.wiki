@@ -120,7 +120,7 @@ gitGraph
 - No work without an issue.
 - The FEATURE is the parent. Its steps and tasks are sub-issues, in working order.
 - Decisions go into the issue text, not into comments. Only exception: [the four comments](#322-the-four-comments) of a FEATURE.
-- A label shows the size of a task, from `merge-request: xs` to `merge-request: xxl`. First the estimate, after the merge the real size.
+- A label shows the size of a task, from `merge-request: xs` to `merge-request: xxl`. The issue keeps the estimate, the pull request gets the real size.
 
 **Branches**
 
@@ -134,8 +134,6 @@ gitGraph
 - One task, one pull request, one topic. It links its issue.
 - A task is **squashed** into the feature branch: one task, one commit.
 - A finished feature gets a **merge commit**. So one command can take it back.
-
-Details: [How the branches work](Agentic-AI-Workflow#how-the-branches-work)
 
 ---
 
@@ -160,7 +158,7 @@ An AI reads 3000 lines at once. You do not. Small pull requests help everyone:
 - **Planned:** at most 600 lines. Aim for 🟩 **M**, code always grows a little.
 - **While building:** at 800 lines or 18 code files the AI stops and splits the task.
 - **One topic stays together.** Never cut in the middle of a thought to reach a number.
-- **Only code counts**, not images, sounds, scenes, unit tests or docs. [All rules](Agentic-AI-Workflow#how-big-should-a-pull-request-be)
+- **Only code counts**, not images, sounds, scenes, unit tests or docs. [All rules](Agentic-AI-Workflow#23-optimal-pull-request-size-for-humans)
 
 ---
 
@@ -265,15 +263,18 @@ flowchart LR
 
 #### 3.1.3. Alone or in parallel?
 
-The development director chooses:
+At the start of a feature the development director looks at the number and sizes of its tasks:
 
-| Case | Who builds |
+| The feature has | Who builds |
 |---|---|
-| Small tasks that belong together | One developer or the director, one after another |
-| One bigger task | Two developers: one writes the code, one the unit tests |
-| Independent tasks with different files | Up to five developers, one task each |
-| A task needs the class of another one | It waits |
+| Only 🟪 XS and 🟦 S tasks, together up to 1500 lines | **Alone:** one developer, one task after another |
+| A chain, each task needs the one before | **Alone**, whatever the size |
+| Several 🟩 M or 🟨 L tasks that need nothing from each other | **Team:** 2 to 5 developers, one task each |
+| One bigger task by itself | **Two developers:** code and unit tests at the same time. The tests follow the docs and the requirements, not the code. |
 
+*The numbers are a first guess. The first features will show better ones.*
+
+- **The choice is written down** with its reason, in the table of the FEATURE. It can change later.
 - **Parallel is faster, not cheaper.** Every developer has to read first.
 - **Own folder, own branch.** Building in parallel, merging one after another.
 - **One task stays one pull request**, even with two developers.
@@ -339,14 +340,14 @@ flowchart TD
 | BRAINSTORM 🧠 | comment 1 | feature planner | Ideas: must, nice, out. Open questions. | can skip it |
 | RESEARCH ✒️ | comment 2 | feature planner | What already exists | can skip it |
 | REQUIREMENTS ✅ | comment 3 | feature planner | Numbered sentences, each with its proof | **read it** |
-| CONCEPT 💡 | comment 4 | feature planner | How it works, its data, platforms it cannot run on | can skip it |
+| CONCEPT 💡 | comment 4 | feature planner | How it works, its data, new folders and classes, platforms it cannot run on | can skip it |
 | MOCKUP 📐 | issue | UI/UX designer | A picture of every screen in every state | **look at it** |
 | DOCS 📚 | issue | feature planner | Class pages and guide, in the wiki | **read it** |
 | 🟪 APPROVE FEATURE 📝 | issue | you | Yes, or a list of changes | **decide** |
 
 - **No screen, no MOCKUP.** Then the DOCS follow the CONCEPT.
 - **The docs are the contract.** They come before the code, and the code follows them exactly.
-- **Files are not planned here.** Each task names its own.
+- **New folders and classes** stand in the CONCEPT. All other files are named by the tasks.
 - **Only you can answer it?** The AI asks at once and recommends something. The rest it decides and writes down.
 
 Your yes freezes the plan. The AI can never give it.
@@ -372,6 +373,8 @@ BRAINSTORM, RESEARCH, REQUIREMENTS and CONCEPT stand under the FEATURE. One page
 
 All other comments are for talking.
 
+**No DATAMODEL, CONTRACT or PATHS issue here:** the data stands in the CONCEPT, the names on the class pages, the files in the tasks.
+
 #### 3.2.3. Questions and decisions
 
 **One table in the FEATURE**, for both phases:
@@ -386,7 +389,7 @@ All other comments are for talking.
 - **Rows are never deleted.** A changed mind gets a new row that names the old one.
 - **No answer yet?** The row says "open", with a recommendation.
 - **Answers from a chat or a comment** are copied here at once.
-- **All features together:** [Action-Decision-Dashboard](Agentic-AI-Workflow#the-action-decision-dashboard)
+- **All features together:** [Action-Decision-Dashboard](Agentic-AI-Workflow#5-the-action-decision-dashboard)
 
 #### 3.2.4. Why numbered requirements?
 
@@ -454,9 +457,11 @@ flowchart TD
 | Part | For | Content |
 |---|---|---|
 | **Top** | you | Goal, size, what works afterwards |
-| **Details**, folded in | the agent | Requirements with values, signatures, files, tests, what must be built before |
+| **Details**, folded in | the agent | Requirements with values, signatures, every file it changes, tests, what must be built before |
 
 The details are complete. The agent never needs the plan.
+
+**All files at a glance:** a script collects the files of all tasks into one folded list in the FEATURE. The development director uses it too: only tasks with different files run in parallel.
 
 #### 3.3.3. Why a second look?
 
@@ -487,6 +492,8 @@ A full build takes long and needs the whole computer. So about five features sha
 | The plan contradicts itself | asks you |
 | The same thing fails twice | stops this feature and reports |
 
+**You are away?** Open questions wait in the table with a recommendation. The work goes on elsewhere.
+
 It never does these things alone:
 
 - approve a feature
@@ -495,7 +502,7 @@ It never does these things alone:
 - loosen or remove a test
 - delete anything for good, such as a branch or one of the four comments
 
-What it decided without you stands on the [Action-Decision-Dashboard](Agentic-AI-Workflow#the-action-decision-dashboard) and in the issue.
+What it decided without you stands on the [Action-Decision-Dashboard](Agentic-AI-Workflow#5-the-action-decision-dashboard) and in the issue.
 
 ---
 
