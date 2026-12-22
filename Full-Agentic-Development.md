@@ -56,7 +56,8 @@ Every agent has one job and its own rules. It loads only what this job needs. An
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 16, "rankSpacing": 40, "padding": 6, "wrappingWidth": 220}}}%%
 flowchart LR
     O["Orchestrator"] --> P1["Plan"] & P2["Build"] & P3["Check and finish"] & P4["Support"]
-    P1 --> FP["Feature planner"] & UX["UI/UX designer"] & TP["Task planner"]
+    P1 --> FD["Feature director"]
+    FD --> FP["Feature planner"] & UX["UI/UX designer"] & TP["Task planner"]
     P2 --> BU["Builder<br>code, UI, files"] & AD["Art director<br>art"]
     AD --> A2["2D artist"] & A3["3D artist"] & AU["Audio artist"]
     P3 --> RE["Reviewer"] & PT["Playtester"] & FI["Finalizer"]
@@ -66,7 +67,7 @@ flowchart LR
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
     class O,P4,MI,RP,AN top
-    class P1,FP,UX,TP plan
+    class P1,FD,FP,UX,TP plan
     class P2,BU,AD,A2,A3,AU build
     class P3,RE,PT,FI check
 ```
@@ -74,6 +75,7 @@ flowchart LR
 | Agent | What it does | When | Model to start with |
 |---|---|---|---|
 | **Orchestrator** | Starts the agents and scripts, publishes, merges. It writes no feature itself. | always | Opus |
+| **Feature director** | Leads the plan from the wish to the finished tasks, talks with the person, and keeps texts, pictures and tasks free of contradictions. | once per feature | Fable |
 | **Feature planner** | The FEATURE with its four comments, and the DOCS: class pages and guide. | once per feature | Fable |
 | **UI/UX designer** | Draws the MOCKUP: every state, spacing, texts, keyboard and gamepad, accessibility. Later compares the screenshots with it. | per feature with a user interface | Opus |
 | **Task planner** | Cuts the feature into tasks and writes each one completely. | once per feature | Fable |
@@ -92,7 +94,11 @@ flowchart LR
 *The models are a first guess. The first features built this way will show which ones are good enough.*
 
 > [!NOTE]
-> **The art director can be the artist too.** For a small job, such as two icons, it plays the 2D, 3D or audio artist itself, like a mimic. That saves a handover. For bigger work it starts the artists. What it made itself is checked by the UI/UX designer, sounds by the person.
+> **A director can do the work too.** The feature director and the art director may start their agents, or play these roles themselves, like a mimic.
+>
+> - **Small job:** the director does it alone. That saves a handover, and nobody has to read the plan again.
+> - **Big job:** the director starts the agents and puts the results together.
+> - **What a director made is checked by someone else:** the plan by the person at APPROVE FEATURE, art by the UI/UX designer, sounds by the person.
 
 The rules between them:
 
@@ -239,7 +245,7 @@ flowchart TD
 
 | Step | Runs | Who | What comes out |
 |---|---|---|---|
-| PLAN TASKS | once per feature | task planner | One issue per task with everything needed to build it: requirements, signatures, files, tests, size. |
+| PLAN TASKS | once per feature | task planner, or the feature director itself | One issue per task with everything needed to build it: requirements, signatures, files, tests, size. |
 | BUILD TASK | per task | a fresh builder, for ART the art director, alone or with an artist | The code with its unit tests and its class reference. |
 | CHECK TASK | per task | scripts | The changed files compile, the pre-commit hooks pass, size, files and names match the task. |
 | MERGE TASK | per task | script | One pull request, squashed into the feature branch. |
@@ -251,7 +257,7 @@ flowchart TD
 
 ### One agent, one task
 
-The task planner reads the plan once and writes the tasks. Each task is then built by a fresh agent that reads only its task and the code. It is the same text a person reads.
+The plan is read once, to write the tasks. Each task is then built by a fresh agent that reads only its task and the code. It is the same text a person reads.
 
 - **Why not one agent for everything?** An AI reads its whole memory again with every step. The longer it works, the more each step costs.
 - **Scripts instead of agents:** whatever a script can check, no agent checks.
