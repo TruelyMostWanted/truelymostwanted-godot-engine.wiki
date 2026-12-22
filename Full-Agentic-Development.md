@@ -60,7 +60,8 @@ flowchart LR
     FD --> FP["Feature planner"] & UX["UI/UX designer"] & TP["Task planner"]
     P2 --> BU["Builder<br>code, UI, files"] & AD["Art director<br>art"]
     AD --> A2["2D artist"] & A3["3D artist"] & AU["Audio artist"]
-    P3 --> RE["Reviewer"] & PT["Playtester"] & FI["Finalizer"]
+    P3 --> TD["Test director"]
+    TD --> UT["Unit tester"] & RE["Reviewer"] & PT["Playtester"] & FI["Finalizer"]
     P4 --> MI["Mimic"] & RP["Reporter"] & AN["Analyzer"]
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
@@ -69,7 +70,7 @@ flowchart LR
     class O,P4,MI,RP,AN top
     class P1,FD,FP,UX,TP plan
     class P2,BU,AD,A2,A3,AU build
-    class P3,RE,PT,FI check
+    class P3,TD,UT,RE,PT,FI check
 ```
 
 | Agent | What it does | When | Model to start with |
@@ -84,6 +85,8 @@ flowchart LR
 | **2D artist** | Icons and images. | per ART task | Opus |
 | **3D artist** | Models, materials and animations. | per ART task | Opus |
 | **Audio artist** | Music and sounds. | per ART task | Opus |
+| **Test director** | Leads everything after the last task: common build, tests, review, playtest, finish. Collects all findings into one list for the builder and says when a feature is green. | per common build | Opus |
+| **Unit tester** | Finds out why a unit test is red, and finds tests that are missing or can never turn red. The tests themselves are written by the builder. | per common build | Opus |
 | **Reviewer** | Reads the whole feature once. | once per feature | Fable |
 | **Playtester** | Finds out why a playtest is red. | only when a script reports red | Sonnet |
 | **Finalizer** | Checks the docs, writes the line for the release notes, closes the feature. | once per feature | Sonnet |
@@ -94,11 +97,12 @@ flowchart LR
 *The models are a first guess. The first features built this way will show which ones are good enough.*
 
 > [!NOTE]
-> **A director can do the work too.** The feature director and the art director may start their agents, or play these roles themselves, like a mimic.
+> **A director can do the work too.** The feature director, the art director and the test director may start their agents, or play these roles themselves, like a mimic.
 >
 > - **Small job:** the director does it alone. That saves a handover, and nobody has to read the plan again.
 > - **Big job:** the director starts the agents and puts the results together.
 > - **What a director made is checked by someone else:** the plan by the person at APPROVE FEATURE, art by the UI/UX designer, sounds by the person.
+> - **Two limits for the test director:** it never repairs code, that is the job of the builder. And the review is always done by a fresh reviewer.
 
 The rules between them:
 
@@ -249,7 +253,7 @@ flowchart TD
 | BUILD TASK | per task | a fresh builder, for ART the art director, alone or with an artist | The code with its unit tests and its class reference. |
 | CHECK TASK | per task | scripts | The changed files compile, the pre-commit hooks pass, size, files and names match the task. |
 | MERGE TASK | per task | script | One pull request, squashed into the feature branch. |
-| TEST RUN | once for several features | script | One full build and all unit tests. |
+| TEST RUN | once for several features | scripts, led by the test director | One full build and all unit tests. |
 | SECOND LOOK | once per feature | reviewer | A list of mistakes. It knows which tests are red. |
 | FIX 🔨 | one round | builder | A BUGFIX task with a test that shows each mistake. |
 | PLAYTEST 🎮 | once for several features | scripts and the UI/UX designer for the screenshots, the playtester only when something is red | Examples in GDScript and C#, screenshots for the wiki, measurements. |
