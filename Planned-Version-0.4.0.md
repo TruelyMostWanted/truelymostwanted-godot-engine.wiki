@@ -525,9 +525,11 @@ A [`VideoCommand`](Class-VideoCommand) is one film action as data: play, stop, p
 
 #### Add recording of GIF and WebM in the editor and at runtime
 
-**State:** ⚪ Idea · **Issue:** [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958)
+**State:** 🟡 In review · **Guide:** [Record Clips](Record-Clips) · **Issue:** [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958)
 
-Record the picture of the game as GIF and as WebM. The encoder for WebM is in the engine already, GIF needs a small one.
+<a href="Record-Clips"><img src="images/Record-Clips/game.png" alt="Sketch of a jump game with a bar below: ready, recording, saving, saved, failed" width="100%"></a>
+
+One call records the running game as WebM with sound or as GIF, while the player plays on. [`ClipRecorderServer`](Class-ClipRecorderServer) puts the clip next to the screenshots. Movie Maker writes both formats, too. For WebM only the source code of the encoder is in the engine today. It is switched off and not built, so it has to be added to the build. GIF needs a small writer of its own.
 
 ---
 

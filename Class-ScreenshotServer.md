@@ -114,7 +114,7 @@ public override void _UnhandledInput(InputEvent @event)
 
 ### Version 0.4.0
 
-Features: [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959) (Frozen). When a feature is released, its rows and texts move into the sections above.
+Features: [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959) (Frozen), [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958) (Planned). When a feature is released, its rows and texts move into the sections above.
 
 #### Screenshot Overlays
 
@@ -148,3 +148,17 @@ string path = ScreenshotServer.TakeScreenshot();
 ```
 
 Guide: [Screenshot Overlays](Screenshot-Overlays).
+
+#### Clips In The Same Folder
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958)
+
+[ClipRecorderServer](Class-ClipRecorderServer) records clips of the game. No call of this class changes.
+
+- Clips go into `ProjectSettings.display/screenshots/folder`, next to the screenshots.
+- Their name comes from `ProjectSettings.display/clips/file_name`, with the same placeholders as `ProjectSettings.display/screenshots/file_name`.
+
+Guide: [Record Clips](Record-Clips).

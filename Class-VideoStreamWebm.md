@@ -15,7 +15,9 @@
 
 1\. [Description](#description)<br>
 2\. [Example](#example)<br>
-3\. [Guides](#guides)
+3\. [Guides](#guides)<br>
+4\. [Planned Changes](#planned-changes)<br>
+&emsp;4.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -67,3 +69,24 @@ GetNode<VideoStreamPlayer>("VideoStreamPlayer").Play();
 - [Guide: 196-feature-webm-video](WebM-Video)
 - [Guide: WebM Video](WebM-Video#load-at-runtime)
 - [Opus audio](Opus-Audio)
+
+## Planned Changes
+
+### Version 0.4.0
+
+Features: [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958) (Planned). When a feature is released, its rows and texts move into the sections above.
+
+#### Recorded Clips
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958)
+
+The engine gets a WebM encoder. No property and no call of this class changes.
+
+- [ClipRecorderServer](Class-ClipRecorderServer) and Movie Maker write `.webm` files with VP8 and Opus. This class plays them.
+- `ResourceSaver.save()` still cannot write `.webm`: a `VideoStreamWebm` holds a path, not the pictures.
+- A build with `webm_encoder=no` only plays. A build with `webm_vp8=no` can write clips, but not play them.
+
+Guide: [Record Clips](Record-Clips).
