@@ -331,7 +331,7 @@ The game goes on in each case.
 | What you do | What happens |
 |---|---|
 | Add the same listener twice | An error. It is still called once. `has_listener()` tells whether it is there. |
-| Send a text, the listener wants an `int` | An error with the event and the function. The others still hear it. In C#, there is no error: the value is converted, as with every signal in Godot. (decided by me, 2026-12-22) |
+| Send a text, the listener wants an `int` | An error with the event and the function. The others still hear it. C# and C++ convert the value instead, as with every signal in Godot. If different types can come, take a `Variant` in the listener. (decided by me, 2026-12-22) |
 | Use an empty name | An error, nothing is sent or added. |
 | Two listeners send each other's event | An error after 64 events inside each other. The last one is not sent. |
 | Use a C# lambda with local variables | It stays after its node is freed. Remove it yourself, or use a method. |
