@@ -148,6 +148,20 @@ The issues of a feature stand in working order. Read them from top to bottom and
 
 ---
 
+### What does the status of an issue say?
+
+GitHub shows a status next to the title of every issue. It means the same for every kind of issue:
+
+| Status | Meaning |
+|---|---|
+| `Backlog` | On hold. |
+| `Todo` | Still open, nobody works on it. |
+| `In progress` | It is planned, built, tested or repaired. A feature with all tasks closed stays here until its test is done. |
+| `In review` | Any APPROVE or REVIEW waits for the person. |
+| `Done` | Closed. A feature only when all its tasks, the playtest, the reviews and the approvals are done. |
+
+A pull request has boxes only for what is proven when it is merged. What the whole feature must still show is a box in its PLAYTEST issue.
+
 ## The six phases
 
 Every phase below looks the same: a short card, the diagram, a table of its steps, then the details to fold out.
