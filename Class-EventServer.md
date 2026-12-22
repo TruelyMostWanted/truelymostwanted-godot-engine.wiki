@@ -117,7 +117,7 @@ Emitted for every event, after its listeners. Use it for a log, statistics or ac
 
 | Version | Constant | Value | Description |
 |---|---|---|---|
-| 0.4.0 | `MAX_EMIT_DEPTH` | 64 | So many events can run inside each other, when listeners send events themselves. The next one is an error. |
+| 0.4.0 | `MAX_EMIT_DEPTH` | 64 | So many events can run inside each other, when listeners send events themselves. The next one is an error. From then on nothing more is sent until the outermost event has returned, so listeners that answer each other without end cannot stop the game. (decided by me, 2026-12-22) |
 
 ## Method Descriptions
 
@@ -142,7 +142,9 @@ Sends an event and returns after all listeners ran. Nobody listens: nothing happ
 
 From another thread it returns at once. The listeners run on the main thread at the end of the frame, in the order in which the thread sent the events. If the sender was freed in between, listeners get `null`.
 
-On invalid input: an empty name gives an error and nothing is sent. A listener whose parameters do not fit gives an error with the event name, and the others are still called. In C# and C++, a value of another type is converted instead, as with every signal in Godot (a debug build of a GDExtension also prints the error). A listener that takes a `Variant` gets the value as it was sent. (decided by me, 2026-12-22) More than `MAX_EMIT_DEPTH` events inside each other give an error, and the last one is not sent. A name outside the declared names gives a warning, and the event is sent.
+A `RefCounted` that sends from its own `NOTIFICATION_PREDELETE` counts as freed: listeners get `null`, and those that wait for this sender do not hear it.
+
+On invalid input: an empty name gives an error and nothing is sent. A listener whose parameters do not fit gives an error with the event name, and the others are still called. In C# and C++, a value of another type is converted instead, as with every signal in Godot (a debug build of a GDExtension also prints the error). GDScript converts `float` and `bool` to `int` too, without an error. If a C# listener made with `Callable.From()` has a wrong number of parameters, the error does not name the event. A listener that takes a `Variant` gets the value as it was sent. (decided by me, 2026-12-22) The first event above `MAX_EMIT_DEPTH` gives one error and is not sent. After that, every event is dropped without a further error, until the outermost one has returned. (decided by me, 2026-12-22) A name outside the declared names gives a warning, and the event is sent.
 
 ### has_listener
 `bool` **has_listener**(event: `StringName`, listener: `Callable`, sender: `Object` = null) const

@@ -332,7 +332,7 @@ An event always sends a `Variant`. Your listener chooses how to take it. Both wo
 | | Fixed type, such as `int` | `Variant` |
 |---|---|---|
 | Use it when | the event always sends the same type | different types can come, or one function hears many events |
-| Who checks the type | GDScript: Godot, with an error. C# and C++: nobody, a wrong value is converted | you, in the listener |
+| Who checks the type | GDScript: Godot, with an error, but `float` and `bool` become an `int` without one. C# and C++: nobody, a wrong value is converted | you, in the listener |
 | You are responsible for | sending the right type everywhere | checking the type before you use the value |
 
 **Fixed type:** short, and the value is ready to use.
@@ -392,7 +392,7 @@ The game goes on in each case.
 | Add the same listener twice | An error. It is still called once. `has_listener()` tells whether it is there. |
 | Send a text, the listener wants an `int` | An error with the event and the function. The others still hear it. C# and C++ convert the value instead, as with every signal in Godot. If different types can come, take a `Variant`, see [Fixed type or Variant](#fixed-type-or-variant). (decided by me, 2026-12-22) |
 | Use an empty name | An error, nothing is sent or added. |
-| Two listeners send each other's event | An error after 64 events inside each other. The last one is not sent. |
+| Two listeners send each other's event | One error after 64 events inside each other. Nothing more is sent until the outermost event has returned. (decided by me, 2026-12-22) |
 | Use a C# lambda with local variables | It stays after its node is freed. Remove it yourself, or use a method. |
 
 ![Sketch of the errors in the debugger: typo, wrong type, endless loop and added twice](images/Broadcast-Events/debugger-errors.png)
