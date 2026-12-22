@@ -292,81 +292,82 @@ The order is always the same: the built-in look, or your style in its place. The
 
 ### 8. Change the colors at night
 
-Swap the style when the dark mode of the [color tokens](Color-Tokens) changes:
+Your game says when it is night. Here that is a plain value, `is_night`. Swap the style when it changes:
 
 **GDScript**
 ```gdscript
 const NIGHT: OpenStreetMapStyle = preload("res://maps/night_style.tres")
 
-func follow_dark_mode() -> void:
-	ColorTokenServer.tokens_changed.connect(update_look)
+var is_night := false
+
+func set_night(night: bool) -> void:
+	is_night = night
 	update_look()
 
 func update_look() -> void:
-	city.style = NIGHT if ColorTokenServer.is_dark() else null
+	city.style = NIGHT if is_night else null
 ```
 
 **C#**
 ```csharp
 private OpenStreetMapStyle _night = GD.Load<OpenStreetMapStyle>(path: "res://maps/night_style.tres");
+private bool _isNight;
 
-private void FollowDarkMode()
+private void SetNight(bool isNight)
 {
-    ColorTokenServer.TokensChanged += UpdateLook;
+    _isNight = isNight;
     UpdateLook();
 }
 
 private void UpdateLook()
 {
-    _city.Style = ColorTokenServer.IsDark() ? _night : null;
+    _city.Style = _isNight ? _night : null;
 }
 ```
 
 **C++ (GDExtension)**
 ```cpp
-// Also needs <godot_cpp/classes/engine.hpp> and <godot_cpp/classes/resource_loader.hpp>.
-void Game::follow_dark_mode() {
-	night = ResourceLoader::get_singleton()->load("res://maps/night_style.tres"); // Ref<Resource> night;
-	Object *tokens = Engine::get_singleton()->get_singleton("ColorTokenServer");
-	tokens->connect("tokens_changed", callable_mp(this, &Game::update_look));
+// Also needs <godot_cpp/classes/resource_loader.hpp>.
+// Members of Game: Ref<Resource> night; bool is_night = false;
+void Game::set_night(bool p_night) {
+	night = ResourceLoader::get_singleton()->load("res://maps/night_style.tres");
+	is_night = p_night;
 	update_look();
 }
 
 void Game::update_look() {
-	Object *tokens = Engine::get_singleton()->get_singleton("ColorTokenServer");
-	city->set("style", tokens->call("is_dark") ? Variant(night) : Variant());
+	city->set("style", is_night ? Variant(night) : Variant());
 }
 ```
 
 `null` is the built-in look.
 
-An override does not know day and night. It wins over both styles, so green grass would stay bright at night. If you use overrides, set them again at the same moment, for example from two tokens of your own. `update_look()` from above then becomes:
+An override does not know day and night. It wins over both styles, so green grass would stay bright at night. If you use overrides, set them again at the same moment, with fixed colors of your own. `update_look()` from above then becomes:
 
 **GDScript**
 ```gdscript
 func update_look() -> void:
-	city.style = NIGHT if ColorTokenServer.is_dark() else null
-	city.set_color_override(OpenStreetMap2D.COLOR_CATEGORY_BACKGROUND, ColorTokenServer.get_color(&"map_ground"))
-	city.set_color_override(OpenStreetMap2D.COLOR_CATEGORY_BUILDINGS, ColorTokenServer.get_color(&"map_buildings"))
+	city.style = NIGHT if is_night else null
+	city.set_color_override(OpenStreetMap2D.COLOR_CATEGORY_BACKGROUND, Color("#232733") if is_night else Color("#f2efe9"))
+	city.set_color_override(OpenStreetMap2D.COLOR_CATEGORY_BUILDINGS, Color("#4a4550") if is_night else Color("#c9b7a6"))
 ```
 
 **C#**
 ```csharp
 private void UpdateLook()
 {
-    _city.Style = ColorTokenServer.IsDark() ? _night : null;
-    _city.SetColorOverride(category: OpenStreetMap2D.ColorCategory.Background, color: ColorTokenServer.GetColor(token: "map_ground"));
-    _city.SetColorOverride(category: OpenStreetMap2D.ColorCategory.Buildings, color: ColorTokenServer.GetColor(token: "map_buildings"));
+    _city.Style = _isNight ? _night : null;
+    _city.SetColorOverride(category: OpenStreetMap2D.ColorCategory.Background, color: new Color(code: _isNight ? "#232733" : "#f2efe9"));
+    _city.SetColorOverride(category: OpenStreetMap2D.ColorCategory.Buildings, color: new Color(code: _isNight ? "#4a4550" : "#c9b7a6"));
 }
 ```
 
 **C++ (GDExtension)**
 ```cpp
 void Game::update_look() {
-	Object *tokens = Engine::get_singleton()->get_singleton("ColorTokenServer");
-	city->set("style", tokens->call("is_dark") ? Variant(night) : Variant());
-	city->call("set_color_override", 0, tokens->call("get_color", "map_ground")); // COLOR_CATEGORY_BACKGROUND
-	city->call("set_color_override", 5, tokens->call("get_color", "map_buildings")); // COLOR_CATEGORY_BUILDINGS
+	city->set("style", is_night ? Variant(night) : Variant());
+	city->call("set_color_override", 0, Color::html(is_night ? "#232733" : "#f2efe9")); // COLOR_CATEGORY_BACKGROUND
+	city->call("set_color_override", 5, Color::html(is_night ? "#4a4550" : "#c9b7a6")); // COLOR_CATEGORY_BUILDINGS
 }
 ```
 

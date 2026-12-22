@@ -44,7 +44,7 @@ An [OpenStreetMap2D](Class-OpenStreetMap2D) without a style uses a built-in look
 - **Shared:** several maps can use one style. A change is seen at once, also while the game runs.
 - **Only one map, only a color:** use [set_color_override](Class-OpenStreetMap2D#set_color_override) at the node. The style stays as it is.
 
-A style that changes with light and dark is two styles. Swap them when [ColorTokenServer](Class-ColorTokenServer) emits `tokens_changed`.
+A style that changes with day and night is two styles. Your game swaps them, see [the guide](City-Maps#8-change-the-colors-at-night).
 
 Change it from the main thread only. It works the same on all platforms and on the web.
 

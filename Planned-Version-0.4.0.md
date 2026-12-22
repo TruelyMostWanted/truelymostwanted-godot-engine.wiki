@@ -75,9 +75,11 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 ### File formats
 
-- [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919) [Load and save large data files in the background](#load-and-save-large-data-files-in-the-background)
 - [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916) [Store data field after field, with Apache Parquet as a new format](#store-data-field-after-field-with-apache-parquet-as-a-new-format)
+- [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919) [Load and save large data files in the background](#load-and-save-large-data-files-in-the-background)
 - [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) [Fix silent failures when reading `res://` files missing from the export](#fix-silent-failures-when-reading-res-files-missing-from-the-export)
+- [#1616](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1616) [Improve the Create Table window for SQLite](#improve-the-create-table-window-for-sqlite)
+- [#1617](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1617) [Keep table rules when the SQLite dock rebuilds a table](#keep-table-rules-when-the-sqlite-dock-rebuilds-a-table)
 
 ### Network
 
@@ -102,6 +104,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 - [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931) [Add support for animated PNG (APNG) and GIF](#add-support-for-animated-png-apng-and-gif)
 - [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959) [Add info overlays to screenshots (version, date, system info)](#add-info-overlays-to-screenshots-version-date-system-info)
+- [#940](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/940) [Add a paint tool for `DrawableTexture2D`](#add-a-paint-tool-for-drawabletexture2d)
 
 ### Video
 
@@ -142,8 +145,8 @@ After [Version 0.3.3](Whats-New-0.3.3)
 ### GUI
 
 - [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) [Add a date and time picker control](#add-a-date-and-time-picker-control)
-- [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937) [Add a chart control that draws data points as a graph](#add-a-chart-control-that-draws-data-points-as-a-graph)
 - [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938) [Add named color tokens with light, dark and high-contrast variants](#add-named-color-tokens-with-light-dark-and-high-contrast-variants)
+- [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937) [Add a chart control that draws data points as a graph](#add-a-chart-control-that-draws-data-points-as-a-graph)
 - [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962) [Add a container that adapts its layout to the screen size](#add-a-container-that-adapts-its-layout-to-the-screen-size)
 - [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) [Use transition screens from tweens](#use-transition-screens-from-tweens)
 - [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939) [Add toast notifications](#add-toast-notifications)
@@ -153,7 +156,6 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 ### Editor
 
-- [#940](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/940) [Add a paint tool for `DrawableTexture2D`](#add-a-paint-tool-for-drawabletexture2d)
 - [#957](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/957) [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock)
 
 ### Parameters
@@ -278,16 +280,6 @@ A static `Callable` bound to a node crashed the game while it closed (exit code 
 
 ### File formats
 
-#### Load and save large data files in the background
-
-**State:** 🔵 Frozen · **Guide:** [Load and save large data files in the background](Background-Data-Files) · **Issue:** [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919)
-
-<a href="Background-Data-Files"><img src="images/Background-Data-Files/game-loading.png" alt="Loading screen with a progress bar and Cancel, saving sign, message after an error" width="100%"></a>
-
-Data files load and save in the background in every format, with progress and cancel, so the game does not stall. After a failure or a cancel, your data and the old file are as before. The Tables dock opens large CSV, JSON and Parquet files page by page.
-
----
-
 #### Store data field after field, with Apache Parquet as a new format
 
 **State:** 🔵 Frozen · **Guide:** [Compact table files](Compact-Table-Files) · **Issue:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
@@ -303,11 +295,50 @@ Today a [`BinaryLayout`](Class-BinaryLayout) file holds one record after the oth
 
 ---
 
+#### Load and save large data files in the background
+
+**State:** 🔵 Frozen · **Guide:** [Load and save large data files in the background](Background-Data-Files) · **Issue:** [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919)
+
+<a href="Background-Data-Files"><img src="images/Background-Data-Files/game-loading.png" alt="Loading screen with a progress bar and Cancel, saving sign, message after an error" width="100%"></a>
+
+Data files load and save in the background in every format, with progress and cancel, so the game does not stall. After a failure or a cancel, your data and the old file are as before. The Tables dock opens large CSV, JSON and Parquet files page by page.
+
+---
+
 #### Fix silent failures when reading `res://` files missing from the export
 
 **State:** 🔵 Frozen · **Issue:** [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948)
 
 In the editor `res://credits.txt` opens, in the exported game the text is empty and the console says nothing. This is true for `FileAccess`, `ConfigFile` and `DirAccess`. New: the exported game prints one warning per missing file, with the reason and the fix.
+
+---
+
+#### Improve the Create Table window for SQLite
+
+**State:** 🔵 Frozen · **Guide:** [Create SQLite tables](Create-SQLite-Tables) · **Issue:** [#1616](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1616)
+
+<a href="Create-SQLite-Tables"><img src="images/Create-Table/list-from-class.png" alt="Sketch of the New Table window: columns from a class, a trash button per column, and the tabs Column List and Advanced" width="100%"></a>
+
+The New Table window makes a table from one of your classes, by hand in a list, or from a `CREATE TABLE` statement you paste. Every column has a trash button, Key is a choice in words and References picks a table and column.
+
+- A checkbox leaves out inherited properties.
+- The tabs "Column List" and "Advanced" (the SQLite code) show the same table.
+- Changing tables that exist is [another feature](#keep-table-rules-when-the-sqlite-dock-rebuilds-a-table).
+
+---
+
+#### Keep table rules when the SQLite dock rebuilds a table
+
+**State:** 🔵 Frozen · **Guide:** [SQLite Database Dock](SQLite-Database-Dock#planned-changes) · **Issue:** [#1617](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1617)
+
+**Needs:** [Improve the Create Table window for SQLite](#improve-the-create-table-window-for-sqlite)
+
+<a href="SQLite-Database-Dock#planned-changes"><img src="images/Table-Rules/all-rules-stay.png" alt="Sketch of the SQLite Database dock: the question before a table is rebuilt says that all rules stay" width="100%"></a>
+
+A change in the Columns tab builds the table again. Today rules such as `UNIQUE`, `CHECK` and `FOREIGN KEY` get lost there. New: they stay, and a rule that cannot stay is named before anything changes.
+
+- **Duplicate** copies the rules too.
+- It is built after [#1616](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1616) and [#1687](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1687).
 
 ---
 
@@ -472,6 +503,16 @@ Put a GIF or an animated PNG into your project and it moves: in menus, on sprite
 **State:** 🔵 Frozen · **Guide:** [Screenshot Overlays](Screenshot-Overlays) · **Issue:** [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959)
 
 Screenshots of the [screenshot server](Screenshots) can show where they come from: application title, engine version, CPU, GPU, RAM, date and time. You choose a box or one line and one of the four corners, or use your own scene. This is the base of a "Report a problem" feature.
+
+---
+
+#### Add a paint tool for `DrawableTexture2D`
+
+**State:** 🔵 Frozen · **Guide:** [Paint-On-Textures](Paint-On-Textures) · **Issue:** [#940](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/940)
+
+<a href="Paint-On-Textures"><img src="images/Paint-On-Textures/paint-window.png" alt="Sketch of the paint window with toolbar, canvas and layers, the dialog for a new picture and the message for float colors" width="100%"></a>
+
+"Edit" in the inspector opens a small paint window for a [`DrawableTexture2D`](Class-DrawableTexture2D): brush, shapes, fill, eraser, layers and undo. The same parts are controls for a running game, and a script can paint too. A painted texture is saved with its layers.
 
 ---
 
@@ -659,19 +700,6 @@ The engine reads `.osm` and `.osm.pbf` files, and `OpenStreetMap2D` shows a part
 
 ---
 
-#### Add a chart control that draws data points as a graph
-
-**State:** 🔵 Frozen · **Guide:** [Charts](Charts) · **Issue:** [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937)
-
-<a href="Charts"><img src="images/Charts/game-more-charts.png" alt="Sketch of four charts: damage and healing as areas, weapons as points, income as a ring with the sum in the middle, two heroes as a radar chart" width="100%"></a>
-
-Charts for data in a running game, for example money over time: lines and filled areas, bars, single points, pies, rings and radar charts. The data comes from the inspector, from code or from a `Curve`.
-
-- [`LineChart`](Class-LineChart), [`BarChart`](Class-BarChart), [`ScatterChart`](Class-ScatterChart), [`PieChart`](Class-PieChart) and [`RadarChart`](Class-RadarChart) share one [`ChartLegend`](Class-ChartLegend).
-- In a [`LineChartEdit`](Class-LineChartEdit) a player moves the points.
-
----
-
 #### Add named color tokens with light, dark and high-contrast variants
 
 **State:** 🔵 Frozen · **Guide:** [Color-Tokens](Color-Tokens) · **Issue:** [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938)
@@ -683,6 +711,19 @@ Give a color a name such as `ink`, with one color for light, one for dark and on
 - [`ColorTokens`](Class-ColorTokens) holds the colors, [`ColorTokenServer`](Class-ColorTokenServer) gives them to your game, [`ColorTokenTheme`](Class-ColorTokenTheme) brings them into a theme.
 - The player's choice, the system and the [accessibility settings](Accessibility-Settings) decide the look.
 - The `Colors` class stays.
+
+---
+
+#### Add a chart control that draws data points as a graph
+
+**State:** 🔵 Frozen · **Guide:** [Charts](Charts) · **Issue:** [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937)
+
+<a href="Charts"><img src="images/Charts/game-more-charts.png" alt="Sketch of four charts: damage and healing as areas, weapons as points, income as a ring with the sum in the middle, two heroes as a radar chart" width="100%"></a>
+
+Charts for data in a running game, for example money over time: lines and filled areas, bars, single points, pies, rings and radar charts. The data comes from the inspector, from code or from a `Curve`.
+
+- [`LineChart`](Class-LineChart), [`BarChart`](Class-BarChart), [`ScatterChart`](Class-ScatterChart), [`PieChart`](Class-PieChart) and [`RadarChart`](Class-RadarChart) share one [`ChartLegend`](Class-ChartLegend).
+- In a [`LineChartEdit`](Class-LineChartEdit) a player moves the points.
 
 ---
 
@@ -751,16 +792,6 @@ A slider with two handles, as shops use it to filter by price: the range goes fr
 ---
 
 ### Editor
-
-#### Add a paint tool for `DrawableTexture2D`
-
-**State:** 🔵 Frozen · **Guide:** [Paint-On-Textures](Paint-On-Textures) · **Issue:** [#940](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/940)
-
-<a href="Paint-On-Textures"><img src="images/Paint-On-Textures/paint-window.png" alt="Sketch of the paint window with toolbar, canvas and layers, the dialog for a new picture and the message for float colors" width="100%"></a>
-
-"Edit" in the inspector opens a small paint window for a [`DrawableTexture2D`](Class-DrawableTexture2D): brush, shapes, fill, eraser, layers and undo. The same parts are controls for a running game, and a script can paint too. A painted texture is saved with its layers.
-
----
 
 #### Add a `PianoRoll` control and a read-only MIDI dock
 
