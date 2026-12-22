@@ -35,7 +35,8 @@ flowchart LR
 | **In one sentence** | The AI builds, you decide at every step. | You approve the plan, the AI delivers. |
 | **Phases** | 6 | 2 |
 | **Gates of the person** | 4 | 1 |
-| **Planning** | 10 issues, decided together | 4 issues, you look at the pictures and the docs |
+| **Planning** | 10 issues, decided together | 4 issues, you look at the pictures, the docs and the requirements |
+| **Setting** | `WORKFLOW=HumanInTheLoop` | `WORKFLOW=FullAgentic` |
 | **Who plans the tasks** | AI, you approve them | AI |
 | **Who builds and checks** | Different agents, task by task | Developers build, scripts check, a reviewer reads the whole feature once |
 | **When you review** | Before every merge | Whenever you like, also after the merge |
@@ -49,7 +50,7 @@ flowchart LR
 | the look has to be tried out on the way | the MOCKUP shows every state |
 | you want to know the code well | you want to use the result |
 
-The choice is made per feature and written into its FEATURE issue. From Human in the Loop to Full Agentic it can change at any time: tasks and pull requests look the same in both. The other way, the plan may need more detail first.
+The project has a default, the setting `WORKFLOW`. A single feature can choose differently: then it stands in its FEATURE issue. From Human in the Loop to Full Agentic it can change at any time: tasks and pull requests look the same in both. The other way, the plan may need more detail first.
 
 ## The price
 

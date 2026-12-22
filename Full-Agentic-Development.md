@@ -86,7 +86,20 @@ flowchart LR
 | **Quality** | Test director | A feature that is really green. |
 | **Service** | nobody | Reports, numbers and help where it is needed. |
 
-The **orchestrator** stands above them. It starts the agents and scripts, publishes and merges. It writes no feature itself.
+The **orchestrator** stands above them. It starts the directors, publishes the texts, merges finished features and keeps the overview over all of them. It writes no feature itself.
+
+<details>
+<summary><b>Compared with Scrum</b></summary>
+
+| Scrum | Here |
+|---|---|
+| Product owner | The person. The feature director prepares the decisions. |
+| Scrum master | The orchestrator |
+| Developers | The developers and the artists |
+| Sprint | About five features with one common build |
+| Sprint review | The report, and every comment of the person afterwards |
+
+</details>
 
 ### Who does what
 
@@ -96,7 +109,7 @@ The **orchestrator** stands above them. It starts the agents and scripts, publis
 | Feature planner | Writes the FEATURE with its four comments, and the DOCS: class pages and guide. | once per feature | Fable |
 | UI/UX designer | Draws the MOCKUP: every state, spacing, texts, keyboard and gamepad, accessibility. Later compares the screenshots with it. | feature with a user interface | Opus |
 | Task planner | Cuts the feature into tasks and writes each one completely. | once per feature | Fable |
-| **Development director** | Decides how the tasks are built: alone, or by several developers at the same time. Keeps the order, solves conflicts, merges one after another. | once per feature | Opus |
+| **Development director** | Decides how the tasks are built: alone, or by several developers at the same time. Keeps the order, solves conflicts, merges the tasks into the feature branch one after another. | once per feature | Opus |
 | Developer | Does the part it is given: code, unit tests, nodes, scenes, files, or a BUGFIX. | per task | Opus, small tasks Sonnet |
 | **Art director** | Leads the ART tasks and checks that everything fits together. Writes the style guide of the project with the person. | feature with ART | Opus |
 | 2D artist | Icons and images. | per ART task | Opus |
@@ -133,6 +146,7 @@ The development director looks at each case and chooses:
 
 - **Parallel is faster, not cheaper.** Every developer has to read first. So it is used when time matters or when a second view makes the result better.
 - **Everyone has their own folder and branch.** Building happens at the same time, merging always one after another.
+- **One task stays one pull request**, also when two developers worked on it.
 - **The computer sets the limit.** Never more developers than memory, processor and usage limits allow.
 
 ### Two limits for directors
@@ -191,16 +205,16 @@ flowchart TD
     class F,X,GO top
 ```
 
-| Step | Lives in | What comes out | The person |
-|---|---|---|---|
-| FEATURE 📦 | issue | One goal in plain words, and the table of [questions and decisions](#questions-and-decisions). | gives the goal |
-| BRAINSTORM 🧠 | comment 1 | Ideas, sorted into must, nice and out, and the questions that are still open. | can skip it |
-| RESEARCH ✒️ | comment 2 | Classes and APIs that already help. | can skip it |
-| REQUIREMENTS ✅ | comment 3 | Numbered sentences in user words, each with its proof. | **reads it** |
-| CONCEPT 💡 | comment 4 | The way it works, the data it stores, the platforms it cannot run on. | can skip it |
-| MOCKUP 📐 | issue | A finished picture of every screen in every state. | **looks at it** |
-| DOCS 📚 | issue | The class pages with every public name, and the guide, both in the wiki. | **reads it** |
-| 🟪 APPROVE FEATURE 📝 | issue | Yes, or a list of changes. | **decides** |
+| Step | Lives in | Who | What comes out | The person |
+|---|---|---|---|---|
+| FEATURE 📦 | issue | feature director, with the person | One goal in plain words, and the table of [questions and decisions](#questions-and-decisions). | gives the goal |
+| BRAINSTORM 🧠 | comment 1 | feature planner | Ideas, sorted into must, nice and out, and the questions that are still open. | can skip it |
+| RESEARCH ✒️ | comment 2 | feature planner | Classes and APIs that already help. | can skip it |
+| REQUIREMENTS ✅ | comment 3 | feature planner | Numbered sentences in user words, each with its proof. | **reads it** |
+| CONCEPT 💡 | comment 4 | feature planner | The way it works, the data it stores, the platforms it cannot run on. | can skip it |
+| MOCKUP 📐 | issue | UI/UX designer | A finished picture of every screen in every state. | **looks at it** |
+| DOCS 📚 | issue | feature planner | The class pages with every public name, and the guide, both in the wiki. | **reads it** |
+| 🟪 APPROVE FEATURE 📝 | issue | the person | Yes, or a list of changes. | **decides** |
 
 - **No screen, no MOCKUP.** A feature without a user interface goes straight from the CONCEPT to the DOCS.
 - **The docs are the contract.** They are written before the code. What stands on a class page is built exactly like that.
@@ -269,7 +283,7 @@ The REQUIREMENTS are a short list: `REQ-1`, `REQ-2` and so on. Each one is a sen
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
     IN["From phase 1<br>The feature is approved"] --> A["PLAN TASKS<br>One issue per task, in working order"]
-    A --> B["BUILD TASK<br>Code, unit tests, class reference"]
+    A --> B["BUILD TASK<br>One, or several at the same time"]
     B --> C["CHECK TASK<br>Scripts: compile, hooks, size, names"]
     C -.->|"red"| B
     C -->|"green"| M["MERGE TASK<br>One pull request into the feature branch"]
@@ -277,7 +291,7 @@ flowchart TD
     M -->|"no task left"| T["TEST RUN<br>Common build, all unit tests"]
     T --> L["SECOND LOOK<br>Another agent reads the whole feature"]
     L -->|"findings or red tests"| X["FIX 🔨<br>One round"]
-    L -->|"nothing found"| P["PLAYTEST 🎮<br>Examples, screenshots, measurements"]
+    L -->|"nothing found"| P["PLAYTEST 🎮<br>All tests again, examples, screenshots"]
     X --> P
     P -.->|"findings"| X
     P -->|"all green"| F["FINISH 🏁<br>Check the docs, merge, close"]
@@ -333,7 +347,7 @@ For `TimeSpan` ([#966](https://github.com/TruelyMostWanted/truelymostwanted-godo
 
 A full build with all tests and playtests takes long and needs the whole computer. So it runs for about five features together, never per task.
 
-- **Two stages.** First compile and unit tests. Then, after the second look and its fixes, a short build with the playtests.
+- **Two stages.** First compile and unit tests. Then, after the second look and its fixes, a short build, all unit tests again and the playtests.
 - **What belongs together is built together.** The features come from one group of the [planned version](Planned-Version-0.4.0#features), for example `TimeSpan`, then `DateTime`, then `Stopwatch`.
 - **Red means:** the mistake becomes a BUGFIX task of its feature. The other features go on.
 - **A feature reaches the main branch only when everything about it is green.** Tests are never loosened for that.
@@ -378,7 +392,7 @@ It never does these things alone:
 - loosen or remove a test
 - delete a branch, one of the four comments, or anything else for good
 
-Every decision lands on the [Action-Decision-Dashboard](Agentic-AI-Workflow#the-action-decision-dashboard) and in its issue. With only one gate, this page is the most important one for the person: it shows what was decided without them.
+Every decision lands on the [Action-Decision-Dashboard](Agentic-AI-Workflow#the-action-decision-dashboard) and in its issue. With only one gate, the dashboard matters most to the person: it shows what was decided without them.
 
 ---
 
