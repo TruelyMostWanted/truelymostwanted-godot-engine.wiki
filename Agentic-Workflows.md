@@ -35,9 +35,9 @@ flowchart LR
 | **In one sentence** | The AI builds, you decide at every step. | You approve the plan, the AI delivers. |
 | **Phases** | 6 | 2 |
 | **Gates of the person** | 4 | 1 |
-| **Planning** | 10 issues, decided together | 5 issues, you look at the pictures and the docs |
+| **Planning** | 10 issues, decided together | 4 issues, you look at the pictures and the docs |
 | **Who plans the tasks** | AI, you approve them | AI |
-| **Who builds and checks** | Different agents, task by task | One agent builds, a second one reads the whole feature once |
+| **Who builds and checks** | Different agents, task by task | One agent per task builds, scripts check, another agent reads the whole feature once |
 | **When you review** | Before every merge | Whenever you like, also after the merge |
 
 ## Which one fits?

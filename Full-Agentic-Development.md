@@ -10,9 +10,10 @@
 
 1\. [At a glance](#at-a-glance)<br>
 2\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
-&emsp;2.1\. [Why numbered requirements?](#why-numbered-requirements)<br>
+&emsp;2.1\. [The three comments](#the-three-comments)<br>
+&emsp;2.2\. [Why numbered requirements?](#why-numbered-requirements)<br>
 3\. [Phase 2: autonomous delivery](#phase-2-autonomous-delivery)<br>
-&emsp;3.1\. [One agent, one feature](#one-agent-one-feature)<br>
+&emsp;3.1\. [One agent, one task](#one-agent-one-task)<br>
 &emsp;3.2\. [Why a second look?](#why-a-second-look)<br>
 &emsp;3.3\. [One build for several features](#one-build-for-several-features)<br>
 &emsp;3.4\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
@@ -46,14 +47,17 @@ flowchart LR
 
 > **Runs:** once per feature · **Leads:** AI, the person decides · **Ends with:** APPROVE FEATURE
 
-**What do we want, and how will it look and feel?** The AI does the thinking and writes it down. The person looks at the two things they will use later: the pictures and the docs.
+**What do we want, and how will it look and feel?** The AI does the thinking and writes it down. The person looks at what they will use later: the pictures and the docs.
 
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
-    F["FEATURE 📦<br>What do we want?"] --> R["RESEARCH ✒️<br>What does already exist?"]
-    R -->|"all of it"| X["Feature closed,<br>with a link to what exists"]
-    R -->|"nothing, or only parts"| C["CONCEPT 💡<br>How does it work, and what must it pass?"]
+    F["FEATURE 📦<br>What do we want?"] --> B["BRAINSTORM 🧠<br>What comes to mind?"]
+    subgraph CO["Three comments under the FEATURE"]
+        B --> R["RESEARCH ✒️<br>What does already exist?"]
+        R --> C["CONCEPT 💡<br>How does it work, and what must it pass?"]
+    end
+    R -->|"all of it exists"| X["Feature closed,<br>with a link to what exists"]
     C --> M["MOCKUP 📐<br>How does it look?"]
     M --> D["DOCS 📚<br>How do you use it?"]
     D --> G["APPROVE FEATURE 📝<br>Does the human approve it?"]
@@ -63,26 +67,39 @@ flowchart TD
     classDef look fill:#0a3069,stroke:#54aeff,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class R,C plan
+    class B,R,C plan
     class M,D look
     class G person
     class F,X,GO top
 ```
 
-| Issue | Question | What comes out | The person |
+| Step | Lives in | What comes out | The person |
 |---|---|---|---|
-| FEATURE 📦 | What do we want? | One goal in plain words, what belongs to it and what does not. | gives the goal |
-| RESEARCH ✒️ | What does already exist? | Classes and APIs that already help. | can skip it |
-| CONCEPT 💡 | How does it work, and what must it pass? | The way it works, the numbered requirements, the data it stores. | can skip it |
-| MOCKUP 📐 | How does it look? | A finished picture of every screen in every state. | **looks at it** |
-| DOCS 📚 | How do you use it? | The class pages with every public name, and the guide, both in the wiki. | **reads it** |
-| 🟪 APPROVE FEATURE 📝 | Does the human approve it? | Yes, or a list of changes. | **decides** |
+| FEATURE 📦 | issue | One goal in plain words, and the table of decisions. | gives the goal |
+| BRAINSTORM 🧠 | comment 1 | Ideas, sorted into must, nice and out, and the questions that are still open. | can skip it |
+| RESEARCH ✒️ | comment 2 | Classes and APIs that already help. | can skip it |
+| CONCEPT 💡 | comment 3 | The way it works, the numbered requirements, the data it stores, the platforms it cannot run on. | reads the requirements |
+| MOCKUP 📐 | issue | A finished picture of every screen in every state. | **looks at it** |
+| DOCS 📚 | issue | The class pages with every public name, and the guide, both in the wiki. | **reads it** |
+| 🟪 APPROVE FEATURE 📝 | issue | Yes, or a list of changes. | **decides** |
 
 - **No screen, no MOCKUP.** A feature without a user interface goes straight from the CONCEPT to the DOCS.
 - **The docs are the contract.** They are written before the code. What stands on a class page is built exactly like that.
+- **The files are not planned here.** Each task of phase 2 names the files it changes.
 - **A question only the person can answer** is asked at once, with a recommendation. Everything else the AI decides and writes down.
 
 With the yes, the plan is frozen. The AI cannot give this yes itself.
+
+### The three comments
+
+BRAINSTORM, RESEARCH and CONCEPT are the thinking of the AI. They stand together under the FEATURE, so one page tells the whole story.
+
+1. **Created at once.** Right after the FEATURE, the AI writes all three, in this order. They are always the first three comments.
+2. **Exactly three.** The AI fills and changes them in place, never with a new comment. GitHub keeps every earlier version.
+3. **Never deleted.** Not by the AI, and not when the feature is finished.
+4. **Easy to find.** Each starts with its name as a heading, and the FEATURE links all three.
+
+Decisions of the person stand in the table of the FEATURE. Every other comment is free for talking.
 
 ### Why numbered requirements?
 
@@ -90,6 +107,7 @@ The CONCEPT holds a short list: `REQ-1`, `REQ-2` and so on. Each one is a senten
 
 - The tests take their expected values from this list and from the docs, never from the code. Otherwise a test only proves that the code does what the code does.
 - The tasks, the second look and the playtest name the same numbers, so nothing is forgotten.
+- That is why the person should read this list: a wrong value here is built and tested exactly as it stands.
 
 ---
 
@@ -102,19 +120,19 @@ The CONCEPT holds a short list: `REQ-1`, `REQ-2` and so on. Each one is a senten
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
-    IN["From phase 1<br>The feature is approved"] --> A["PLAN TASKS<br>Create the issues in working order"]
+    IN["From phase 1<br>The feature is approved"] --> A["PLAN TASKS<br>One issue per task, in working order"]
     A --> B["BUILD TASK<br>Code, unit tests, class reference"]
-    B --> C["CHECK TASK<br>Compile, pre-commit hooks, compare with the plan"]
-    C -.->|"not right yet"| B
-    C -->|"right"| M["MERGE TASK<br>One pull request into the feature branch"]
+    B --> C["CHECK TASK<br>Scripts: compile, hooks, size, names"]
+    C -.->|"red"| B
+    C -->|"green"| M["MERGE TASK<br>One pull request into the feature branch"]
     M -->|"next task"| B
-    M -->|"no task left"| L["SECOND LOOK<br>Another agent reads the whole feature"]
-    L -.->|"findings"| X["FIX 🔨<br>A new task"]
-    L -->|"nothing found"| W["COMMON BUILD<br>One build for several features"]
-    W --> P["TEST AND PLAYTEST 🎮<br>All tests, examples, screenshots, measurements"]
+    M -->|"no task left"| T["TEST RUN<br>Common build, all unit tests"]
+    T --> L["SECOND LOOK<br>Another agent reads the whole feature"]
+    L -->|"findings or red tests"| X["FIX 🔨<br>One round"]
+    L -->|"nothing found"| P["PLAYTEST 🎮<br>Examples, screenshots, measurements"]
+    X --> P
     P -.->|"findings"| X
-    X -.-> W
-    P -->|"all green"| F["FINISH 🏁<br>Clean up, check the docs, merge, close"]
+    P -->|"all green"| F["FINISH 🏁<br>Check the docs, merge, close"]
     F --> R["Report to the person"]
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
@@ -122,39 +140,41 @@ flowchart TD
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
     class A plan
     class B,M,X,F build
-    class C,L,W,P check
+    class C,T,L,P check
     class IN,R top
 ```
 
-| Step | Runs | What comes out |
-|---|---|---|
-| PLAN TASKS | once per feature | One issue per task, in working order. People can follow the work there. |
-| BUILD TASK | per task | The code with its unit tests and its class reference. |
-| CHECK TASK | per task | The changed files compile, the pre-commit hooks pass, the diff matches the plan. |
-| MERGE TASK | per task | One pull request, squashed into the feature branch. |
-| SECOND LOOK | once per feature | A list of mistakes from an agent that did not write the code. |
-| FIX 🔨 | per round of findings | A BUGFIX task with a test that shows the mistake. |
-| COMMON BUILD | once for several features | One full build with the C# packages. |
-| TEST AND PLAYTEST 🎮 | once for several features | All unit tests, the examples in GDScript and C#, screenshots for the wiki, measurements. |
-| FINISH 🏁 | once per feature | Checked docs, a line for the release notes, the feature in the main branch. |
+| Step | Runs | Who | What comes out |
+|---|---|---|---|
+| PLAN TASKS | once per feature | strongest model | One issue per task with everything needed to build it: requirements, signatures, files, tests, size. |
+| BUILD TASK | per task | a fresh agent | The code with its unit tests and its class reference. |
+| CHECK TASK | per task | scripts | The changed files compile, the pre-commit hooks pass, size, files and names match the task. |
+| MERGE TASK | per task | script | One pull request, squashed into the feature branch. |
+| TEST RUN | once for several features | script | One full build and all unit tests. |
+| SECOND LOOK | once per feature | strongest model, did not write the code | A list of mistakes. It knows which tests are red. |
+| FIX 🔨 | one round | one agent | A BUGFIX task with a test that shows each mistake. |
+| PLAYTEST 🎮 | once for several features | scripts, an agent only when something is red | Examples in GDScript and C#, screenshots for the wiki, measurements. |
+| FINISH 🏁 | once per feature | AI | Checked docs, a line for the release notes, the feature in the main branch. |
 
-### One agent, one feature
+### One agent, one task
 
-The agent that plans the tasks also builds them. It knows the plan, the code around it and its own earlier tasks, so nothing gets lost in a handover.
+One strong agent reads the plan once and writes the tasks. Each task is then built by a fresh agent that reads only its task and the code. It is the same text a person reads.
 
-- **Its memory is full:** a fresh agent goes on at the next open task. The issues and pull requests tell it everything.
-- **Several features at the same time:** each has its own agent and its own branch.
+- **Why not one agent for everything?** An AI reads its whole memory again with every step. The longer it works, the more each step costs.
+- **Scripts instead of agents:** whatever a script can check, no agent checks.
+- **Several features at the same time:** each has its own branch.
 
 ### Why a second look?
 
-Whoever writes the code overlooks their own mistakes, and an AI is no exception. So one other agent reads the whole feature once, before the common build.
+Whoever writes the code overlooks their own mistakes, and an AI is no exception. So one other agent reads the whole feature once, after the unit tests.
 
 For `TimeSpan` ([#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)) this look found three mistakes that had to be fixed before the release, although every task had been checked. They were fixed in [#2398](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2398).
 
 ### One build for several features
 
-A full build with all tests and playtests takes long and needs the whole computer. So it runs once for about five features, never per task.
+A full build with all tests and playtests takes long and needs the whole computer. So it runs for about five features together, never per task.
 
+- **Two stages.** First compile and unit tests. Then, after the second look and its fixes, a short build with the playtests.
 - **What belongs together is built together.** The features come from one group of the [planned version](Planned-Version-0.4.0#features), for example `TimeSpan`, then `DateTime`, then `Stopwatch`.
 - **Red means:** the mistake becomes a BUGFIX task of its feature. The other features go on.
 - **A feature reaches the main branch only when everything about it is green.** Tests are never loosened for that.
@@ -189,7 +209,7 @@ Every feature has its own branch, and every task a branch from it: [How the bran
 | A small gap that nobody notices from the outside, such as an internal name | Decides, and writes it down. |
 | A gap that changes the public API, the look or the behavior for the user | Asks the person, and goes on with another task meanwhile. |
 | Two parts of the plan contradict each other | Asks the person. |
-| The same thing fails twice | Asks a second strong AI. Still red: it stops this feature and reports. |
+| The same thing fails twice | Stops this feature and reports. |
 
 It never does these things alone:
 
@@ -197,7 +217,7 @@ It never does these things alone:
 - publish a release
 - change the frozen plan
 - loosen or remove a test
-- delete a branch, or anything else for good
+- delete a branch, one of the three comments, or anything else for good
 
 Every decision lands on the [Action-Decision-Dashboard](Agentic-AI-Workflow#the-action-decision-dashboard) and in its issue. With only one gate, this page is the most important one for the person: it shows what was decided without them.
 
