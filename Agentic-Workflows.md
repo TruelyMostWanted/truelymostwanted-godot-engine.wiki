@@ -2,16 +2,21 @@
 
 **Abstract.** AI agents build most of this engine. There are two ways to work with them. In both, a person approves the plan before anything is built. After that, either the person stays in every step, or the AI works alone. This page helps you choose.
 
+---
+
+<!-- toc: manual -->
 <!-- toc -->
 **Contents**
 
-1\. [The two workflows](#the-two-workflows)<br>
-2\. [Which one fits?](#which-one-fits)<br>
-3\. [The price](#the-price)<br>
-4\. [The same in both](#the-same-in-both)
+1\. [The two workflows](#1-the-two-workflows)<br>
+2\. [Which one fits?](#2-which-one-fits)<br>
+3\. [Foundations](#3-foundations)<br>
+4\. [The price](#4-the-price)<br>
+5\. [The same in both](#5-the-same-in-both)
 <!-- /toc -->
 
-## The two workflows
+
+## 1. The two workflows
 
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 6, "wrappingWidth": 220}}}%%
@@ -38,10 +43,12 @@ flowchart LR
 | **Planning** | 9 issues, decided together | 4 issues, you look at the pictures, the docs and the requirements |
 | **Setting** | `WORKFLOW=HumanInTheLoop` | `WORKFLOW=FullAgentic` |
 | **Who plans the tasks** | AI, you approve them | AI |
-| **Who builds and checks** | Different agents, task by task | Developers build, scripts check, a reviewer reads the whole feature once |
+| **Who builds and checks** | Developers build, scripts check, you review every task | Developers build, scripts check |
 | **When you review** | Before every merge | Whenever you like, also after the merge |
 
-## Which one fits?
+---
+
+## 2. Which one fits?
 
 | Take Human in the Loop when | Take Full Agentic when |
 |---|---|
@@ -52,18 +59,38 @@ flowchart LR
 
 The project has a default, the setting `WORKFLOW`. A single feature can choose differently: then it stands in its FEATURE issue. From Human in the Loop to Full Agentic it can change at any time: tasks and pull requests look the same in both. The other way, the plan may need more detail first.
 
-## The price
+---
+
+## 3. Foundations
+
+These pages count for both workflows. Look something up when you need it:
+
+| Page | Answers |
+|---|---|
+| [Terms](Workflow-Terms) | What is a feature, a task, a gate? |
+| [GitHub Rules](Workflow-GitHub-Rules) | How do we use issues, branches and pull requests? |
+| [Pull Request Size](Workflow-Pull-Request-Size) | How big may a task be? |
+| [The Team](Workflow-Team) | Who does what? |
+| [Reading a Plan](Workflow-Reading-a-Plan) | What do I look at before I say yes? |
+| [Questions and Decisions](Workflow-Questions-and-Decisions) | Where are my answers kept? |
+| [AI Costs](Workflow-AI-Costs) | Why is reading expensive? |
+
+---
+
+## 4. The price
 
 | Human in the Loop | Full Agentic |
 |---|---|
 | The work waits for you at every gate. | You see mistakes only in the finished feature. |
 | You review many small parts. | You know the code less well. |
 
-## The same in both
+---
+
+## 5. The same in both
 
 - **The plan comes first.** Nothing is built before APPROVE FEATURE.
-- **Small steps.** One task is one issue and one pull request, [small enough to read](Agentic-AI-Workflow#23-optimal-pull-request-size-for-humans).
-- **Nothing gets lost.** Every decision stands in its issue and on the [Action-Decision-Dashboard](Agentic-AI-Workflow#5-the-action-decision-dashboard).
+- **Small steps.** One task is one issue and one pull request, [small enough to read](Workflow-Pull-Request-Size).
+- **Nothing gets lost.** Every decision stands in its issue and on the [Action-Decision-Dashboard](Workflow-Questions-and-Decisions#2-the-action-decision-dashboard).
 - **Only green work gets in.** Tests are never loosened.
 - **A release is published only by the person.**
 

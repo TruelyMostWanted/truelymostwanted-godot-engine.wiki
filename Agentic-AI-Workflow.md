@@ -13,17 +13,12 @@
 &emsp;1.1\. [Motivation](#11-motivation)<br>
 &emsp;1.2\. [The problem](#12-the-problem)<br>
 &emsp;1.3\. [The idea](#13-the-idea)<br>
-2\. [Basics](#2-basics)<br>
-&emsp;2.1\. [Words you need](#21-words-you-need)<br>
-&emsp;2.2\. [GitHub rules](#22-github-rules)<br>
-&emsp;2.3\. [Optimal pull request size for humans](#23-optimal-pull-request-size-for-humans)<br>
+2\. [Foundations](#2-foundations)<br>
 3\. [Methodology](#3-methodology)<br>
 &emsp;3.1\. [Overview](#31-overview)<br>
 &emsp;&emsp;3.1.1\. [The five gates](#311-the-five-gates)<br>
 &emsp;&emsp;3.1.2\. [Roles](#312-roles)<br>
 &emsp;3.2\. [Phase 1: feature planning](#32-phase-1-feature-planning)<br>
-&emsp;&emsp;3.2.1\. [How to read a plan](#321-how-to-read-a-plan)<br>
-&emsp;&emsp;3.2.2\. [How big should a feature be?](#322-how-big-should-a-feature-be)<br>
 &emsp;3.3\. [Phase 2: task planning](#33-phase-2-task-planning)<br>
 &emsp;&emsp;3.3.1\. [In which order?](#331-in-which-order)<br>
 &emsp;&emsp;3.3.2\. [What is in a task?](#332-what-is-in-a-task)<br>
@@ -32,9 +27,7 @@
 &emsp;&emsp;3.4.2\. [Where does feedback go?](#342-where-does-feedback-go)<br>
 &emsp;3.5\. [Phase 4: completion](#35-phase-4-completion)<br>
 &emsp;&emsp;3.5.1\. [Why two gates at the end?](#351-why-two-gates-at-the-end)<br>
-4\. [When no person is there](#4-when-no-person-is-there)<br>
-5\. [The Action-Decision-Dashboard](#5-the-action-decision-dashboard)<br>
-6\. [How the texts are written](#6-how-the-texts-are-written)
+4\. [When no person is there](#4-when-no-person-is-there)
 <!-- /toc -->
 
 
@@ -68,134 +61,11 @@ Many small looks at the right moment, instead of one huge look too late.
 
 ---
 
-## 2. Basics
+## 2. Foundations
 
-### 2.1. Words you need
+What both workflows share has its own pages. Look something up when you need it:
 
-| Word | Meaning |
-|---|---|
-| **Feature** | Something a user can do afterwards, for example pick a date. |
-| **Task** | One small part of a feature: one issue, one pull request (GitLab: merge request). |
-| **Pull request** | The changes of one task, line by line. |
-| **Agent** | An AI with one job. It knows only what it reads. |
-| **Phase** | One part of the way, with one job. |
-| **Gate** | The work waits for your yes. Shown in 🟪. |
-
----
-
-### 2.2. GitHub rules
-
-An **issue** says what is wanted, a **branch** holds the work, a **pull request** shows what changed.
-
-```mermaid
-%%{init: {"gitGraph": {"mainBranchName": "main", "rotateCommitLabel": false}}}%%
-gitGraph
-    commit id: "last feature"
-    branch "920-feature"
-    commit id: "plan approved"
-    branch "2101-code"
-    commit id: "class"
-    commit id: "tests"
-    checkout "920-feature"
-    merge "2101-code" id: "task 1 (squash)" type: HIGHLIGHT
-    branch "2102-ui"
-    commit id: "control"
-    checkout "920-feature"
-    merge "2102-ui" id: "task 2 (squash)" type: HIGHLIGHT
-    checkout "main"
-    merge "920-feature" id: "merge commit"
-```
-
-*`main` stands for our main branch `truely-godot-engine`. The task numbers are examples.*
-
-**Issues**
-
-- No work without an issue.
-- The FEATURE is the parent. Its steps and tasks are sub-issues, in working order.
-- Decisions go into the issue text. Comments are for talking.
-- A label shows the size of a task, from `merge-request: xs` to `merge-request: xxl`. The issue keeps the estimate, the pull request gets the real size.
-
-**Branches**
-
-- Name: `<issue number>-<kind>-<short name>`, for example `920-feature-date-time`.
-- Every feature has a branch. Every task has its own, which starts from it.
-- Only finished features reach the main branch.
-- No branch is ever deleted.
-
-**Pull requests**
-
-- One task, one pull request, one topic. It links its issue.
-- A task is **squashed** into the feature branch: one task, one commit.
-- A finished feature gets a **merge commit**. So one command can take it back: `git revert -m 1 <merge commit>`.
-- GitHub closes issues by itself only for the main branch. The AI closes the task issues.
-
-<details>
-<summary><b>Tracker, epic, feature, task: how the issues are nested</b></summary>
-
-| Level | What it is | Done when |
-|---|---|---|
-| **Tracker** | One version with its goal, date and features. | All its features are closed. |
-| **Epic**, only when needed | One big thing, split into at least two features. | All its features are closed. |
-| **Feature** | One goal, useful on its own. | All its issues are closed. |
-| **Task** | One small part, one pull request. | The pull request is merged. |
-
-On GitLab, sub-issues are called child items.
-
-</details>
-
-<details>
-<summary><b>What does the status of an issue say?</b></summary>
-
-| Status | Meaning |
-|---|---|
-| `Backlog` | On hold. |
-| `Todo` | Open, nobody works on it. |
-| `In progress` | It is planned, built, tested or repaired. |
-| `In review` | A gate waits for you. |
-| `Done` | Closed. A feature only after its last gate. |
-
-</details>
-
----
-
-### 2.3. Optimal pull request size for humans
-
-Small enough that you really read it. One task is one pull request, so this is also the size of a task.
-
-| Size | Changed lines of code | Code files | What it means |
-|---|---|---|---|
-| 🟪 **XS** | up to 150 | up to 4 | Very relaxed. |
-| 🟦 **S** | up to 250 | up to 8 | Relaxed. |
-| 🟩 **M** | up to 500 | up to 12 | **Just right.** |
-| 🟨 **L** | up to 800 | up to 18 | Still fine. |
-| 🟧 **XL** | up to 1200 | up to 24 | Only with one sentence why it cannot be split. |
-| 🟥 **XXL** | more | more | Too big: split it. |
-
-- **Planned:** at most 600 lines. Aim for 🟩 **M**, code always grows a little.
-- **While building:** at 800 lines or 18 code files the AI stops, and the task is split.
-- **Lines and files give two sizes.** The bigger one counts.
-- **One topic stays together.** Never cut in the middle of a thought to reach a number.
-
-> [!IMPORTANT]
-> **Only code files count**, because only code has to be read line by line.
-
-| Counts | Does not count |
-|---|---|
-| `.h`, `.cpp`, `.cs`, `.gd`, `.gdshader` | Resources and scenes: `.tres`, `.tscn` |
-| Build and CI scripts: `SCsub`, `.py`, `.yml` | Images, music, sounds, 3D models, videos |
-| Code inside a scene or resource | Unit tests, docs, generated files |
-
-So a pull request with 30 images or 10 3D characters is still 🟪 **XS**. You look at them and say yes or no.
-
-<details>
-<summary><b>More about the numbers</b></summary>
-
-- **Changed lines** are the added and the deleted ones together.
-- The `.h` and the `.cpp` of one class count as **one** file.
-- Many files with only a few lines each: at most 🟧 **XL**, as long as the lines stay within 🟨 **L**.
-- The sizes are based on [Pull Request Size](https://github.com/marketplace/pull-request-size). Our steps are more even, and we also count files.
-
-</details>
+[Terms](Workflow-Terms) · [GitHub Rules](Workflow-GitHub-Rules) · [Pull Request Size](Workflow-Pull-Request-Size) · [The Team](Workflow-Team) · [Reading a Plan](Workflow-Reading-a-Plan) · [Questions and Decisions](Workflow-Questions-and-Decisions) · [AI Costs](Workflow-AI-Costs)
 
 ---
 
@@ -241,17 +111,9 @@ flowchart LR
 
 #### 3.1.2. Roles
 
-The team is the same as in [Full Agentic](Full-Agentic-Development#311-roles). Only the gates are different.
+It is the same team as in Full Agentic. Four directors lead planning, development, art and quality, and nobody checks their own work.
 
-| Department | Agents |
-|---|---|
-| **Planning** | Feature director, feature planner, UI/UX designer, task planner |
-| **Development** | Development director, developer |
-| **Art** | Art director, 2D artist, 3D artist, audio artist |
-| **Quality Assurance (QA)** | QA director, unit tester, reviewer, playtester, finalizer |
-| **Service** | Mimic, reporter, analyzer |
-
-The **orchestrator** stands above them, starts the directors and merges. Nobody checks their own work.
+All agents and their jobs: [The Team](Workflow-Team)
 
 ---
 
@@ -303,52 +165,7 @@ flowchart TD
 - **Answers are kept.** They go into the issue they belong to and into the table of questions and decisions in the FEATURE.
 - **It exists already?** Then the feature is closed with a link. Parts of it go into the concept.
 
-#### 3.2.1. How to read a plan
-
-APPROVE FEATURE links everything. Three looks are enough, in this order:
-
-| Look at | Ask yourself |
-|---|---|
-| **1. MOCKUP** | Can I picture it? |
-| **2. DOCS** and CONTRACT | Do I want to use it like this? |
-| **3. REQUIREMENTS** | Is something missing or wrong? |
-
-#### 3.2.2. How big should a feature be?
-
-**One thing that people can use on its own.**
-
-| Sign | Example | Result |
-|---|---|---|
-| It needs an "and" to explain it | "Plays videos one after another **and** blends between them" | Two features |
-| People would use one part alone | Audio commands without an audio playlist | Two features |
-| One thing, but more than about 6 tasks | A very large editor | One epic, split into features |
-
-**Do not split** when a part is of no use alone. A data type and its own control stay one feature.
-
-<details>
-<summary><b>What is an epic?</b></summary>
-
-- It holds only features, at least two. Never tasks or pull requests.
-- It plans roughly: the goal, a BRAINSTORM 🧠 and the features in order. Each feature is then planned on its own.
-- Every feature is useful alone. The first one is the smallest useful version.
-- The playtest of the last feature checks how all of them work together.
-- There is no epic inside an epic.
-
-The AI proposes a split as soon as it notices one. You decide. The earlier, the cheaper.
-
-</details>
-
-<details>
-<summary><b>Requirements: an example</b></summary>
-
-| REQ | What must be true | Proof |
-|---|---|---|
-| REQ-1 | Cancelling a save leaves the old file unchanged | unit test |
-| REQ-2 | Loading a large file shows its progress | playtest |
-
-They say **what** the feature must do. The concept says **how**. Tasks and tests use the same numbers.
-
-</details>
+**Before you say yes:** [Reading a Plan](Workflow-Reading-a-Plan) shows the three things to look at, and how big a feature should be.
 
 <details>
 <summary><b>Mockup, data model, contract: where to start?</b></summary>
@@ -570,27 +387,6 @@ The work does not have to stop:
 - It never publishes a release, deletes something for good, changes the frozen plan or loosens a test.
 
 You want the AI to work alone from the start? Then take [Full Agentic](Full-Agentic-Development).
-
----
-
-## 5. The Action-Decision-Dashboard
-
-Every decision on one page: when, who, the question, the answer, the issue and the pull request.
-
-- The newest come first. What was decided without you stands out in color.
-- The issue is the record, the dashboard is the overview.
-- It is a private page for you, not part of this wiki.
-
----
-
-## 6. How the texts are written
-
-- Short and direct, with one thread from top to bottom.
-- Built with the template of their type.
-- Titled `TYPE symbol Title`, for example `CONTRACT 🤝 Name the API of DataTableReader`.
-- Something is open? It is asked, not hidden.
-
-Whoever knows Godot should understand any issue without opening the code.
 
 ---
 

@@ -7,6 +7,14 @@
 # Workflows
 
 **[Agentic Workflows](Agentic-Workflows)**
+- Foundations
+  - [Terms](Workflow-Terms)
+  - [GitHub Rules](Workflow-GitHub-Rules)
+  - [Pull Request Size](Workflow-Pull-Request-Size)
+  - [The Team](Workflow-Team)
+  - [Reading a Plan](Workflow-Reading-a-Plan)
+  - [Questions and Decisions](Workflow-Questions-and-Decisions)
+  - [AI Costs](Workflow-AI-Costs)
 - [Human in the Loop](Agentic-AI-Workflow)
 - [Full Agentic](Full-Agentic-Development)
 

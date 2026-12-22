@@ -1,0 +1,53 @@
+# Workflow: Terms
+
+The words used on all workflow pages.
+
+<!-- toc: manual -->
+<!-- toc -->
+**Contents**
+
+1\. [Words you need](#1-words-you-need)<br>
+2\. [How the issues are nested](#2-how-the-issues-are-nested)<br>
+3\. [What is an epic?](#3-what-is-an-epic)
+<!-- /toc -->
+
+
+## 1. Words you need
+
+| Word | Meaning |
+|---|---|
+| **Feature** | Something a user can do afterwards, for example pick a date. |
+| **Task** | One small part of a feature: one issue, one pull request (GitLab: merge request). |
+| **Pull request** | The changes of one task, line by line. |
+| **Agent** | An AI with one job. It knows only what it reads. |
+| **Phase** | One part of the way, with one job. |
+| **Gate** | The work waits for your yes. Shown in 🟪. |
+
+---
+
+## 2. How the issues are nested
+
+| Level | What it is | Done when |
+|---|---|---|
+| **Tracker** | One version with its goal, date and features. | All its features are closed. |
+| **Epic**, only when needed | One big thing, split into at least two features. | All its features are closed. |
+| **Feature** | One goal, useful on its own. | All its issues are closed. |
+| **Task** | One small part, one pull request. | The pull request is merged. |
+
+On GitLab, sub-issues are called child items.
+
+---
+
+## 3. What is an epic?
+
+- It holds only features, at least two. Never tasks or pull requests.
+- It plans roughly: the goal, a BRAINSTORM 🧠 and the features in order. Each feature is then planned on its own.
+- Every feature is useful alone. The first one is the smallest useful version.
+- The playtest of the last feature checks how all of them work together.
+- There is no epic inside an epic.
+
+The AI proposes a split as soon as it notices one. You decide. The earlier, the cheaper.
+
+---
+
+**Part of:** [Agentic Workflows](Agentic-Workflows) · used by [Human in the Loop](Agentic-AI-Workflow) and [Full Agentic](Full-Agentic-Development)

@@ -1,0 +1,69 @@
+# Workflow: Pull Request Size
+
+How big a task may be, so that a person can really read it.
+
+<!-- toc: manual -->
+<!-- toc -->
+**Contents**
+
+1\. [Why size matters](#1-why-size-matters)<br>
+2\. [The sizes](#2-the-sizes)<br>
+3\. [What counts?](#3-what-counts)<br>
+4\. [More about the numbers](#4-more-about-the-numbers)
+<!-- /toc -->
+
+
+## 1. Why size matters
+
+An AI reads 3000 lines at once. You do not. Small pull requests help everyone:
+
+- **You** really read them.
+- **Mistakes** are easier to find and to take back.
+- **The agent** keeps its focus.
+- **The planning** gets easier: sizes show whether one developer is enough.
+
+---
+
+## 2. The sizes
+
+| Size | Changed lines of code | Code files | What it means |
+|---|---|---|---|
+| 🟪 **XS** | up to 150 | up to 4 | Very relaxed. |
+| 🟦 **S** | up to 250 | up to 8 | Relaxed. |
+| 🟩 **M** | up to 500 | up to 12 | **Just right.** |
+| 🟨 **L** | up to 800 | up to 18 | Still fine. |
+| 🟧 **XL** | up to 1200 | up to 24 | Only with one sentence why it cannot be split. |
+| 🟥 **XXL** | more | more | Too big: split it. |
+
+- **Planned:** at most 600 lines. Aim for 🟩 **M**, code always grows a little.
+- **While building:** at 800 lines or 18 code files the AI stops, and the task is split.
+- **Lines and files give two sizes.** The bigger one counts.
+- **One topic stays together.** Never cut in the middle of a thought to reach a number.
+
+---
+
+## 3. What counts?
+
+> [!IMPORTANT]
+> **Only code files count**, because only code has to be read line by line.
+
+| Counts | Does not count |
+|---|---|
+| `.h`, `.cpp`, `.cs`, `.gd`, `.gdshader` | Resources and scenes: `.tres`, `.tscn` |
+| Build and CI scripts: `SCsub`, `.py`, `.yml` | Images, music, sounds, 3D models, videos |
+| Code inside a scene or resource | Unit tests, docs, generated files |
+
+So a pull request with 30 images or 10 3D characters is still 🟪 **XS**. You look at them and say yes or no.
+
+---
+
+## 4. More about the numbers
+
+- **Changed lines** are the added and the deleted ones together.
+- The `.h` and the `.cpp` of one class count as **one** file.
+- Many files with only a few lines each: at most 🟧 **XL**, as long as the lines stay within 🟨 **L**.
+- The sizes are based on [Pull Request Size](https://github.com/marketplace/pull-request-size). Our steps are more even, and we also count files.
+
+---
+
+**Part of:** [Agentic Workflows](Agentic-Workflows) · used by [Human in the Loop](Agentic-AI-Workflow) and [Full Agentic](Full-Agentic-Development)
