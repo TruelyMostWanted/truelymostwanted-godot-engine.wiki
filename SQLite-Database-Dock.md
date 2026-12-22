@@ -15,7 +15,13 @@ You have a `game.db` with items and players and want to look into it, fix a row,
 3\. [Rows tab](#rows-tab)<br>
 4\. [Columns tab](#columns-tab)<br>
 5\. [Query tab](#query-tab)<br>
-6\. [Limits](#limits)
+6\. [Limits](#limits)<br>
+7\. [Planned changes](#planned-changes)<br>
+&emsp;7.1\. [Change a column and keep the rules](#change-a-column-and-keep-the-rules)<br>
+&emsp;7.2\. [Delete a column that a rule uses](#delete-a-column-that-a-rule-uses)<br>
+&emsp;7.3\. [When the dock refuses](#when-the-dock-refuses)<br>
+&emsp;7.4\. [Duplicate a table](#duplicate-a-table)<br>
+&emsp;7.5\. [Check a rule from a script](#check-a-rule-from-a-script)
 <!-- /toc -->
 
 ## Open a database
@@ -72,3 +78,88 @@ Add, rename, retype or delete columns. A change that rebuilds the table says wha
 ## Limits
 
 - Databases in `res://` are read-only in the engine (the pack file system): the dock shows them read-only, and New Table refuses `res://` with a hint. Use `user://` to write.
+
+## Planned changes
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1617](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1617)
+
+A change in the **Columns** tab keeps the rules of the table. The example is this table:
+
+```sql
+CREATE TABLE swords (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    price REAL DEFAULT 0 CHECK (price >= 0),
+    shop_id INTEGER REFERENCES shops(id) ON DELETE CASCADE,
+    UNIQUE (name, shop_id)
+);
+CREATE INDEX swords_shop ON swords (shop_id);
+```
+
+### Change a column and keep the rules
+
+1. Select `price` and press the up arrow.
+2. The dock asks. "All rules stay." means that every rule, index and trigger is still there afterwards.
+3. Press **Rebuild Table**. **Cancel** changes nothing.
+
+![The question with All rules stay](images/Table-Rules/all-rules-stay.png)
+
+- The same question comes for a new key, not empty or default.
+- **Change Type...** shows it in its own dialog. `AUTOINCREMENT` needs one `INTEGER` key, so it cannot stay when `id` becomes `TEXT`.
+
+![Change Type names AUTOINCREMENT](images/Table-Rules/change-type.png)
+
+- Comments inside the `CREATE TABLE` are lost. The list names them.
+
+### Delete a column that a rule uses
+
+1. Select `shop_id` and press **Delete**.
+2. The list shows every rule, index and trigger of the table that uses the column.
+3. **Delete Column** removes the column and everything in the list. All other rules stay.
+
+![The list of rules that go with shop_id](images/Table-Rules/delete-column.png)
+
+### When the dock refuses
+
+- **Another part of the database needs the column**, for example a view. Change or delete that part in the **Query** tab first.
+
+![A view and a trigger use price](images/Table-Rules/column-in-use.png)
+
+- **The dock does not understand the table**, for example a full-text search table. Use the **Query** tab for it.
+
+![A virtual table is refused](images/Table-Rules/not-understood.png)
+
+- **The structure changed while the question was open**, for example because the game added a table. Start the change again.
+
+### Duplicate a table
+
+**Duplicate** copies the rows, rules, indexes and triggers. A foreign key of the table to itself points to the copy.
+
+### Check a rule from a script
+
+After moving `price`, a negative price is still refused.
+
+**GDScript**
+```gdscript
+var db := SQLiteDatabase.new()
+db.open("user://game.db")
+if db.execute("INSERT INTO swords (name, price) VALUES ('Dawn', -5);") != OK:
+	print(db.get_last_error_message()) # Names the CHECK rule.
+db.close()
+```
+
+**C#**
+```csharp
+var db = new SQLiteDatabase();
+db.Open(path: "user://game.db");
+if (db.Execute(sql: "INSERT INTO swords (name, price) VALUES ('Dawn', -5);") != Error.Ok)
+{
+    GD.Print(db.GetLastErrorMessage()); // Names the CHECK rule.
+}
+db.Close();
+```
+
+<!-- chapter 3: screenshots of the running dock replace the mockups -->
