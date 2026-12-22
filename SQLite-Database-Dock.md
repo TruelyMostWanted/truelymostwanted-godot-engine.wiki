@@ -83,7 +83,7 @@ Add, rename, retype or delete columns. A change that rebuilds the table says wha
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1617](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1617)
 
 A change in the **Columns** tab keeps the rules of the table. The example is this table:
