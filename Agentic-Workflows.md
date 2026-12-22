@@ -1,6 +1,6 @@
 # Agentic Workflows
 
-**Abstract.** AI agents build most of this engine. There are two ways to work with them. Both start with the same plan, which a person approves. After that, either the person stays in every step, or the AI works alone. This page helps you choose.
+**Abstract.** AI agents build most of this engine. There are two ways to work with them. In both, a person approves the plan before anything is built. After that, either the person stays in every step, or the AI works alone. This page helps you choose.
 
 <!-- toc -->
 **Contents**
@@ -16,7 +16,7 @@
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 6, "wrappingWidth": 220}}}%%
 flowchart LR
-    P["Feature planning<br>person and AI"] --> G["🟪 APPROVE FEATURE"]
+    P["Feature planning"] --> G["🟪 APPROVE FEATURE"]
     G --> H["Human in the Loop<br>the person approves tasks,<br>every result and the feature"]
     G --> A["Full Agentic<br>the AI works alone<br>and reports at the end"]
     H & A --> D["Finished feature"]
@@ -35,6 +35,7 @@ flowchart LR
 | **In one sentence** | The AI builds, you decide at every step. | You approve the plan, the AI delivers. |
 | **Phases** | 6 | 2 |
 | **Gates of the person** | 4 | 1 |
+| **Planning** | 10 issues, decided together | 5 issues, you look at the pictures and the docs |
 | **Who plans the tasks** | AI, you approve them | AI |
 | **Who builds and checks** | Different agents, task by task | One agent builds, a second one reads the whole feature once |
 | **When you review** | Before every merge | Whenever you like, also after the merge |
@@ -48,7 +49,7 @@ flowchart LR
 | the look has to be tried out on the way | the MOCKUP shows every state |
 | you want to know the code well | you want to use the result |
 
-The choice is made per feature and written into its FEATURE issue. It can change at any time: tasks and pull requests look the same in both.
+The choice is made per feature and written into its FEATURE issue. From Human in the Loop to Full Agentic it can change at any time: tasks and pull requests look the same in both. The other way, the plan may need more detail first.
 
 ## The price
 

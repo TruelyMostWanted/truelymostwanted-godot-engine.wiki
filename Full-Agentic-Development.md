@@ -3,13 +3,14 @@
 > [!NOTE]
 > **Draft.** This workflow is a proposal and not in use yet.
 
-**Abstract.** Strong AI models can plan, build and check a whole feature alone. This page describes a workflow that lets them. The person still decides **what** is built: every feature is planned together, on paper, and nothing starts before the person approves it. From then on the AI works alone. It cuts the feature into tasks, builds them, tests them and merges them. Everything it does stays in small issues and pull requests, so the person can look it up, review it and complain at any time.
+**Abstract.** Strong AI models can plan, build and check a whole feature alone. This page describes a workflow that lets them. The person still decides **what** is built: the AI plans every feature on paper, with pictures and docs, and nothing is built before the person approves it. From then on the AI works alone. It cuts the feature into tasks, builds them, tests them and merges them. Everything it does stays in small issues and pull requests, so the person can look it up, review it and complain at any time.
 
 <!-- toc -->
 **Contents**
 
 1\. [At a glance](#at-a-glance)<br>
 2\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
+&emsp;2.1\. [Why numbered requirements?](#why-numbered-requirements)<br>
 3\. [Phase 2: autonomous delivery](#phase-2-autonomous-delivery)<br>
 &emsp;3.1\. [One agent, one feature](#one-agent-one-feature)<br>
 &emsp;3.2\. [Why a second look?](#why-a-second-look)<br>
@@ -24,7 +25,7 @@
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 6, "wrappingWidth": 200}}}%%
 flowchart LR
-    P1["1 · Feature planning<br>person and AI"] --> G["🟪 APPROVE FEATURE<br>the only gate"] --> P2["2 · Autonomous delivery<br>AI alone"] --> R["Report<br>to the person"]
+    P1["1 · Feature planning<br>AI plans, pictures and docs"] --> G["🟪 APPROVE FEATURE<br>the only gate"] --> P2["2 · Autonomous delivery<br>AI alone"] --> R["Report<br>to the person"]
     R -.->|"a complaint"| P2
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
@@ -43,25 +44,52 @@ flowchart LR
 
 ## Phase 1: feature planning
 
-> **Runs:** once per feature · **Leads:** person and AI together · **Ends with:** APPROVE FEATURE
+> **Runs:** once per feature · **Leads:** AI, the person decides · **Ends with:** APPROVE FEATURE
 
-**What do we want, and why?** This is the only time the person decides before the code exists, so every open question is answered here. All steps in detail: [feature planning](Agentic-AI-Workflow#phase-1-feature-planning).
+**What do we want, and how will it look and feel?** The AI does the thinking and writes it down. The person looks at the two things they will use later: the pictures and the docs.
 
-| Issue | Question |
-|---|---|
-| FEATURE 📦 | What do we want? |
-| BRAINSTORM 🧠 | What comes to mind? |
-| RESEARCH ✒️ | What does already exist? |
-| REQUIREMENTS ✅ | What does it need to pass? |
-| CONCEPT 💡 | What does it consist of? |
-| MOCKUP 📐 | How does the design look? |
-| DATAMODEL 🔢 | What data does it need? |
-| CONTRACT 🤝 | What class declarations are needed? |
-| DOCS 📚 | How do you use it? |
-| PATHS 📂 | Where do the files go? |
-| 🟪 APPROVE FEATURE 📝 | Does the human approve it? |
+```mermaid
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
+flowchart TD
+    F["FEATURE 📦<br>What do we want?"] --> R["RESEARCH ✒️<br>What does already exist?"]
+    R -->|"all of it"| X["Feature closed,<br>with a link to what exists"]
+    R -->|"nothing, or only parts"| C["CONCEPT 💡<br>How does it work, and what must it pass?"]
+    C --> M["MOCKUP 📐<br>How does it look?"]
+    M --> D["DOCS 📚<br>How do you use it?"]
+    D --> G["APPROVE FEATURE 📝<br>Does the human approve it?"]
+    G -->|"Done"| GO["Phase 2<br>Autonomous delivery"]
+    G -.->|"change it"| C
+    classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
+    classDef look fill:#0a3069,stroke:#54aeff,color:#ffffff
+    classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
+    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
+    class R,C plan
+    class M,D look
+    class G person
+    class F,X,GO top
+```
+
+| Issue | Question | What comes out | The person |
+|---|---|---|---|
+| FEATURE 📦 | What do we want? | One goal in plain words, what belongs to it and what does not. | gives the goal |
+| RESEARCH ✒️ | What does already exist? | Classes and APIs that already help. | can skip it |
+| CONCEPT 💡 | How does it work, and what must it pass? | The way it works, the numbered requirements, the data it stores. | can skip it |
+| MOCKUP 📐 | How does it look? | A finished picture of every screen in every state. | **looks at it** |
+| DOCS 📚 | How do you use it? | The class pages with every public name, and the guide, both in the wiki. | **reads it** |
+| 🟪 APPROVE FEATURE 📝 | Does the human approve it? | Yes, or a list of changes. | **decides** |
+
+- **No screen, no MOCKUP.** A feature without a user interface goes straight from the CONCEPT to the DOCS.
+- **The docs are the contract.** They are written before the code. What stands on a class page is built exactly like that.
+- **A question only the person can answer** is asked at once, with a recommendation. Everything else the AI decides and writes down.
 
 With the yes, the plan is frozen. The AI cannot give this yes itself.
+
+### Why numbered requirements?
+
+The CONCEPT holds a short list: `REQ-1`, `REQ-2` and so on. Each one is a sentence that can be proven, for example "`from_hours(4)` shows 4 hours in the inspector".
+
+- The tests take their expected values from this list and from the docs, never from the code. Otherwise a test only proves that the code does what the code does.
+- The tasks, the second look and the playtest name the same numbers, so nothing is forgotten.
 
 ---
 
@@ -157,6 +185,7 @@ Every feature has its own branch, and every task a branch from it: [How the bran
 | Situation | What the AI does |
 |---|---|
 | The plan has the answer | Builds it exactly like that. |
+| Which files and tasks are needed | Decides it in PLAN TASKS. |
 | A small gap that nobody notices from the outside, such as an internal name | Decides, and writes it down. |
 | A gap that changes the public API, the look or the behavior for the user | Asks the person, and goes on with another task meanwhile. |
 | Two parts of the plan contradict each other | Asks the person. |
