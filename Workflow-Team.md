@@ -131,4 +131,4 @@ At the start of a feature the development director looks at the number and sizes
 
 ---
 
-**Part of:** [Agentic Workflows](Agentic-Workflows) · used by [Human in the Loop](Agentic-AI-Workflow) and [Full Agentic](Full-Agentic-Development)
+**Part of:** [Agentic Workflows](Agentic-Workflows) · used by [Human in the Loop](Human-In-The-Loop) and [Full Agentic](Full-Agentic-Development)

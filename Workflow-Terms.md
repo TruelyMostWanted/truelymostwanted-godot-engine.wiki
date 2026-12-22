@@ -50,4 +50,4 @@ The AI proposes a split as soon as it notices one. You decide. The earlier, the 
 
 ---
 
-**Part of:** [Agentic Workflows](Agentic-Workflows) · used by [Human in the Loop](Agentic-AI-Workflow) and [Full Agentic](Full-Agentic-Development)
+**Part of:** [Agentic Workflows](Agentic-Workflows) · used by [Human in the Loop](Human-In-The-Loop) and [Full Agentic](Full-Agentic-Development)

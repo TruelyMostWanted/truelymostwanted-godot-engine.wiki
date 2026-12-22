@@ -35,7 +35,7 @@ flowchart LR
     class D top
 ```
 
-| | [Human in the Loop](Agentic-AI-Workflow) | [Full Agentic](Full-Agentic-Development) (draft) |
+| | [Human in the Loop](Human-In-The-Loop) | [Full Agentic](Full-Agentic-Development) (draft) |
 |---|---|---|
 | **In one sentence** | The AI builds, you decide at every step. | You approve the plan, the AI delivers. |
 | **Phases** | 4 | 2 |

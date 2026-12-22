@@ -66,4 +66,4 @@ So a pull request with 30 images or 10 3D characters is still 🟪 **XS**. You l
 
 ---
 
-**Part of:** [Agentic Workflows](Agentic-Workflows) · used by [Human in the Loop](Agentic-AI-Workflow) and [Full Agentic](Full-Agentic-Development)
+**Part of:** [Agentic Workflows](Agentic-Workflows) · used by [Human in the Loop](Human-In-The-Loop) and [Full Agentic](Full-Agentic-Development)

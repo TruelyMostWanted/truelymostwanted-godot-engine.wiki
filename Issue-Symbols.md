@@ -1,6 +1,6 @@
 # Issue symbols
 
-Every issue title starts with a role word and its symbol, then the title: `CODE 💻 Implement the resource class VideoCommand`. The role tells what kind of issue it is and where it sits: tracker, feature, or one of the [four phases](Agentic-AI-Workflow#31-overview) of a feature. The first line of the issue repeats it as a tag, with a link to its parent.
+Every issue title starts with a role word and its symbol, then the title: `CODE 💻 Implement the resource class VideoCommand`. The role tells what kind of issue it is and where it sits: tracker, feature, or one of the [four phases](Human-In-The-Loop#31-overview) of a feature. The first line of the issue repeats it as a tag, with a link to its parent.
 
 <!-- toc -->
 **Contents**
@@ -38,7 +38,7 @@ Every issue title starts with a role word and its symbol, then the title: `CODE 
 | `FINALIZE 🏁` | Finalize | phase 4: cleanup, docs checked, changelog line | `FINALIZE 🏁 Finalize large data tables` |
 | `APPROVE COMPLETION 📝` | 🟪 Gate | last issue of phase 4: is everything finished? Done means the feature goes into the main branch | `APPROVE COMPLETION 📝 Finish TimeSpan` |
 
-Every task is a real sub-issue of its feature, and every feature of its tracker. Tasks are done in the order they are listed. Why the issues are split this way: [Agentic AI Workflow](Agentic-AI-Workflow).
+Every task is a real sub-issue of its feature, and every feature of its tracker. Tasks are done in the order they are listed. Why the issues are split this way: [Human in the Loop](Human-In-The-Loop).
 
 Older issues may still carry `TASK 📌` (now one of the four kinds), `UI 🎨` (now `UI/UX 🎨`), `ASSET 🧱` (now `ART 🧱`), `ITERATE 🔁` (now a new task), `UXREVIEW 👀` (now part of each UI/UX task), `TESTS ✅` (the test plan, now `REQUIREMENTS ✅`), `MILESTONE 🎯` (a goal that groups features) or `ERROR ❌` (an error message or crash, now `BUGFIX 🔨`). `REVIEW 📝` without a second word is a code review.
 

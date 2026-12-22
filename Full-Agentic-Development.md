@@ -264,7 +264,7 @@ It never does these things alone:
 - publish a release
 - change the frozen plan
 - loosen or remove a test
-- delete anything for good, such as a branch or one of the four comments
+- delete anything for good, such as a feature branch or one of the four comments
 
 What it decided without you stands on the [Action-Decision-Dashboard](Workflow-Questions-and-Decisions#2-the-action-decision-dashboard) and in the issue.
 

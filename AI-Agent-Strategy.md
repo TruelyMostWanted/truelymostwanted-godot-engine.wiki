@@ -1,5 +1,5 @@
 # AI-Agent Strategy
 
-This page has a new name and a new address: **[Agentic AI Workflow: Human in the Loop](Agentic-AI-Workflow)**.
+This page has a new name and a new address: **[Human in the Loop](Human-In-The-Loop)**.
 
-The three chapters became [four phases](Agentic-AI-Workflow#31-overview).
+The three chapters became [four phases](Human-In-The-Loop#31-overview).

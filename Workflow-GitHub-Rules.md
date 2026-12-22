@@ -56,7 +56,8 @@ gitGraph
 - Name: `<issue number>-<kind>-<short name>`, for example `920-feature-date-time`.
 - Every feature has a branch. Every task has its own, which starts from it.
 - Only finished features reach the main branch.
-- No branch is ever deleted.
+- A feature branch always starts from the main branch `truely-godot-engine`, never from another feature branch.
+- A feature branch is never deleted. A task branch is deleted after its merge.
 
 ---
 
@@ -92,4 +93,4 @@ Whoever knows Godot should understand any issue without opening the code.
 
 ---
 
-**Part of:** [Agentic Workflows](Agentic-Workflows) · used by [Human in the Loop](Agentic-AI-Workflow) and [Full Agentic](Full-Agentic-Development)
+**Part of:** [Agentic Workflows](Agentic-Workflows) · used by [Human in the Loop](Human-In-The-Loop) and [Full Agentic](Full-Agentic-Development)
