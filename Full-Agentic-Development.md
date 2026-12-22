@@ -60,7 +60,7 @@ The agents work in departments, like a small company. Four of them have a direct
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 14, "rankSpacing": 40, "padding": 6, "wrappingWidth": 220}}}%%
 flowchart LR
-    O["Orchestrator"] --> FD["Planning<br>Feature director"] & DD["Development<br>Development director"] & AD["Art<br>Art director"] & TD["Quality<br>Test director"] & SU["Service"]
+    O["Orchestrator"] --> FD["Planning<br>Feature director"] & DD["Development<br>Development director"] & AD["Art<br>Art director"] & TD["Quality Assurance (QA)<br>Test director"] & SU["Service"]
     FD --> FP["Feature planner"] & UX["UI/UX designer"] & TP["Task planner"]
     DD --> DV["Developer<br>1 to 5 at the same time"]
     AD --> A2["2D artist"] & A3["3D artist"] & AU["Audio artist"]
@@ -83,7 +83,7 @@ flowchart LR
 | **Planning** | Feature director | A plan the person can approve, and complete tasks. |
 | **Development** | Development director | Code, user interfaces, scenes, fixes. |
 | **Art** | Art director | Icons, images, models and sounds in one style. |
-| **Quality** | Test director | A feature that is really green. |
+| **Quality Assurance (QA)** | Test director | A feature that is really green. |
 | **Service** | nobody | Reports, numbers and help where it is needed. |
 
 The **orchestrator** stands above them. It starts the directors, publishes the texts, merges finished features and keeps the overview over all of them. It writes no feature itself.
