@@ -12,14 +12,16 @@
 2\. [The team](#the-team)<br>
 &emsp;2.1\. [Who does what](#who-does-what)<br>
 &emsp;2.2\. [Directors can do the work too](#directors-can-do-the-work-too)<br>
-&emsp;2.3\. [Nobody checks their own work](#nobody-checks-their-own-work)<br>
+&emsp;2.3\. [Alone or in parallel?](#alone-or-in-parallel)<br>
+&emsp;2.4\. [Two limits for directors](#two-limits-for-directors)<br>
+&emsp;2.5\. [Nobody checks their own work](#nobody-checks-their-own-work)<br>
 3\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
 &emsp;3.1\. [How to read a plan](#how-to-read-a-plan)<br>
 &emsp;3.2\. [The four comments](#the-four-comments)<br>
 &emsp;3.3\. [Questions and decisions](#questions-and-decisions)<br>
 &emsp;3.4\. [Why numbered requirements?](#why-numbered-requirements)<br>
 4\. [Phase 2: autonomous delivery](#phase-2-autonomous-delivery)<br>
-&emsp;4.1\. [One agent, one task](#one-agent-one-task)<br>
+&emsp;4.1\. [A fresh agent for a fresh task](#a-fresh-agent-for-a-fresh-task)<br>
 &emsp;4.2\. [What is in a task?](#what-is-in-a-task)<br>
 &emsp;4.3\. [Why a second look?](#why-a-second-look)<br>
 &emsp;4.4\. [One build for several features](#one-build-for-several-features)<br>
@@ -53,13 +55,14 @@ flowchart LR
 
 ## The team
 
-The agents work in departments, like a small company. Three of them have a director. Every agent has one job and loads only what this job needs. An agent without work is never started: a feature without sounds has no audio artist.
+The agents work in departments, like a small company. Four of them have a director. Every agent has one job and loads only what this job needs. An agent without work is never started: a feature without sounds has no audio artist.
 
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 14, "rankSpacing": 40, "padding": 6, "wrappingWidth": 220}}}%%
 flowchart LR
-    O["Orchestrator"] --> FD["Planning<br>Feature director"] & BU["Development<br>Developer"] & AD["Art<br>Art director"] & TD["Quality<br>Test director"] & SU["Service"]
+    O["Orchestrator"] --> FD["Planning<br>Feature director"] & DD["Development<br>Development director"] & AD["Art<br>Art director"] & TD["Quality<br>Test director"] & SU["Service"]
     FD --> FP["Feature planner"] & UX["UI/UX designer"] & TP["Task planner"]
+    DD --> DV["Developer<br>1 to 5 at the same time"]
     AD --> A2["2D artist"] & A3["3D artist"] & AU["Audio artist"]
     TD --> UT["Unit tester"] & RE["Reviewer"] & PT["Playtester"] & FI["Finalizer"]
     SU --> MI["Mimic"] & RP["Reporter"] & AN["Analyzer"]
@@ -70,7 +73,7 @@ flowchart LR
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
     class O,SU,MI,RP,AN top
     class FD,FP,UX,TP plan
-    class BU build
+    class DD,DV build
     class AD,A2,A3,AU art
     class TD,UT,RE,PT,FI check
 ```
@@ -78,7 +81,7 @@ flowchart LR
 | Department | Led by | What it delivers |
 |---|---|---|
 | **Planning** | Feature director | A plan the person can approve, and complete tasks. |
-| **Development** | nobody, the tasks are complete and a script keeps their order | Code, user interfaces, scenes, fixes. |
+| **Development** | Development director | Code, user interfaces, scenes, fixes. |
 | **Art** | Art director | Icons, images, models and sounds in one style. |
 | **Quality** | Test director | A feature that is really green. |
 | **Service** | nobody | Reports, numbers and help where it is needed. |
@@ -93,7 +96,8 @@ The **orchestrator** stands above them. It starts the agents and scripts, publis
 | Feature planner | Writes the FEATURE with its four comments, and the DOCS: class pages and guide. | once per feature | Fable |
 | UI/UX designer | Draws the MOCKUP: every state, spacing, texts, keyboard and gamepad, accessibility. Later compares the screenshots with it. | feature with a user interface | Opus |
 | Task planner | Cuts the feature into tasks and writes each one completely. | once per feature | Fable |
-| **Developer** | Builds one task with its unit tests: code, user interface, files, or a BUGFIX. | per task | Opus, small tasks Sonnet |
+| **Development director** | Decides how the tasks are built: alone, or by several developers at the same time. Keeps the order, solves conflicts, merges one after another. | once per feature | Opus |
+| Developer | Does the part it is given: code, unit tests, nodes, scenes, files, or a BUGFIX. | per task | Opus, small tasks Sonnet |
 | **Art director** | Leads the ART tasks and checks that everything fits together. Writes the style guide of the project with the person. | feature with ART | Opus |
 | 2D artist | Icons and images. | per ART task | Opus |
 | 3D artist | Models, materials and animations. | per ART task | Opus |
@@ -116,7 +120,24 @@ A director may start the agents of its department, or play their roles itself, l
 - **Small job:** the director does it alone. That saves a handover, and nobody has to read the same texts again.
 - **Big job:** the director starts the agents and puts the results together.
 
-There are two limits: the test director never repairs code, that is the job of the developer. And the review is always done by a fresh reviewer.
+### Alone or in parallel?
+
+The development director looks at each case and chooses:
+
+| Case | Who builds it |
+|---|---|
+| A small task, or several small ones that belong together | The director or one developer, everything one after another. |
+| A bigger task | Two developers: one writes the code, the other one the unit tests at the same time. The tests follow the DOCS and the requirements, so they do not need the code. |
+| Several tasks that need nothing from each other and change different files | Up to five developers, one task each. |
+| A task that needs the class of another one, for example a scene with a new node | It waits. |
+
+- **Parallel is faster, not cheaper.** Every developer has to read first. So it is used when time matters or when a second view makes the result better.
+- **Everyone has their own folder and branch.** Building happens at the same time, merging always one after another.
+- **The computer sets the limit.** Never more developers than memory, processor and usage limits allow.
+
+### Two limits for directors
+
+The test director never repairs code, that is the job of the developer. And the review is always done by a fresh reviewer.
 
 ### Nobody checks their own work
 
@@ -274,7 +295,7 @@ flowchart TD
 | Step | Runs | Who | What comes out |
 |---|---|---|---|
 | PLAN TASKS | once per feature | task planner, or the feature director itself | One issue per task with everything needed to build it: requirements, signatures, files, tests, size. |
-| BUILD TASK | per task | a fresh developer, for ART the art director, alone or with an artist | The code with its unit tests and its class reference. |
+| BUILD TASK | per task | led by the development director, for ART by the art director | The code with its unit tests and its class reference. |
 | CHECK TASK | per task | scripts | The changed files compile, the pre-commit hooks pass, size, files and names match the task. |
 | MERGE TASK | per task | script | One pull request, squashed into the feature branch. |
 | TEST RUN | once for several features | scripts, led by the test director | One full build and all unit tests. |
@@ -283,11 +304,11 @@ flowchart TD
 | PLAYTEST 🎮 | once for several features | scripts and the UI/UX designer for the screenshots, the playtester only when something is red | Examples in GDScript and C#, screenshots for the wiki, measurements. |
 | FINISH 🏁 | once per feature | finalizer, then the reporter | Checked docs, a line for the release notes, the feature in the main branch. |
 
-### One agent, one task
+### A fresh agent for a fresh task
 
-The plan is read once, to write the tasks. Each task is then built by a fresh agent that reads only its task and the code. It is the same text a person reads.
+The plan is read once, to write the tasks. Each task is then built by a developer that reads only its task and the code. It is the same text a person reads.
 
-- **Why not one agent for everything?** An AI reads its whole memory again with every step. The longer it works, the more each step costs.
+- **Why not one agent for everything?** An AI reads its whole memory again with every step. The longer it works, the more each step costs. So a director or developer goes on with the next task only while its memory is still small. After that, a fresh one takes over.
 - **Scripts instead of agents:** whatever a script can check, no agent checks.
 - **Several features at the same time:** each has its own branch.
 
