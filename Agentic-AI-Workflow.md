@@ -367,29 +367,35 @@ From the inside to the outside. Every task needs only the ones before it, so one
 | 1 | CODE 💻 | Data types and resource classes | `CODE 💻 Add the video commands` |
 | 2 | CODE 💻 | Servers and logic | `CODE 💻 Extend the scene notifications with priorities` |
 | 3 | CODE 💻 | Node classes | `CODE 💻 Add the 3D collision chunks` |
-| 4 | ART 🧱 | 2D, 3D, audio, video, one task per kind | `ART 🧱 Add the piano roll icons` |
+| 4 | ART 🧱 | Icons, then 2D, 3D, audio, video, one task per kind | `ART 🧱 Add the piano roll icons` |
 | 5 | UI/UX 🎨 | Control classes | `UI/UX 🎨 Add the time span picker` |
 | 6 | UI/UX 🎨 | Inspectors, docks and windows | `UI/UX 🎨 Redesign the piano roll dock` |
-| 7 | FILES 📁 | Scenes and resources that use all of it | `FILES 📁 Add the time span picker examples` |
+| 7 | FILES 📁 | The test project, then scenes and resources, the example of the guide last | `FILES 📁 Add the time span picker examples` |
 
 - **The number of tasks is free.** A step can have several tasks or none.
 - **The title is kind + verb + domain.** The verb is Add, Extend, Adjust, Refactor or Redesign. The classes stand in the task text, the requirements say how it is checked.
-- **Unit tests** are part of each CODE task and come first. A big set of tests can be its own CODE task.
+- **Unit tests** are part of each CODE task, after its functions. A big set of tests can be its own CODE task.
 - A file that another task needs moves up in the order.
 
 ### What is in a task?
 
-The goal in one or two lines, then four steps with checkboxes:
+The goal in one or two lines with the size and what must be built before. Then steps with checkboxes, in the order a person would work in. Every step uses what the one before made.
 
 | Step | CODE 💻 | UI/UX 🎨 | ART 🧱 | FILES 📁 |
 |---|---|---|---|---|
-| **Step 1: Read** | links to the exact parts of the plan | the same | the same | the same |
-| **Step 2** | Write the unit tests | Build the scene tree | Make the assets | List the files |
-| **Step 3: Implement** | one box per function | one box per screen part | one box per asset | one box per file |
-| **Step 4: Check** | compiles, tests green, same as the plan, REVIEW TASK, MERGE | the same | the same | the same |
+| **1** | Read and understand | Read and understand | Read and understand | Read and understand |
+| **2** | Create the class | Build the scene | Look at the model | Create the folders |
+| **3** | Implement | Look | Make | Resources |
+| **4** | Write the unit tests | Behavior | Import | Scenes |
+| **5** | Document it | Try it | Look at it in the editor | Scripts |
+| **6** | Try it in the test project repository | Check and hand over | Check and hand over | Play through |
+| **7** | Check and hand over | | | Check and hand over |
 
-- The unit tests of step 2 fail at first. Step 3 makes them green.
-- Every box of step 3 names its requirements, for example `REQ-1`.
+- **A step that is not needed falls away.** Only the first and the last one are always there.
+- **Create the class** means: header, empty functions, registered, and it compiles.
+- **The unit tests** follow the functions. Their expected values come from the CONTRACT, never from the code.
+- **Every box** names its requirements, for example `REQ-1`, and its files.
+- **The last step** holds the two boxes of the person, REVIEW TASK and REVIEW MERGE-REQUEST, and the MERGE.
 
 ### Only translate, never invent
 
@@ -412,16 +418,23 @@ Small enough that a person can really read it. One task is one pull request, so 
 
 | Size | Changed lines of code | Code files | What it means |
 |---|---|---|---|
-| 🟪 **XS** | up to 100 | up to 3 | Very relaxed. |
-| 🟦 **S** | up to 200 | up to 6 | Relaxed. |
-| 🟩 **M** | up to 400 | up to 12 | **Just right.** |
-| 🟨 **L** | up to 600 | up to 18 | Still fine. |
-| 🟧 **XL** | up to 800 | up to 24 | Only with one sentence why it cannot be split. |
+| 🟪 **XS** | up to 150 | up to 4 | Very relaxed. |
+| 🟦 **S** | up to 250 | up to 8 | Relaxed. |
+| 🟩 **M** | up to 500 | up to 12 | **Just right.** |
+| 🟨 **L** | up to 800 | up to 18 | Still fine. |
+| 🟧 **XL** | up to 1200 | up to 24 | Only with one sentence why it cannot be split. |
 | 🟥 **XXL** | more | more | Too big: split it. |
 
 - Lines and files give two sizes: the bigger one counts.
 - The `.h` and the `.cpp` of one class count as **one** file.
 - Many files with only a few lines each: at most 🟧 **XL**, as long as the lines stay within 🟨 **L**.
+
+Two limits keep a task readable:
+
+- **Planned:** at most 600 lines. The aim is 🟩 **M**, 🟧 **XL** is never planned. Code always grows a little while it is built.
+- **While building:** at 800 lines or 18 code files the AI stops and reports, and the task is split.
+
+The size is also a label, from `merge-request: xs` to `merge-request: xxl`. An open task has the estimate. After the merge it gets the real size.
 
 *The sizes are derived from [Pull Request Size](https://github.com/marketplace/pull-request-size) and adapted for this project.*
 
@@ -551,7 +564,7 @@ flowchart TD
 What PERFORM TASK means for each kind:
 
 - **UI/UX:** build what the MOCKUP and DOCS show.
-- **CODE:** write the unit tests first, then build what the CONTRACT and DOCS say.
+- **CODE:** create the class, build what the CONTRACT and DOCS say, then write the unit tests.
 - **ART:** make what the MOCKUP and DOCS show, for example a 3D model in Blender. Note its license.
 - **FILES:** make the scenes and resources that the DOCS and DATAMODEL describe.
 
