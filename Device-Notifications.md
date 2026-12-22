@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115)
 
 A device notification is a message of the phone or the desktop, such as "Your carrots are ripe". On phones it also comes while the game is closed. This page adds one to a farm game. Every name is explained in [[Class-DeviceNotificationServer]].

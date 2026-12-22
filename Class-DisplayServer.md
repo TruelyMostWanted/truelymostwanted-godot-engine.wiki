@@ -64,7 +64,7 @@ func on_window_event(event: int) -> void:
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115)
 
 No new names. `send_toast_notification()` keeps its form. [DeviceNotificationServer](Class-DeviceNotificationServer) uses it on Windows.
