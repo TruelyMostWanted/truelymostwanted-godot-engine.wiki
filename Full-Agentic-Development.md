@@ -18,26 +18,26 @@
 &emsp;2.2\. [Why size matters](#22-why-size-matters)<br>
 &emsp;2.3\. [How big should a pull request be?](#23-how-big-should-a-pull-request-be)<br>
 &emsp;2.4\. [What makes an AI expensive](#24-what-makes-an-ai-expensive)<br>
-3\. [At a glance](#3-at-a-glance)<br>
-4\. [The team](#4-the-team)<br>
-&emsp;4.1\. [Who does what](#41-who-does-what)<br>
-&emsp;4.2\. [Directors can do the work too](#42-directors-can-do-the-work-too)<br>
-&emsp;4.3\. [Alone or in parallel?](#43-alone-or-in-parallel)<br>
-&emsp;4.4\. [Two limits for directors](#44-two-limits-for-directors)<br>
-&emsp;4.5\. [Nobody checks their own work](#45-nobody-checks-their-own-work)<br>
-5\. [Phase 1: feature planning](#5-phase-1-feature-planning)<br>
-&emsp;5.1\. [How to read a plan](#51-how-to-read-a-plan)<br>
-&emsp;5.2\. [The four comments](#52-the-four-comments)<br>
-&emsp;5.3\. [Questions and decisions](#53-questions-and-decisions)<br>
-&emsp;5.4\. [Why numbered requirements?](#54-why-numbered-requirements)<br>
-6\. [Phase 2: autonomous delivery](#6-phase-2-autonomous-delivery)<br>
-&emsp;6.1\. [A fresh agent for a fresh task](#61-a-fresh-agent-for-a-fresh-task)<br>
-&emsp;6.2\. [What is in a task?](#62-what-is-in-a-task)<br>
-&emsp;6.3\. [Why a second look?](#63-why-a-second-look)<br>
-&emsp;6.4\. [One build for several features](#64-one-build-for-several-features)<br>
-7\. [What the AI may decide](#7-what-the-ai-may-decide)<br>
-8\. [The report](#8-the-report)<br>
-9\. [Reviewing afterwards](#9-reviewing-afterwards)
+3\. [Methodology](#3-methodology)<br>
+&emsp;3.1\. [Overview](#31-overview)<br>
+&emsp;&emsp;3.1.1\. [Roles](#311-roles)<br>
+&emsp;&emsp;3.1.2\. [Directors can do the work too](#312-directors-can-do-the-work-too)<br>
+&emsp;&emsp;3.1.3\. [Alone or in parallel?](#313-alone-or-in-parallel)<br>
+&emsp;&emsp;3.1.4\. [Two limits for directors](#314-two-limits-for-directors)<br>
+&emsp;&emsp;3.1.5\. [Nobody checks their own work](#315-nobody-checks-their-own-work)<br>
+&emsp;3.2\. [Phase 1: feature planning](#32-phase-1-feature-planning)<br>
+&emsp;&emsp;3.2.1\. [How to read a plan](#321-how-to-read-a-plan)<br>
+&emsp;&emsp;3.2.2\. [The four comments](#322-the-four-comments)<br>
+&emsp;&emsp;3.2.3\. [Questions and decisions](#323-questions-and-decisions)<br>
+&emsp;&emsp;3.2.4\. [Why numbered requirements?](#324-why-numbered-requirements)<br>
+&emsp;3.3\. [Phase 2: autonomous delivery](#33-phase-2-autonomous-delivery)<br>
+&emsp;&emsp;3.3.1\. [A fresh agent for a fresh task](#331-a-fresh-agent-for-a-fresh-task)<br>
+&emsp;&emsp;3.3.2\. [What is in a task?](#332-what-is-in-a-task)<br>
+&emsp;&emsp;3.3.3\. [Why a second look?](#333-why-a-second-look)<br>
+&emsp;&emsp;3.3.4\. [One build for several features](#334-one-build-for-several-features)<br>
+4\. [What the AI may decide](#4-what-the-ai-may-decide)<br>
+5\. [The report](#5-the-report)<br>
+6\. [Reviewing afterwards](#6-reviewing-afterwards)
 <!-- /toc -->
 
 
@@ -93,7 +93,7 @@ The size of a task decides almost everything that comes later:
 - **You can read it.** A small pull request gets read, a huge one gets waved through. The AI works alone here, so your look afterwards has to be easy.
 - **Mistakes are easier to find.** If something breaks, there is little code to search and little to take back.
 - **The agent stays focused.** A small task fits into its memory together with the code around it.
-- **It can be planned.** The sizes tell the development director whether one developer is enough: [Alone or in parallel?](#43-alone-or-in-parallel)
+- **It can be planned.** The sizes tell the development director whether one developer is enough: [Alone or in parallel?](#313-alone-or-in-parallel)
 
 But one topic stays together. A task is never cut in the middle of a thought just to reach a number.
 
@@ -128,7 +128,11 @@ Three habits follow from that:
 
 ---
 
-## 3. At a glance
+## 3. Methodology
+
+This chapter shows how the work is done: first the whole way in one picture and who takes part, then the two phases step by step.
+
+### 3.1. Overview
 
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 6, "wrappingWidth": 200}}}%%
@@ -150,7 +154,7 @@ flowchart LR
 
 ---
 
-## 4. The team
+#### 3.1.1. Roles
 
 The agents work in departments, like a small company. Four of them have a director. Every agent has one job and loads only what this job needs. An agent without work is never started: a feature without sounds has no audio artist.
 
@@ -198,7 +202,7 @@ The **orchestrator** stands above them. It starts the directors, publishes the t
 
 </details>
 
-### 4.1. Who does what
+**Who does what**
 
 | Agent | What it does | When | Model to start with |
 |---|---|---|---|
@@ -223,14 +227,14 @@ The **orchestrator** stands above them. It starts the directors, publishes the t
 
 *The models are a first guess. The first features built this way will show which ones are good enough.*
 
-### 4.2. Directors can do the work too
+#### 3.1.2. Directors can do the work too
 
 A director may start the agents of its department, or play their roles itself, like a mimic.
 
 - **Small job:** the director does it alone. That saves a handover, and nobody has to read the same texts again.
 - **Big job:** the director starts the agents and puts the results together.
 
-### 4.3. Alone or in parallel?
+#### 3.1.3. Alone or in parallel?
 
 The development director looks at each case and chooses:
 
@@ -246,11 +250,11 @@ The development director looks at each case and chooses:
 - **One task stays one pull request**, also when two developers worked on it.
 - **The computer sets the limit.** Never more developers than memory, processor and usage limits allow.
 
-### 4.4. Two limits for directors
+#### 3.1.4. Two limits for directors
 
 The QA director never repairs code, that is the job of the developer. And the review is always done by a fresh reviewer.
 
-### 4.5. Nobody checks their own work
+#### 3.1.5. Nobody checks their own work
 
 | Made by | Checked by |
 |---|---|
@@ -269,9 +273,7 @@ More rules for everybody:
 - **Bad news first.** The reporter puts what is red or untested at the top.
 - **Every agent notes the source and license** of an image, a model or a sound it did not make itself.
 
----
-
-## 5. Phase 1: feature planning
+### 3.2. Phase 1: feature planning
 
 > **Runs:** once per feature · **Leads:** AI, the person decides · **Ends with:** APPROVE FEATURE
 
@@ -304,7 +306,7 @@ flowchart TD
 
 | Step | Lives in | Who | What comes out | The person |
 |---|---|---|---|---|
-| FEATURE 📦 | issue | feature director, with the person | One goal in plain words, and the table of [questions and decisions](#53-questions-and-decisions). | gives the goal |
+| FEATURE 📦 | issue | feature director, with the person | One goal in plain words, and the table of [questions and decisions](#323-questions-and-decisions). | gives the goal |
 | BRAINSTORM 🧠 | comment 1 | feature planner | Ideas, sorted into must, nice and out, and the questions that are still open. | can skip it |
 | RESEARCH ✒️ | comment 2 | feature planner | Classes and APIs that already help. | can skip it |
 | REQUIREMENTS ✅ | comment 3 | feature planner | Numbered sentences in user words, each with its proof. | **reads it** |
@@ -320,7 +322,7 @@ flowchart TD
 
 With the yes, the plan is frozen. The AI cannot give this yes itself.
 
-### 5.1. How to read a plan
+#### 3.2.1. How to read a plan
 
 Three looks are enough to decide. APPROVE FEATURE links them in this order:
 
@@ -332,7 +334,7 @@ Three looks are enough to decide. APPROVE FEATURE links them in this order:
 
 Everything else is there to look things up.
 
-### 5.2. The four comments
+#### 3.2.2. The four comments
 
 BRAINSTORM, RESEARCH, REQUIREMENTS and CONCEPT are the thinking of the AI. They stand together under the FEATURE, so one page tells the whole story.
 
@@ -343,7 +345,7 @@ BRAINSTORM, RESEARCH, REQUIREMENTS and CONCEPT are the thinking of the AI. They 
 
 Every other comment is free for talking.
 
-### 5.3. Questions and decisions
+#### 3.2.3. Questions and decisions
 
 Every question and its answer goes into **one table in the text of the FEATURE**, in both phases. This table is never lost: rows are added, but never deleted.
 
@@ -360,7 +362,7 @@ Every question and its answer goes into **one table in the text of the FEATURE**
 - **An answer from a chat or a comment** is copied into the table at once.
 - The same rows stand on the [Action-Decision-Dashboard](Agentic-AI-Workflow#the-action-decision-dashboard), for all features together.
 
-### 5.4. Why numbered requirements?
+#### 3.2.4. Why numbered requirements?
 
 The REQUIREMENTS are a short list: `REQ-1`, `REQ-2` and so on. Each one is a sentence that can be proven, for example "`from_hours(4)` shows 4 hours in the inspector".
 
@@ -368,9 +370,7 @@ The REQUIREMENTS are a short list: `REQ-1`, `REQ-2` and so on. Each one is a sen
 - The tasks, the second look and the playtest name the same numbers, so nothing is forgotten.
 - That is why the person should read this list: a wrong value here is built and tested exactly as it stands.
 
----
-
-## 6. Phase 2: autonomous delivery
+### 3.3. Phase 2: autonomous delivery
 
 > **Runs:** once per feature · **Leads:** AI alone · **Ends with:** the report to the person
 
@@ -415,14 +415,14 @@ flowchart TD
 | PLAYTEST 🎮 | once for several features | scripts and the UI/UX designer for the screenshots, the playtester only when something is red | Examples in GDScript and C#, screenshots for the wiki, measurements. |
 | FINISH 🏁 | once per feature | finalizer, then the reporter | Checked docs, a line for the release notes, the feature in the main branch. |
 
-### 6.1. A fresh agent for a fresh task
+#### 3.3.1. A fresh agent for a fresh task
 
 The plan is read once, to write the tasks. Each task is then built by a developer that reads only its task and the code. It is the same text a person reads.
 
 - **When does a fresh one take over?** A director or developer goes on with the next task only while its memory is still small. The reason: [What makes an AI expensive](#24-what-makes-an-ai-expensive).
 - **Several features at the same time:** each has its own branch.
 
-### 6.2. What is in a task?
+#### 3.3.2. What is in a task?
 
 A task is read by two: a person who wants to know what happens, and an agent that builds it. So the issue has two parts.
 
@@ -433,13 +433,13 @@ A task is read by two: a person who wants to know what happens, and an agent tha
 
 The details are complete. The agent never has to open the plan to build the task.
 
-### 6.3. Why a second look?
+#### 3.3.3. Why a second look?
 
 Whoever writes the code overlooks their own mistakes, and an AI is no exception. So one other agent reads the whole feature once, after the unit tests.
 
 For `TimeSpan` ([#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)) this look found three mistakes that had to be fixed before the release, although every task had been checked. They were fixed in [#2398](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2398).
 
-### 6.4. One build for several features
+#### 3.3.4. One build for several features
 
 A full build with all tests and playtests takes long and needs the whole computer. So it runs for about five features together, never per task.
 
@@ -450,7 +450,7 @@ A full build with all tests and playtests takes long and needs the whole compute
 
 ---
 
-## 7. What the AI may decide
+## 4. What the AI may decide
 
 | Situation | What the AI does |
 |---|---|
@@ -473,7 +473,7 @@ Every decision lands on the [Action-Decision-Dashboard](Agentic-AI-Workflow#the-
 
 ---
 
-## 8. The report
+## 5. The report
 
 At the end of a feature the person gets one page. It is written so that two minutes are enough:
 
@@ -485,7 +485,7 @@ At the end of a feature the person gets one page. It is written so that two minu
 
 ---
 
-## 9. Reviewing afterwards
+## 6. Reviewing afterwards
 
 The work is done, but it is not carved in stone. The person can look at everything whenever they like.
 
