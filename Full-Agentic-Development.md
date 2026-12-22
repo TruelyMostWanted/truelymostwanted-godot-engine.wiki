@@ -10,6 +10,9 @@
 
 1\. [At a glance](#at-a-glance)<br>
 2\. [The team](#the-team)<br>
+&emsp;2.1\. [Who does what](#who-does-what)<br>
+&emsp;2.2\. [Directors can do the work too](#directors-can-do-the-work-too)<br>
+&emsp;2.3\. [Nobody checks their own work](#nobody-checks-their-own-work)<br>
 3\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
 &emsp;3.1\. [How to read a plan](#how-to-read-a-plan)<br>
 &emsp;3.2\. [The four comments](#the-four-comments)<br>
@@ -50,63 +53,84 @@ flowchart LR
 
 ## The team
 
-Every agent has one job and its own rules. It loads only what this job needs. An agent without work is never started: a feature without sounds has no audio artist.
+The agents work in departments, like a small company. Three of them have a director. Every agent has one job and loads only what this job needs. An agent without work is never started: a feature without sounds has no audio artist.
 
 ```mermaid
-%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 16, "rankSpacing": 40, "padding": 6, "wrappingWidth": 220}}}%%
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 14, "rankSpacing": 40, "padding": 6, "wrappingWidth": 220}}}%%
 flowchart LR
-    O["Orchestrator"] --> P1["Plan"] & P2["Build"] & P3["Check and finish"] & P4["Support"]
-    P1 --> FD["Feature director"]
+    O["Orchestrator"] --> FD["Planning<br>Feature director"] & BU["Development<br>Builder"] & AD["Art<br>Art director"] & TD["Quality<br>Test director"] & SU["Service"]
     FD --> FP["Feature planner"] & UX["UI/UX designer"] & TP["Task planner"]
-    P2 --> BU["Builder<br>code, UI, files"] & AD["Art director<br>art"]
     AD --> A2["2D artist"] & A3["3D artist"] & AU["Audio artist"]
-    P3 --> TD["Test director"]
     TD --> UT["Unit tester"] & RE["Reviewer"] & PT["Playtester"] & FI["Finalizer"]
-    P4 --> MI["Mimic"] & RP["Reporter"] & AN["Analyzer"]
+    SU --> MI["Mimic"] & RP["Reporter"] & AN["Analyzer"]
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
+    classDef art fill:#8a3ffc,stroke:#4c1d95,color:#ffffff
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class O,P4,MI,RP,AN top
-    class P1,FD,FP,UX,TP plan
-    class P2,BU,AD,A2,A3,AU build
-    class P3,TD,UT,RE,PT,FI check
+    class O,SU,MI,RP,AN top
+    class FD,FP,UX,TP plan
+    class BU build
+    class AD,A2,A3,AU art
+    class TD,UT,RE,PT,FI check
 ```
+
+| Department | Led by | What it delivers |
+|---|---|---|
+| **Planning** | Feature director | A plan the person can approve, and complete tasks. |
+| **Development** | nobody, the tasks are complete and a script keeps their order | Code, user interfaces, scenes, fixes. |
+| **Art** | Art director | Icons, images, models and sounds in one style. |
+| **Quality** | Test director | A feature that is really green. |
+| **Service** | nobody | Reports, numbers and help where it is needed. |
+
+The **orchestrator** stands above them. It starts the agents and scripts, publishes and merges. It writes no feature itself.
+
+### Who does what
 
 | Agent | What it does | When | Model to start with |
 |---|---|---|---|
-| **Orchestrator** | Starts the agents and scripts, publishes, merges. It writes no feature itself. | always | Opus |
-| **Feature director** | Leads the plan from the wish to the finished tasks, talks with the person, and keeps texts, pictures and tasks free of contradictions. | once per feature | Fable |
-| **Feature planner** | The FEATURE with its four comments, and the DOCS: class pages and guide. | once per feature | Fable |
-| **UI/UX designer** | Draws the MOCKUP: every state, spacing, texts, keyboard and gamepad, accessibility. Later compares the screenshots with it. | per feature with a user interface | Opus |
-| **Task planner** | Cuts the feature into tasks and writes each one completely. | once per feature | Fable |
-| **Builder** | Builds one task: code, controls, scenes, resources, also a BUGFIX. | per task | Opus, small tasks Sonnet |
-| **Art director** | Leads the ART tasks as the builder leads the others: hands them to the artists and checks that everything fits together. Writes the style guide of the project with the person. | per feature with ART | Opus |
-| **2D artist** | Icons and images. | per ART task | Opus |
-| **3D artist** | Models, materials and animations. | per ART task | Opus |
-| **Audio artist** | Music and sounds. | per ART task | Opus |
-| **Test director** | Leads everything after the last task: common build, tests, review, playtest, finish. Collects all findings into one list for the builder and says when a feature is green. | per common build | Opus |
-| **Unit tester** | Finds out why a unit test is red, and finds tests that are missing or can never turn red. The tests themselves are written by the builder. | per common build | Opus |
-| **Reviewer** | Reads the whole feature once. | once per feature | Fable |
-| **Playtester** | Finds out why a playtest is red. | only when a script reports red | Sonnet |
-| **Finalizer** | Checks the docs, writes the line for the release notes, closes the feature. | once per feature | Sonnet |
-| **Mimic** | Plays any other role. For the rare case that fits nowhere, or several small jobs in one go. | when needed | like the role it plays |
-| **Reporter** | Tells the person what is finished, what is still red, and what the AI decided alone. Also writes the release notes. | after each feature, and when asked | Sonnet |
-| **Analyzer** | Explains where tokens, money and time went, and what could be cheaper. | after each common build, and when asked | Opus |
+| **Feature director** | Leads the plan from the wish to the finished tasks, talks with the person, keeps texts, pictures and tasks free of contradictions. | once per feature | Fable |
+| Feature planner | Writes the FEATURE with its four comments, and the DOCS: class pages and guide. | once per feature | Fable |
+| UI/UX designer | Draws the MOCKUP: every state, spacing, texts, keyboard and gamepad, accessibility. Later compares the screenshots with it. | feature with a user interface | Opus |
+| Task planner | Cuts the feature into tasks and writes each one completely. | once per feature | Fable |
+| **Builder** | Builds one task with its unit tests: code, user interface, files, or a BUGFIX. | per task | Opus, small tasks Sonnet |
+| **Art director** | Leads the ART tasks and checks that everything fits together. Writes the style guide of the project with the person. | feature with ART | Opus |
+| 2D artist | Icons and images. | per ART task | Opus |
+| 3D artist | Models, materials and animations. | per ART task | Opus |
+| Audio artist | Music and sounds. | per ART task | Opus |
+| **Test director** | Leads everything after the last task. Collects all findings in one list for the builder, and says when a feature is green. | per common build | Opus |
+| Unit tester | Finds out why a unit test is red. Finds tests that are missing or can never turn red. | per common build | Opus |
+| Reviewer | Reads the whole feature once. | once per feature | Fable |
+| Playtester | Finds out why a playtest is red. | only when a script reports red | Sonnet |
+| Finalizer | Checks the docs, writes the line for the release notes, closes the feature. | once per feature | Sonnet |
+| Mimic | Plays any other role. For the rare case that fits nowhere, or several small jobs in one go. | when needed | like the role it plays |
+| Reporter | Tells the person what is finished, what is still red, and what the AI decided alone. Also writes the release notes. | after each feature, and when asked | Sonnet |
+| Analyzer | Explains where tokens, money and time went, and what could be cheaper. | after each common build, and when asked | Opus |
 
 *The models are a first guess. The first features built this way will show which ones are good enough.*
 
-> [!NOTE]
-> **A director can do the work too.** The feature director, the art director and the test director may start their agents, or play these roles themselves, like a mimic.
->
-> - **Small job:** the director does it alone. That saves a handover, and nobody has to read the plan again.
-> - **Big job:** the director starts the agents and puts the results together.
-> - **What a director made is checked by someone else:** the plan by the person at APPROVE FEATURE, art by the UI/UX designer, sounds by the person.
-> - **Two limits for the test director:** it never repairs code, that is the job of the builder. And the review is always done by a fresh reviewer.
+### Directors can do the work too
 
-The rules between them:
+A director may start the agents of its department, or play their roles itself, like a mimic.
 
-- **Nobody checks their own work.** The reviewer never built the feature, the UI/UX designer builds no user interface. A mimic never reviews what it built.
+- **Small job:** the director does it alone. That saves a handover, and nobody has to read the same texts again.
+- **Big job:** the director starts the agents and puts the results together.
+
+There are two limits: the test director never repairs code, that is the job of the builder. And the review is always done by a fresh reviewer.
+
+### Nobody checks their own work
+
+| Made by | Checked by |
+|---|---|
+| Planning | the person, at APPROVE FEATURE |
+| Builder | scripts, then the reviewer |
+| Artists | the art director |
+| Art director, when it did the work itself | the UI/UX designer, sounds by the person |
+| Finished user interface | a fresh UI/UX designer, against the MOCKUP |
+| Mimic | anyone but itself |
+
+More rules for everybody:
+
 - **Scripts first.** A script counts, compiles, compares and measures. An agent explains and repairs.
 - **The style guide belongs to the person.** It counts only after their yes. Where Godot already has a style, for example for editor icons, that one is used.
 - **Sounds are judged by ear.** The AI can check volume, length and clean loops. Whether it sounds good, the person decides.
