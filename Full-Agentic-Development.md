@@ -10,7 +10,7 @@
 
 1\. [At a glance](#at-a-glance)<br>
 2\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
-&emsp;2.1\. [The three comments](#the-three-comments)<br>
+&emsp;2.1\. [The four comments](#the-four-comments)<br>
 &emsp;2.2\. [Questions and decisions](#questions-and-decisions)<br>
 &emsp;2.3\. [Why numbered requirements?](#why-numbered-requirements)<br>
 3\. [Phase 2: autonomous delivery](#phase-2-autonomous-delivery)<br>
@@ -48,27 +48,28 @@ flowchart LR
 
 > **Runs:** once per feature · **Leads:** AI, the person decides · **Ends with:** APPROVE FEATURE
 
-**What do we want, and how will it look and feel?** The AI does the thinking and writes it down. The person looks at what they will use later: the pictures and the docs.
+**What do we want, and how will it look and feel?** The AI does the thinking and writes it down. The person looks at three things: the requirements, the pictures and the docs.
 
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
     F["FEATURE 📦<br>What do we want?"] --> B["BRAINSTORM 🧠<br>What comes to mind?"]
-    subgraph CO["Three comments under the FEATURE"]
+    subgraph CO["Four comments under the FEATURE"]
         B --> R["RESEARCH ✒️<br>What does already exist?"]
-        R --> C["CONCEPT 💡<br>How does it work, and what must it pass?"]
+        R -->|"nothing, or only parts"| RQ["REQUIREMENTS ✅<br>What does it need to pass?"]
+        RQ --> C["CONCEPT 💡<br>How does it work?"]
     end
     R -->|"all of it exists"| X["Feature closed,<br>with a link to what exists"]
     C --> M["MOCKUP 📐<br>How does it look?"]
     M --> D["DOCS 📚<br>How do you use it?"]
     D --> G["APPROVE FEATURE 📝<br>Does the human approve it?"]
     G -->|"Done"| GO["Phase 2<br>Autonomous delivery"]
-    G -.->|"change it"| C
+    G -.->|"change it"| RQ
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef look fill:#0a3069,stroke:#54aeff,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class B,R,C plan
+    class B,R,RQ,C plan
     class M,D look
     class G person
     class F,X,GO top
@@ -79,7 +80,8 @@ flowchart TD
 | FEATURE 📦 | issue | One goal in plain words, and the table of [questions and decisions](#questions-and-decisions). | gives the goal |
 | BRAINSTORM 🧠 | comment 1 | Ideas, sorted into must, nice and out, and the questions that are still open. | can skip it |
 | RESEARCH ✒️ | comment 2 | Classes and APIs that already help. | can skip it |
-| CONCEPT 💡 | comment 3 | The way it works, the numbered requirements, the data it stores, the platforms it cannot run on. | reads the requirements |
+| REQUIREMENTS ✅ | comment 3 | Numbered sentences in user words, each with its proof. | **reads it** |
+| CONCEPT 💡 | comment 4 | The way it works, the data it stores, the platforms it cannot run on. | can skip it |
 | MOCKUP 📐 | issue | A finished picture of every screen in every state. | **looks at it** |
 | DOCS 📚 | issue | The class pages with every public name, and the guide, both in the wiki. | **reads it** |
 | 🟪 APPROVE FEATURE 📝 | issue | Yes, or a list of changes. | **decides** |
@@ -91,14 +93,14 @@ flowchart TD
 
 With the yes, the plan is frozen. The AI cannot give this yes itself.
 
-### The three comments
+### The four comments
 
-BRAINSTORM, RESEARCH and CONCEPT are the thinking of the AI. They stand together under the FEATURE, so one page tells the whole story.
+BRAINSTORM, RESEARCH, REQUIREMENTS and CONCEPT are the thinking of the AI. They stand together under the FEATURE, so one page tells the whole story.
 
-1. **Created at once.** Right after the FEATURE, the AI writes all three, in this order. They are always the first three comments.
-2. **Exactly three.** The AI fills and changes them in place, never with a new comment. GitHub keeps every earlier version.
+1. **Created at once.** Right after the FEATURE, the AI creates all four, in this order. They are always the first four comments.
+2. **Exactly four.** The AI fills and changes them in place, never with a new comment. GitHub keeps every earlier version.
 3. **Never deleted.** Not by the AI, and not when the feature is finished.
-4. **Easy to find.** Each starts with its name as a heading, and the FEATURE links all three.
+4. **Easy to find.** Each starts with its name as a heading, and the FEATURE links all four.
 
 Every other comment is free for talking.
 
@@ -121,7 +123,7 @@ Every question and its answer goes into **one table in the text of the FEATURE**
 
 ### Why numbered requirements?
 
-The CONCEPT holds a short list: `REQ-1`, `REQ-2` and so on. Each one is a sentence that can be proven, for example "`from_hours(4)` shows 4 hours in the inspector".
+The REQUIREMENTS are a short list: `REQ-1`, `REQ-2` and so on. Each one is a sentence that can be proven, for example "`from_hours(4)` shows 4 hours in the inspector".
 
 - The tests take their expected values from this list and from the docs, never from the code. Otherwise a test only proves that the code does what the code does.
 - The tasks, the second look and the playtest name the same numbers, so nothing is forgotten.
@@ -235,7 +237,7 @@ It never does these things alone:
 - publish a release
 - change the frozen plan
 - loosen or remove a test
-- delete a branch, one of the three comments, or anything else for good
+- delete a branch, one of the four comments, or anything else for good
 
 Every decision lands on the [Action-Decision-Dashboard](Agentic-AI-Workflow#the-action-decision-dashboard) and in its issue. With only one gate, this page is the most important one for the person: it shows what was decided without them.
 
