@@ -77,12 +77,15 @@ What both workflows share has its own pages. Look something up when you need it:
 ### 3.1. Overview
 
 ```mermaid
-%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 6, "wrappingWidth": 200}}}%%
-flowchart LR
-    P1["1 · Feature planning<br>AI plans, pictures and docs"] --> G["🟪 APPROVE FEATURE<br>the only gate"] --> P2["2 · Autonomous delivery<br>AI alone"] --> R["Report<br>to the person"]
+%%{init: {"themeVariables": {"fontSize": "16px"}, "flowchart": {"nodeSpacing": 40, "rankSpacing": 30, "padding": 10, "wrappingWidth": 340}}}%%
+flowchart TD
+    P1["1 · Feature planning<br>AI plans, pictures and docs"] --> G["🟪 APPROVE FEATURE<br>the only gate"]
+    G --> P2["2 · Autonomous delivery<br>AI alone"]
+    P2 --> R["Report to you"]
     R -.->|"a complaint"| P2
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
+    classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
     class P1 plan

@@ -74,15 +74,22 @@ What both workflows share has its own pages. Look something up when you need it:
 ### 3.1. Overview
 
 ```mermaid
-%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 6, "wrappingWidth": 200}}}%%
-flowchart LR
-    P1["1 · Feature planning"] --> G1["🟪 APPROVE<br>FEATURE"] --> P2["2 · Task planning"] --> G2["🟪 APPROVE<br>TASKS"] --> P3["3 · Building<br>task by task"] --> G3["🟪 REVIEW<br>TASK"]
+%%{init: {"themeVariables": {"fontSize": "16px"}, "flowchart": {"nodeSpacing": 40, "rankSpacing": 30, "padding": 10, "wrappingWidth": 340}}}%%
+flowchart TD
+    P1["1 · Feature planning"] --> G1["🟪 APPROVE FEATURE"]
+    G1 --> P2["2 · Task planning"]
+    P2 --> G2["🟪 APPROVE TASKS"]
+    G2 --> P3["3 · Building, one task"]
+    P3 --> G3["🟪 REVIEW TASK"]
     G3 -->|"next task"| P3
-    G3 -->|"no task left"| P4["4 · Completion"] --> G4["🟪 REVIEW<br>FEATURE"] --> G5["🟪 APPROVE<br>COMPLETION"]
+    G3 -->|"no task left"| P4["4 · Completion"]
+    P4 --> G4["🟪 REVIEW FEATURE"]
+    G4 --> G5["🟪 APPROVE COMPLETION"]
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
+    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
     class P1,P2 plan
     class P3 build
     class P4 check
