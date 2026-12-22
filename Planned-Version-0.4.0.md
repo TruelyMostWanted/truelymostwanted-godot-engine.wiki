@@ -569,11 +569,13 @@ Painted cells and their path data live in a resource, [`TileMapCells`](Class-Til
 
 #### Add a guide for skill trees, quests, recipes and star maps
 
-**State:** 🟡 Planned · **Issue:** [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960)
+**State:** 🔵 Frozen · **Issue:** [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960)
 
 The guide [Skill trees, quests and recipes](Skill-Trees-Quests-And-Recipes) shows with short scripts in GDScript and C# how skills need other skills, how a quest waits for two others, what raw materials a sword takes, and how to find the cheapest way on a map without positions. It uses [`FlowGraph`](Class-FlowGraph), `AStar2D` and data files as they are.
 
 **Decided:** there is no `Graph` class and no `NavigationGraph`. If a class is wanted after all, it is a small saved graph without positions, see [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960).
+
+---
 
 ### Physics (2D and 3D)
 
