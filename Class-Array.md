@@ -179,9 +179,10 @@ As [heap_pop](#heap_pop), but `func` decides the order. It gets two elements and
 On invalid input:
 
 - `func` cannot be called or does not return a `bool`: an error. The first element is still removed and returned.
+- `func` is checked at the start, so a function that cannot be called is an error even if there is nothing to compare. A wrong return type is found at the first comparison.
 - The array is no heap in the order of `func`: as with `heap_pop()`.
 - A read-only array: an error, it stays as it is and returns `null`.
-- `func` tries to change the array: an error from that call, the array is read-only until `heap_pop_custom()` ends.
+- `func` tries to change the array or to lock it with `make_read_only()`: an error from that call, the array is read-only until `heap_pop_custom()` ends.
 
 In C#: `HeapPopCustom(func)`.
 
@@ -220,8 +221,9 @@ As [heap_push](#heap_push), but `func` decides the order: it returns `true` if t
 On invalid input:
 
 - `func` cannot be called or does not return a `bool`: an error, no change.
+- `func` is checked at the start, so a function that cannot be called is an error even in an empty array. A wrong return type is found at the first comparison.
 - The array is read-only or `value` has the wrong type for a typed array: an error, no change.
-- `func` tries to change the array: an error from that call, the array is read-only until `heap_push_custom()` ends.
+- `func` tries to change the array or to lock it with `make_read_only()`: an error from that call, the array is read-only until `heap_push_custom()` ends.
 
 In C#: `HeapPushCustom(value, func)`.
 
@@ -251,7 +253,7 @@ In C#: `InsertSorted(value)`.
 
 As [insert_sorted](#insert_sorted), but `func` decides the order, the same one as in `sort_custom()`. For the best score first: `func(a, b): return a > b`.
 
-On invalid input: an error, no change and `-1` in the cases of `insert_sorted()` and if `func` cannot be called or does not return a `bool`.
+On invalid input: an error, no change and `-1` in the cases of `insert_sorted()` and if `func` cannot be called or does not return a `bool`. `func` is checked at the start, so a function that cannot be called is an error even in an empty array. A wrong return type is found at the first comparison.
 
 In C#: `InsertSortedCustom(value, func)`.
 

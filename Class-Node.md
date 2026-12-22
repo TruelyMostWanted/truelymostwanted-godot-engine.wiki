@@ -268,6 +268,8 @@ public partial class FireTower : Node2D
 | `PropertyHint.LayersNodeTags` | C#, for a `ulong` |
 | `PROPERTY_HINT_LAYERS_NODE_TAGS` | `_get_property_list()` and GDExtension |
 
+Use `int` for one field and `Array[int]` for a list. An element of a `PackedInt32Array` has only 32 bits, so tags 33 to 64 are lost there.
+
 As with groups, use these members on the main thread, or on the thread that works on a node outside the tree. The two static methods work on every thread. Everything is the same on the web.
 
 ##### Why not simply `tags` and `has_tag()`?
