@@ -8,28 +8,63 @@
 <!-- toc -->
 **Contents**
 
-1\. [At a glance](#at-a-glance)<br>
-2\. [The team](#the-team)<br>
-&emsp;2.1\. [Who does what](#who-does-what)<br>
-&emsp;2.2\. [Directors can do the work too](#directors-can-do-the-work-too)<br>
-&emsp;2.3\. [Alone or in parallel?](#alone-or-in-parallel)<br>
-&emsp;2.4\. [Two limits for directors](#two-limits-for-directors)<br>
-&emsp;2.5\. [Nobody checks their own work](#nobody-checks-their-own-work)<br>
-3\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
-&emsp;3.1\. [How to read a plan](#how-to-read-a-plan)<br>
-&emsp;3.2\. [The four comments](#the-four-comments)<br>
-&emsp;3.3\. [Questions and decisions](#questions-and-decisions)<br>
-&emsp;3.4\. [Why numbered requirements?](#why-numbered-requirements)<br>
-4\. [Phase 2: autonomous delivery](#phase-2-autonomous-delivery)<br>
-&emsp;4.1\. [A fresh agent for a fresh task](#a-fresh-agent-for-a-fresh-task)<br>
-&emsp;4.2\. [What is in a task?](#what-is-in-a-task)<br>
-&emsp;4.3\. [Why a second look?](#why-a-second-look)<br>
-&emsp;4.4\. [One build for several features](#one-build-for-several-features)<br>
-&emsp;4.5\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
-5\. [What the AI may decide](#what-the-ai-may-decide)<br>
-6\. [The report](#the-report)<br>
-7\. [Reviewing afterwards](#reviewing-afterwards)
+1\. [Introduction](#introduction)<br>
+&emsp;1.1\. [Motivation](#motivation)<br>
+&emsp;1.2\. [The problem](#the-problem)<br>
+&emsp;1.3\. [The idea](#the-idea)<br>
+2\. [At a glance](#at-a-glance)<br>
+3\. [The team](#the-team)<br>
+&emsp;3.1\. [Who does what](#who-does-what)<br>
+&emsp;3.2\. [Directors can do the work too](#directors-can-do-the-work-too)<br>
+&emsp;3.3\. [Alone or in parallel?](#alone-or-in-parallel)<br>
+&emsp;3.4\. [Two limits for directors](#two-limits-for-directors)<br>
+&emsp;3.5\. [Nobody checks their own work](#nobody-checks-their-own-work)<br>
+4\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
+&emsp;4.1\. [How to read a plan](#how-to-read-a-plan)<br>
+&emsp;4.2\. [The four comments](#the-four-comments)<br>
+&emsp;4.3\. [Questions and decisions](#questions-and-decisions)<br>
+&emsp;4.4\. [Why numbered requirements?](#why-numbered-requirements)<br>
+5\. [Phase 2: autonomous delivery](#phase-2-autonomous-delivery)<br>
+&emsp;5.1\. [A fresh agent for a fresh task](#a-fresh-agent-for-a-fresh-task)<br>
+&emsp;5.2\. [What is in a task?](#what-is-in-a-task)<br>
+&emsp;5.3\. [Why a second look?](#why-a-second-look)<br>
+&emsp;5.4\. [One build for several features](#one-build-for-several-features)<br>
+&emsp;5.5\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
+6\. [What the AI may decide](#what-the-ai-may-decide)<br>
+7\. [The report](#the-report)<br>
+8\. [Reviewing afterwards](#reviewing-afterwards)
 <!-- /toc -->
+
+## Introduction
+
+### Motivation
+
+Today's strong AI models do more than write code. They read a whole engine, plan a feature, build it, test it and explain it. If a person has to say yes to every small step, the AI waits most of the time, and the person spends the day clicking.
+
+We want to use what these models can do. And we still want to say at the end: this is our project, we know what is in it and why.
+
+### The problem
+
+Letting the AI simply run does not work either. "Build feature X" ends in three ways we know too well:
+
+- **The wrong thing.** The AI decides hundreds of details alone: names, looks, edge cases. You see them when everything is finished.
+- **A black box.** One huge pull request that nobody reads, and nobody can say later why something was built that way.
+- **Wasted work.** Many agents read the same texts again and again, check each other, and the bill grows faster than the feature.
+
+### The idea
+
+**Decide once, early, and on things you can judge.** You see pictures of the finished feature, the docs you will use, and a list of what it must do. If that is right, you say yes. If not, only paper has to change.
+
+After that the AI works like a small company:
+
+- **Clear jobs.** Every agent has one, and nobody checks their own work.
+- **Small steps.** Every task is an issue and a pull request that a person can read.
+- **An open book.** Every question, every decision and every measurement is written down.
+- **As little effort as possible.** Scripts do what scripts can do, and an agent reads only what it needs.
+
+So you give away the work, but not the control. You can look at any part later, complain, and it gets fixed.
+
+---
 
 ## At a glance
 
