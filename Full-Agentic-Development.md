@@ -9,18 +9,19 @@
 **Contents**
 
 1\. [At a glance](#at-a-glance)<br>
-2\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
-&emsp;2.1\. [How to read a plan](#how-to-read-a-plan)<br>
-&emsp;2.2\. [The four comments](#the-four-comments)<br>
-&emsp;2.3\. [Questions and decisions](#questions-and-decisions)<br>
-&emsp;2.4\. [Why numbered requirements?](#why-numbered-requirements)<br>
-3\. [Phase 2: autonomous delivery](#phase-2-autonomous-delivery)<br>
-&emsp;3.1\. [One agent, one task](#one-agent-one-task)<br>
-&emsp;3.2\. [Why a second look?](#why-a-second-look)<br>
-&emsp;3.3\. [One build for several features](#one-build-for-several-features)<br>
-&emsp;3.4\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
-4\. [What the AI may decide](#what-the-ai-may-decide)<br>
-5\. [Reviewing afterwards](#reviewing-afterwards)
+2\. [The team](#the-team)<br>
+3\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
+&emsp;3.1\. [How to read a plan](#how-to-read-a-plan)<br>
+&emsp;3.2\. [The four comments](#the-four-comments)<br>
+&emsp;3.3\. [Questions and decisions](#questions-and-decisions)<br>
+&emsp;3.4\. [Why numbered requirements?](#why-numbered-requirements)<br>
+4\. [Phase 2: autonomous delivery](#phase-2-autonomous-delivery)<br>
+&emsp;4.1\. [One agent, one task](#one-agent-one-task)<br>
+&emsp;4.2\. [Why a second look?](#why-a-second-look)<br>
+&emsp;4.3\. [One build for several features](#one-build-for-several-features)<br>
+&emsp;4.4\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
+5\. [What the AI may decide](#what-the-ai-may-decide)<br>
+6\. [Reviewing afterwards](#reviewing-afterwards)
 <!-- /toc -->
 
 ## At a glance
@@ -42,6 +43,55 @@ flowchart LR
 
 - **Phase 1 answers all questions.** What do we want, how does it look, what is it called, what data does it have?
 - **Phase 2 only translates.** The AI builds what the plan says and invents nothing.
+
+---
+
+## The team
+
+Every agent has one job and its own rules. It loads only what this job needs. An agent without work is never started: a feature without sounds has no audio artist.
+
+```mermaid
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 16, "rankSpacing": 40, "padding": 6, "wrappingWidth": 220}}}%%
+flowchart LR
+    O["Orchestrator"] --> P1["Plan"] & P2["Build"] & P3["Check and finish"] & P4["Support"]
+    P1 --> FP["Feature planner"] & TP["Task planner"]
+    P2 --> BU["Builder"] & A2["2D artist"] & A3["3D artist"] & AU["Audio artist"]
+    P3 --> RE["Reviewer"] & PT["Playtester"] & FI["Finalizer"]
+    P4 --> MI["Mimic"] & RP["Reporter"] & AN["Analyzer"]
+    classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
+    classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
+    classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
+    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
+    class O,P4,MI,RP,AN top
+    class P1,FP,TP plan
+    class P2,BU,A2,A3,AU build
+    class P3,RE,PT,FI check
+```
+
+| Agent | What it does | When | Model to start with |
+|---|---|---|---|
+| **Orchestrator** | Starts the agents and scripts, publishes, merges. It writes no feature itself. | always | Opus |
+| **Feature planner** | The FEATURE with its four comments, the MOCKUP and the DOCS: class pages and guide. | once per feature | Fable |
+| **Task planner** | Cuts the feature into tasks and writes each one completely. | once per feature | Fable |
+| **Builder** | Builds one task: code, controls, scenes, resources, also a BUGFIX. | per task | Opus, small tasks Sonnet |
+| **2D artist** | Icons and images, and the pictures of a bigger MOCKUP. | per ART task | Opus |
+| **3D artist** | Models, materials and animations. | per ART task | Opus |
+| **Audio artist** | Music and sounds. | per ART task | Opus |
+| **Reviewer** | Reads the whole feature once. | once per feature | Fable |
+| **Playtester** | Finds out why a playtest is red. | only when a script reports red | Sonnet |
+| **Finalizer** | Checks the docs, writes the line for the release notes, closes the feature. | once per feature | Sonnet |
+| **Mimic** | Plays any other role. For the rare case that fits nowhere, or several small jobs in one go. | when needed | like the role it plays |
+| **Reporter** | Tells the person what is finished, what is still red, and what the AI decided alone. Also writes the release notes. | after each feature, and when asked | Sonnet |
+| **Analyzer** | Explains where tokens, money and time went, and what could be cheaper. | after each common build, and when asked | Opus |
+
+*The models are a first guess. The first features built this way will show which ones are good enough.*
+
+The rules between them:
+
+- **Nobody checks their own work.** The reviewer never built the feature. A mimic never reviews what it built.
+- **Scripts first.** A script counts, compiles, compares and measures. An agent explains and repairs.
+- **Bad news first.** The reporter puts what is red or untested at the top.
+- **Every agent notes the source and license** of an image, a model or a sound it did not make itself.
 
 ---
 
@@ -179,19 +229,19 @@ flowchart TD
 
 | Step | Runs | Who | What comes out |
 |---|---|---|---|
-| PLAN TASKS | once per feature | strongest model | One issue per task with everything needed to build it: requirements, signatures, files, tests, size. |
-| BUILD TASK | per task | a fresh agent | The code with its unit tests and its class reference. |
+| PLAN TASKS | once per feature | task planner | One issue per task with everything needed to build it: requirements, signatures, files, tests, size. |
+| BUILD TASK | per task | a fresh builder or artist | The code with its unit tests and its class reference. |
 | CHECK TASK | per task | scripts | The changed files compile, the pre-commit hooks pass, size, files and names match the task. |
 | MERGE TASK | per task | script | One pull request, squashed into the feature branch. |
 | TEST RUN | once for several features | script | One full build and all unit tests. |
-| SECOND LOOK | once per feature | strongest model, did not write the code | A list of mistakes. It knows which tests are red. |
-| FIX 🔨 | one round | one agent | A BUGFIX task with a test that shows each mistake. |
-| PLAYTEST 🎮 | once for several features | scripts, an agent only when something is red | Examples in GDScript and C#, screenshots for the wiki, measurements. |
-| FINISH 🏁 | once per feature | AI | Checked docs, a line for the release notes, the feature in the main branch. |
+| SECOND LOOK | once per feature | reviewer | A list of mistakes. It knows which tests are red. |
+| FIX 🔨 | one round | builder | A BUGFIX task with a test that shows each mistake. |
+| PLAYTEST 🎮 | once for several features | scripts, the playtester only when something is red | Examples in GDScript and C#, screenshots for the wiki, measurements. |
+| FINISH 🏁 | once per feature | finalizer, then the reporter | Checked docs, a line for the release notes, the feature in the main branch. |
 
 ### One agent, one task
 
-One strong agent reads the plan once and writes the tasks. Each task is then built by a fresh agent that reads only its task and the code. It is the same text a person reads.
+The task planner reads the plan once and writes the tasks. Each task is then built by a fresh agent that reads only its task and the code. It is the same text a person reads.
 
 - **Why not one agent for everything?** An AI reads its whole memory again with every step. The longer it works, the more each step costs.
 - **Scripts instead of agents:** whatever a script can check, no agent checks.
