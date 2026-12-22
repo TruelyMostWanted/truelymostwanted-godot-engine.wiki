@@ -17,11 +17,13 @@
 &emsp;3.4\. [Why numbered requirements?](#why-numbered-requirements)<br>
 4\. [Phase 2: autonomous delivery](#phase-2-autonomous-delivery)<br>
 &emsp;4.1\. [One agent, one task](#one-agent-one-task)<br>
-&emsp;4.2\. [Why a second look?](#why-a-second-look)<br>
-&emsp;4.3\. [One build for several features](#one-build-for-several-features)<br>
-&emsp;4.4\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
+&emsp;4.2\. [What is in a task?](#what-is-in-a-task)<br>
+&emsp;4.3\. [Why a second look?](#why-a-second-look)<br>
+&emsp;4.4\. [One build for several features](#one-build-for-several-features)<br>
+&emsp;4.5\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
 5\. [What the AI may decide](#what-the-ai-may-decide)<br>
-6\. [Reviewing afterwards](#reviewing-afterwards)
+6\. [The report](#the-report)<br>
+7\. [Reviewing afterwards](#reviewing-afterwards)
 <!-- /toc -->
 
 ## At a glance
@@ -247,6 +249,17 @@ The task planner reads the plan once and writes the tasks. Each task is then bui
 - **Scripts instead of agents:** whatever a script can check, no agent checks.
 - **Several features at the same time:** each has its own branch.
 
+### What is in a task?
+
+A task is read by two: a person who wants to know what happens, and an agent that builds it. So the issue has two parts.
+
+| Part | For | What is in it |
+|---|---|---|
+| **Top**, always visible | the person | The goal in one or two lines, the size, and what works afterwards. |
+| **Details**, folded in | the agent | The requirements with their values, the signatures, the files, the tests, and what must be built before. |
+
+The details are complete. The agent never has to open the plan to build the task.
+
 ### Why a second look?
 
 Whoever writes the code overlooks their own mistakes, and an AI is no exception. So one other agent reads the whole feature once, after the unit tests.
@@ -306,6 +319,18 @@ Every decision lands on the [Action-Decision-Dashboard](Agentic-AI-Workflow#the-
 
 ---
 
+## The report
+
+At the end of a feature the person gets one page. It is written so that two minutes are enough:
+
+1. **What is red, open or not tested**, with the reason. Nothing is hidden further down.
+2. **Screenshots** next to the pictures of the MOCKUP.
+3. **What the AI decided alone**, as rows of the table of questions and decisions.
+4. **Measurements:** expected against measured.
+5. **Links** to all pull requests with their sizes.
+
+---
+
 ## Reviewing afterwards
 
 The work is done, but it is not carved in stone. The person can look at everything whenever they like.
@@ -318,7 +343,7 @@ The work is done, but it is not carved in stone. The person can look at everythi
 | Does it look like the MOCKUP? | The screenshots in the PLAYTEST issue |
 | Is it fast enough? | The table "expected against measured" |
 
-**Something is wrong?** Write it as a comment, on the pull request or on the issue.
+**Something is wrong?** Write it as a comment, on the pull request or on the issue. The AI reads new comments at the start of every session and before every common build, and answers each one.
 
 | What it is | What happens |
 |---|---|
