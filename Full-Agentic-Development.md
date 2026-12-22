@@ -10,9 +10,10 @@
 
 1\. [At a glance](#at-a-glance)<br>
 2\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
-&emsp;2.1\. [The four comments](#the-four-comments)<br>
-&emsp;2.2\. [Questions and decisions](#questions-and-decisions)<br>
-&emsp;2.3\. [Why numbered requirements?](#why-numbered-requirements)<br>
+&emsp;2.1\. [How to read a plan](#how-to-read-a-plan)<br>
+&emsp;2.2\. [The four comments](#the-four-comments)<br>
+&emsp;2.3\. [Questions and decisions](#questions-and-decisions)<br>
+&emsp;2.4\. [Why numbered requirements?](#why-numbered-requirements)<br>
 3\. [Phase 2: autonomous delivery](#phase-2-autonomous-delivery)<br>
 &emsp;3.1\. [One agent, one task](#one-agent-one-task)<br>
 &emsp;3.2\. [Why a second look?](#why-a-second-look)<br>
@@ -92,6 +93,18 @@ flowchart TD
 - **A question only the person can answer** is asked at once, with a recommendation. Everything else the AI decides and writes down.
 
 With the yes, the plan is frozen. The AI cannot give this yes itself.
+
+### How to read a plan
+
+Three looks are enough to decide. APPROVE FEATURE links them in this order:
+
+| Look at | Ask yourself |
+|---|---|
+| **1. MOCKUP** | How will it look? Can I picture it? |
+| **2. DOCS** | Which classes and guides are there? Is this how I want to use it? |
+| **3. REQUIREMENTS** | What is it supposed to do? Is something missing or wrong? |
+
+Everything else is there to look things up.
 
 ### The four comments
 
