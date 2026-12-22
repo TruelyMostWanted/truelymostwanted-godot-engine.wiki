@@ -60,7 +60,7 @@ The agents work in departments, like a small company. Four of them have a direct
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 14, "rankSpacing": 40, "padding": 6, "wrappingWidth": 220}}}%%
 flowchart LR
-    O["Orchestrator"] --> FD["Planning<br>Feature director"] & DD["Development<br>Development director"] & AD["Art<br>Art director"] & TD["Quality Assurance (QA)<br>Test director"] & SU["Service"]
+    O["Orchestrator"] --> FD["Planning<br>Feature director"] & DD["Development<br>Development director"] & AD["Art<br>Art director"] & TD["Quality Assurance (QA)<br>QA director"] & SU["Service"]
     FD --> FP["Feature planner"] & UX["UI/UX designer"] & TP["Task planner"]
     DD --> DV["Developer<br>1 to 5 at the same time"]
     AD --> A2["2D artist"] & A3["3D artist"] & AU["Audio artist"]
@@ -83,7 +83,7 @@ flowchart LR
 | **Planning** | Feature director | A plan the person can approve, and complete tasks. |
 | **Development** | Development director | Code, user interfaces, scenes, fixes. |
 | **Art** | Art director | Icons, images, models and sounds in one style. |
-| **Quality Assurance (QA)** | Test director | A feature that is really green. |
+| **Quality Assurance (QA)** | QA director | A feature that is really green. |
 | **Service** | nobody | Reports, numbers and help where it is needed. |
 
 The **orchestrator** stands above them. It starts the directors, publishes the texts, merges finished features and keeps the overview over all of them. It writes no feature itself.
@@ -115,7 +115,7 @@ The **orchestrator** stands above them. It starts the directors, publishes the t
 | 2D artist | Icons and images. | per ART task | Opus |
 | 3D artist | Models, materials and animations. | per ART task | Opus |
 | Audio artist | Music and sounds. | per ART task | Opus |
-| **Test director** | Leads everything after the last task. Collects all findings in one list for the developer, and says when a feature is green. | per common build | Opus |
+| **QA director** | Leads everything after the last task. Collects all findings in one list for the developer, and says when a feature is green. | per common build | Opus |
 | Unit tester | Finds out why a unit test is red. Finds tests that are missing or can never turn red. | per common build | Opus |
 | Reviewer | Reads the whole feature once. | once per feature | Fable |
 | Playtester | Finds out why a playtest is red. | only when a script reports red | Sonnet |
@@ -151,7 +151,7 @@ The development director looks at each case and chooses:
 
 ### Two limits for directors
 
-The test director never repairs code, that is the job of the developer. And the review is always done by a fresh reviewer.
+The QA director never repairs code, that is the job of the developer. And the review is always done by a fresh reviewer.
 
 ### Nobody checks their own work
 
@@ -312,7 +312,7 @@ flowchart TD
 | BUILD TASK | per task | led by the development director, for ART by the art director | The code with its unit tests and its class reference. |
 | CHECK TASK | per task | scripts | The changed files compile, the pre-commit hooks pass, size, files and names match the task. |
 | MERGE TASK | per task | script | One pull request, squashed into the feature branch. |
-| TEST RUN | once for several features | scripts, led by the test director | One full build and all unit tests. |
+| TEST RUN | once for several features | scripts, led by the QA director | One full build and all unit tests. |
 | SECOND LOOK | once per feature | reviewer | A list of mistakes. It knows which tests are red. |
 | FIX 🔨 | one round | developer | A BUGFIX task with a test that shows each mistake. |
 | PLAYTEST 🎮 | once for several features | scripts and the UI/UX designer for the screenshots, the playtester only when something is red | Examples in GDScript and C#, screenshots for the wiki, measurements. |
