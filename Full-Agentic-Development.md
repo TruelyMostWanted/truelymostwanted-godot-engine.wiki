@@ -13,27 +13,31 @@
 &emsp;1.1\. [Motivation](#11-motivation)<br>
 &emsp;1.2\. [The problem](#12-the-problem)<br>
 &emsp;1.3\. [The idea](#13-the-idea)<br>
-2\. [At a glance](#2-at-a-glance)<br>
-3\. [The team](#3-the-team)<br>
-&emsp;3.1\. [Who does what](#31-who-does-what)<br>
-&emsp;3.2\. [Directors can do the work too](#32-directors-can-do-the-work-too)<br>
-&emsp;3.3\. [Alone or in parallel?](#33-alone-or-in-parallel)<br>
-&emsp;3.4\. [Two limits for directors](#34-two-limits-for-directors)<br>
-&emsp;3.5\. [Nobody checks their own work](#35-nobody-checks-their-own-work)<br>
-4\. [Phase 1: feature planning](#4-phase-1-feature-planning)<br>
-&emsp;4.1\. [How to read a plan](#41-how-to-read-a-plan)<br>
-&emsp;4.2\. [The four comments](#42-the-four-comments)<br>
-&emsp;4.3\. [Questions and decisions](#43-questions-and-decisions)<br>
-&emsp;4.4\. [Why numbered requirements?](#44-why-numbered-requirements)<br>
-5\. [Phase 2: autonomous delivery](#5-phase-2-autonomous-delivery)<br>
-&emsp;5.1\. [A fresh agent for a fresh task](#51-a-fresh-agent-for-a-fresh-task)<br>
-&emsp;5.2\. [What is in a task?](#52-what-is-in-a-task)<br>
-&emsp;5.3\. [Why a second look?](#53-why-a-second-look)<br>
-&emsp;5.4\. [One build for several features](#54-one-build-for-several-features)<br>
-&emsp;5.5\. [How big should a pull request be?](#55-how-big-should-a-pull-request-be)<br>
-6\. [What the AI may decide](#6-what-the-ai-may-decide)<br>
-7\. [The report](#7-the-report)<br>
-8\. [Reviewing afterwards](#8-reviewing-afterwards)
+2\. [Basics](#2-basics)<br>
+&emsp;2.1\. [Words you need](#21-words-you-need)<br>
+&emsp;2.2\. [Why size matters](#22-why-size-matters)<br>
+&emsp;2.3\. [How big should a pull request be?](#23-how-big-should-a-pull-request-be)<br>
+&emsp;2.4\. [What makes an AI expensive](#24-what-makes-an-ai-expensive)<br>
+3\. [At a glance](#3-at-a-glance)<br>
+4\. [The team](#4-the-team)<br>
+&emsp;4.1\. [Who does what](#41-who-does-what)<br>
+&emsp;4.2\. [Directors can do the work too](#42-directors-can-do-the-work-too)<br>
+&emsp;4.3\. [Alone or in parallel?](#43-alone-or-in-parallel)<br>
+&emsp;4.4\. [Two limits for directors](#44-two-limits-for-directors)<br>
+&emsp;4.5\. [Nobody checks their own work](#45-nobody-checks-their-own-work)<br>
+5\. [Phase 1: feature planning](#5-phase-1-feature-planning)<br>
+&emsp;5.1\. [How to read a plan](#51-how-to-read-a-plan)<br>
+&emsp;5.2\. [The four comments](#52-the-four-comments)<br>
+&emsp;5.3\. [Questions and decisions](#53-questions-and-decisions)<br>
+&emsp;5.4\. [Why numbered requirements?](#54-why-numbered-requirements)<br>
+6\. [Phase 2: autonomous delivery](#6-phase-2-autonomous-delivery)<br>
+&emsp;6.1\. [A fresh agent for a fresh task](#61-a-fresh-agent-for-a-fresh-task)<br>
+&emsp;6.2\. [What is in a task?](#62-what-is-in-a-task)<br>
+&emsp;6.3\. [Why a second look?](#63-why-a-second-look)<br>
+&emsp;6.4\. [One build for several features](#64-one-build-for-several-features)<br>
+7\. [What the AI may decide](#7-what-the-ai-may-decide)<br>
+8\. [The report](#8-the-report)<br>
+9\. [Reviewing afterwards](#9-reviewing-afterwards)
 <!-- /toc -->
 
 
@@ -68,7 +72,63 @@ So you give away the work, but not the control. You can look at any part later, 
 
 ---
 
-## 2. At a glance
+## 2. Basics
+
+Four things that the rest of this page builds on.
+
+### 2.1. Words you need
+
+| Word | Meaning |
+|---|---|
+| **Feature** | Something a user can do afterwards, for example pick a date. |
+| **Task** | One small part of a feature. One task is one issue and one pull request. |
+| **Pull request** | The changes of one task, shown line by line, so that anyone can read them. |
+| **Agent** | An AI with one job. It starts with an empty memory and knows only what it reads. |
+| **Gate** | A point where the work waits for the yes of a person. |
+
+### 2.2. Why size matters
+
+The size of a task decides almost everything that comes later:
+
+- **You can read it.** A small pull request gets read, a huge one gets waved through. The AI works alone here, so your look afterwards has to be easy.
+- **Mistakes are easier to find.** If something breaks, there is little code to search and little to take back.
+- **The agent stays focused.** A small task fits into its memory together with the code around it.
+- **It can be planned.** The sizes tell the development director whether one developer is enough: [Alone or in parallel?](#43-alone-or-in-parallel)
+
+But one topic stays together. A task is never cut in the middle of a thought just to reach a number.
+
+### 2.3. How big should a pull request be?
+
+An AI reads 3000 lines at once. You do not. So the limits are made for people:
+
+| Size | Changed lines of code | Code files | What it means |
+|---|---|---|---|
+| 🟪 **XS** | up to 150 | up to 4 | Very relaxed. |
+| 🟦 **S** | up to 250 | up to 8 | Relaxed. |
+| 🟩 **M** | up to 500 | up to 12 | **Just right.** |
+| 🟨 **L** | up to 800 | up to 18 | Still fine. |
+| 🟧 **XL** | up to 1200 | up to 24 | Only with one sentence why it cannot be split. |
+| 🟥 **XXL** | more | more | Too big: split it. |
+
+- **Planned:** at most 600 lines. The aim is 🟩 **M**, because code always grows a little while it is built.
+- **While building:** at 800 lines or 18 code files the AI stops and splits the task itself.
+- **Only code counts.** Images, sounds, scenes, unit tests and docs do not. The exact rules: [How big should a pull request be?](Agentic-AI-Workflow#how-big-should-a-pull-request-be)
+
+Every feature has its own branch, and every task a branch from it: [How the branches work](Agentic-AI-Workflow#how-the-branches-work).
+
+### 2.4. What makes an AI expensive
+
+Writing code is the smaller part. **Reading costs more:** with every step an AI goes through its whole memory again. When we measured one day of work on this engine, about three quarters of the cost of the agents was reading.
+
+Three habits follow from that:
+
+- **Fresh agents.** A long memory makes every step more expensive. So a new agent takes over before it gets too long.
+- **Short, complete texts.** An agent gets one text with everything it needs, instead of ten pages to search through.
+- **Scripts first.** Whatever a script can count, compile or compare, no agent does.
+
+---
+
+## 3. At a glance
 
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 6, "wrappingWidth": 200}}}%%
@@ -90,7 +150,7 @@ flowchart LR
 
 ---
 
-## 3. The team
+## 4. The team
 
 The agents work in departments, like a small company. Four of them have a director. Every agent has one job and loads only what this job needs. An agent without work is never started: a feature without sounds has no audio artist.
 
@@ -138,7 +198,7 @@ The **orchestrator** stands above them. It starts the directors, publishes the t
 
 </details>
 
-### 3.1. Who does what
+### 4.1. Who does what
 
 | Agent | What it does | When | Model to start with |
 |---|---|---|---|
@@ -163,14 +223,14 @@ The **orchestrator** stands above them. It starts the directors, publishes the t
 
 *The models are a first guess. The first features built this way will show which ones are good enough.*
 
-### 3.2. Directors can do the work too
+### 4.2. Directors can do the work too
 
 A director may start the agents of its department, or play their roles itself, like a mimic.
 
 - **Small job:** the director does it alone. That saves a handover, and nobody has to read the same texts again.
 - **Big job:** the director starts the agents and puts the results together.
 
-### 3.3. Alone or in parallel?
+### 4.3. Alone or in parallel?
 
 The development director looks at each case and chooses:
 
@@ -186,11 +246,11 @@ The development director looks at each case and chooses:
 - **One task stays one pull request**, also when two developers worked on it.
 - **The computer sets the limit.** Never more developers than memory, processor and usage limits allow.
 
-### 3.4. Two limits for directors
+### 4.4. Two limits for directors
 
 The QA director never repairs code, that is the job of the developer. And the review is always done by a fresh reviewer.
 
-### 3.5. Nobody checks their own work
+### 4.5. Nobody checks their own work
 
 | Made by | Checked by |
 |---|---|
@@ -203,7 +263,7 @@ The QA director never repairs code, that is the job of the developer. And the re
 
 More rules for everybody:
 
-- **Scripts first.** A script counts, compiles, compares and measures. An agent explains and repairs.
+- **Scripts check, agents explain and repair.**
 - **The style guide belongs to the person.** It counts only after their yes. Where Godot already has a style, for example for editor icons, that one is used.
 - **Sounds are judged by ear.** The AI can check volume, length and clean loops. Whether it sounds good, the person decides.
 - **Bad news first.** The reporter puts what is red or untested at the top.
@@ -211,7 +271,7 @@ More rules for everybody:
 
 ---
 
-## 4. Phase 1: feature planning
+## 5. Phase 1: feature planning
 
 > **Runs:** once per feature · **Leads:** AI, the person decides · **Ends with:** APPROVE FEATURE
 
@@ -244,7 +304,7 @@ flowchart TD
 
 | Step | Lives in | Who | What comes out | The person |
 |---|---|---|---|---|
-| FEATURE 📦 | issue | feature director, with the person | One goal in plain words, and the table of [questions and decisions](#43-questions-and-decisions). | gives the goal |
+| FEATURE 📦 | issue | feature director, with the person | One goal in plain words, and the table of [questions and decisions](#53-questions-and-decisions). | gives the goal |
 | BRAINSTORM 🧠 | comment 1 | feature planner | Ideas, sorted into must, nice and out, and the questions that are still open. | can skip it |
 | RESEARCH ✒️ | comment 2 | feature planner | Classes and APIs that already help. | can skip it |
 | REQUIREMENTS ✅ | comment 3 | feature planner | Numbered sentences in user words, each with its proof. | **reads it** |
@@ -260,7 +320,7 @@ flowchart TD
 
 With the yes, the plan is frozen. The AI cannot give this yes itself.
 
-### 4.1. How to read a plan
+### 5.1. How to read a plan
 
 Three looks are enough to decide. APPROVE FEATURE links them in this order:
 
@@ -272,7 +332,7 @@ Three looks are enough to decide. APPROVE FEATURE links them in this order:
 
 Everything else is there to look things up.
 
-### 4.2. The four comments
+### 5.2. The four comments
 
 BRAINSTORM, RESEARCH, REQUIREMENTS and CONCEPT are the thinking of the AI. They stand together under the FEATURE, so one page tells the whole story.
 
@@ -283,7 +343,7 @@ BRAINSTORM, RESEARCH, REQUIREMENTS and CONCEPT are the thinking of the AI. They 
 
 Every other comment is free for talking.
 
-### 4.3. Questions and decisions
+### 5.3. Questions and decisions
 
 Every question and its answer goes into **one table in the text of the FEATURE**, in both phases. This table is never lost: rows are added, but never deleted.
 
@@ -300,7 +360,7 @@ Every question and its answer goes into **one table in the text of the FEATURE**
 - **An answer from a chat or a comment** is copied into the table at once.
 - The same rows stand on the [Action-Decision-Dashboard](Agentic-AI-Workflow#the-action-decision-dashboard), for all features together.
 
-### 4.4. Why numbered requirements?
+### 5.4. Why numbered requirements?
 
 The REQUIREMENTS are a short list: `REQ-1`, `REQ-2` and so on. Each one is a sentence that can be proven, for example "`from_hours(4)` shows 4 hours in the inspector".
 
@@ -310,7 +370,7 @@ The REQUIREMENTS are a short list: `REQ-1`, `REQ-2` and so on. Each one is a sen
 
 ---
 
-## 5. Phase 2: autonomous delivery
+## 6. Phase 2: autonomous delivery
 
 > **Runs:** once per feature · **Leads:** AI alone · **Ends with:** the report to the person
 
@@ -345,7 +405,7 @@ flowchart TD
 
 | Step | Runs | Who | What comes out |
 |---|---|---|---|
-| PLAN TASKS | once per feature | task planner, or the feature director itself | One issue per task with everything needed to build it: requirements, signatures, files, tests, size. |
+| PLAN TASKS | once per feature | task planner, or the feature director itself | One issue per task with everything needed to build it: requirements, signatures, files, tests, size. At most 600 lines each: [sizes](#23-how-big-should-a-pull-request-be). |
 | BUILD TASK | per task | led by the development director, for ART by the art director | The code with its unit tests and its class reference. |
 | CHECK TASK | per task | scripts | The changed files compile, the pre-commit hooks pass, size, files and names match the task. |
 | MERGE TASK | per task | script | One pull request, squashed into the feature branch. |
@@ -355,15 +415,14 @@ flowchart TD
 | PLAYTEST 🎮 | once for several features | scripts and the UI/UX designer for the screenshots, the playtester only when something is red | Examples in GDScript and C#, screenshots for the wiki, measurements. |
 | FINISH 🏁 | once per feature | finalizer, then the reporter | Checked docs, a line for the release notes, the feature in the main branch. |
 
-### 5.1. A fresh agent for a fresh task
+### 6.1. A fresh agent for a fresh task
 
 The plan is read once, to write the tasks. Each task is then built by a developer that reads only its task and the code. It is the same text a person reads.
 
-- **Why not one agent for everything?** An AI reads its whole memory again with every step. The longer it works, the more each step costs. So a director or developer goes on with the next task only while its memory is still small. After that, a fresh one takes over.
-- **Scripts instead of agents:** whatever a script can check, no agent checks.
+- **When does a fresh one take over?** A director or developer goes on with the next task only while its memory is still small. The reason: [What makes an AI expensive](#24-what-makes-an-ai-expensive).
 - **Several features at the same time:** each has its own branch.
 
-### 5.2. What is in a task?
+### 6.2. What is in a task?
 
 A task is read by two: a person who wants to know what happens, and an agent that builds it. So the issue has two parts.
 
@@ -374,13 +433,13 @@ A task is read by two: a person who wants to know what happens, and an agent tha
 
 The details are complete. The agent never has to open the plan to build the task.
 
-### 5.3. Why a second look?
+### 6.3. Why a second look?
 
 Whoever writes the code overlooks their own mistakes, and an AI is no exception. So one other agent reads the whole feature once, after the unit tests.
 
 For `TimeSpan` ([#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)) this look found three mistakes that had to be fixed before the release, although every task had been checked. They were fixed in [#2398](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2398).
 
-### 5.4. One build for several features
+### 6.4. One build for several features
 
 A full build with all tests and playtests takes long and needs the whole computer. So it runs for about five features together, never per task.
 
@@ -389,28 +448,9 @@ A full build with all tests and playtests takes long and needs the whole compute
 - **Red means:** the mistake becomes a BUGFIX task of its feature. The other features go on.
 - **A feature reaches the main branch only when everything about it is green.** Tests are never loosened for that.
 
-### 5.5. How big should a pull request be?
-
-Small enough that a person can read it later. An AI could read 3000 lines at once, but you could not.
-
-| Size | Changed lines of code | Code files | What it means |
-|---|---|---|---|
-| 🟪 **XS** | up to 150 | up to 4 | Very relaxed. |
-| 🟦 **S** | up to 250 | up to 8 | Relaxed. |
-| 🟩 **M** | up to 500 | up to 12 | **Just right.** |
-| 🟨 **L** | up to 800 | up to 18 | Still fine. |
-| 🟧 **XL** | up to 1200 | up to 24 | Only with one sentence why it cannot be split. |
-| 🟥 **XXL** | more | more | Too big: split it. |
-
-- **Planned:** at most 600 lines. The aim is 🟩 **M**.
-- **While building:** at 800 lines or 18 code files the AI stops and splits the task itself.
-- What counts as code: [How big should a pull request be?](Agentic-AI-Workflow#how-big-should-a-pull-request-be)
-
-Every feature has its own branch, and every task a branch from it: [How the branches work](Agentic-AI-Workflow#how-the-branches-work).
-
 ---
 
-## 6. What the AI may decide
+## 7. What the AI may decide
 
 | Situation | What the AI does |
 |---|---|
@@ -433,7 +473,7 @@ Every decision lands on the [Action-Decision-Dashboard](Agentic-AI-Workflow#the-
 
 ---
 
-## 7. The report
+## 8. The report
 
 At the end of a feature the person gets one page. It is written so that two minutes are enough:
 
@@ -445,7 +485,7 @@ At the end of a feature the person gets one page. It is written so that two minu
 
 ---
 
-## 8. Reviewing afterwards
+## 9. Reviewing afterwards
 
 The work is done, but it is not carved in stone. The person can look at everything whenever they like.
 
