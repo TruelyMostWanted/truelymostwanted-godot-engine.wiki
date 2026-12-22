@@ -87,7 +87,7 @@ Returns all columns of the file with name and type, also the ones `columns` leav
 ### get_missing_records
 `PackedInt64Array` **get_missing_records**(column: String, first: int = 0, count: int = -1)
 
-Returns the numbers of the records that have no value in `column`, counted from 0. Use it with `read_column_values()`, where a missing value looks like 0. On invalid input: as in `read_column_values()`, and the array is empty.
+Returns the numbers of the records that have no value in `column`, counted from 0. Use it with `read_column_values()`, where a missing value looks like 0. On invalid input: as in `read_column_values()`, and the array is empty. A broken page also prints an error, gives an empty array and stops the reader: ask `get_result()` before you take an empty array as "nothing is missing". (decided by me, 2026-12-22)
 
 ### get_record_count
 `int` **get_record_count**() const
@@ -132,7 +132,7 @@ Returns the values of one column. `first` is the first record, `count` the numbe
 | `String` | `PackedStringArray` |
 | `PackedByteArray` | `Array` |
 
-A missing value is 0, `false` or empty, see `get_missing_records()`. On invalid input: a column the file does not have, one that cannot be read, or a `first` below 0 or past the end prints an error and returns `null`. The reader stays usable.
+A missing value is 0, `false` or empty, see `get_missing_records()`. On invalid input: a column the file does not have, one that cannot be read, or a `first` below 0 or past the end prints an error and returns `null`. The reader stays usable. A broken page prints an error, returns `null` and stops the reader; `get_result()` has the record. (decided by me, 2026-12-22)
 
 ### read_record
 `Variant` **read_record**()

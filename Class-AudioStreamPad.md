@@ -44,7 +44,7 @@ A pad that plays sounds by name.
 Use an `AudioStreamPad` for a drum pad, a jingle or background noise that goes on and off. Give it a `SoundBank` and the names to play. No script is needed. Text, color, key and MIDI note are set on the pad, or in a [PadConfig](Class-PadConfig) that several pads share. The sounds always stay on the pad.
 
 - **One hit (`toggle_mode` off):** every press plays all names from the start. Hits overlap up to `max_polyphony`.
-- **Loop (`toggle_mode` on):** the first press plays, the second stops. The pad goes out when the sound ends and emits `toggled(false)`. A pad with `button_pressed` on plays as soon as it is in the scene.
+- **Loop (`toggle_mode` on):** the first press plays, the second stops. The pad goes out when the sound ends and emits `toggled(false)`. A pad with `button_pressed` on plays as soon as it is in the scene, unless it is disabled. A disabled pad does not start when it is enabled later. (decided by me, 2026-12-22)
 - **Only one (`button_group`):** switching on one pad stops the others of the group. The lit one keeps playing if it is pressed again, unless `allow_unpress` is on.
 - **Look:** box, tint and text color come from [Pad](Class-Pad#theme-properties). A `panel` that a theme sets for `Pad` holds here too.
 - **Click of the theme:** it is not played by this pad.

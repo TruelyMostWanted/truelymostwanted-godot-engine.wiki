@@ -142,7 +142,7 @@ Sends an event and returns after all listeners ran. Nobody listens: nothing happ
 
 From another thread it returns at once. The listeners run on the main thread at the end of the frame, in the order in which the thread sent the events. If the sender was freed in between, listeners get `null`.
 
-On invalid input: an empty name gives an error and nothing is sent. A listener whose parameters do not fit gives an error with the event name, and the others are still called. More than `MAX_EMIT_DEPTH` events inside each other give an error, and the last one is not sent. A name outside the declared names gives a warning, and the event is sent.
+On invalid input: an empty name gives an error and nothing is sent. A listener whose parameters do not fit gives an error with the event name, and the others are still called. In C#, a value of another type gives no error: it is converted, as with every signal in Godot. (decided by me, 2026-12-22) More than `MAX_EMIT_DEPTH` events inside each other give an error, and the last one is not sent. A name outside the declared names gives a warning, and the event is sent.
 
 ### has_listener
 `bool` **has_listener**(event: `StringName`, listener: `Callable`, sender: `Object` = null) const

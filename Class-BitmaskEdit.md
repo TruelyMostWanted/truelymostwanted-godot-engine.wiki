@@ -26,11 +26,13 @@ A control with one cell per bit, for the player to switch bit flags.
 &emsp;7.2\. [bit_names](#bit_names)<br>
 &emsp;7.3\. [columns](#columns)<br>
 &emsp;7.4\. [editable](#editable)<br>
-&emsp;7.5\. [high_value](#high_value)<br>
-&emsp;7.6\. [names_setting](#names_setting)<br>
-&emsp;7.7\. [names_visible](#names_visible)<br>
-&emsp;7.8\. [unnamed_bits_visible](#unnamed_bits_visible)<br>
-&emsp;7.9\. [value](#value)<br>
+&emsp;7.5\. [focus_mode](#focus_mode)<br>
+&emsp;7.6\. [high_value](#high_value)<br>
+&emsp;7.7\. [mouse_filter](#mouse_filter)<br>
+&emsp;7.8\. [names_setting](#names_setting)<br>
+&emsp;7.9\. [names_visible](#names_visible)<br>
+&emsp;7.10\. [unnamed_bits_visible](#unnamed_bits_visible)<br>
+&emsp;7.11\. [value](#value)<br>
 8\. [Method Descriptions](#method-descriptions)<br>
 &emsp;8.1\. [get_bit_name](#get_bit_name)<br>
 &emsp;8.2\. [get_bit_value](#get_bit_value)<br>
@@ -77,7 +79,9 @@ Like every control in the scene tree, use it only on the main thread. From anoth
 | 0.4.0 | `PackedStringArray` | [bit_names](#bit_names) = `PackedStringArray()` |
 | 0.4.0 | `int` | [columns](#columns) = `8` |
 | 0.4.0 | `bool` | [editable](#editable) = `true` |
+| 0.4.0 | `FocusMode` | [focus_mode](#focus_mode) = `2` (overrides `Control`) |
 | 0.4.0 | `int` | [high_value](#high_value) = `0` |
+| 0.4.0 | `MouseFilter` | [mouse_filter](#mouse_filter) = `1` (overrides `Control`) |
 | 0.4.0 | `String` | [names_setting](#names_setting) = `""` |
 | 0.4.0 | `bool` | [names_visible](#names_visible) = `false` |
 | 0.4.0 | `bool` | [unnamed_bits_visible](#unnamed_bits_visible) = `true` |
@@ -151,7 +155,12 @@ Cells per row, from 1 to 128. On invalid input: a number below 1 or above 128 gi
 - `void set_editable(value: bool)`
 - `bool is_editable()`
 
-If `false`, all cells are grey and take no focus. The bits stay readable, and a script can still change them. No input is invalid.
+If `false`, all cells are grey and take no focus. The bits stay readable, and a script can still change them. Switching it off sets `focus_mode` to `FOCUS_NONE`, switching it on sets `FOCUS_ALL`. An own `focus_mode` is lost then, so set it again. (decided by me, 2026-12-22) No input is invalid.
+
+### focus_mode
+`FocusMode` **focus_mode** = `2`
+
+The property of `Control`, with another default: `FOCUS_ALL`, so a click, the keyboard and a gamepad can focus the cells. Changing [editable](#editable) sets it again. On invalid input: as in `Control`. (decided by me, 2026-12-22)
 
 ### high_value
 `int` **high_value** = `0`
@@ -159,6 +168,11 @@ If `false`, all cells are grey and take no focus. The bits stay readable, and a 
 - `int get_high_value()`
 
 Bits 65 to 128: bit 65 has the value 1, bit 66 the value 2. Setting it emits no signal and ends the mixed state of these bits. The inspector shows it only if `bit_count` is above 64. No input is invalid.
+
+### mouse_filter
+`MouseFilter` **mouse_filter** = `1`
+
+The property of `Control`, with another default: `MOUSE_FILTER_PASS`, so a swipe that starts on a cell still scrolls the page. On invalid input: as in `Control`. (decided by me, 2026-12-22)
 
 ### names_setting
 `String` **names_setting** = `""`

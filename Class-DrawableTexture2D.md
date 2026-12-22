@@ -52,6 +52,7 @@ The picture that the texture shows and saves.
 - Setting it gives the texture the size of the picture and the format RGBA8. An RGBA8_SRGB texture looks the same after it, because the colors of a picture are sRGB already.
 - Mipmaps stay on if they were on. They are saved with the picture and calculated again after each change.
 - Every change of the picture arrives in the texture before the next frame is drawn. Only the changed part is sent.
+- In another thread, `get_image()` may not have the changes of the current frame yet; `picture.get_image()` has them. While a texture shows a picture, paint on it only in the main thread, because the texture reads it before each frame. (decided by me, 2026-12-22)
 - `null` ends the link. The pixels stay visible, but they are not saved any more.
 - On invalid input: if the texture has a float format, or the picture has no layer, it gives an error in the console and changes nothing.
 

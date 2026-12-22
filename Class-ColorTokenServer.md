@@ -117,7 +117,7 @@ What the player wants. At the start it has the value of the project setting `gui
 - `void set_tokens(value: ColorTokens)`
 - `ColorTokens get_tokens()`
 
-The colors of the project, at the start the resource of `gui/colors/tokens`. Set another one to change the palette while the game runs. With `null` only the common names have a color, and shaders have no tokens: a shader that uses `token_ink` then draws black.
+The colors of the project, at the start the resource of `gui/colors/tokens`. Set another one to change the palette while the game runs. With `null` only the common names have a color, and shaders have no tokens: a shader that uses `token_ink` then draws black. If the project also has its own global shader parameters, it can draw another color than black. (decided by me, 2026-12-22)
 
 ## Method Descriptions
 

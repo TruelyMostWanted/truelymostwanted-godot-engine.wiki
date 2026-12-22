@@ -130,7 +130,7 @@ Returns width and height in pixels. `(0, 0)` for a picture made with `new()`, wh
 ### merge_all_layers
 `void` **merge_all_layers**()
 
-Combines all layers into one, as the picture looks now. Hidden layers are gone after it. With one layer, nothing changes. On invalid input: it takes none.
+Combines all layers into one, as the picture looks now. The new layer has the name of the lowest one. (decided by me, 2026-12-22) Hidden layers are gone after it. With one layer, nothing changes. On invalid input: it takes none.
 
 ### merge_layer_down
 `void` **merge_layer_down**(index: `int`)

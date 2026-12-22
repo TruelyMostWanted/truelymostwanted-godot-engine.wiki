@@ -161,7 +161,7 @@ The cells this layer shows together with other layers, see [TileMapCells](Class-
 - Assigning `null` ends the sharing. The layer keeps the cells and exits it shows as its own.
 - The scene file then holds `shared_cells` instead of `tile_map_data`.
 - A scene that inherits and has its own `tile_map_data` from before keeps it, and this layer does not share. So before the layer is in the scene tree, assigning `tile_map_data` ends the sharing, with a warning in the console.
-- `convert_cell_coordinates()` converts the shared cells and their exits. Call it on one of the layers only.
+- `convert_cell_coordinates()` converts the shared cells and their exits. Call it on one of the layers only. If two TileSets share the cells and both change, choose **Convert** in the editor for the first one and **Keep Coordinates** for the second. Otherwise the cells move twice. (decided by me, 2026-12-22)
 - `fix_invalid_tiles()` removes the cells that the TileSet of this layer does not have, also for layers with another TileSet.
 
 On invalid input: a cell out of range or broken data changes nothing, with an error. A cell whose tile is not in the TileSet stays in the list and shows nothing.

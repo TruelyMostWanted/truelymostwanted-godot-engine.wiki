@@ -44,7 +44,7 @@ Make one list for your game and name it in the project setting `audio/transition
 - **Closest rule:** both streams, then only the old one, then only the new one. If two fit equally, the upper one is used.
 - **In the inspector:** one row per rule. A yellow line marks a rule that is never used.
 - **Edited while the game runs:** it counts for the next `transition_to()`. A playlist that plays reads the list at its next start.
-- **Project setting:** a `.tres` or `.res` file, empty at first. The list is loaded when the first change or playlist needs it, without the music that it names. Each export contains it. If the file is missing or is no `AudioStreamTransitions`, there is one error, and everything works as without a list.
+- **Project setting:** a `.tres` or `.res` file, empty at first. The list is loaded when the first change or playlist needs it, without the music that it names. Each export contains it, also one of selected scenes or resources only, unless you leave the file out yourself: with the exclude filter in every mode, or by removing the file in the modes "Export all resources in the project except resources checked below" and "Export as dedicated server". (decided by me, 2026-12-22) If the file is missing or is no `AudioStreamTransitions`, there is one error, and everything works as without a list.
 
 Use it on the main thread. It works the same on all platforms.
 

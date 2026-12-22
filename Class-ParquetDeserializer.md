@@ -58,6 +58,8 @@ All calls are static. You say what you want to get: a script class, the name of 
 | It is cut or broken | `ERR_FILE_CORRUPT` |
 | A column is nested, or uses a type, compression or encoding we do not read | `ERR_UNAVAILABLE`, names the column. Read the others with `columns` of the options. |
 | A value does not fit its variable | `ERR_INVALID_DATA`, names record and column |
+| The list of columns, a page or its list of different values takes more than 64 MiB, or the values do not fit into memory (decided by me, 2026-12-22) | `ERR_OUT_OF_MEMORY` |
+| `columns` of the options names a column the file does not have (decided by me, 2026-12-22) | `ERR_DOES_NOT_EXIST` |
 
 **Threads and web:** the `request_` call reads on a worker thread and builds the objects on the main thread. On the web it works in small steps.
 

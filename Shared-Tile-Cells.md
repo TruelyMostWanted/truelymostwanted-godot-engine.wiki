@@ -128,6 +128,8 @@ minimap.SharedCells = walls.SharedCells;
 
 Set another TileSet on one of the layers. The cells stay shared, only the pictures change. Both TileSets need the same tiles at the same places. A cell without a tile shows nothing and is not lost.
 
+If you change the coordinate system or the tile layout of both TileSets, the editor asks once for each. Choose **Convert** for the first one and **Keep Coordinates** for the second. Converting again would move the shared cells twice. (decided by me, 2026-12-22)
+
 ### 6. Make one layer differ
 
 In the inspector:
@@ -224,7 +226,7 @@ The console shows an error and the game goes on.
 | `tile_map_data` is assigned to a sharing layer before it is in the scene tree | a warning, and this layer no longer shares. Assign it after `add_child()`, or to the cells |
 | A broken `tile_map_data` | refused, the cells from before stay |
 | The level inherits the cells from `base_level.tscn` | the tools are grey, the note says what to do. No error |
-| The coordinate system of the TileSet changed | the editor asks as before and converts shared cells once. No error |
+| The coordinate system of the TileSet changed | the editor asks as before and converts shared cells once. No error. If a second TileSet uses the same cells, choose **Keep Coordinates** for it, see step 5 (decided by me, 2026-12-22) |
 
 ### C++ (GDExtension)
 
