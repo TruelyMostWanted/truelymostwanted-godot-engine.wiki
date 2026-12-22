@@ -73,14 +73,14 @@ Every method can be called from any thread. Nodes are always told on the main th
 
 ### notification_sent(notification: `int`, node_count: `int`)
 
-Emitted after the last node was told, for each `send_to_` call that chose nodes or found none. `node_count` is the number of nodes that got it. It is smaller than the number that the call returned if nodes were freed meanwhile. A call that gave an error does not emit it.
+Emitted after the last node was told, for each `send_to_` call that chose nodes or found none. `node_count` is the number of nodes that got it. It is smaller than the number that the call returned if nodes were freed meanwhile. A call that gave an error or was refused because of `MAX_SEND_DEPTH` does not emit it.
 
 ## Constants
 
 | Version | Constant | Value | Description |
 |---|---|---|---|
 | 0.4.0 | `FIRST_NOTIFICATION` | 1000000000 | The first number that is given out. Godot's own numbers end at 10000. Do not write numbers from here on by hand. |
-| 0.4.0 | `MAX_SEND_DEPTH` | 64 | So many notifications can run inside each other, when nodes send again in `_notification`. The next one is an error. |
+| 0.4.0 | `MAX_SEND_DEPTH` | 64 | So many notifications can run inside each other, when nodes send again in `_notification`. The next one is an error. From then on nothing more is sent until the outermost one has returned, so nodes that answer each other without end cannot stop the game. |
 
 ## Method Descriptions
 
@@ -112,7 +112,7 @@ With `nodes_per_frame` at 0, all are told before the call returns. With a larger
 
 From another thread it returns 0 at once. The nodes are chosen and told on the main thread at the end of the frame.
 
-On invalid input: a number that does not come from `register_notification()`, or a negative `nodes_per_frame`, gives an error and 0. Nothing is sent. The same if `MAX_SEND_DEPTH` is reached or the game runs without a `SceneTree`. No node to tell gives 0, without an error.
+On invalid input: a number that does not come from `register_notification()`, or a negative `nodes_per_frame`, gives an error and 0. Nothing is sent. The same if `MAX_SEND_DEPTH` is reached or the game runs without a `SceneTree`. After `MAX_SEND_DEPTH` was reached, every call returns 0 without a further error, until the outermost call has returned. No node to tell gives 0, without an error.
 
 ### send_to_group
 `int` **send_to_group**(group: `StringName`, notification: `int`, nodes_per_frame: `int` = 0)

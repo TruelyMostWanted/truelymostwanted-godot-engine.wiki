@@ -93,7 +93,7 @@ Which function returns what, with the setting on:
 
 The general error of a value is not always the error of the last column: `DirAccess.remove()` gave `FAILED` for everything. Code that compares with such an old error needs a new branch, or the setting off.
 
-If the system does not name the cause, the error of the last column comes, also with the setting on. Writing is buffered: a full disk shows after `flush()`. On the web a full browser storage is not reported. All of this can be used from every thread.
+If the system does not name the cause, the error of the last column comes, also with the setting on. Writing is buffered: a full disk shows after `flush()`. With `ResourceSaver.save()`, a compressed `.res` or `.scn` (`FLAG_COMPRESS`) gives `OK` also on a full disk. On the web a full browser storage is not reported. All of this can be used from every thread.
 
 ## Example
 
@@ -243,7 +243,7 @@ Similar errors side by side, with Godot's old ones:
 | The input is wrong | `ERR_INVALID_PARAMETER` (old): wrong in another way<br>`ERR_WRONG_TYPE`: text in place of a number<br>`ERR_WRONG_FORMAT`: right type, written in another way<br>`ERR_TOO_SMALL`: below the minimum<br>`ERR_TOO_LARGE`: above the maximum |
 | Time and version | `ERR_TIMEOUT` (old): waited too long for an answer<br>`ERR_EXPIRED`: its own time is over<br>`ERR_OUTDATED`: too old<br>`ERR_TOO_NEW`: newer than this game knows<br>`ERR_INCOMPATIBLE`: does not fit, whatever the age |
 
-`error_string()` gives a text for each of them: the name in plain words, for example "Not enough" or "File: Disk full".
+`error_string()` gives a text for each of them: the name in plain words, for example "Not enough" or "File: Disk full". A number that is no error gives "(invalid error code)", also in the `error_message` of a [ResourceLoadResult](Class-ResourceLoadResult) or [ResourceSaveResult](Class-ResourceSaveResult), where it was "Unknown error" before.
 
 #### Method Descriptions
 
@@ -314,7 +314,7 @@ You rarely need them, there is a value for every usual situation. If none fits, 
 
 ###### My script already has an own `ERR_FULL`. What now?
 
-Nothing changes, your own name wins in your script. It is a different number than the global one.
+Nothing changes, your own name wins in your script. It is a different number than the global one. An own function `error_base()` is different: the global one hides it. Rename yours or call `self.error_base()`.
 
 ```gdscript
 const ERR_FULL = 100

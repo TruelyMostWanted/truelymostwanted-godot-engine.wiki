@@ -200,7 +200,7 @@ private Error SaveGame(string text)
 }
 ```
 
-If you save a resource, `ResourceSaver.save()` returns the same errors.
+If you save a resource, `ResourceSaver.save()` returns the same errors. A compressed `.res` or `.scn` (`ResourceSaver.FLAG_COMPRESS`) gives `OK` also on a full disk.
 
 ### 4. Tell the player what to do
 

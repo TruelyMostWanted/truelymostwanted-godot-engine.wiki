@@ -145,11 +145,11 @@ An `add_` or `subtract_` method changes only a copy here, because `chest.wait_ti
 In C#, set a part on an own variable and assign it back:
 
 ```csharp
-chest.WaitTime -= Godot.TimeSpan.FromMinutes(minutes: 10);  // works
-
 Godot.TimeSpan waitTime = chest.WaitTime;
 waitTime.Hours = 4;
 chest.WaitTime = waitTime;
+
+chest.WaitTime -= Godot.TimeSpan.FromMinutes(minutes: 10);  // works
 ```
 
 ### 4. Show it to the player
