@@ -16,8 +16,9 @@
 2\. [Basics](#2-basics)<br>
 &emsp;2.1\. [Words you need](#21-words-you-need)<br>
 &emsp;2.2\. [Why size matters](#22-why-size-matters)<br>
-&emsp;2.3\. [How big should a pull request be?](#23-how-big-should-a-pull-request-be)<br>
-&emsp;2.4\. [What makes an AI expensive](#24-what-makes-an-ai-expensive)<br>
+&emsp;2.3\. [GitHub rules](#23-github-rules)<br>
+&emsp;2.4\. [Optimal pull request size for humans](#24-optimal-pull-request-size-for-humans)<br>
+&emsp;2.5\. [What makes an AI expensive](#25-what-makes-an-ai-expensive)<br>
 3\. [Methodology](#3-methodology)<br>
 &emsp;3.1\. [Overview](#31-overview)<br>
 &emsp;&emsp;3.1.1\. [Roles](#311-roles)<br>
@@ -74,7 +75,7 @@ So you give away the work, but not the control. You can look at any part later, 
 
 ## 2. Basics
 
-Four things that the rest of this page builds on.
+Five things that the rest of this page builds on.
 
 ### 2.1. Words you need
 
@@ -97,7 +98,53 @@ The size of a task decides almost everything that comes later:
 
 But one topic stays together. A task is never cut in the middle of a thought just to reach a number.
 
-### 2.3. How big should a pull request be?
+### 2.3. GitHub rules
+
+Everything happens on GitHub: an **issue** says what is wanted, a **branch** holds the work, and a **pull request** shows what changed.
+
+```mermaid
+%%{init: {"gitGraph": {"mainBranchName": "main", "rotateCommitLabel": false}}}%%
+gitGraph
+    commit id: "last feature"
+    branch "920-feature"
+    commit id: "plan approved"
+    branch "2101-code"
+    commit id: "class"
+    commit id: "tests"
+    checkout "920-feature"
+    merge "2101-code" id: "task 1 (squash)" type: HIGHLIGHT
+    branch "2102-ui"
+    commit id: "control"
+    checkout "920-feature"
+    merge "2102-ui" id: "task 2 (squash)" type: HIGHLIGHT
+    checkout "main"
+    merge "920-feature" id: "merge commit"
+```
+
+*`main` stands for our main branch `truely-godot-engine`. The numbers of the tasks are examples.*
+
+**Issues**
+
+- **No work without an issue.** The FEATURE is the parent, and its steps and tasks are sub-issues in working order.
+- **The issue text is always up to date.** Decisions go into the text of the issue, not into the discussion below. The only exception are [the four comments](#322-the-four-comments) of a FEATURE.
+- **A label shows the size** of every task, from `merge-request: xs` to `merge-request: xxl`. First it is an estimate, after the merge the real size.
+
+**Branches**
+
+- **Names:** `<issue number>-<kind>-<short name>`, for example `920-feature-date-time`.
+- **Every feature has one branch, and every task has its own**, which starts from the branch of the feature.
+- **The main branch gets only finished features.** No task goes there directly.
+- **No branch is ever deleted.**
+
+**Pull requests**
+
+- **One task, one pull request, one topic.** It links its issue.
+- **A task is squashed** into the branch of its feature: one task becomes one commit.
+- **A finished feature gets a merge commit** into the main branch. So every task stays visible, and one command takes back the whole feature.
+
+More about it, with every step: [How the branches work](Agentic-AI-Workflow#how-the-branches-work)
+
+### 2.4. Optimal pull request size for humans
 
 An AI reads 3000 lines at once. You do not. So the limits are made for people:
 
@@ -114,9 +161,7 @@ An AI reads 3000 lines at once. You do not. So the limits are made for people:
 - **While building:** at 800 lines or 18 code files the AI stops and splits the task itself.
 - **Only code counts.** Images, sounds, scenes, unit tests and docs do not. The exact rules: [How big should a pull request be?](Agentic-AI-Workflow#how-big-should-a-pull-request-be)
 
-Every feature has its own branch, and every task a branch from it: [How the branches work](Agentic-AI-Workflow#how-the-branches-work).
-
-### 2.4. What makes an AI expensive
+### 2.5. What makes an AI expensive
 
 Writing code is the smaller part. **Reading costs more:** with every step an AI goes through its whole memory again. When we measured one day of work on this engine, about three quarters of the cost of the agents was reading.
 
@@ -405,7 +450,7 @@ flowchart TD
 
 | Step | Runs | Who | What comes out |
 |---|---|---|---|
-| PLAN TASKS | once per feature | task planner, or the feature director itself | One issue per task with everything needed to build it: requirements, signatures, files, tests, size. At most 600 lines each: [sizes](#23-how-big-should-a-pull-request-be). |
+| PLAN TASKS | once per feature | task planner, or the feature director itself | One issue per task with everything needed to build it: requirements, signatures, files, tests, size. At most 600 lines each: [sizes](#24-optimal-pull-request-size-for-humans). |
 | BUILD TASK | per task | led by the development director, for ART by the art director | The code with its unit tests and its class reference. |
 | CHECK TASK | per task | scripts | The changed files compile, the pre-commit hooks pass, size, files and names match the task. |
 | MERGE TASK | per task | script | One pull request, squashed into the feature branch. |
@@ -419,7 +464,7 @@ flowchart TD
 
 The plan is read once, to write the tasks. Each task is then built by a developer that reads only its task and the code. It is the same text a person reads.
 
-- **When does a fresh one take over?** A director or developer goes on with the next task only while its memory is still small. The reason: [What makes an AI expensive](#24-what-makes-an-ai-expensive).
+- **When does a fresh one take over?** A director or developer goes on with the next task only while its memory is still small. The reason: [What makes an AI expensive](#25-what-makes-an-ai-expensive).
 - **Several features at the same time:** each has its own branch.
 
 #### 3.3.2. What is in a task?
