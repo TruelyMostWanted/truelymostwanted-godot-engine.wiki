@@ -80,7 +80,7 @@ Features: [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engi
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958)
 
 The engine gets a WebM encoder. No property and no call of this class changes.

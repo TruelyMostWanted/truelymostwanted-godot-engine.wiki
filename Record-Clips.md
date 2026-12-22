@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958)
 
 A player lands a crazy jump and wants to send it to a friend. This page adds a record key to a jump game: first one call, then a bar, a small GIF for the chat and the web. At the end you make a trailer in the editor. Related: [ClipRecorderServer](Class-ClipRecorderServer), [ClipRecordingOptions](Class-ClipRecordingOptions), [Screenshots](Screenshots), [WebM video](WebM-Video), [Animated images](Animated-Images).

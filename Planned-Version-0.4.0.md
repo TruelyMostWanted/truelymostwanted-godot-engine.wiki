@@ -525,7 +525,7 @@ A [`VideoCommand`](Class-VideoCommand) is one film action as data: play, stop, p
 
 #### Add recording of GIF and WebM in the editor and at runtime
 
-**State:** 🟡 In review · **Guide:** [Record Clips](Record-Clips) · **Issue:** [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958)
+**State:** 🔵 Frozen · **Guide:** [Record Clips](Record-Clips) · **Issue:** [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958)
 
 <a href="Record-Clips"><img src="images/Record-Clips/game.png" alt="Sketch of a jump game with a bar below: ready, recording, saving, saved, failed" width="100%"></a>
 
