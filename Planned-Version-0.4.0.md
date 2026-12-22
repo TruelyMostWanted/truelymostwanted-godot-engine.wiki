@@ -122,7 +122,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 ### Navigation
 
-- [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960) [Add a data-oriented `Graph` with pathfinding algorithms](#add-a-data-oriented-graph-with-pathfinding-algorithms)
+- [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960) [Add a guide for skill trees, quests, recipes and star maps](#add-a-guide-for-skill-trees-quests-recipes-and-star-maps)
 
 ### Physics (2D and 3D)
 
@@ -565,21 +565,13 @@ Painted cells and their path data live in a resource, [`TileMapCells`](Class-Til
 
 ### Navigation
 
-#### Add a data-oriented `Graph` with pathfinding algorithms
+#### Add a guide for skill trees, quests, recipes and star maps
 
-**State:** ⚪ Idea · **Issue:** [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960)
+**State:** 🟡 Planned · **Issue:** [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960)
 
-**Needs:** [Add a path graph node for free paths in 2D](#add-a-path-graph-node-for-free-paths-in-2d)
+The guide [Skill trees, quests and recipes](Skill-Trees-Quests-And-Recipes) shows with short scripts in GDScript and C# how skills need other skills, how a quest waits for two others, what raw materials a sword takes, and how to find the cheapest way on a map without positions. It uses [`FlowGraph`](Class-FlowGraph), `AStar2D` and data files as they are.
 
-One general graph for scripts, stored in packed arrays and saved as a resource: breadth-first and depth-first search, Dijkstra, connected components and topological sort. A tree is a graph where every node has one parent. Your own data sits in a typed array beside it (node id = index). `AStar2D`, `AStar3D` and the tile path graph may build on it later.
-
-`Graph` has nodes and edges without positions, for example for a skill tree, quests or crafting recipes.
-
-**Decided:** there is no `NavigationGraph`. Graphs with positions exist already: `PathGraph2D` and `WaypointGraph2D` ([#933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933)) in 2D, `AStar2D` and `AStar3D` in code.
-
-**Open question:** does `FlowGraph` already cover skill trees and quests?
-
----
+**Decided:** there is no `Graph` class and no `NavigationGraph`. If a class is wanted after all, it is a small saved graph without positions, see [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960).
 
 ### Physics (2D and 3D)
 
