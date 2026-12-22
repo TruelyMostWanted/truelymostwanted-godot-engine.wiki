@@ -213,8 +213,6 @@ flowchart LR
 - **Phase 1 answers all questions.** What do we want, how does it look, what is it called, what data does it have?
 - **Phase 2 only translates.** The AI builds what the plan says and invents nothing.
 
----
-
 #### 3.1.1. Roles
 
 The agents work in departments, like a small company. Four of them have a director. Every agent has one job and loads only what this job needs. An agent without work is never started: a feature without sounds has no audio artist.
