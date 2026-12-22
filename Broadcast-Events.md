@@ -23,8 +23,9 @@
 &emsp;4.7\. [7. See what ran](#7-see-what-ran)<br>
 &emsp;4.8\. [8. Send from a thread](#8-send-from-a-thread)<br>
 &emsp;4.9\. [9. Put an enemy back into a pool](#9-put-an-enemy-back-into-a-pool)<br>
-&emsp;4.10\. [When something goes wrong](#when-something-goes-wrong)<br>
-&emsp;4.11\. [C++ (GDExtension)](#c-gdextension)<br>
+&emsp;4.10\. [Fixed type or Variant](#fixed-type-or-variant)<br>
+&emsp;4.11\. [When something goes wrong](#when-something-goes-wrong)<br>
+&emsp;4.12\. [C++ (GDExtension)](#c-gdextension)<br>
 5\. [Example](#example)<br>
 6\. [Further](#further)<br>
 7\. [Measurements](#measurements)
@@ -324,6 +325,64 @@ EventServer.remove_all_listeners(enemy)
 EventServer.RemoveAllListeners(@object: enemy);
 ```
 
+### Fixed type or Variant
+
+An event always sends a `Variant`. Your listener chooses how to take it. Both work in GDScript and C#, also for the same event. (decided by me, 2026-12-22)
+
+| | Fixed type, such as `int` | `Variant` |
+|---|---|---|
+| Use it when | the event always sends the same type | different types can come, or one function hears many events |
+| Who checks the type | GDScript: Godot, with an error. C# and C++: nobody, a wrong value is converted | you, in the listener |
+| You are responsible for | sending the right type everywhere | checking the type before you use the value |
+
+**Fixed type:** short, and the value is ready to use.
+
+```gdscript
+func _on_enemy_defeated(sender: Object, event: StringName, payload: int) -> void:
+	points += payload
+```
+
+```csharp
+public override void _Ready()
+{
+    var listener = Callable.From<GodotObject, StringName, int>(action: OnEnemyDefeated);
+    EventServer.AddListener(@event: "enemy/defeated", listener: listener);
+}
+
+private void OnEnemyDefeated(GodotObject sender, StringName eventName, int payload)
+{
+    _points += payload;
+}
+```
+
+**Variant:** the value arrives as it was sent, and you decide what to do with a wrong one.
+
+```gdscript
+func _on_enemy_defeated(sender: Object, event: StringName, payload: Variant) -> void:
+	if payload is not int:
+		push_error("%s: expected a number, got %s" % [event, type_string(typeof(payload))])
+		return
+	points += payload
+```
+
+```csharp
+public override void _Ready()
+{
+    var listener = Callable.From<GodotObject, StringName, Variant>(action: OnEnemyDefeated);
+    EventServer.AddListener(@event: "enemy/defeated", listener: listener);
+}
+
+private void OnEnemyDefeated(GodotObject sender, StringName eventName, Variant payload)
+{
+    if (payload.VariantType != Variant.Type.Int)
+    {
+        GD.PushError($"{eventName}: expected a number, got {payload.VariantType}");
+        return;
+    }
+    _points += payload.AsInt32();
+}
+```
+
 ### When something goes wrong
 
 The game goes on in each case.
@@ -331,7 +390,7 @@ The game goes on in each case.
 | What you do | What happens |
 |---|---|
 | Add the same listener twice | An error. It is still called once. `has_listener()` tells whether it is there. |
-| Send a text, the listener wants an `int` | An error with the event and the function. The others still hear it. C# and C++ convert the value instead, as with every signal in Godot. If different types can come, take a `Variant` in the listener. (decided by me, 2026-12-22) |
+| Send a text, the listener wants an `int` | An error with the event and the function. The others still hear it. C# and C++ convert the value instead, as with every signal in Godot. If different types can come, take a `Variant`, see [Fixed type or Variant](#fixed-type-or-variant). (decided by me, 2026-12-22) |
 | Use an empty name | An error, nothing is sent or added. |
 | Two listeners send each other's event | An error after 64 events inside each other. The last one is not sent. |
 | Use a C# lambda with local variables | It stays after its node is freed. Remove it yourself, or use a method. |
