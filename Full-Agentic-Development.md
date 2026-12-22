@@ -11,7 +11,8 @@
 1\. [At a glance](#at-a-glance)<br>
 2\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
 &emsp;2.1\. [The three comments](#the-three-comments)<br>
-&emsp;2.2\. [Why numbered requirements?](#why-numbered-requirements)<br>
+&emsp;2.2\. [Questions and decisions](#questions-and-decisions)<br>
+&emsp;2.3\. [Why numbered requirements?](#why-numbered-requirements)<br>
 3\. [Phase 2: autonomous delivery](#phase-2-autonomous-delivery)<br>
 &emsp;3.1\. [One agent, one task](#one-agent-one-task)<br>
 &emsp;3.2\. [Why a second look?](#why-a-second-look)<br>
@@ -75,7 +76,7 @@ flowchart TD
 
 | Step | Lives in | What comes out | The person |
 |---|---|---|---|
-| FEATURE 📦 | issue | One goal in plain words, and the table of decisions. | gives the goal |
+| FEATURE 📦 | issue | One goal in plain words, and the table of [questions and decisions](#questions-and-decisions). | gives the goal |
 | BRAINSTORM 🧠 | comment 1 | Ideas, sorted into must, nice and out, and the questions that are still open. | can skip it |
 | RESEARCH ✒️ | comment 2 | Classes and APIs that already help. | can skip it |
 | CONCEPT 💡 | comment 3 | The way it works, the numbered requirements, the data it stores, the platforms it cannot run on. | reads the requirements |
@@ -99,7 +100,24 @@ BRAINSTORM, RESEARCH and CONCEPT are the thinking of the AI. They stand together
 3. **Never deleted.** Not by the AI, and not when the feature is finished.
 4. **Easy to find.** Each starts with its name as a heading, and the FEATURE links all three.
 
-Decisions of the person stand in the table of the FEATURE. Every other comment is free for talking.
+Every other comment is free for talking.
+
+### Questions and decisions
+
+Every question and its answer goes into **one table in the text of the FEATURE**, in both phases. This table is never lost: rows are added, but never deleted.
+
+| Question | Decision | Decided by |
+|---|---|---|
+| Can a listener stop an event? | No. Every listener hears it. | me, 2026-12-19 |
+| Which name does the helper class get? | `PickerNumberField`, it stays internal. | the AI, 2026-12-19 |
+
+*The rows are examples.*
+
+- **Decided by** shows at once what the person said and what the AI decided alone.
+- **A changed mind** gets a new row that names the old one. So you can still see why something was different before.
+- **Asked and not answered yet:** the row says "open", with the recommendation of the AI.
+- **An answer from a chat or a comment** is copied into the table at once.
+- The same rows stand on the [Action-Decision-Dashboard](Agentic-AI-Workflow#the-action-decision-dashboard), for all features together.
 
 ### Why numbered requirements?
 
