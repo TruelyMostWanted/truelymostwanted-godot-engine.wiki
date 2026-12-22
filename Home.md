@@ -12,6 +12,15 @@ Godot with the parts that many games build again and again: data files, loading 
 
 <p align="center"><a href="https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/releases/latest">Download</a> · <a href="Whats-New-0.3.3">New in 0.3.3</a> · <a href="Building">Build it yourself</a></p>
 
+<!-- toc -->
+**Contents**
+
+1\. [Topics](#topics)<br>
+2\. [Versions](#versions)<br>
+3\. [Change the engine](#change-the-engine)<br>
+4\. [All classes](#all-classes)
+<!-- /toc -->
+
 ## Topics
 
 Choose what you want to work on. Each topic opens a page with its guides.
@@ -85,6 +94,7 @@ New here? [Make your own fork](Go-Fork-Yourself), [build it](How-To-Build-Locall
 <summary><b>Rules and templates</b></summary>
 
 - Rules: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/CONVENTIONS.md), architecture: [`truely/ARCHITECTURE.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/ARCHITECTURE.md), CI rules: [`truely/PIPELINE-CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/PIPELINE-CONVENTIONS.md), workflow per issue: [`truely/FEATURE-WORKFLOW.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md), order of work: [tracker #32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/32).
+- [Agentic Workflows](Agentic-Workflows): two ways to build a feature with AI agents, and which one fits.
 - [Agentic AI Workflow](Agentic-AI-Workflow): how a feature goes through six phases in small, reviewable tasks so a person stays in control of what AI agents build.
 - [Issue-Symbols](Issue-Symbols): what TRACKER ⏱️, FEATURE 📦, CONCEPT 💡, CONTRACT 🤝, CODE 💻, BUGFIX 🔨 and the other issue title prefixes mean.
 - [Design-Decisions](Design-Decisions): results of the concept issues.

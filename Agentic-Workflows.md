@@ -1,0 +1,70 @@
+# Agentic Workflows
+
+**Abstract.** AI agents build most of this engine. There are two ways to work with them. Both start with the same plan, which a person approves. After that, either the person stays in every step, or the AI works alone. This page helps you choose.
+
+<!-- toc -->
+**Contents**
+
+1\. [The two workflows](#the-two-workflows)<br>
+2\. [Which one fits?](#which-one-fits)<br>
+3\. [The price](#the-price)<br>
+4\. [The same in both](#the-same-in-both)
+<!-- /toc -->
+
+## The two workflows
+
+```mermaid
+%%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 6, "wrappingWidth": 220}}}%%
+flowchart LR
+    P["Feature planning<br>person and AI"] --> G["🟪 APPROVE FEATURE"]
+    G --> H["Human in the Loop<br>the person approves tasks,<br>every result and the feature"]
+    G --> A["Full Agentic<br>the AI works alone<br>and reports at the end"]
+    H & A --> D["Finished feature"]
+    classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
+    classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
+    classDef person fill:#8250df,stroke:#4c2889,color:#ffffff
+    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
+    class P plan
+    class A build
+    class G,H person
+    class D top
+```
+
+| | [Human in the Loop](Agentic-AI-Workflow) | [Full Agentic](Full-Agentic-Development) (draft) |
+|---|---|---|
+| **In one sentence** | The AI builds, you decide at every step. | You approve the plan, the AI delivers. |
+| **Phases** | 6 | 2 |
+| **Gates of the person** | 4 | 1 |
+| **Who plans the tasks** | AI, you approve them | AI |
+| **Who builds and checks** | Different agents, task by task | One agent builds, a second one reads the whole feature once |
+| **When you review** | Before every merge | Whenever you like, also after the merge |
+
+## Which one fits?
+
+| Take Human in the Loop when | Take Full Agentic when |
+|---|---|
+| the feature changes the core of the engine, for example a new `Variant` type | the feature stands on its own, for example a new node or resource |
+| a mistake is hard to take back: file formats, saved games | a mistake is easy to take back |
+| the look has to be tried out on the way | the MOCKUP shows every state |
+| you want to know the code well | you want to use the result |
+
+The choice is made per feature and written into its FEATURE issue. It can change at any time: tasks and pull requests look the same in both.
+
+## The price
+
+| Human in the Loop | Full Agentic |
+|---|---|
+| The work waits for you at every gate. | You see mistakes only in the finished feature. |
+| You review many small parts. | You know the code less well. |
+
+## The same in both
+
+- **The plan comes first.** Nothing is built before APPROVE FEATURE.
+- **Small steps.** One task is one issue and one pull request, [small enough to read](Agentic-AI-Workflow#how-big-should-a-pull-request-be).
+- **Nothing gets lost.** Every decision stands in its issue and on the [Action-Decision-Dashboard](Agentic-AI-Workflow#the-action-decision-dashboard).
+- **Only green work gets in.** Tests are never loosened.
+- **A release is published only by the person.**
+
+---
+
+**See also:** [Develop a feature from A to Z](How-To-Develop-A-Feature) for the technical steps · [Issue Symbols](Issue-Symbols) for all title prefixes

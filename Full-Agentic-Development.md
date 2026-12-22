@@ -8,45 +8,16 @@
 <!-- toc -->
 **Contents**
 
-1\. [Two workflows](#two-workflows)<br>
-&emsp;1.1\. [Which one fits?](#which-one-fits)<br>
-2\. [At a glance](#at-a-glance)<br>
-3\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
-4\. [Phase 2: autonomous delivery](#phase-2-autonomous-delivery)<br>
-&emsp;4.1\. [One agent, one feature](#one-agent-one-feature)<br>
-&emsp;4.2\. [Why a second look?](#why-a-second-look)<br>
-&emsp;4.3\. [One build for several features](#one-build-for-several-features)<br>
-&emsp;4.4\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
-5\. [What the AI may decide](#what-the-ai-may-decide)<br>
-6\. [Reviewing afterwards](#reviewing-afterwards)<br>
-7\. [The price](#the-price)
+1\. [At a glance](#at-a-glance)<br>
+2\. [Phase 1: feature planning](#phase-1-feature-planning)<br>
+3\. [Phase 2: autonomous delivery](#phase-2-autonomous-delivery)<br>
+&emsp;3.1\. [One agent, one feature](#one-agent-one-feature)<br>
+&emsp;3.2\. [Why a second look?](#why-a-second-look)<br>
+&emsp;3.3\. [One build for several features](#one-build-for-several-features)<br>
+&emsp;3.4\. [How big should a pull request be?](#how-big-should-a-pull-request-be)<br>
+4\. [What the AI may decide](#what-the-ai-may-decide)<br>
+5\. [Reviewing afterwards](#reviewing-afterwards)
 <!-- /toc -->
-
-## Two workflows
-
-This page has a sister: [Human in the Loop](Agentic-AI-Workflow). Both plan a feature in the same way. They differ in what happens after the plan.
-
-| | [Human in the Loop](Agentic-AI-Workflow) | Full Agentic Development |
-|---|---|---|
-| **Phases** | 6 | 2 |
-| **Gates of the person** | 4 | 1: APPROVE FEATURE |
-| **Who plans the tasks** | AI, the person approves them | AI |
-| **Who builds and checks** | Different agents, task by task | One agent builds the feature, a second one reads it once |
-| **When the person reviews** | Before every merge | Whenever they like, also after the merge |
-| **Size of a pull request** | Small enough to read | The same |
-
-### Which one fits?
-
-| Take Human in the Loop | Take Full Agentic Development |
-|---|---|
-| The feature changes the core of the engine, for example a new `Variant` type. | The feature stands on its own, for example a new node or resource. |
-| A mistake is hard to take back: file formats, saved games. | A mistake is easy to take back. |
-| You want to learn how it is built. | You want to use the result. |
-| The look has to be tried out on the way. | The MOCKUP shows every state. |
-
-The choice is made per feature and written into its FEATURE issue. It can change at any time: the tasks and pull requests look the same in both.
-
----
 
 ## At a glance
 
@@ -74,7 +45,7 @@ flowchart LR
 
 > **Runs:** once per feature · **Leads:** person and AI together · **Ends with:** APPROVE FEATURE
 
-**What do we want, and why?** This phase is exactly the same as in [Human in the Loop](Agentic-AI-Workflow#phase-1-feature-planning). It matters even more here, because it is the only time the person decides before the code exists.
+**What do we want, and why?** This is the only time the person decides before the code exists, so every open question is answered here. All steps in detail: [feature planning](Agentic-AI-Workflow#phase-1-feature-planning).
 
 | Issue | Question |
 |---|---|
@@ -162,7 +133,7 @@ A full build with all tests and playtests takes long and needs the whole compute
 
 ### How big should a pull request be?
 
-Just as small as with a person in the loop. An AI could read 3000 lines at once, but you could not, and you should be able to check everything later.
+Small enough that a person can read it later. An AI could read 3000 lines at once, but you could not.
 
 | Size | Changed lines of code | Code files | What it means |
 |---|---|---|---|
@@ -177,7 +148,7 @@ Just as small as with a person in the loop. An AI could read 3000 lines at once,
 - **While building:** at 800 lines or 18 code files the AI stops and splits the task itself.
 - What counts as code: [How big should a pull request be?](Agentic-AI-Workflow#how-big-should-a-pull-request-be)
 
-The branches work the same way too: [How the branches work](Agentic-AI-Workflow#how-the-branches-work).
+Every feature has its own branch, and every task a branch from it: [How the branches work](Agentic-AI-Workflow#how-the-branches-work).
 
 ---
 
@@ -226,12 +197,4 @@ The work is done, but it is not carved in stone. The person can look at everythi
 
 ---
 
-## The price
-
-- **You see mistakes later.** What is missing in the plan shows up only in the finished feature. An hour more in phase 1 pays off.
-- **You know the code less well.** Read at least the pull requests of the parts you want to change yourself one day.
-- **It uses a lot of computing at once.** The number of agents is limited, so the computer and the usage limits hold out.
-
----
-
-**See also:** [Human in the Loop](Agentic-AI-Workflow) for the workflow with four gates · [Develop a feature from A to Z](How-To-Develop-A-Feature) for the technical steps · [Issue Symbols](Issue-Symbols) for all title prefixes
+**See also:** [Agentic Workflows](Agentic-Workflows) for the choice between the workflows · [Develop a feature from A to Z](How-To-Develop-A-Feature) for the technical steps · [Issue Symbols](Issue-Symbols) for all title prefixes

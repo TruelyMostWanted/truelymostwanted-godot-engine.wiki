@@ -6,8 +6,9 @@
 
 # Workflows
 
-- [Human in the loop](Agentic-AI-Workflow)
-- [Full agentic](Full-Agentic-Development)
+**[Agentic Workflows](Agentic-Workflows)**
+- [Human in the Loop](Agentic-AI-Workflow)
+- [Full Agentic](Full-Agentic-Development)
 
 # Versions
 

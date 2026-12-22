@@ -839,4 +839,4 @@ Whoever knows Godot should understand any issue without opening the code.
 
 ---
 
-**See also:** [Full Agentic Development](Full-Agentic-Development), the sister workflow with one gate · [Develop a feature from A to Z](How-To-Develop-A-Feature) for the technical steps · [Issue Symbols](Issue-Symbols) for all title prefixes
+**See also:** [Agentic Workflows](Agentic-Workflows) for the choice between the workflows · [Develop a feature from A to Z](How-To-Develop-A-Feature) for the technical steps · [Issue Symbols](Issue-Symbols) for all title prefixes
