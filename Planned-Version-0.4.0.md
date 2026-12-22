@@ -720,9 +720,11 @@ Short messages in your game with icon, color, lifetime and priority. Equal messa
 
 #### Send notifications of the device
 
-**State:** ⚪ Idea · **Issue:** [#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115)
+**State:** 🟡 Planned · **Guide:** [Device Notifications](Device-Notifications) · **Issue:** [#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115)
 
-A `NotificationServer` shows a notification of the phone or the desktop, now or at a later time, also while the game is closed where the platform allows it. The name is not decided. Messages inside the running game are [toasts](#add-toast-notifications).
+<a href="Device-Notifications"><img src="images/Device-Notifications/phone-flow.png" alt="Sketch of a farm game on a phone: the game asks, a message comes while it is closed, a tap opens the field" width="100%"></a>
+
+The carrots are ripe in four hours, and the player has closed the game. [`DeviceNotificationServer`](Class-DeviceNotificationServer) shows a message of the phone, now or later. A tap tells the game which one it was. Windows shows messages only while the game runs. Messages inside the running game are [toasts](#add-toast-notifications).
 
 ---
 

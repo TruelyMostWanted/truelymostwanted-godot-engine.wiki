@@ -28,7 +28,7 @@ A server interface for low-level window management.
 
 ### Version 0.4.0
 
-Features: [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) (Frozen). When a feature is released, its rows and texts move into the sections above.
+Features: [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) (Frozen), [#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115) (Planned). When a feature is released, its rows and texts move into the sections above.
 
 #### Feature #944
 
@@ -58,4 +58,26 @@ Windows, macOS and Linux tell the engine today that a window was minimized, but 
 func on_window_event(event: int) -> void:
 	if event == DisplayServer.WINDOW_EVENT_MODE_CHANGED:
 		print(DisplayServer.window_get_mode())
+```
+
+#### Feature #1115
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115)
+
+No new names. `send_toast_notification()` keeps its form. [DeviceNotificationServer](Class-DeviceNotificationServer) uses it on Windows.
+
+| Member | Before | After |
+|---|---|---|
+| `send_toast_notification()` on Windows | Keeps any entry of the start menu with the name of the game. After an update of the game, or after a run from the editor, it can belong to another version or program. | Corrects the entry if it belongs to another version or program. |
+
+##### Decisions
+###### Which call do I take?
+
+`DeviceNotificationServer` for a game. `send_toast_notification()` if I need a picture and only build for Windows. (decided by the agent, 2026-12-22)
+
+```gdscript
+DeviceNotificationServer.show_notification("farm/market", "The market opens", "Sell your carrots.")
 ```
