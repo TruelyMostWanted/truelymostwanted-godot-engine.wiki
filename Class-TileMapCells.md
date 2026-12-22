@@ -63,7 +63,7 @@ Without a layer, you can fill the cells in a background thread. Once a layer in 
 
 | Version | Type | Name |
 |---|---|---|
-| 0.4.0 | `Dictionary[Vector2i, int]` | [path_graph_neighbors](#path_graph_neighbors) = `{}` |
+| 0.4.0 | `Dictionary` | [path_graph_neighbors](#path_graph_neighbors) = `{}` |
 | 0.4.0 | `bool` | [resource_local_to_scene](#resource_local_to_scene) = `true` (overrides `Resource`) |
 | 0.4.0 | `PackedByteArray` | [tile_map_data](#tile_map_data) = `PackedByteArray()` |
 
@@ -89,11 +89,11 @@ From `Resource`. Emitted once at the end of a frame in which cells or exits chan
 ## Property Descriptions
 
 ### path_graph_neighbors
-`Dictionary[Vector2i, int]` **path_graph_neighbors** = `{}`
-- `void set_path_graph_neighbors(value: Dictionary[Vector2i, int])`
-- `Dictionary[Vector2i, int] get_path_graph_neighbors()`
+`Dictionary` **path_graph_neighbors** = `{}`
+- `void set_path_graph_neighbors(value: Dictionary)`
+- `Dictionary get_path_graph_neighbors()`
 
-The painted exits for pathfinding: cell to a mask of [TileMapPathGraph.Neighbors](Class-TileMapPathGraph#enum-neighbors). A cell that is not in it uses the exits of its tile. The getter returns a copy, so assign the dictionary again after a change. On invalid input: a mask outside 0 to 255 or a cell out of range changes nothing, with an error.
+The painted exits for pathfinding: cell (`Vector2i`) to a mask (`int`) of [TileMapPathGraph.Neighbors](Class-TileMapPathGraph#enum-neighbors). A cell that is not in it uses the exits of its tile. The getter returns a copy, so assign the dictionary again after a change. On invalid input: a key that is not a `Vector2i`, a value that is not an `int`, a mask outside 0 to 255 or a cell out of range changes nothing, with an error. (decided by me, 2026-12-22)
 
 ### resource_local_to_scene
 `bool` **resource_local_to_scene** = `true`
