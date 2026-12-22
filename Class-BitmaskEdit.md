@@ -59,7 +59,7 @@ Use `BitmaskEdit` in a menu where the player switches several things on and off 
 - **Names:** a cell takes its name from [bit_names](#bit_names), then from [names_setting](#names_setting). Without a name it shows the bit number.
 - **Two looks:** small cells with numbers as in the inspector, or cells with a check icon and the name, see [names_visible](#names_visible). In a number cell, the name is the tooltip.
 - **Long names:** a name wider than the theme constant `name_max_width` is cut with "…". The tooltip shows it in full. Touch has no tooltips: use fewer columns and a larger `name_max_width` there.
-- **Mixed:** a bit that is on in some units and off in others shows a dash, see [show_values](#show_values). In `value` it counts as off. A click turns it on. The mixed state is not saved.
+- **Mixed:** a bit that is on in some units and off in others shows a dash, in a number cell also a thin frame, see [show_values](#show_values). In `value` it counts as off. A click turns it on. The mixed state is not saved.
 - **Bits that are not shown** keep their state: those above [bit_count](#bit_count) and those hidden by [unnamed_bits_visible](#unnamed_bits_visible).
 - **Mouse:** a click switches a bit. Hold and drag to give all bits on the way the same state.
 - **Touch:** a tap switches a bit when the finger lifts. Swiping scrolls the page and switches nothing.
@@ -112,11 +112,16 @@ Emitted each time the player switches a bit, also one above 64. `value` holds bi
 | 0.4.0 | `int` | h_separation = `4` | Space between two cells in a row. A negative number counts as 0. |
 | 0.4.0 | `int` | v_separation = `4` | Space between two rows. A negative number counts as 0. |
 | 0.4.0 | `int` | name_max_width = `200` | Widest name in pixels before it is cut. If the control is wider than it has to be, the cells share the room and show more. A negative number counts as 0. |
-| 0.4.0 | `Color` | font_color, font_hover_color, font_on_color, font_disabled_color = as in `Button` | Text of a cell: off, under the mouse, on, read-only. |
+| 0.4.0 | `Color` | font_color, font_disabled_color = as in `Button` | Text of a cell: off, read-only. |
+| 0.4.0 | `Color` | font_hover_color = `Color(1, 1, 1, 1)` | Text of a cell that is off and under the mouse, of a mixed cell, and of a name that is on. |
+| 0.4.0 | `Color` | font_on_color = `Color(0.1, 0.1, 0.1, 1)` | Text of a number cell that is on. Read-only, it is drawn at 80 % of its alpha. |
 | 0.4.0 | `Font` | font = project font | Font of numbers and names. |
 | 0.4.0 | `int` | font_size = project size | Size of numbers and names. |
 | 0.4.0 | `Texture2D` | checked, unchecked, indeterminate, each also with `_disabled` = as in `PopupMenu` | Icon in front of a name. `indeterminate` is the mixed state. |
-| 0.4.0 | `StyleBox` | off, hover, on, mixed, disabled, on_disabled, focus = as in `Button` | Background of a number cell. `focus` is the frame of the current cell in both looks. |
+| 0.4.0 | `StyleBox` | off, disabled, focus = as in `Button` | Background of a number cell: off, read-only. `focus` is the frame of the current cell in both looks. |
+| 0.4.0 | `StyleBox` | hover = as in `Button`, but `Color(0.225, 0.225, 0.225, 0.9)` | Background of a number cell that is off and under the mouse. |
+| 0.4.0 | `StyleBox` | on = `Color(1, 1, 1, 0.72)`, on_disabled = `Color(1, 1, 1, 0.3)` | Background of a number cell that is on, and the same read-only. |
+| 0.4.0 | `StyleBox` | mixed = as `off`, with a frame of 1 px in `Color(1, 1, 1, 0.55)` | Background of a mixed number cell. The dash is drawn on top. |
 
 ## Property Descriptions
 
