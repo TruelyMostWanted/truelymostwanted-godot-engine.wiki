@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)
 
 A `TimeSpan` holds one duration, such as 4 hours or 2.4 ms. This page builds a chest that opens after 4 hours, and a menu where the player changes that time. Every name is explained in [[Class-TimeSpan]], [[Class-TimeSpanPicker]], [[Class-TimeSpanPickerButton]] and [[Class-TimeSpanDialog]].
@@ -42,7 +42,11 @@ In a game, the player sets a duration with the number fields of a `TimeSpanPicke
 
 ![Sketch of the TimeSpanPicker: filled, empty, disabled, at the upper limit, at the lower limit and negative](images/Pickers/time-span-picker-states.png)
 
-<!-- chapter 3: screenshot images/Durations/inspector.png -->
+The same in the engine: first the inspector, then a game menu.
+
+![Inspector with four TimeSpan rows: 4 hours, zero, minus 2 hours and 30 minutes, and a read-only one](images/Durations/inspector.png)
+
+![Game menu with a TimeSpanPicker for minutes and seconds](images/Durations/game-menu.png)
 
 ## Data model and files
 
@@ -272,6 +276,8 @@ public override void _Ready()
 
 ![Sketch of the TimeSpanPickerButton: closed, empty, disabled, with focus, popup open and popup at the limit](images/Pickers/time-span-picker-buttons.png)
 
+![TimeSpanPickerButton with its popup open at the limit of 2 hours](images/Durations/button.png)
+
 ```gdscript
 button.value = chest.wait_time
 button.value_changed.connect(func(value: TimeSpan) -> void: chest.wait_time = value)
@@ -289,6 +295,8 @@ button.PopupClosed += SaveGame;  // once, not on every step
 With `TimeSpanDialog`, your game gets the duration only on OK. Cancel changes nothing.
 
 ![Sketch of the TimeSpanDialog: open and at the lower limit](images/Pickers/time-span-picker-dialogs.png)
+
+![TimeSpanDialog at the shortest duration of 1 minute](images/Durations/dialog.png)
 
 ```gdscript
 dialog.value = chest.wait_time
@@ -325,11 +333,18 @@ What a player types never gives an error in the console:
 
 ### C++ (GDExtension)
 
-<!-- chapter 3: C++ example -->
+Not run. Needs godot-cpp bindings generated from the `extension_api.json` of this build (`--dump-extension-api`), stock godot-cpp has no `TimeSpan`.
+
+```cpp
+TimeSpan wait_time = TimeSpan::from_hours(4);
+wait_time = wait_time + TimeSpan::from_minutes(30);
+UtilityFunctions::print(wait_time); // 04:30:00
+```
 
 ## Example
 
-<!-- chapter 3: link to the chest scene and the menu scene in the test project -->
+- The chest of this page in GDScript and C#: [`minimal-test-projects/durations`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/durations)
+- All checks: [`unit-test-projects/durations`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/unit-test-projects/durations)
 
 ## Further
 
@@ -341,4 +356,9 @@ What a player types never gives an error in the console:
 
 ## Measurements
 
-<!-- chapter 3: measurements -->
+AMD Ryzen 9 9900X, Windows 11, editor build with C#, GDScript. Median of 5, middle of 3 runs. No number was planned before.
+
+| One million times | Expected | Measured |
+|---|---|---|
+| `a + b` | about as fast as with `int` | 68 ms, `int` 66 ms: 1.04 times |
+| `total_microseconds` | a little slower than reading an `int` | 65 ms, `int` 52 ms: 1.26 times |
