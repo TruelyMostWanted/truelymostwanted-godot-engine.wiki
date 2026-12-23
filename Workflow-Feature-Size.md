@@ -27,12 +27,14 @@ A feature is the sum of its tasks. Its size tells you early:
 
 | Size | Changed lines of code | Code files | What it means |
 |---|---|---|---|
-| 🟪 **XS** | up to 500 | up to 20 | Very relaxed. |
-| 🟦 **S** | up to 1000 | up to 40 | Relaxed. |
-| 🟩 **M** | up to 2000 | up to 80 | **Just right.** |
-| 🟨 **L** | up to 4000 | up to 160 | Still fine. |
-| 🟧 **XL** | up to 8000 | up to 320 | Big: many tasks, a long review. |
-| 🟥 **XXL** | more | more | Very big: ask if it is really one feature. |
+| ⚪ **XXS** | up to 250 | up to 10 | Tiny. |
+| 🟣 **XS** | up to 500 | up to 20 | Very relaxed. |
+| 🔵 **S** | up to 1000 | up to 40 | Relaxed. |
+| 🟢 **M** | up to 2000 | up to 80 | **Just right.** |
+| 🟡 **L** | up to 4000 | up to 160 | Still fine. |
+| 🟠 **XL** | up to 8000 | up to 320 | Big: many tasks, a long review. |
+| 🔴 **XXL** | up to 16000 | up to 640 | Very big: ask if it is really one feature. |
+| ⚫ **XXXL** | more | more | Burnt: split the feature. |
 
 - **Lines and files give two sizes.** The bigger one counts.
 - **A big feature is never stopped.** Only its tasks have a limit: [Pull Request Size](Workflow-Pull-Request-Size#2-the-sizes).
@@ -43,6 +45,8 @@ A feature is the sum of its tasks. Its size tells you early:
 
 > [!IMPORTANT]
 > **Only code files count**, exactly as for a pull request. The list: [What counts?](Workflow-Pull-Request-Size#3-what-counts)
+
+Blank lines and lines with only a comment do not count.
 
 ---
 

@@ -28,14 +28,16 @@ An AI reads 3000 lines at once. You do not. Small pull requests help everyone:
 
 | Size | Changed lines of code | Code files | What it means |
 |---|---|---|---|
-| 🟪 **XS** | up to 150 | up to 4 | Very relaxed. |
-| 🟦 **S** | up to 250 | up to 8 | Relaxed. |
-| 🟩 **M** | up to 500 | up to 12 | **Just right.** |
-| 🟨 **L** | up to 800 | up to 18 | Still fine. |
-| 🟧 **XL** | up to 1200 | up to 24 | Only with one sentence why it cannot be split. |
-| 🟥 **XXL** | more | more | Too big: split it. |
+| ⚪ **XXS** | up to 50 | up to 2 | Tiny. |
+| 🟣 **XS** | up to 150 | up to 4 | Very relaxed. |
+| 🔵 **S** | up to 250 | up to 8 | Relaxed. |
+| 🟢 **M** | up to 500 | up to 12 | **Just right.** |
+| 🟡 **L** | up to 800 | up to 18 | Still fine. |
+| 🟠 **XL** | up to 1200 | up to 24 | Only with one sentence why it cannot be split. |
+| 🔴 **XXL** | up to 2000 | up to 40 | Too big: split it. |
+| ⚫ **XXXL** | more | more | Burnt: far too big. |
 
-- **Planned:** at most 600 lines. Aim for 🟩 **M**, code always grows a little.
+- **Planned:** at most 600 lines. Aim for 🟢 **M**, code always grows a little.
 - **While building:** at 800 lines or 18 code files the AI stops, and the task is split.
 - **Lines and files give two sizes.** The bigger one counts.
 - **One topic stays together.** Never cut in the middle of a thought to reach a number.
@@ -53,15 +55,15 @@ An AI reads 3000 lines at once. You do not. Small pull requests help everyone:
 | Build and CI scripts: `SCsub`, `.py`, `.yml` | Images, music, sounds, 3D models, videos |
 | Code inside a scene or resource | Unit tests, docs, generated files |
 
-So a pull request with 30 images or 10 3D characters is still 🟪 **XS**. You look at them and say yes or no.
+So a pull request with 30 images or 10 3D characters is still ⚪ **XXS**. You look at them and say yes or no.
 
 ---
 
 ## 4. More about the numbers
 
-- **Changed lines** are the added and the deleted ones together.
+- **Changed lines** are the added and the deleted ones together. Blank lines and lines with only a comment do not count.
 - The `.h` and the `.cpp` of one class count as **one** file.
-- Many files with only a few lines each: at most 🟧 **XL**, as long as the lines stay within 🟨 **L**.
+- Many files with only a few lines each: at most 🟠 **XL**, as long as the lines stay within 🟡 **L**.
 - The sizes are based on [Pull Request Size](https://github.com/marketplace/pull-request-size). Our steps are more even, and we also count files.
 
 ---

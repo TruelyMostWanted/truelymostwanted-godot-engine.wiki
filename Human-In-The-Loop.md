@@ -220,7 +220,7 @@ flowchart TD
 | ORDER TASKS | The tasks in working order. They are merged in the same order. |
 | 🟪 APPROVE TASKS | Yes to the list, or changes. |
 
-**Keep together what belongs together.** Split only when a task gets bigger than 🟨 L, is useful alone, or blocks many others.
+**Keep together what belongs together.** Split only when a task gets bigger than 🟡 L, is useful alone, or blocks many others.
 
 #### 3.3.1. In which order?
 
