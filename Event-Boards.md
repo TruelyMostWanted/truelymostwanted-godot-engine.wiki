@@ -125,8 +125,8 @@ public:
 	Ref<PackedScene> get_dragon() const { return dragon; }
 
 	void _ready() override {
-		Object *server = Engine::get_singleton()->get_singleton("EventServer");
-		server->call("add_listener", "dragon/appears", callable_mp(this, &Spawner::on_dragon_appears));
+		Variant server = Engine::get_singleton()->call("get_singleton", "EventServer");
+		server.call("add_listener", "dragon/appears", callable_mp(this, &Spawner::on_dragon_appears));
 	}
 
 	void on_dragon_appears(Object *sender, const StringName &event, int payload) {
@@ -237,7 +237,7 @@ EventServer.AddListener(@event: "dragon/appears", listener: listener, sender: dr
 
 **C++ (GDExtension)**
 ```cpp
-server->call("add_listener", "dragon/appears", callable_mp(this, &Spawner::on_dragon_appears), dragon_pad);
+server.call("add_listener", "dragon/appears", callable_mp(this, &Spawner::on_dragon_appears), dragon_pad);
 ```
 
 ### 7. Send the same events without a pad

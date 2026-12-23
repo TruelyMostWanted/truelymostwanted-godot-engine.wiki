@@ -169,22 +169,22 @@ public:
 	String get_player_name() const { return "Mara"; }
 
 	void _ready() override {
-		Object *texts = Engine::get_singleton()->get_singleton("TextInsertionServer");
+		Variant texts = Engine::get_singleton()->call("get_singleton", "TextInsertionServer");
 		// The values come from text_values.tres (Project Settings > Default Values).
-		UtilityFunctions::print(texts->call("insert", "Welcome to {game_name}, {player_name}!")); // Welcome to Ashfall, Traveler!
+		UtilityFunctions::print(texts.call("insert", "Welcome to {game_name}, {player_name}!")); // Welcome to Ashfall, Traveler!
 
 		// Values of one call.
 		Dictionary args;
 		args["count"] = 3;
-		UtilityFunctions::print(texts->call("insert", "{count} enemies left", args)); // 3 enemies left
+		UtilityFunctions::print(texts.call("insert", "{count} enemies left", args)); // 3 enemies left
 
 		// A provider is asked on every insertion and wins over the resource.
-		texts->call("register_provider", StringName("player_name"), callable_mp(this, &InsertionDemo::get_player_name));
-		UtilityFunctions::print(texts->call("insert", "Greetings, {player_name:upper}!")); // Greetings, MARA!
+		texts.call("register_provider", StringName("player_name"), callable_mp(this, &InsertionDemo::get_player_name));
+		UtilityFunctions::print(texts.call("insert", "Greetings, {player_name:upper}!")); // Greetings, MARA!
 
 		// Parse once, insert often.
-		Ref<RefCounted> tmpl = texts->call("parse", "Level cap: {max_level:number}");
-		UtilityFunctions::print(texts->call("insert_template", tmpl)); // Level cap: 50
+		Ref<RefCounted> tmpl = texts.call("parse", "Level cap: {max_level:number}");
+		UtilityFunctions::print(texts.call("insert_template", tmpl)); // Level cap: 50
 	}
 };
 ```
@@ -306,7 +306,7 @@ using namespace godot;
 class NameGreeting : public Label {
 	GDCLASS(NameGreeting, Label)
 
-	Object *texts = nullptr;
+	Variant texts;
 	Ref<RefCounted> tmpl;
 
 protected:
@@ -314,10 +314,10 @@ protected:
 
 public:
 	void _ready() override {
-		texts = Engine::get_singleton()->get_singleton("TextInsertionServer");
-		tmpl = texts->call("parse", "Greetings, {player_name}!");
-		texts->connect("value_changed", callable_mp(this, &NameGreeting::on_value_changed));
-		texts->connect("values_changed", callable_mp(this, &NameGreeting::refresh));
+		texts = Engine::get_singleton()->call("get_singleton", "TextInsertionServer");
+		tmpl = texts.call("parse", "Greetings, {player_name}!");
+		texts.call("connect", "value_changed", callable_mp(this, &NameGreeting::on_value_changed));
+		texts.call("connect", "values_changed", callable_mp(this, &NameGreeting::refresh));
 		refresh(); // "Greetings, Traveler!"
 	}
 
@@ -329,7 +329,7 @@ public:
 	}
 
 	void refresh() {
-		set_text(texts->call("insert_template", tmpl));
+		set_text(texts.call("insert_template", tmpl));
 	}
 };
 ```

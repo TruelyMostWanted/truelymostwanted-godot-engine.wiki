@@ -488,8 +488,8 @@ label.Text = TextLocalizationServer.Translate(stream.Title);
 
 using namespace godot;
 
-Object *loc = Engine::get_singleton()->get_singleton("TextLocalizationServer");
-p_label->set_text(loc->call("translate", stream->get_title()));
+Variant loc = Engine::get_singleton()->call("get_singleton", "TextLocalizationServer");
+p_label->set_text(loc.call("translate", stream->get_title()));
 ```
 
 ## Platforms

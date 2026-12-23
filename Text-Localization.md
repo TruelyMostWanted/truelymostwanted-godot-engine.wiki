@@ -143,28 +143,28 @@ protected:
 
 public:
 	void _ready() override {
-		Object *texts = Engine::get_singleton()->get_singleton("TextLocalizationServer");
-		Object *translation = Engine::get_singleton()->get_singleton("TranslationServer");
-		Object *insertion = Engine::get_singleton()->get_singleton("TextInsertionServer");
+		Variant texts = Engine::get_singleton()->call("get_singleton", "TextLocalizationServer");
+		Variant translation = Engine::get_singleton()->call("get_singleton", "TranslationServer");
+		Variant insertion = Engine::get_singleton()->call("get_singleton", "TextInsertionServer");
 
-		translation->call("set_locale", "de");
-		UtilityFunctions::print(texts->call("get_locale_chain", "de_AT")); // ["de_AT", "de", "en"]
+		translation.call("set_locale", "de");
+		UtilityFunctions::print(texts.call("get_locale_chain", "de_AT")); // ["de_AT", "de", "en"]
 
-		UtilityFunctions::print(texts->call("translate", StringName("menu.play"))); // Spielen
+		UtilityFunctions::print(texts.call("translate", StringName("menu.play"))); // Spielen
 		UtilityFunctions::print(tr("menu.quit")); // Beenden, through the adapter
 
 		// A plural form, with {count} filled from args.
 		Dictionary args;
 		args["count"] = 3;
-		UtilityFunctions::print(texts->call("translate", StringName("enemy.count"), StringName(), 3, args)); // 3 Gegner
+		UtilityFunctions::print(texts.call("translate", StringName("enemy.count"), StringName(), 3, args)); // 3 Gegner
 
 		// Global values such as {player_name} come from TextInsertionServer.
-		String greeting = texts->call("translate", StringName("npc.greeting"));
-		UtilityFunctions::print(insertion->call("insert", greeting)); // Sei gegrüßt, Traveler!
+		String greeting = texts.call("translate", StringName("npc.greeting"));
+		UtilityFunctions::print(insertion.call("insert", greeting)); // Sei gegrüßt, Traveler!
 
 		// Hot code: one array read, no hashing.
-		int quit_id = texts->call("get_key_id", StringName("menu.quit"));
-		UtilityFunctions::print(texts->call("translate_id", quit_id)); // Beenden
+		int quit_id = texts.call("get_key_id", StringName("menu.quit"));
+		UtilityFunctions::print(texts.call("translate_id", quit_id)); // Beenden
 	}
 };
 ```
@@ -283,9 +283,9 @@ class GreetingLabel : public Label {
 	GDCLASS(GreetingLabel, Label)
 
 	StringName key = "npc.greeting"; // Key of the text in the catalogs.
-	Object *texts = nullptr;
-	Object *translation = nullptr;
-	Object *insertion = nullptr;
+	Variant texts;
+	Variant translation;
+	Variant insertion;
 
 protected:
 	static void _bind_methods() {
@@ -299,12 +299,12 @@ public:
 	StringName get_key() const { return key; }
 
 	void _ready() override {
-		texts = Engine::get_singleton()->get_singleton("TextLocalizationServer");
-		translation = Engine::get_singleton()->get_singleton("TranslationServer");
-		insertion = Engine::get_singleton()->get_singleton("TextInsertionServer");
+		texts = Engine::get_singleton()->call("get_singleton", "TextLocalizationServer");
+		translation = Engine::get_singleton()->call("get_singleton", "TranslationServer");
+		insertion = Engine::get_singleton()->call("get_singleton", "TextInsertionServer");
 		set_auto_translate_mode(AUTO_TRANSLATE_MODE_DISABLED); // the text is built here
-		translation->connect("locale_changed", callable_mp(this, &GreetingLabel::on_locale_changed));
-		insertion->connect("value_changed", callable_mp(this, &GreetingLabel::on_value_changed));
+		translation.call("connect", "locale_changed", callable_mp(this, &GreetingLabel::on_locale_changed));
+		insertion.call("connect", "value_changed", callable_mp(this, &GreetingLabel::on_value_changed));
 		refresh();
 	}
 
@@ -313,8 +313,8 @@ public:
 
 	void refresh() {
 		// "Greetings, {player_name}!" in the current locale, then the player's name.
-		String text = texts->call("translate", key);
-		set_text(insertion->call("insert", text));
+		String text = texts.call("translate", key);
+		set_text(insertion.call("insert", text));
 	}
 };
 ```
@@ -358,14 +358,14 @@ TextLocalizationServer.Singleton.RemoveCatalog(french);
 ```
 **C++ (GDExtension)**
 ```cpp
-Object *texts = Engine::get_singleton()->get_singleton("TextLocalizationServer");
-Object *translation = Engine::get_singleton()->get_singleton("TranslationServer");
+Variant texts = Engine::get_singleton()->call("get_singleton", "TextLocalizationServer");
+Variant translation = Engine::get_singleton()->call("get_singleton", "TranslationServer");
 Ref<RefCounted> french = ClassDBSingleton::get_singleton()->instantiate("TextLocalizationCatalog");
 french->call("load_from_file", "user://mods/french/translations/ui.csv");
-texts->call("add_catalog", french, 100);
-translation->call("set_locale", "fr");
+texts.call("add_catalog", french, 100);
+translation.call("set_locale", "fr");
 // The mod is turned off:
-texts->call("remove_catalog", french);
+texts.call("remove_catalog", french);
 ```
 
 A whole `FilesManifest` goes in at once with `add_catalog_manifest(manifest, priority)`; `load_project_catalogs()` adds the project's catalog manifests again.

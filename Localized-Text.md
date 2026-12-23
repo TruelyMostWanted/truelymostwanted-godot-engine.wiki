@@ -141,8 +141,8 @@ greeting->set("key", StringName("NPC_GREETING"));
 greeting->set("context", StringName("casual"));
 greeting->call("bind", label);
 
-Object *insertion = Engine::get_singleton()->get_singleton("TextInsertionServer");
-insertion->call("set_value", StringName("player_name"), "Ada");
+Variant insertion = Engine::get_singleton()->call("get_singleton", "TextInsertionServer");
+insertion.call("set_value", StringName("player_name"), "Ada");
 
 Dictionary args;
 args["player_name"] = "Lin";
@@ -188,9 +188,9 @@ enemies->set("key", StringName("ENEMIES_LEFT"));
 enemies->set("count_argument", StringName("enemy.count"));
 enemies->call("bind", enemies_label);
 
-Object *insertion = Engine::get_singleton()->get_singleton("TextInsertionServer");
-insertion->call("set_value", StringName("enemy.count"), 3); // "3 enemies left"
-insertion->call("set_value", StringName("enemy.count"), 1); // "1 enemy left"
+Variant insertion = Engine::get_singleton()->call("get_singleton", "TextInsertionServer");
+insertion.call("set_value", StringName("enemy.count"), 3); // "3 enemies left"
+insertion.call("set_value", StringName("enemy.count"), 1); // "1 enemy left"
 ```
 
 ### Values that change on their own
@@ -209,7 +209,7 @@ enemies.RefreshMode = LocalizedText.RefreshModeEnum.EveryFrame;
 ```
 **C++ (GDExtension)**
 ```cpp
-insertion->call("register_provider", StringName("enemy.count"), callable_mp(this, &Level::get_enemy_count));
+insertion.call("register_provider", StringName("enemy.count"), callable_mp(this, &Level::get_enemy_count));
 enemies->set("refresh_mode", 1); // REFRESH_EVERY_FRAME
 ```
 
@@ -343,7 +343,7 @@ class Hud : public Control {
 	GDCLASS(Hud, Control)
 
 	int enemies_alive = 3;
-	Object *insertion = nullptr;
+	Variant insertion;
 
 	Ref<RefCounted> make_text(const StringName &key, const StringName &count_argument, const NodePath &label) {
 		Ref<RefCounted> text = ClassDBSingleton::get_singleton()->instantiate("LocalizedText");
@@ -363,17 +363,17 @@ protected:
 
 public:
 	void _ready() override {
-		insertion = Engine::get_singleton()->get_singleton("TextInsertionServer");
+		insertion = Engine::get_singleton()->call("get_singleton", "TextInsertionServer");
 		Ref<RefCounted> greeting = make_text("NPC_GREETING", StringName(), "GreetingLabel");
 		greeting->set("context", StringName("casual"));
 		make_text("ENEMIES_LEFT", "enemy.count", "EnemiesLabel");
-		insertion->call("set_value", StringName("player_name"), "Ada");
-		insertion->call("set_value", StringName("enemy.count"), enemies_alive);
+		insertion.call("set_value", StringName("player_name"), "Ada");
+		insertion.call("set_value", StringName("enemy.count"), enemies_alive);
 	}
 
 	void kill_enemy() {
 		enemies_alive--;
-		insertion->call("set_value", StringName("enemy.count"), enemies_alive); // Only EnemiesLabel is refreshed.
+		insertion.call("set_value", StringName("enemy.count"), enemies_alive); // Only EnemiesLabel is refreshed.
 	}
 
 	void set_locale(const String &locale) {

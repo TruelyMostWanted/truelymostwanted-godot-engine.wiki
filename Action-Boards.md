@@ -116,9 +116,9 @@ protected:
 
 public:
 	void _ready() override {
-		Object *server = Engine::get_singleton()->get_singleton("CallableServer");
-		server->call("register_callable", "arena/heal_all", callable_mp(this, &Arena::heal_all));
-		server->call("register_callable", "arena/start_wave", callable_mp(this, &Arena::start_wave));
+		Variant server = Engine::get_singleton()->call("get_singleton", "CallableServer");
+		server.call("register_callable", "arena/heal_all", callable_mp(this, &Arena::heal_all));
+		server.call("register_callable", "arena/start_wave", callable_mp(this, &Arena::start_wave));
 	}
 
 	void heal_all() {

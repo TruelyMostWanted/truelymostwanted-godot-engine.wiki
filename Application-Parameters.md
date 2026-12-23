@@ -97,10 +97,10 @@ protected:
 
 public:
 	void _ready() override {
-		Object *parameters = Engine::get_singleton()->get_singleton("ApplicationParameterServer");
-		int64_t level = parameters->call("get_value", "level", 1);
-		String player = parameters->call("get_value", "name", "Player");
-		bool hardcore = parameters->call("get_value", "hardcore", false);
+		Variant parameters = Engine::get_singleton()->call("get_singleton", "ApplicationParameterServer");
+		int64_t level = parameters.call("get_value", "level", 1);
+		String player = parameters.call("get_value", "name", "Player");
+		bool hardcore = parameters.call("get_value", "hardcore", false);
 		UtilityFunctions::print(player, " starts in level ", level, ", hardcore: ", hardcore);
 	}
 };
@@ -130,8 +130,8 @@ if (ApplicationParameterServer.HasParameter(name: "headless"))
 
 **C++ (GDExtension)**
 ```cpp
-Object *parameters = Engine::get_singleton()->get_singleton("ApplicationParameterServer");
-if (parameters->call("has_parameter", "headless")) {
+Variant parameters = Engine::get_singleton()->call("get_singleton", "ApplicationParameterServer");
+if (parameters.call("has_parameter", "headless")) {
 	start_server();
 }
 ```
@@ -158,8 +158,8 @@ foreach (string path in ApplicationParameterServer.GetValues(name: "", kinds: Ap
 
 **C++ (GDExtension)**
 ```cpp
-Object *parameters = Engine::get_singleton()->get_singleton("ApplicationParameterServer");
-PackedStringArray paths = parameters->call("get_values", "", 1); // 1 is KIND_GAME.
+Variant parameters = Engine::get_singleton()->call("get_singleton", "ApplicationParameterServer");
+PackedStringArray paths = parameters.call("get_values", "", 1); // 1 is KIND_GAME.
 for (const String &path : paths) {
 	UtilityFunctions::print("Open ", path);
 }
@@ -180,9 +180,9 @@ GD.Print(ApplicationParameterServer.ToCommandLine(hiddenNames: new string[] { "n
 
 **C++ (GDExtension)**
 ```cpp
-Object *parameters = Engine::get_singleton()->get_singleton("ApplicationParameterServer");
+Variant parameters = Engine::get_singleton()->call("get_singleton", "ApplicationParameterServer");
 PackedStringArray hidden = { "name" };
-String line = parameters->call("to_command_line", 3, hidden); // 3 is KIND_GAME | KIND_ENGINE.
+String line = parameters.call("to_command_line", 3, hidden); // 3 is KIND_GAME | KIND_ENGINE.
 UtilityFunctions::print(line);
 ```
 
@@ -211,8 +211,8 @@ GetTree().Quit();
 **C++ (GDExtension)**
 ```cpp
 // Also needs <godot_cpp/classes/os.hpp> and <godot_cpp/classes/scene_tree.hpp>.
-Object *parameters = Engine::get_singleton()->get_singleton("ApplicationParameterServer");
-PackedStringArray arguments = parameters->call("to_arguments");
+Variant parameters = Engine::get_singleton()->call("get_singleton", "ApplicationParameterServer");
+PackedStringArray arguments = parameters.call("to_arguments");
 OS::get_singleton()->set_restart_on_exit(true, arguments);
 get_tree()->quit();
 ```
@@ -246,7 +246,7 @@ The lower part also shows mistakes:
 
 ### C++ (GDExtension)
 
-godot-cpp knows the classes of this engine only after you create its bindings again from our `extension_api.json`. Until then, get the server by its name and use `call()`, as above. The kinds are numbers: 1 game, 2 engine, 4 editor, 7 all.
+godot-cpp knows the classes of this engine only after you create its bindings again from our `extension_api.json`. Until then, get the server by its name and use `call()`, as above. Keep it in a `Variant`: with an `Object *` from `get_singleton()`, the game crashes when it quits. The kinds are numbers: 1 game, 2 engine, 4 editor, 7 all.
 
 <!-- chapter 3: embed of the C++ example -->
 
