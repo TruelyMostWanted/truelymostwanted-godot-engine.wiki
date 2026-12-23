@@ -65,7 +65,7 @@ Many small looks at the right moment, instead of one huge look too late.
 
 What both workflows share has its own pages. Look something up when you need it:
 
-[Terms](Workflow-Terms) · [GitHub Rules](Workflow-GitHub-Rules) · [Pull Request Size](Workflow-Pull-Request-Size) · [The Team](Workflow-Team) · [Reading a Plan](Workflow-Reading-a-Plan) · [Questions and Decisions](Workflow-Questions-and-Decisions) · [AI Costs](Workflow-AI-Costs)
+[Terms](Workflow-Terms) · [GitHub Rules](Workflow-GitHub-Rules) · [Pull Request Size](Workflow-Pull-Request-Size) · [Feature Size](Workflow-Feature-Size) · [The Team](Workflow-Team) · [Reading a Plan](Workflow-Reading-a-Plan) · [Questions and Decisions](Workflow-Questions-and-Decisions) · [AI Costs](Workflow-AI-Costs)
 
 **Settings and limits:** [Parameters and Limits](Workflow-Parameters) · [The Load Guard](Workflow-Load-Guard)
 

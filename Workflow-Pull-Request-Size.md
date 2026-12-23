@@ -1,6 +1,6 @@
 # Workflow: Pull Request Size
 
-How big a task may be, so that a person can really read it.
+How big a task may be, so that a person can really read it. A whole feature has its own sizes: [Feature Size](Workflow-Feature-Size).
 
 <!-- toc: manual -->
 <!-- toc -->

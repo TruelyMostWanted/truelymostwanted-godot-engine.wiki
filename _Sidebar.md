@@ -11,6 +11,7 @@
   - [Terms](Workflow-Terms)
   - [GitHub Rules](Workflow-GitHub-Rules)
   - [Pull Request Size](Workflow-Pull-Request-Size)
+  - [Feature Size](Workflow-Feature-Size)
   - [The Team](Workflow-Team)
   - [Reading a Plan](Workflow-Reading-a-Plan)
   - [Questions and Decisions](Workflow-Questions-and-Decisions)

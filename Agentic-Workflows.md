@@ -70,6 +70,7 @@ These pages count for both workflows. Look something up when you need it:
 | [Terms](Workflow-Terms) | What is a feature, a task, a gate? |
 | [GitHub Rules](Workflow-GitHub-Rules) | How do we use issues, branches and pull requests? |
 | [Pull Request Size](Workflow-Pull-Request-Size) | How big may a task be? |
+| [Feature Size](Workflow-Feature-Size) | How big is a feature? |
 | [The Team](Workflow-Team) | Who does what? |
 | [Reading a Plan](Workflow-Reading-a-Plan) | What do I look at before I say yes? |
 | [Questions and Decisions](Workflow-Questions-and-Decisions) | Where are my answers kept? |
