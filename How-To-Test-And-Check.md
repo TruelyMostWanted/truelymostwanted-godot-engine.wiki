@@ -16,9 +16,10 @@ Before a feature is merged, everything must be green **locally**. The full CI of
 9\. [Step 6: C# glue and assemblies](#step-6-c-glue-and-assemblies)<br>
 10\. [Step 7: Test project, Example and Test](#step-7-test-project-example-and-test)<br>
 11\. [Step 8: Editor playtest](#step-8-editor-playtest)<br>
-12\. [What only the CI checks](#what-only-the-ci-checks)<br>
-13\. [Watch out](#watch-out)<br>
-14\. [Checklist](#checklist)
+12\. [Measurements and tolerance](#measurements-and-tolerance)<br>
+13\. [What only the CI checks](#what-only-the-ci-checks)<br>
+14\. [Watch out](#watch-out)<br>
+15\. [Checklist](#checklist)
 <!-- /toc -->
 
 ## At a glance
@@ -72,7 +73,7 @@ BUILD_NAME=truely GODOT_VERSION_STATUS=$(cat truely/godot-status.txt) scons plat
 
 - `tests=yes` compiles the unit tests into the editor.
 - `dev_mode=yes` makes warnings errors (MSVC `/W4 /WX`, GCC/Clang `-Werror`). On Linux/macOS you see GCC/Clang warnings locally that Windows only gets from the CI.
-- Below, `<editor>` is the .NET editor: `bin/godot.windows.editor.x86_64.mono.exe`, `bin/godot.linuxbsd.editor.x86_64.mono` or `bin/godot.macos.editor.arm64.mono`.
+- Below, `<editor>` is the .NET editor: `bin/godot.windows.editor.x86_64.mono.console.exe`, `bin/godot.linuxbsd.editor.x86_64.mono` or `bin/godot.macos.editor.arm64.mono`.
 
 ## Step 2: Write unit tests
 
@@ -240,7 +241,7 @@ python modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin -
 
 **Windows (PowerShell)**
 ```powershell
-./tools/run-checks.ps1 -Godot <engine>/bin/godot.windows.editor.x86_64.mono.exe -Feature seeds
+./tools/run-checks.ps1 -Godot <engine>/bin/godot.windows.editor.x86_64.mono.console.exe -Feature seeds
 ```
 **Linux / macOS** (PowerShell 7, untested)
 ```bash
@@ -254,13 +255,46 @@ pwsh ./tools/run-checks.ps1 -Godot <engine>/bin/godot.linuxbsd.editor.x86_64.mon
 
 ## Step 8: Editor playtest
 
-Anything with editor UI (dock, Inspector plugin, new node or resource) gets a short playtest in the real editor, test project open:
+Anything with editor UI (dock, Inspector plugin, new node or resource) gets a short playtest in the real editor, test project open.
+
+**Always start the engine with a console,** so you always see the error log:
+
+- On Windows, start the `.console.exe`, never the plain `.exe` without a console.
+- No `.console.exe` there? Open a terminal and start the engine's `.exe` from it.
+- Write the log into a file, too:
+
+**Windows (PowerShell)**
+```powershell
+<engine>/bin/godot.windows.editor.x86_64.mono.console.exe --editor --path <project> 2>&1 | Tee-Object playtest.log
+```
+**Linux / macOS**
+```bash
+<editor> --editor --path <project> 2>&1 | tee playtest.log
+```
+- To end the test, close your console or terminal: the engine closes with it. Then check that neither the console nor the engine is still running.
+- Engine still running after you closed the terminal? End that one process by its process id. Never end a process you did not start.
+
+In the editor:
 
 1. Create the node or resource: right icon and name in **Add Node** / **New Resource**.
 2. Edit every property in the Inspector; F1 shows your class reference.
 3. Docks: select the object, the dock opens; select something else, it stays; Ctrl+Z / Ctrl+Y work; save, close, reopen.
 4. Narrow and wide dock and Inspector: nothing cut off, no horizontal scroll bar.
 5. **Output** panel: green means **no `ERROR` and no `WARNING`** from your feature, not just "no test failed".
+
+## Measurements and tolerance
+
+Measurements are shown as `Expected | Measured`, the expected value written down first. An expected value that is an estimate, for example a time or a size, has some tolerance:
+
+| Measured value, worse than expected by | Result |
+|---|---|
+| up to 10 % | Met. This is normal. |
+| more than 10 %, up to 15 % | Still accepted, but the report names it. |
+| more than 15 % | Red. |
+
+- Example: 15 ms expected. Up to 16.5 ms is met, so 16 ms is fine. Up to 17.25 ms is still accepted.
+- Always show both numbers. The expected value is never raised afterwards.
+- No tolerance for unit tests and exact values.
 
 ## What only the CI checks
 

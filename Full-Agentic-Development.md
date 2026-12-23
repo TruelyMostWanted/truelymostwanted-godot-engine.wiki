@@ -245,7 +245,7 @@ For `TimeSpan` ([#966](https://github.com/TruelyMostWanted/truelymostwanted-godo
 A full build takes long and needs the whole computer. So about five features share one.
 
 - **First build:** compile and run the unit tests.
-- **Second build**, after review and fixes: all unit tests again, then the playtests.
+- **Second build**, after review and fixes: all unit tests again, then the [playtests](How-To-Test-And-Check#step-8-editor-playtest).
 - **Features of one theme go together**, for example `TimeSpan`, `DateTime`, `Stopwatch`. The themes: [planned version](Planned-Version-0.4.0#features)
 - **Red?** That feature gets a BUGFIX. The others go on.
 - **Only green features reach the main branch.** Tests are never loosened.
@@ -284,7 +284,7 @@ One page per feature, readable in two minutes:
 1. **Red, open or not tested**, with the reason
 2. **Screenshots** next to the MOCKUP
 3. **What the AI decided alone**
-4. **Measurements:** expected and measured
+4. **Measurements:** expected and measured, with a [tolerance](How-To-Test-And-Check#measurements-and-tolerance) for estimates
 5. **Pull requests** with their sizes
 
 ---

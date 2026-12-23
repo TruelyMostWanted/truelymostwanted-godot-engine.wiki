@@ -135,10 +135,10 @@ The files are written with the tasks (FILES), the checks run on the common build
 - **Test** (`Test.gd`, `Test.cs`): the whole API plus edge cases, with `expect()`.
 - One statement per line. Both languages show the same.
 ```powershell
-./tools/run-checks.ps1 -Godot <engine>/bin/godot.windows.editor.x86_64.mono.exe -Feature path-prefixes
+./tools/run-checks.ps1 -Godot <engine>/bin/godot.windows.editor.x86_64.mono.console.exe -Feature path-prefixes
 ```
 - Linux/macOS: `pwsh ./tools/run-checks.ps1 -Godot <engine>/bin/godot.linuxbsd.editor.x86_64.mono -Feature path-prefixes` (macOS: `godot.macos.editor.arm64.mono`; untested). Details: [How-To-Test-And-Check](How-To-Test-And-Check#step-7-test-project-example-and-test).
-- A feature with a screen is also played: every state next to its picture in the MOCKUP.
+- A feature with a screen is also played: every state next to its picture in the MOCKUP. Start the engine with a console: [playtest](How-To-Test-And-Check#step-8-editor-playtest).
 
 ## Step 9: Finish and merge
 - The feature passes the five checks: API, bindings, documentation, build, test project ([`FEATURE-WORKFLOW.md`, section 6](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md#6-acceptance-definition-of-done)).
@@ -150,7 +150,7 @@ gh pr create --base truely-godot-engine --head 03-feature-path-prefix-server
 gh pr merge --merge
 ```
 - A small fix that belongs to no feature has no tasks. It goes in with one squash.
-- The [report](Full-Agentic-Development#5-the-report) says what is open, what was decided and what was measured.
+- The [report](Full-Agentic-Development#5-the-report) says what is open, what was decided and what was measured. How far a measurement may miss: [tolerance](How-To-Test-And-Check#measurements-and-tolerance).
 
 ## Step 10: CI and release
 - Pushes to feature branches and merges into `truely-godot-engine` start **no** CI.
