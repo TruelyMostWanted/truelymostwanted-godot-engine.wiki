@@ -3,6 +3,8 @@
 <!-- no version box -->
 Where our workflow is controlled: one file with every setting and every limit. Copy the idea when you build a workflow of your own.
 
+**Just want the file?** [The complete file](#7-the-complete-file) stands at the end of this page, ready to copy.
+
 <!-- toc: numbered -->
 
 <!-- toc -->
@@ -24,10 +26,10 @@ Where our workflow is controlled: one file with every setting and every limit. C
 &emsp;3.3\. [Repository](#33-repository)<br>
 &emsp;3.4\. [Pipeline](#34-pipeline)<br>
 &emsp;3.5\. [Commands](#35-commands)<br>
-4\. [A complete example](#4-a-complete-example)<br>
-5\. [What happens at a limit](#5-what-happens-at-a-limit)<br>
-6\. [Build your own](#6-build-your-own)<br>
-7\. [Not active or not tested yet](#7-not-active-or-not-tested-yet)
+4\. [What happens at a limit](#4-what-happens-at-a-limit)<br>
+5\. [Build your own](#5-build-your-own)<br>
+6\. [Not active or not tested yet](#6-not-active-or-not-tested-yet)<br>
+7\. [The complete file](#7-the-complete-file)
 <!-- /toc -->
 
 ## 1. The control point
@@ -78,7 +80,7 @@ The upper row wins:
 |---|---|---|
 | A line in the FEATURE issue | `- Workflow: HumanInTheLoop` | this feature. Works only for the workflow. |
 | An option of the counting script | `--max-agents-parallel 4` | this one call |
-| `project.ini` | `MAX_AGENTS_PARALLEL = 8` | the project |
+| `project.ini` | `MAX_AGENTS_PARALLEL = 20` | the project |
 | Default | `15` | every project that leaves the line empty |
 
 **Start arguments are a shortcut, not a second place.** `MaxCpuUsage=60%` in the start line of a session is written into the file. It still counts tomorrow.
@@ -101,7 +103,7 @@ MAX_CPU_USAGE = 60%     ; everything after the semicolon is a comment
 
 ## 2. The limits
 
-*Default: what counts when the line is empty. Example: a value for a computer you also want to use yourself.*
+*Default: what counts when the line is empty. Example: the limits chosen for this engine.*
 
 ### 2.1. Agents
 
@@ -109,8 +111,8 @@ MAX_CPU_USAGE = 60%     ; everything after the semicolon is a comment
 
 | Parameter | Unit | Default | Example | Meaning |
 |---|---|---|---|---|
-| `MAX_AGENTS_PARALLEL` | number | `15` | `8` | Agents that run at the same time. Agents started by agents count too, and so do agents that wait at the [gate](Workflow-Load-Guard#3-how-an-agent-sleeps). |
-| `MAX_FEATURES_PARALLEL` | number | `10` | `3` | Features the agents work on at the same time. At the limit, new agents may only join a feature that is already in work. |
+| `MAX_AGENTS_PARALLEL` | number | `15` | `20` | Agents that run at the same time. Agents started by agents count too, and so do agents that wait at the [gate](Workflow-Load-Guard#3-how-an-agent-sleeps). |
+| `MAX_FEATURES_PARALLEL` | number | `10` | `10` | Features the agents work on at the same time. At the limit, new agents may only join a feature that is already in work. |
 | `MODELS` | text | `Fable,Opus,Sonnet,Haiku` | `Opus,Sonnet` | AI models an agent may run on. The orchestrator picks one of them for each job. |
 
 ### 2.2. Claude limits
@@ -119,9 +121,9 @@ MAX_CPU_USAGE = 60%     ; everything after the semicolon is a comment
 
 | Parameter | Unit | Default | Example | Meaning |
 |---|---|---|---|---|
-| `MAX_CTX` | % | (empty) | `50%` | How full the memory (context) of the orchestrator may get before a fresh session takes over. Empty: 40 %, on the model Fable 60 %. |
-| `MAX_5HOUR_LIMIT` | % | `80%` | `80%` | Used part of the 5-hour allowance of the subscription. From here on no new agent starts. |
-| `MAX_7DAY_LIMIT` | % | `90%` | `90%` | The same for the weekly allowance. |
+| `MAX_CTX` | % | (empty) | `60%` | How full the memory (context) of the orchestrator may get before a fresh session takes over. Empty: 40 %, on the model Fable 60 %. |
+| `MAX_5HOUR_LIMIT` | % | `80%` | `90%` | Used part of the 5-hour allowance of the subscription. From here on no new agent starts. |
+| `MAX_7DAY_LIMIT` | % | `90%` | `100%` | The same for the weekly allowance. |
 
 If the used part is unknown or older than 15 minutes, at most 2 agents may run.
 
@@ -132,7 +134,7 @@ If the used part is unknown or older than 15 minutes, at most 2 agents may run.
 | Parameter | Unit | Default | Example | Meaning |
 |---|---|---|---|---|
 | `MAX_CPU_USAGE` | % | `75%` | `60%` | Processor load of everything the agents started, together. |
-| `MAX_CPU_CORES` | % | `60%` | `45%` | Share of the processor cores one build may use. The scripts never take more than `MAX_CPU_USAGE` minus 15 points, so that a build leaves room for the agents. |
+| `MAX_CPU_CORES` | % | `60%` | `75%` | Share of the processor cores one build may use. The scripts never take more than `MAX_CPU_USAGE` minus 15 points, so that a build leaves room for the agents. In the example that makes 45 %. |
 | `MAX_RAM_USAGE` | % | `75%` | `60%` | Memory of everything the agents started, together. |
 | `MAX_GPU_USAGE` | % | `75%` | `60%` | Graphics card: load or memory, whichever is higher. Only what the agents started. |
 | `MAX_TOTAL_USAGE` | % | `75%` | `75%` | Safety net: processor, memory and graphics card of the **whole** computer, your own programs included. |
@@ -146,7 +148,7 @@ If the used part is unknown or older than 15 minutes, at most 2 agents may run.
 
 | Parameter | Unit | Default | Example | Meaning |
 |---|---|---|---|---|
-| `MAX_WORKTREES_PARALLEL` | number | (empty) | `10` | Working copies (git worktrees) beside the main folder. Empty: no limit. |
+| `MAX_WORKTREES_PARALLEL` | number | (empty) | `15` | Working copies (git worktrees) beside the main folder. Empty: no limit. |
 | `MIN_DISK_SPACE_LEFT` | GB | `20GB` | `20GB` | Free space on the drive of `WORK_DIR`. A lower limit: it counts when **less** is free. |
 
 ### 2.5. Background tasks
@@ -155,7 +157,7 @@ If the used part is unknown or older than 15 minutes, at most 2 agents may run.
 
 | Parameter | Unit | Default | Example | Meaning |
 |---|---|---|---|---|
-| `MAX_BACKGROUND_TASKS` | number | `30` | `20` | Agents plus the background commands they and the orchestrator started. |
+| `MAX_BACKGROUND_TASKS` | number | `30` | `30` | Agents plus the background commands they and the orchestrator started. |
 | `MAX_BACKGROUND_COMMANDS_PER_AGENT` | number | `1` | `1` | Background commands of one agent. |
 | `MAX_GIT_PROCESSES_PARALLEL` | number | `50` | `50` | Running git programs. Idle git helpers that only watch files do not count. |
 | `MAX_BASH_PROCESSES_PARALLEL` | number | `100` | `60` | Running shells. Expect 3 to 4 per working agent. |
@@ -253,116 +255,11 @@ The workflow knows the steps, the project knows the commands. That is why the sa
 - **Own script:** our workflow brings a script for the step. Put your own command there instead.
 - **Empty** usually means: this step is skipped.
 - **Placeholders** the scripts fill in: `<worktree>`, `<testproject>`, `<feature>`, `<branch>`, `<filter>`, `<issue>`, `<jobs>`.
-- An example for each command stands in the file below.
+- An example for each command stands in [the complete file](#7-the-complete-file).
 
 ---
 
-## 4. A complete example
-
-Every parameter once, with example values for a fork of Godot on Windows. Copy it to `.agents/project.ini` and change the values.
-
-<details>
-<summary><b>project.ini</b></summary>
-
-```ini
-; Example values. NAME = value ; comment
-; 60% = share, 20GB = size, off = no limit, empty = the default
-
-[AGENTS]
-MAX_AGENTS_PARALLEL = 8
-MAX_FEATURES_PARALLEL = 3
-MODELS = Opus,Sonnet
-
-[CLAUDE_LIMITS]
-MAX_CTX = 50%
-MAX_5HOUR_LIMIT = 80%
-MAX_7DAY_LIMIT = 90%
-
-[HARDWARE_LIMITS]
-MAX_CPU_USAGE = 60%
-MAX_CPU_CORES = 45%
-MAX_RAM_USAGE = 60%
-MAX_GPU_USAGE = 60%
-MAX_TOTAL_USAGE = 75%
-MAX_TOTAL_GPU_USAGE = off
-
-[WORKSPACE_LIMITS]
-MAX_WORKTREES_PARALLEL = 10
-MIN_DISK_SPACE_LEFT = 20GB
-
-[BACKGROUND_TASKS]
-MAX_BACKGROUND_TASKS = 20
-MAX_BACKGROUND_COMMANDS_PER_AGENT = 1
-MAX_GIT_PROCESSES_PARALLEL = 50
-MAX_BASH_PROCESSES_PARALLEL = 60
-MAX_BUILDS_PARALLEL = 1
-MAX_PLAYTESTS = 2
-
-[PROJECT]
-PROFILE = engine
-WORKFLOW = FullAgentic
-AUTO_APPROVE_MERGES = false
-FEATURE_BATCH_SIZE = 5
-CHAT_LANGUAGE = en
-ISSUE_LANGUAGE = en
-PERSON_ACCOUNTS = my-account
-ORCA_IDE = off
-R46_EMERGENCY_HANDOVER = off
-TRACKER_ISSUE = 1
-LAST_INTEGRATED_COMMIT =
-
-[FOLDERS]
-LOCAL_PATH = D:/my-engine
-WORK_DIR = D:/wt
-TEST_PROJECT = D:/my-engine-tests
-WIKI_DIR =
-WARM_BUILD_DIR =
-GEN_CHECKOUT =
-PRIORITY_LIST = D:/wt/order.md
-
-[REPOSITORY]
-PLATFORM = github
-HOST = github.com
-OWNER = my-account
-REPO = my-account/my-engine
-BASE_BRANCH = main
-PROTECTED_BRANCHES = main releases
-
-[PIPELINE]
-DEV_PIPELINE = dev.yml run_name=<name>
-DEV_NAME = MyEngine
-DEV_BUILD_DIR =
-DEV_VERSION_COMMAND =
-RELEASE_NAME_PATTERN = ^v[0-9]+\.[0-9]+\.[0-9]+$
-
-[COMMANDS]
-BUILD_COMMAND = scons platform=windows target=editor dev_build=yes module_mono_enabled=yes tests=yes -j<jobs>
-BUILD_GREP = error|warning C
-BUILD_LOCK = D:/wt/build.lock
-GLUE_COMMAND = bin/godot.windows.editor.dev.x86_64.mono.console.exe --headless --generate-mono-glue modules/mono/glue
-ASSEMBLIES_COMMAND = python modules/mono/build_scripts/build_assemblies.py --godot-output-dir bin
-TEST_COMMAND = bin/godot.windows.editor.dev.x86_64.mono.console.exe --headless --test
-UNIT_COMMAND = bin/godot.windows.editor.dev.x86_64.mono.console.exe --headless --test --test-case="<filter>"
-UNIT_COUNT =
-DOCTOOL_COMMAND = bin/godot.windows.editor.dev.x86_64.mono.console.exe --headless --doctool
-DOCTOOL_PATHS = doc/classes modules
-LINT_COMMAND = pre-commit run --from-ref origin/main --to-ref HEAD
-CHECKS_COMMAND = python <testproject>/run_checks.py <feature>
-BATCH_CHECKS_COMMAND = python <testproject>/run_checks.py --all
-PLAYTEST_COMMAND = bin/godot.windows.editor.dev.x86_64.mono.console.exe --path <testproject>
-PLAYTEST_CHECK_COMMAND =
-PLAYTEST_REQUIRES = <worktree>/bin/godot.windows.editor.dev.x86_64.mono.console.exe
-BENCH_COMMAND =
-TESTPROJECT_NEW_COMMAND =
-TEST_GUARD_PATHS = (^|/)tests?/
-PROCESS_PATTERN = godot*|scons*
-```
-
-</details>
-
----
-
-## 5. What happens at a limit
+## 4. What happens at a limit
 
 No limit stops the work with an error. First nothing new starts, then the least important work waits.
 
@@ -385,7 +282,7 @@ No limit stops the work with an error. First nothing new starts, then the least 
 
 ---
 
-## 6. Build your own
+## 5. Build your own
 
 You do not need our scripts. Start with the first three parts, the rest can come later:
 
@@ -450,7 +347,7 @@ if __name__ == "__main__":
 
 ---
 
-## 7. Not active or not tested yet
+## 6. Not active or not tested yet
 
 As of 2026-12-23. The scripts exist, but not everything has proven itself.
 
@@ -464,6 +361,127 @@ As of 2026-12-23. The scripts exist, but not everything has proven itself.
 | Stopping an agent and continuing it later, the way without the gate | Not tested. |
 | `MAX_GPU_USAGE` with a real game started by agents | Not tested, only 0 % was ever measured. |
 | Linux and macOS | Not tested. The load of the graphics card per program is not measured there at all. |
+
+---
+
+## 7. The complete file
+
+All sections and all parameters, ready to copy to `.agents/project.ini`. The limits are the ones chosen for this engine. Names, folders and commands are examples for a fork of Godot on Windows: change them.
+
+```ini
+; All parameters of this project. Edit freely: the scripts and the load guard read it anew every time.
+; NAME = value ; comment.   60% = share, 20GB = size, off = no limit, empty = the default in the comment.
+
+[AGENTS]
+; How many agents work at the same time
+MAX_AGENTS_PARALLEL = 20                             ; running agents, agents of agents included (default 15)
+MAX_FEATURES_PARALLEL = 10                           ; features the agents work on at the same time (default 10)
+MODELS = Opus,Sonnet                                 ; models an agent may run on (default Fable,Opus,Sonnet,Haiku)
+
+[CLAUDE_LIMITS]
+; Limits of the Claude subscription
+MAX_CTX = 60%                                        ; context of the main session that starts the handover (empty: 40 %, Fable 60 %)
+MAX_5HOUR_LIMIT = 90%                                ; 5 hour usage from which no agent starts (default 80%)
+MAX_7DAY_LIMIT = 100%                                ; weekly usage from which no agent starts (default 90%)
+
+[HARDWARE_LIMITS]
+; Load of the machine
+MAX_CPU_USAGE = 60%                                  ; CPU, sum of all processes started by Claude (default 75%)
+MAX_CPU_CORES = 75%                                  ; share of the cores one build or compiler run may use (scons -j); at most MAX_CPU_USAGE - 15, room for the agents (default 60%)
+MAX_RAM_USAGE = 60%                                  ; RAM, sum of all processes started by Claude (default 75%)
+MAX_GPU_USAGE = 60%                                  ; GPU load or memory (the higher one), sum of all processes started by Claude (default 75%)
+MAX_TOTAL_USAGE = 75%                                ; safety net: CPU, RAM and GPU of the whole machine, your own programs included (default 75%)
+MAX_TOTAL_GPU_USAGE = off                            ; the same net for the GPU alone (empty: as MAX_TOTAL_USAGE, off: a game never blocks)
+
+[WORKSPACE_LIMITS]
+; Worktrees and disk
+MAX_WORKTREES_PARALLEL = 15                          ; git worktrees of the repository beside the main folder (empty: no limit)
+MIN_DISK_SPACE_LEFT = 20GB                           ; free space of the drive of WORK_DIR; below it no new worktree and no heavy run (default 20GB)
+
+[BACKGROUND_TASKS]
+; Processes; only what Claude started counts, never your own programs
+MAX_BACKGROUND_TASKS = 30                            ; agents plus their background commands and monitors, those of the main session included (default 30)
+MAX_BACKGROUND_COMMANDS_PER_AGENT = 1                ; background commands and monitors of one agent (default 1)
+MAX_GIT_PROCESSES_PARALLEL = 50                      ; git started by Claude, without idle fsmonitor daemons (default 50)
+MAX_BASH_PROCESSES_PARALLEL = 60                     ; bash and sh started by Claude, 3 to 4 per working agent (default 100)
+MAX_BUILDS_PARALLEL = 1                              ; local builds (scons, msbuild) (default 1)
+MAX_PLAYTESTS = 2                                    ; Godot started by Claude with a window (default 2)
+
+[PROJECT]
+; The project
+PROFILE = engine                                     ; engine: a fork of Godot, game: a Godot project
+WORKFLOW = FullAgentic                               ; one FEATURE may differ with the line `- Workflow: FullAgentic`
+AUTO_APPROVE_MERGES = false                          ; FullAgentic: false = a finished feature waits for you before it is merged
+FEATURE_BATCH_SIZE = 5                               ; features per common build
+CHAT_LANGUAGE = en                                   ; language of the chat
+ISSUE_LANGUAGE = en                                  ; language of issues, pull requests and wiki
+PERSON_ACCOUNTS = my-account                         ; your accounts on the platform (empty: the owner of REPO)
+ORCA_IDE = off                                       ; on: a new session opens as a tab of the Orca IDE
+R46_EMERGENCY_HANDOVER = off                         ; off: no handover to another tool at the weekly limit
+TRACKER_ISSUE = 1                                    ; issue that carries work without an own issue
+LAST_INTEGRATED_COMMIT =                             ; written by the scripts after a merge
+
+[FOLDERS]
+; Folders on this machine
+LOCAL_PATH = D:/my-engine                            ; main folder of the repository
+WORK_DIR = D:/wt                                     ; short path for worktrees, logs and notes
+TEST_PROJECT = D:/my-engine-tests                    ; folder of the test project
+WIKI_DIR =                                           ; clone of the wiki (empty: <WORK_DIR>/wiki-main)
+WARM_BUILD_DIR =                                     ; the one warm build folder (empty: <WORK_DIR>/warm/engine)
+GEN_CHECKOUT =                                       ; folder with generated headers for the syntax check (empty: the main folder)
+PRIORITY_LIST = D:/wt/order.md                       ; list of the features in their order (empty: <WORK_DIR>/issues/next-features/list.md)
+
+[REPOSITORY]
+; Platform, repository, board (the IDs are written by the setup script)
+PLATFORM = github                                    ; github or gitlab
+HOST = github.com                                    ; address of the platform
+OWNER = my-account                                   ; account or group of the repository
+REPO = my-account/my-engine                          ; owner/name
+BASE_BRANCH = main                                   ; finished features are merged into it
+PROTECTED_BRANCHES = main releases                   ; no force push, no deletion (empty: BASE_BRANCH)
+
+[PIPELINE]
+; Development runs and releases
+DEV_PIPELINE = dev.yml run_name=<name>               ; workflow file and inputs of a development run, <name> = its name
+DEV_NAME = MyEngine                                  ; project in the name of a run
+DEV_BUILD_DIR =                                      ; downloaded builds (empty: <WORK_DIR>/dev-builds)
+DEV_VERSION_COMMAND =                                ; prints the version a downloaded build shows
+RELEASE_NAME_PATTERN = ^v[0-9]+\.[0-9]+\.[0-9]+$     ; pattern of the release tags
+
+[COMMANDS]
+; Commands of the scripts; empty = the step is skipped
+; builds the project; <jobs> = compilers MAX_CPU_CORES allows
+BUILD_COMMAND = scons platform=windows target=editor dev_build=yes module_mono_enabled=yes tests=yes -j<jobs>
+BUILD_GREP = error|warning C                         ; lines of the build log worth showing
+BUILD_LOCK = D:/wt/build.lock                        ; lock file: one build at a time
+; writes the C# side of the engine API
+GLUE_COMMAND = bin/godot.windows.editor.dev.x86_64.mono.console.exe --headless --generate-mono-glue modules/mono/glue
+; builds the C# libraries
+ASSEMBLIES_COMMAND = python modules/mono/build_scripts/build_assemblies.py --godot-output-dir bin
+; all unit tests
+TEST_COMMAND = bin/godot.windows.editor.dev.x86_64.mono.console.exe --headless --test
+; only the tests of <filter>
+UNIT_COMMAND = bin/godot.windows.editor.dev.x86_64.mono.console.exe --headless --test --test-case="<filter>"
+UNIT_COUNT =                                         ; pattern of the number of tests that ran
+; writes the class reference anew
+DOCTOOL_COMMAND = bin/godot.windows.editor.dev.x86_64.mono.console.exe --headless --doctool
+DOCTOOL_PATHS = doc/classes modules                  ; must be unchanged after it
+; style of the changed files
+LINT_COMMAND = pre-commit run --from-ref origin/main --to-ref HEAD
+; checks of the test project for one feature
+CHECKS_COMMAND = python <testproject>/run_checks.py <feature>
+; the same for a common build
+BATCH_CHECKS_COMMAND = python <testproject>/run_checks.py --all
+; the playtest
+PLAYTEST_COMMAND = bin/godot.windows.editor.dev.x86_64.mono.console.exe --path <testproject>
+PLAYTEST_CHECK_COMMAND =                             ; quick check of the scripts before the playtest
+; path that must exist before a playtest
+PLAYTEST_REQUIRES = <worktree>/bin/godot.windows.editor.dev.x86_64.mono.console.exe
+BENCH_COMMAND =                                      ; the speed measurement
+TESTPROJECT_NEW_COMMAND =                            ; creates the folder of a new feature in the test project
+TEST_GUARD_PATHS = (^|/)tests?/                      ; what counts as a test file (pattern)
+PROCESS_PATTERN = godot*|scons*                      ; processes the watch looks at
+```
 
 ---
 

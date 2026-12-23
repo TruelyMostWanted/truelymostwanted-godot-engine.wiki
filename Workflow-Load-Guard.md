@@ -111,7 +111,7 @@ Some problems need a decision. Then the guard wakes the orchestrator, and it usu
 - **Work the system does for the agents**, for example the virus scanner. It only counts for the whole computer.
 - **Programs that live less than two seconds.**
 
-What is not switched on or not tested yet: [the honest list](Workflow-Parameters#7-not-active-or-not-tested-yet).
+What is not switched on or not tested yet: [the honest list](Workflow-Parameters#6-not-active-or-not-tested-yet).
 
 ---
 
