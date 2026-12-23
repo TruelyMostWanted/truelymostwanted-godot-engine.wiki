@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **LAST UPDATED IN:** -<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
@@ -203,6 +203,15 @@ public void Die()
 {
     EventServer.Emit(sender: this, @event: "enemy/defeated", payload: 10);
     QueueFree();
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+// enemy.cpp, with #include <godot_cpp/classes/event_server.hpp>
+void Enemy::die() {
+	EventServer::get_singleton()->emit(this, "enemy/defeated", 10);
+	queue_free();
 }
 ```
 

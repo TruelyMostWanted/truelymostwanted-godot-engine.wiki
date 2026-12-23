@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921)
 
 `EventServer` tells everyone who listens that something happened, without sender and listener knowing each other. This page builds an arena: enemies give points, a bar shows the health of the boss, and a quest from a file counts. Every name is explained in [[Class-EventServer]]. To call a function by name and get an answer, see [[Callable-Server]].
@@ -50,7 +50,9 @@ The tab "Events" of the debugger shows what ran:
 
 ![Sketch of the Events tab: recording, filtered, filter without a hit, too many events and empty](images/Broadcast-Events/debugger-events.png)
 
-<!-- chapter 3: screenshot images/Broadcast-Events/events-tab.png -->
+In a running game:
+
+![The tab Events while recording: six events with time, name, sender, payload and number of listeners](images/Broadcast-Events/events-tab.png)
 
 ## Data model and files
 
@@ -399,11 +401,52 @@ The game goes on in each case.
 
 ### C++ (GDExtension)
 
-<!-- chapter 3: example with EventServer::get_singleton() -->
+An enemy written in C++ sends and listens with the same calls:
+
+```cpp
+// enemy.h
+#include <godot_cpp/classes/event_server.hpp>
+#include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/variant/callable_method_pointer.hpp>
+
+using namespace godot;
+
+class Enemy : public Node {
+	GDCLASS(Enemy, Node)
+
+	String heard;
+
+	void _on_enemy_defeated(Object *p_sender, const StringName &p_event, int p_payload);
+
+protected:
+	static void _bind_methods();
+
+public:
+	void die();
+	void listen();
+};
+```
+
+```cpp
+// enemy.cpp
+void Enemy::die() {
+	EventServer::get_singleton()->emit(this, "enemy/defeated", 10);
+	queue_free();
+}
+
+void Enemy::listen() {
+	EventServer::get_singleton()->add_listener("enemy/defeated", callable_mp(this, &Enemy::_on_enemy_defeated));
+}
+
+void Enemy::_on_enemy_defeated(Object *p_sender, const StringName &p_event, int p_payload) {
+	heard = String("{0} {1}").format(Array::make(p_event, p_payload));
+}
+```
 
 ## Example
 
-<!-- chapter 3: link to the folder broadcast-events in the test project -->
+- [minimal-test-projects/broadcast-events](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/broadcast-events): the guide in GDScript and C#.
+- [unit-test-projects/broadcast-events](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/unit-test-projects/broadcast-events): the checks and the C++ enemy.
 
 ## Further
 
@@ -415,4 +458,10 @@ The game goes on in each case.
 
 ## Measurements
 
-<!-- chapter 3: ten listeners against ten signal connections -->
+Windows 11, AMD Ryzen 9 9900X, editor build with C#. Medians of 9 runs, three times in a row.
+
+| What | Expected | Measured |
+|---|---|---|
+| One event with 10 listeners against a signal with 10 connections | at most 2 times as long | 1.02 / 1.02 / 1.05 times (event 2.17 / 2.13 / 2.29 us, signal 2.12 / 2.09 / 2.18 us) |
+| `emit()` without listeners: debugger with Record off against no debugger | the same within the noise | off 0.19 / 0.21 / 0.20 us, none 0.19 / 0.19 / 0.20 us |
+| `emit()` without listeners, Record on | no limit | 0.87 / 1.00 / 0.90 us |
