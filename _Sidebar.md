@@ -14,9 +14,11 @@
   - [The Team](Workflow-Team)
   - [Reading a Plan](Workflow-Reading-a-Plan)
   - [Questions and Decisions](Workflow-Questions-and-Decisions)
+  - [Status and Reports](Workflow-Status-and-Reports)
   - [AI Costs](Workflow-AI-Costs)
 - [Human in the Loop](Human-In-The-Loop)
 - [Full Agentic](Full-Agentic-Development)
+- [Current Report](Current-Report)
 
 # Versions
 

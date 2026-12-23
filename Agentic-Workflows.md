@@ -73,6 +73,7 @@ These pages count for both workflows. Look something up when you need it:
 | [The Team](Workflow-Team) | Who does what? |
 | [Reading a Plan](Workflow-Reading-a-Plan) | What do I look at before I say yes? |
 | [Questions and Decisions](Workflow-Questions-and-Decisions) | Where are my answers kept? |
+| [Status and Reports](Workflow-Status-and-Reports) | What do the symbols of a report mean? |
 | [AI Costs](Workflow-AI-Costs) | Why is reading expensive? |
 
 ---
@@ -95,5 +96,7 @@ These pages count for both workflows. Look something up when you need it:
 - **A release is published only by the person.**
 
 ---
+
+**What runs right now:** [Current Report](Current-Report)
 
 **See also:** [Develop a feature from A to Z](How-To-Develop-A-Feature) for the technical steps · [Issue Symbols](Issue-Symbols) for all issue types and their forms

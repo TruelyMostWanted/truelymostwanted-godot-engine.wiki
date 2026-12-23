@@ -8,7 +8,8 @@ Every issue title starts with a role word and its symbol, then the title: `CODE 
 1\. [In issue titles](#in-issue-titles)<br>
 2\. [Only in Human in the Loop](#only-in-human-in-the-loop)<br>
 3\. [In older issues](#in-older-issues)<br>
-4\. [In release posts](#in-release-posts)
+4\. [In reports](#in-reports)<br>
+5\. [In release posts](#in-release-posts)
 <!-- /toc -->
 
 ## In issue titles
@@ -56,6 +57,10 @@ These issues are created only when a feature runs as [Human in the Loop](Human-I
 ## In older issues
 
 Older issues may still carry `TASK 📌` (now one of the four kinds), `UI 🎨` (now `UI/UX 🎨`), `ASSET 🧱` (now `ART 🧱`), `ITERATE 🔁` (now a new task), `UXREVIEW 👀` (now part of each UI/UX task), `TESTS ✅` (the test plan, now `REQUIREMENTS ✅`), `PATHS 📂` (now the files named in each task), `REVIEW PLAN` (now `APPROVE FEATURE 📝`), `REVIEW TASKS` (now `APPROVE TASKS 📌`), `MILESTONE 🎯` (a goal that groups features) or `ERROR ❌` (an error message or crash, now `BUGFIX 🔨`). `REVIEW 📝` without a second word is a code review.
+
+## In reports
+
+Reports put a status with its own symbol in front of every issue and pull request, for example `[DONE]✅` or `[MERGED]🟪`. All of them: [Status and Reports](Workflow-Status-and-Reports).
 
 ## In release posts
 
