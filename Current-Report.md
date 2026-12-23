@@ -1,6 +1,6 @@
 # Current Report
 
-**Last update: 2026-12-23 05:01.** Running now: the first common build with six features, [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116). The second build comes after it, with [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953). In work: [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (DateTime) and [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) (transition screens from tweens). [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) (Stopwatch) is written and waits for its common build.
+**Last update: 2026-12-23 05:04.** Running now: the first common build with six features, [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116). The second build comes after it, with [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953). In work: [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (DateTime) and [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) (transition screens from tweens). [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) (Stopwatch) is written and waits for its common build.
 
 This dashboard shows how far version 0.4.0 is, what runs now and what needs your decision.
 
@@ -40,6 +40,7 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 &emsp;7.7\. [#1239 Add an EventPad that sends events](#1239-add-an-eventpad-that-sends-events)<br>
 &emsp;7.8\. [#963 Support transition screens from tweens](#963-support-transition-screens-from-tweens)<br>
 &emsp;7.9\. [#797 Add queue and heap methods to Array](#797-add-queue-and-heap-methods-to-array)<br>
+&emsp;7.10\. [#920 Add DateTime Datatype and DateTimePicker Control](#920-add-datetime-datatype-and-datetimepicker-control)<br>
 8\. [Symbols](#symbols)<br>
 9\. [How this page is made](#how-this-page-is-made)
 <!-- /toc -->
@@ -53,7 +54,7 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 | What | Since | State |
 |---|---|---|
 | Common build 1: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951), [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116) | 2026-12-23 04:15 | running |
-| [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | 2026-12-23 04:15 | being written, 8 of 14 tasks done |
+| [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | 2026-12-23 04:15 | being written, 9 of 14 tasks done |
 | [#963 Support transition screens from tweens](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) | 2026-12-23 04:25 | being written, 1 of 2 tasks done |
 
 ## Builds
@@ -69,6 +70,11 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 
 Since 2026-12-23 04:00, the newest first.
 
+- 2026-12-23 05:04: Build 2 is ready: all findings of the second looks are fixed. It starts after build 1
+- 2026-12-23 05:02: Merged: [PR #2622 - Add the calendar page of the DateTimePicker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2622)
+- 2026-12-23 05:02: Merged: [PR #2621 - Fix the findings of the code review of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2621)
+- 2026-12-23 05:02: Task closed: [#2619 BUGFIX 🔨 Fix the findings of the code review of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2619)
+- 2026-12-23 05:02: Task closed: [#2428 Add the calendar page of the DateTimePicker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2428)
 - 2026-12-23 05:01: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) has its new method names in the code and in the test project. It is tested again in build 3
 - 2026-12-23 05:00: Task closed: [#2617 Adjust the checks and examples of Array to the new names](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2617)
 - 2026-12-23 04:59: Task closed: [#2616 Adjust the names of the queue and priority methods of Array](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2616)
@@ -127,8 +133,8 @@ Since 2026-12-23 04:00, the newest first.
 | [#948 Report res:// files that are missing from the export](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) | IN PROGRESS 🟨 | 3 of 3 | 2, next |
 | [#949 Add a start parameter to choose the user:// folder](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949) | IN PROGRESS 🟨 | 4 of 7 | 2, next |
 | [#950 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) | IN PROGRESS 🟨 | 5 of 5 | 2, next |
-| [#953 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) | IN PROGRESS 🟨 | 3 of 4 | 2, next |
-| [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | IN PROGRESS 🟨 | 8 of 14 | not in a build yet |
+| [#953 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) | IN PROGRESS 🟨 | 4 of 4 | 2, next |
+| [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | IN PROGRESS 🟨 | 9 of 14 | not in a build yet |
 | [#963 Support transition screens from tweens](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) | IN PROGRESS 🟨 | 1 of 2 | not in a build yet |
 | [#942 Add a Stopwatch class for performance measurement](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) | IN PROGRESS 🟨 | 2 of 2 | waits for a build |
 
@@ -417,32 +423,34 @@ A task can be merged into its feature while the feature itself is not merged yet
 
 #### #953 Add a mute button node for games
 
-3 of 4 tasks done. Build: 2, next.
+4 of 4 tasks done. Build: 2, next.
 
 <details>
 <summary>Tasks and pull requests of #953</summary>
 
-- [IN PROGRESS]🟨 [ISSUE #953 - FEATURE 📦 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) (3 of 4 tasks closed)
+- [IN PROGRESS]🟨 [ISSUE #953 - FEATURE 📦 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) (4 of 4 tasks closed)
   - [DONE]✅ [ISSUE #2418 - ART 🧱 Add the two pictures of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2418), closed 2026-12-23 02:38
     - [MERGED]🟪 [PR #2429 - Add the two pictures of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2429), merged 2026-12-23 02:38
   - [DONE]✅ [ISSUE #2419 - CODE 💻 Add AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2419), closed 2026-12-23 02:44
     - [MERGED]🟪 [PR #2444 - Add AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2444), merged 2026-12-23 02:44
   - [DONE]✅ [ISSUE #2420 - FILES 📁 Add the checks and the audio menu example of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2420), closed 2026-12-23 02:48
-  - [PLANNED]🟦 [ISSUE #2619 - BUGFIX 🔨 Fix the findings of the code review of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2619)
+  - [DONE]✅ [ISSUE #2619 - BUGFIX 🔨 Fix the findings of the code review of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2619), closed 2026-12-23 05:02
+    - [MERGED]🟪 [PR #2621 - Fix the findings of the code review of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2621), merged 2026-12-23 05:02
 
 </details>
 
 #### #920 Add DateTime Datatype and DateTimePicker Control
 
-8 of 14 tasks done. Build: not in a build yet.
+9 of 14 tasks done. Build: not in a build yet.
 
 <details>
 <summary>Tasks and pull requests of #920</summary>
 
-- [IN PROGRESS]🟨 [ISSUE #920 - FEATURE 📦 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (8 of 14 tasks closed)
+- [IN PROGRESS]🟨 [ISSUE #920 - FEATURE 📦 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (9 of 14 tasks closed)
   - [DONE]✅ [ISSUE #2427 - ART 🧱 Add the editor icons of DateTime and its three controls](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2427), closed 2026-12-23 04:48
     - [MERGED]🟪 [PR #2614 - Add the editor icons of DateTime and its three controls](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2614), merged 2026-12-23 04:48
-  - [PLANNED]🟦 [ISSUE #2428 - UI/UX 🎨 Add the calendar page of the DateTimePicker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2428)
+  - [DONE]✅ [ISSUE #2428 - UI/UX 🎨 Add the calendar page of the DateTimePicker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2428), closed 2026-12-23 05:02
+    - [MERGED]🟪 [PR #2622 - Add the calendar page of the DateTimePicker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2622), merged 2026-12-23 05:02
   - [PLANNED]🟦 [ISSUE #2430 - UI/UX 🎨 Add the DateTimePicker control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2430)
   - [PLANNED]🟦 [ISSUE #2431 - UI/UX 🎨 Add the DateTimePickerButton control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2431)
   - [PLANNED]🟦 [ISSUE #2432 - UI/UX 🎨 Add the DateTimeDialog window](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2432)
@@ -1068,6 +1076,12 @@ Choices the plans left open. Any of them can still be changed.
 
 - `heap_push`, `heap_pop` and `heap_peek` are now `enqueue_by_priority`, `dequeue_by_priority` and `peek_by_priority`, with `_custom` for an own order.
 - New beside the Godot names, as you wished: `add_front`, `add_back`, `push`, `remove_front`, `remove_back`. The AI added `pop`, `peek_front` and `peek_back`.
+
+### [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) Add DateTime Datatype and DateTimePicker Control
+
+- The calendar is 263 px high, and 347 px for touch, as in the pictures of the MOCKUP. Its text says 269 and 353 px.
+- From right to left, L1 and R1 of the gamepad lie like the arrows of the header: L1 is the next month there.
+- A gamepad leaves the days with Up in the first row, and with Down in the last one or before a grey day.
 
 ---
 
