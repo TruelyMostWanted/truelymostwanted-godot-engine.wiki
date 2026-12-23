@@ -179,7 +179,7 @@ On invalid input: a name that is neither in the resource nor common gives an err
 ### get_token_names
 `PackedStringArray` **get_token_names**() const
 
-Returns the names in the resource, in the order in which they were added. Common names that are not in the resource are not in the list. Takes no input, so nothing can be invalid.
+Returns the names in the resource, in the order in which they were added. After loading a `.tres` file, the order is alphabetical, because Godot sorts the names when it saves. This includes names without a color for light. Assigning dictionaries with sorted names keeps a sorted list sorted too. Common names that are not in the resource are not in the list. Takes no input, so nothing can be invalid.
 
 ### has_color
 `bool` **has_color**(token: `StringName`, appearance: `Appearance`) const
