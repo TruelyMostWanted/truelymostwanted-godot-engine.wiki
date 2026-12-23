@@ -121,7 +121,7 @@ MAX_CPU_USAGE = 60%     ; everything after the semicolon is a comment
 
 | Parameter | Unit | Default | Example | Meaning |
 |---|---|---|---|---|
-| `MAX_CTX` | % | (empty) | `60%` | How full the memory (context) of the orchestrator may get before a fresh session takes over. Empty: 40 %, on the model Fable 60 %. |
+| `MAX_CONTEXT_LIMIT` | % | (empty) | `60%` | How full the memory (context) of the orchestrator may get before a fresh session takes over. Empty: 40 %, on the model Fable 60 %. |
 | `MAX_5HOUR_LIMIT` | % | `80%` | `90%` | Used part of the 5-hour allowance of the subscription. From here on no new agent starts. |
 | `MAX_7DAY_LIMIT` | % | `90%` | `100%` | The same for the weekly allowance. |
 
@@ -267,7 +267,7 @@ No limit stops the work with an error. First nothing new starts, then the least 
 |---|---|---|
 | `MAX_AGENTS_PARALLEL`, `MAX_BACKGROUND_TASKS` | No new agent until one is finished. | counting script |
 | `MAX_FEATURES_PARALLEL` | No new feature. Agents for running features may start. | counting script |
-| `MAX_CTX` | The orchestrator hands over to a fresh session. | orchestrator |
+| `MAX_CONTEXT_LIMIT` | The orchestrator hands over to a fresh session. | orchestrator |
 | `MAX_5HOUR_LIMIT` | No new agent. At 5 points more, and at least 90 %, the running ones save their work and report. | counting script, orchestrator |
 | `MAX_7DAY_LIMIT` | No new agent until the week is over. | counting script |
 | CPU, RAM, GPU, git and shells | No new agent. Builds and tests wait, then [agents sleep](Workflow-Load-Guard), the least important first. | load guard |
@@ -380,7 +380,7 @@ MODELS = Opus,Sonnet                                 ; models an agent may run o
 
 [CLAUDE_LIMITS]
 ; Limits of the Claude subscription
-MAX_CTX = 60%                                        ; context of the main session that starts the handover (empty: 40 %, Fable 60 %)
+MAX_CONTEXT_LIMIT = 60%                              ; context of the main session that starts the handover (empty: 40 %, Fable 60 %)
 MAX_5HOUR_LIMIT = 90%                                ; 5 hour usage from which no agent starts (default 80%)
 MAX_7DAY_LIMIT = 100%                                ; weekly usage from which no agent starts (default 90%)
 
