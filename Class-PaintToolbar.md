@@ -59,7 +59,7 @@ Use it only on the main thread, like every control in the scene tree. It works t
 ### canvas
 `PaintCanvas` **canvas** = `null`
 - `void set_canvas(value: PaintCanvas)`
-- `PaintCanvas get_canvas()`
+- `PaintCanvas get_paint_canvas()`
 
 The canvas whose settings are shown. You can choose it in the inspector. `null` turns all buttons grey, also after the canvas was freed. No input is invalid.
 

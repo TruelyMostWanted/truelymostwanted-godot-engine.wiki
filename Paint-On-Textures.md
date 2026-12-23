@@ -98,7 +98,7 @@ func open(selected: Sprite2D) -> void:
 	var texture: DrawableTexture2D = shield.texture
 	editor.picture = texture.picture.duplicate(true)
 	show()
-	editor.get_canvas().grab_focus()
+	editor.get_paint_canvas().grab_focus()
 
 func _on_cancel_pressed() -> void:
 	hide()
@@ -132,7 +132,7 @@ public partial class PaintShield : PanelContainer
         var texture = (DrawableTexture2D)_shield.Texture;
         _editor.Picture = (PaintPicture)texture.Picture.Duplicate(deep: true);
         Show();
-        _editor.GetCanvas().GrabFocus();
+        _editor.GetPaintCanvas().GrabFocus();
     }
 
     private void OnCancelPressed()
@@ -291,7 +291,7 @@ var grass := PaintBrush.new()
 grass.tip = load("res://brushes/grass.png")
 grass.size = 48
 grass.spacing = 0.8
-editor.get_canvas().brush = grass
+editor.get_paint_canvas().brush = grass
 ```
 
 ```csharp
@@ -299,7 +299,7 @@ var grass = new PaintBrush();
 grass.Tip = GD.Load<Texture2D>(path: "res://brushes/grass.png");
 grass.Size = 48;
 grass.Spacing = 0.8f;
-_editor.GetCanvas().Brush = grass;
+_editor.GetPaintCanvas().Brush = grass;
 ```
 
 ### 8. Work with layers

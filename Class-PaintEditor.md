@@ -26,7 +26,7 @@ The ready paint tool: toolbar, canvas, layers and undo.
 &emsp;7.3\. [picture](#picture)<br>
 &emsp;7.4\. [undo_memory_limit](#undo_memory_limit)<br>
 8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [get_canvas](#get_canvas)<br>
+&emsp;8.1\. [get_paint_canvas](#get_paint_canvas)<br>
 &emsp;8.2\. [get_undo_redo](#get_undo_redo)<br>
 9\. [Decisions](#decisions)<br>
 10\. [Example](#example)<br>
@@ -44,7 +44,7 @@ The ready paint tool: toolbar, canvas, layers and undo.
 
 Add it to a menu, set [picture](#picture), and the player can paint. Buttons such as Save and Cancel are yours.
 
-- **Parts:** [PaintToolbar](Class-PaintToolbar), [PaintCanvas](Class-PaintCanvas) and [PaintLayerPanel](Class-PaintLayerPanel) are built inside. Reach the canvas with [get_canvas](#get_canvas).
+- **Parts:** [PaintToolbar](Class-PaintToolbar), [PaintCanvas](Class-PaintCanvas) and [PaintLayerPanel](Class-PaintLayerPanel) are built inside. Reach the canvas with [get_paint_canvas](#get_paint_canvas).
 - **Undo:** buttons, Ctrl+Z and Ctrl+Shift+Z. It is a normal `UndoRedo`, see [get_undo_redo](#get_undo_redo).
 - **Memory:** the oldest steps go when all steps together need more than [undo_memory_limit](#undo_memory_limit).
 - **Another layout:** use the three controls one by one, as the guide shows.
@@ -64,7 +64,7 @@ Use it only on the main thread, like every control in the scene tree. It works t
 
 | Version | Return | Signature |
 |---|---|---|
-| 0.4.0 | `PaintCanvas` | [get_canvas](#get_canvas)() const |
+| 0.4.0 | `PaintCanvas` | [get_paint_canvas](#get_paint_canvas)() const |
 | 0.4.0 | `UndoRedo` | [get_undo_redo](#get_undo_redo)() const |
 
 ## Signals
@@ -113,8 +113,8 @@ Bytes that all undo steps together may need, 64 MiB at first. The last step is a
 
 ## Method Descriptions
 
-### get_canvas
-`PaintCanvas` **get_canvas**() const
+### get_paint_canvas
+`PaintCanvas` **get_paint_canvas**() const
 
 Returns the canvas inside, to set tool, brush or color. Do not free it. On invalid input: it takes none.
 
@@ -140,7 +140,7 @@ Returns the history, for own buttons or to ask `has_undo()`. It belongs to this 
 func open(picture: PaintPicture) -> void:
 	editor.picture = picture.duplicate(true)
 	show()
-	editor.get_canvas().grab_focus()
+	editor.get_paint_canvas().grab_focus()
 ```
 
 **C#**
@@ -150,7 +150,7 @@ public void Open(PaintPicture picture)
     var editor = GetNode<PaintEditor>(path: "Editor");
     editor.Picture = (PaintPicture)picture.Duplicate(deep: true);
     Show();
-    editor.GetCanvas().GrabFocus();
+    editor.GetPaintCanvas().GrabFocus();
 }
 ```
 

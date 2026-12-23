@@ -69,7 +69,7 @@ Emitted when the player has changed the layers: add, remove, duplicate, move, re
 ### canvas
 `PaintCanvas` **canvas** = `null`
 - `void set_canvas(value: PaintCanvas)`
-- `PaintCanvas get_canvas()`
+- `PaintCanvas get_paint_canvas()`
 
 The canvas whose picture is shown, and whose active layer is chosen here. You can choose it in the inspector. `null` shows an empty list, also after the canvas was freed. No input is invalid.
 
