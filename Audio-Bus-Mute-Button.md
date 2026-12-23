@@ -51,9 +51,9 @@ Add an `AudioBusMuteButton` to any scene and run it. It mutes "Master", and no s
 
 ### 2. A button next to a slider
 
-In the inspector, set `bus_name` of `Volume` and `Mute` to the same bus. The list shows the buses of the project:
+In the inspector, set `bus_name` of `Volume` and `Mute` to the same bus. The list shows the buses of the project. If the bus does not exist, the scene dock shows a warning:
 
-![Sketch of the inspector with the list of buses, of the warning in the scene dock and of the error in the console](images/Audio-Bus-Mute-Button/inspector-mute-button.png)
+![The inspector with the list of buses, and the warning in the scene dock for a bus that does not exist](images/Audio-Bus-Mute-Button/final-inspector-mute-button.png)
 
 Or set both in a script. With `mute_on_zero`, the slider mutes the bus at 0, and the button shows it.
 
@@ -214,7 +214,10 @@ void AudioMenu::_ready() {
 }
 ```
 
-![Sketch of every state: sound on, muted, mouse over, focused, disabled, with text, for touch, with own pictures](images/Audio-Bus-Mute-Button/mute-button-states.png)
+![Every state of the button, in two rows](images/Audio-Bus-Mute-Button/final-mute-button-states.png)
+
+- **First row, enlarged:** sound on, muted, mouse over, focused, disabled with sound on, disabled and muted.
+- **Second row:** the normal size, with a text, 44 x 44 px for touch, with own pictures. Each once with sound on and once muted.
 
 A screen reader says "Mute Music" and if the button is on. With your own text or `accessibility_name`, it says that instead.
 

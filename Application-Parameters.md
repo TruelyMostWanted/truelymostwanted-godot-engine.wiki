@@ -33,9 +33,7 @@ In the editor, under Debug, "Customize Run Instances...". The lower part shows w
 
 In a script:
 
-![Sketch of a script that reads the parameters, and its output](images/Application-Parameters/script.png)
-
-<!-- chapter 3: screenshots of both -->
+![Drawing of a script that reads the parameters, with the console lines of two real runs: the values, and the warning for a level that is not a number](images/Application-Parameters/final-script.png)
 
 ## Data model and files
 
@@ -248,11 +246,9 @@ The lower part also shows mistakes:
 
 godot-cpp knows the classes of this engine only after you create its bindings again from our `extension_api.json`. Until then, get the server by its name and use `call()`, as above. Keep it in a `Variant`: with an `Object *` from `get_singleton()`, the game crashes when it quits. The kinds are numbers: 1 game, 2 engine, 4 editor, 7 all.
 
-<!-- chapter 3: embed of the C++ example -->
-
 ## Example
 
-<!-- chapter 3: embed of the start script from the test project, GDScript and C# -->
+In GDScript and C#: [`minimal-test-projects/application-parameters`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/application-parameters)
 
 The game from step 1, with one start per row of "Run Instances".
 

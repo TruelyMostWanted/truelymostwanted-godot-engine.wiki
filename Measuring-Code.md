@@ -36,13 +36,11 @@ The script editor suggests the calls and explains each one in its tooltip:
 
 Read the time in the Output panel:
 
-![Sketch of the Output panel: the time of build_map and place_enemies, a stopwatch that never started and one printed in a loop](images/Measuring-Code/output-panel.png)
+![Drawing of the Output panel with the lines of a real run: the level, build_map and place_enemies, the paths of a loop and a stopwatch that never started](images/Measuring-Code/final-output-panel.png)
 
 At a breakpoint, the inspector shows the time of a stopwatch:
 
 ![Inspector at a breakpoint: elapsed of three stopwatches, gray because it is read-only](images/Measuring-Code/final-inspector-breakpoint.png)
-
-<!-- chapter 3: screenshot images/Measuring-Code/output.png -->
 
 ## Data model and files
 
@@ -290,11 +288,23 @@ The other one stays reachable with its full name, `System.Diagnostics.Stopwatch`
 
 ### C++ (GDExtension)
 
-<!-- chapter 3: example from the test project -->
+Create the stopwatch by its class name and use `call()` and `get()`:
+
+```cpp
+// Needs <godot_cpp/classes/class_db_singleton.hpp> and <godot_cpp/variant/utility_functions.hpp>.
+Ref<RefCounted> stopwatch = ClassDBSingleton::get_singleton()->instantiate("Stopwatch");
+stopwatch->call("start");
+build_map();
+stopwatch->call("stop");
+Variant elapsed = stopwatch->get("elapsed"); // A TimeSpan.
+UtilityFunctions::print("Map: ", elapsed.get("total_milliseconds"), " ms");
+```
 
 ## Example
 
-<!-- chapter 3: embed of the test project, folder res://measuring-code/ -->
+In GDScript and C#: [`minimal-test-projects/measuring-code`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/measuring-code)
+
+A level that loads slowly, with the steps of this guide in order.
 
 ## Further
 

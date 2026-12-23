@@ -41,8 +41,6 @@ In a game, the player picks a date with a `DateTimePicker`:
 
 ![The DateTimePicker: filled, empty, disabled, at the earliest limit, at the latest limit and with a Clear button](images/Dates-And-Times/date-time-picker-states.png)
 
-<!-- chapter 3: screenshots images/DateTime/ -->
-
 ## Data model and files
 
 A `DateTime` is one moment in UTC, or empty. Every variable has its own copy, like `Vector2`. A scene file stores UTC, so the event is the same moment on every device:
@@ -167,7 +165,7 @@ StartsAt = next + Godot.TimeSpan.FromHours(hours: 24);  // exactly 24 hours
 
 In GDScript, `event.starts_at.hour = 20` also changes the event of another object. A method such as `add_days()` changes only a copy: put the date into a variable, change it, write it back. In C#, do this for a part too. The script editor warns if you forget:
 
-![Sketch of the script editor: the hour of a date is changed, a warning for a change to a copy, and the error for month 13 in the output](images/DateTime/script-editor-date.png)
+![Drawing of the script editor and the console with the texts of a real run: the hour of a date is changed, the warning for a change to a copy, and the error for month 13](images/Dates-And-Times/final-script-editor-date.png)
 
 ### 5. Give a daily reward
 
@@ -358,7 +356,7 @@ What a player types never gives an error in the console:
 
 ### C++ (GDExtension)
 
-An extension uses a date through `Variant`, the same way as a duration: the table and the limits are in [Durations](Durations#c-gdextension). Only the name of the type is another one, `GDEXTENSION_VARIANT_TYPE_DATE_TIME`. Not run yet:
+An extension uses a date through `Variant`, the same way as a duration: the table and the limits are in [Durations](Durations#c-gdextension). Only the name of the type is another one, `GDEXTENSION_VARIANT_TYPE_DATE_TIME`:
 
 ```cpp
 Variant opens_at = Variant::call_static(Variant::Type(GDEXTENSION_VARIANT_TYPE_DATE_TIME), "now");
@@ -368,7 +366,9 @@ UtilityFunctions::print(opens_at.get("year"), " ", opens_at.call("to_text"));
 
 ## Example
 
-<!-- chapter 3: link to the event scene and the menu scene in the test project -->
+In GDScript and C#: [`minimal-test-projects/dates-and-times`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/dates-and-times)
+
+The guild event of steps 1 to 7, and a menu with the pickers of steps 8 to 11.
 
 ## Further
 

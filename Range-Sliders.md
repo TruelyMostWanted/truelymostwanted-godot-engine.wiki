@@ -33,13 +33,11 @@ Let a player pick a span with one slider and two handles, such as a price from 1
 
 In the game, the slider looks like your other sliders. The part between the handles is filled:
 
-![Sketch of a shop with a price filter: a slider with two handles, two number fields and six goods](images/Range-Sliders/price-filter.png)
+![The shop of the example with a price filter: a slider with two handles, two number fields and six goods](images/Range-Sliders/final-price-filter.png)
 
 In the editor, you set everything in the inspector:
 
-![Sketch of the inspector with the properties of the slider, and the warning in the scene dock](images/Range-Sliders/inspector.png)
-
-<!-- chapter 3: screenshots of the shop and of the inspector -->
+![The inspector with the properties of the slider, and the warning in the scene dock for a negative minimum with Exp Edit](images/Range-Sliders/final-inspector.png)
 
 ## Data model and files
 
@@ -455,7 +453,7 @@ void MatchMenu::_ready() {
 }
 ```
 
-![Sketch of the standing slider, the mirrored slider and the larger areas for touch](images/Range-Sliders/directions-touch.png)
+![Drawing of the standing slider, the mirrored slider and the larger areas for touch](images/Range-Sliders/directions-touch.png)
 
 ### 8. Make it fit for touch
 
@@ -608,11 +606,9 @@ Add a `DamageBar` to your scene, give it a size, and set **Max Value** to 20, **
 
 The C++ examples above reach the slider through its base class `Control`, with `call()`, `get()`, `set()` and `connect()`. godot-cpp knows `HRangeSlider` and `VRangeSlider` by name only if you regenerate `extension_api.json` with this engine. Then you can write `get_node<HRangeSlider>()` and `price->set_values(1000, 25000)`. `DamageBar` of step 10 always needs this, because a C++ class must know its base class. Functions such as `Shop::restore_filter()` also need a line in their class. Register `Shop`, `PriceFields`, `MatchMenu` and `DamageBar` in your extension like any other class.
 
-<!-- chapter 3: embed of the C++ example -->
-
 ## Example
 
-<!-- chapter 3: embed of the shop from the test project, GDScript, C# and C++ -->
+In GDScript and C#: [`minimal-test-projects/range-sliders`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/range-sliders)
 
 The shop from above: six goods from 1,000 € to 24,900 €, the slider, two number fields and a button that shows everything again.
 
