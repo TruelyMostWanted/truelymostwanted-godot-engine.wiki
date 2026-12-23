@@ -51,6 +51,8 @@ flowchart TD
 - **One spike decides nothing.** Three measurements in a row do.
 - **One after the other.** Between two agents that fall asleep or wake up there are two measurements, so the effect can be seen.
 - **Clearly below** means 10 points under a load limit, or 80 % of a number. Otherwise agents would fall asleep and wake up in turns.
+- **A busy disk only holds.** Over `MAX_DISK_USAGE` (70 %) three times in a row, builds, tests and working copies that come or go have to wait. Under 60 % three times in a row, they go on. Nobody is put to sleep for it, because thinking agents hardly use the disk.
+- **One working copy at a time** is created or removed, even when the disk is free. Each one is made of thousands of files.
 
 ---
 
@@ -108,8 +110,9 @@ Some problems need a decision. Then the guard wakes the orchestrator, and it usu
 
 ## 7. What it cannot see
 
-- **Work the system does for the agents**, for example the virus scanner. It only counts for the whole computer.
+- **Work the system does for the agents**, for example the virus scanner. It only counts for the whole computer. That is why the disk is always measured as a whole.
 - **Programs that live less than two seconds.**
+- **The disk on macOS, on a network drive or in a container.** There the disk limit does nothing.
 
 What is not switched on or not tested yet: [the honest list](Workflow-Parameters#6-not-active-or-not-tested-yet).
 

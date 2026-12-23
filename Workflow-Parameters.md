@@ -26,6 +26,7 @@ Where our workflow is controlled: one file with every setting and every limit. C
 &emsp;3.3\. [Repository](#33-repository)<br>
 &emsp;3.4\. [Pipeline](#34-pipeline)<br>
 &emsp;3.5\. [Commands](#35-commands)<br>
+&emsp;3.6\. [Orca IDE](#36-orca-ide)<br>
 4\. [What happens at a limit](#4-what-happens-at-a-limit)<br>
 5\. [Build your own](#5-build-your-own)<br>
 6\. [Not active or not tested yet](#6-not-active-or-not-tested-yet)<br>
@@ -139,8 +140,11 @@ If the used part is unknown or older than 15 minutes, at most 2 agents may run.
 | `MAX_GPU_USAGE` | % | `75%` | `60%` | Graphics card: load or memory, whichever is higher. Only what the agents started. |
 | `MAX_TOTAL_USAGE` | % | `75%` | `75%` | Safety net: processor, memory and graphics card of the **whole** computer, your own programs included. |
 | `MAX_TOTAL_GPU_USAGE` | % | (empty) | `off` | The same net for the graphics card alone. Empty: like `MAX_TOTAL_USAGE`. `off`: a game you play never stops the agents. |
+| `MAX_DISK_USAGE` | % | `70%` | `70%` | How busy the disk of `WORK_DIR` and the project is, whoever keeps it busy. Over 70 % for three measurements: builds, tests and working copies wait. Under 60 % for three: they go on. |
 
 **Two kinds of load.** `MAX_CPU_USAGE`, `MAX_RAM_USAGE` and `MAX_GPU_USAGE` count only what the agents started. Your game and your browser do not count. The two `TOTAL` limits look at the whole computer: if your game needs the power, the agents give way.
+
+**The disk** always counts as a whole, like the `TOTAL` limits: for every file an agent writes, the virus scanner works too, under its own name. Measured is the share of time in which the disk had something to do. That says nothing about free space, which is `MIN_DISK_SPACE_LEFT`.
 
 ### 2.4. Workspace
 
@@ -181,7 +185,6 @@ If the used part is unknown or older than 15 minutes, at most 2 agents may run.
 | `CHAT_LANGUAGE` | text | `en` | `en` | Language of the chat with you. |
 | `ISSUE_LANGUAGE` | text | `en` | `en` | Language of issues, pull requests and wiki. |
 | `PERSON_ACCOUNTS` | text | (empty) | `my-account` | Your accounts on the platform, separated by spaces. Only their comments are orders. Empty: the owner of `REPO`. |
-| `ORCA_IDE` | `on` or `off` | `off` | `off` | `on`: a new session opens as a tab of the Orca IDE instead of a terminal window. |
 | `R46_EMERGENCY_HANDOVER` | `on` or `off` | `on` | `off` | `on`: at the weekly limit another AI tool may take over. |
 | `TRACKER_ISSUE` | text | (empty) | `1` | Number of the issue that carries work without an issue of its own. |
 | `LAST_INTEGRATED_COMMIT` | text | (empty) | (empty) | Written by the scripts after a merge. Leave it empty. |
@@ -257,6 +260,30 @@ The workflow knows the steps, the project knows the commands. That is why the sa
 - **Placeholders** the scripts fill in: `<worktree>`, `<testproject>`, `<feature>`, `<branch>`, `<filter>`, `<issue>`, `<jobs>`.
 - An example for each command stands in [the complete file](#7-the-complete-file).
 
+### 3.6. Orca IDE
+
+Orca is a program that shows many AI sessions and working copies side by side. With `ORCA_IDE = on` you see on the left what every agent is doing, without reading the chat. Orca is only a window: when it is closed or not installed, the work goes on as before.
+
+| Parameter | Unit | Default | Example | Meaning |
+|---|---|---|---|---|
+| `ORCA_IDE` | `on` or `off` | `off` | `on` | `on`: the workflow uses the Orca IDE, and a new session opens there as a tab instead of a terminal window. `off`: the two settings below do nothing. |
+| `SHOW_WORKTREES` | `on` or `off` | `on` | `on` | Every working copy (git worktree) shows its issue, its title and a short status in the list of Orca. |
+| `FEATURE_TABS` | number | `0` | `2` | So many features run as a Claude session of their own, each in its own tab. The others stay agents of the main session. `0`: none. |
+
+**The status behind a working copy** is set by the scripts at the start and at the end of an agent:
+
+| You read | It means |
+|---|---|
+| `builds: developer` | This agent works on it now. |
+| `waits for an agent` | Nobody works on it. |
+| `waits for build` | The feature is written and waits for the next common build. |
+| `needs you: <question>` | A question or a blocker. |
+| `finished` | The task is done, or its issue is closed. |
+
+A name or a comment you wrote yourself is never replaced.
+
+**A feature in its own tab** is a session you can open and read while it works. It counts in `MAX_AGENTS_PARALLEL` and `MAX_FEATURES_PARALLEL` like every other agent.
+
 ---
 
 ## 4. What happens at a limit
@@ -272,6 +299,7 @@ No limit stops the work with an error. First nothing new starts, then the least 
 | `MAX_7DAY_LIMIT` | No new agent until the week is over. | counting script |
 | CPU, RAM, GPU, git and shells | No new agent. Builds and tests wait, then [agents sleep](Workflow-Load-Guard), the least important first. | load guard |
 | Compilers, builds, playtests | No new agent, builds and tests wait. Nobody sleeps, that would not help. | load guard |
+| `MAX_DISK_USAGE` | Builds, tests, new agents and working copies that come or go wait. Nobody sleeps, that would not help. A short peak does nothing. | load guard |
 | `MAX_WORKTREES_PARALLEL` | No new working copy and no new feature. Existing ones stay. | script for working copies |
 | `MIN_DISK_SPACE_LEFT` | No new working copy, no build, no new agent. An agent looks for what can be cleaned up. | script, load guard |
 | `MAX_BACKGROUND_COMMANDS_PER_AGENT` | The second command is refused, with a sentence that says what to do. | gate of the load guard |
@@ -360,6 +388,9 @@ As of 2026-12-23. The scripts exist, but not everything has proven itself.
 | A long sleep of up to 55 minutes | Not tested. |
 | Stopping an agent and continuing it later, the way without the gate | Not tested. |
 | `MAX_GPU_USAGE` with a real game started by agents | Not tested, only 0 % was ever measured. |
+| A real feature in its own tab (`FEATURE_TABS`) | Tried only with a small test session: start, message to the main session, answer and closing worked. |
+| Orca on Linux and macOS | Not tested. |
+| `MAX_DISK_USAGE` on Linux | Written, but only tried on Windows. On macOS, on a network drive and in a container the disk is not measured, and the limit does nothing. |
 | Linux and macOS | Not tested. The load of the graphics card per program is not measured there at all. |
 
 ---
@@ -392,6 +423,7 @@ MAX_RAM_USAGE = 60%                                  ; RAM, sum of all processes
 MAX_GPU_USAGE = 60%                                  ; GPU load or memory (the higher one), sum of all processes started by Claude (default 75%)
 MAX_TOTAL_USAGE = 75%                                ; safety net: CPU, RAM and GPU of the whole machine, your own programs included (default 75%)
 MAX_TOTAL_GPU_USAGE = off                            ; the same net for the GPU alone (empty: as MAX_TOTAL_USAGE, off: a game never blocks)
+MAX_DISK_USAGE = 70%                                 ; busy time of the disk of WORK_DIR and the project, all programs; over it for 90 s: no build, test run, worktree, until it is under 60% (10 points less) (default 70%)
 
 [WORKSPACE_LIMITS]
 ; Worktrees and disk
@@ -416,10 +448,15 @@ FEATURE_BATCH_SIZE = 5                               ; features per common build
 CHAT_LANGUAGE = en                                   ; language of the chat
 ISSUE_LANGUAGE = en                                  ; language of issues, pull requests and wiki
 PERSON_ACCOUNTS = my-account                         ; your accounts on the platform (empty: the owner of REPO)
-ORCA_IDE = off                                       ; on: a new session opens as a tab of the Orca IDE
 R46_EMERGENCY_HANDOVER = off                         ; off: no handover to another tool at the weekly limit
 TRACKER_ISSUE = 1                                    ; issue that carries work without an own issue
 LAST_INTEGRATED_COMMIT =                             ; written by the scripts after a merge
+
+[ORCA]
+; The Orca IDE: what you see there while the agents work
+ORCA_IDE = on                                        ; on: the workflow uses the Orca IDE, a new session opens there as a tab; off: the two lines below do nothing
+SHOW_WORKTREES = on                                  ; every worktree shows its issue and a short status in the list of Orca
+FEATURE_TABS = 2                                     ; features that run as an own session in an own tab, the others stay agents of the main session (0 = off)
 
 [FOLDERS]
 ; Folders on this machine
