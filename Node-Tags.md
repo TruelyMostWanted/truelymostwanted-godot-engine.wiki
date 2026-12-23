@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
 
 A node can carry up to 64 named tags, such as enemy, flying or boss. One check asks for several tags at once, and you pick them in the inspector. This page builds a fire tower that shoots at flying or burning enemies, but never at a boss. Every name is explained in [[Class-Node]] and [[Class-SceneTree]].
@@ -42,9 +42,9 @@ Groups work as before. A node can have both.
 
 Every node has the group **Tags** in the inspector, above Process. Its first field is **Node Tags**. It is the grid you know from collision layers.
 
-![Sketch of the inspector: the Node Tags grid without tags, with tags, with its menu, without names, with all 64 squares, as a field of a script and read-only](images/Node-Tags/node-tags-inspector.png)
+The group starts closed: click **Tags** to open it.
 
-<!-- chapter 3: screenshot images/Node-Tags/inspector.png -->
+![The inspector with the Node Tags grid and its menu of names](images/Node-Tags/inspector.png)
 
 ## Data model and files
 
@@ -72,7 +72,7 @@ node_tags = 3
 
 Open Project Settings > Layer Names > Node Tags and write `enemy`, `flying`, `burning` and `boss` into the first four fields.
 
-![Sketch of the project settings with four tag names, and of the Scene dock with its filter](images/Node-Tags/node-tags-project-and-dock.png)
+![Project Settings, Layer Names, Node Tags with names in the first fields](images/Node-Tags/project-settings.png)
 
 ### 2. Tag your enemies
 
@@ -103,6 +103,8 @@ if (enemy.HasNodeTag(name: "boss"))
 ```
 
 The script editor offers the names while you type.
+
+![The script editor offers the tag names inside has_node_tag](images/Node-Tags/completion.png)
 
 ### 4. Check several tags at once
 
@@ -148,6 +150,8 @@ public partial class FireTower : Node2D
 ```
 
 Select the tower and click `flying` and `burning`.
+
+![The fire tower in the inspector with its field Targets and the grid of the node itself](images/Node-Tags/targets.png)
 
 ### 6. Find all targets
 
@@ -231,11 +235,13 @@ Write into the filter of the Scene dock:
 | `tag:flying` | all nodes with this tag |
 | `tag:` | all nodes with any tag |
 
+![The Scene dock filtered with tag:flying](images/Node-Tags/filter.png)
+
 ### When something goes wrong
 
 The console shows an error or a warning, and the game goes on.
 
-![Sketch of the script editor with tag names, and of two errors in the debugger](images/Node-Tags/node-tags-script.png)
+![The debugger shows the error for the unknown tag bos](images/Node-Tags/errors.png)
 
 | Input | Result |
 |---|---|
@@ -249,11 +255,31 @@ The console shows an error or a warning, and the game goes on.
 
 ### C++ (GDExtension)
 
-<!-- chapter 3: C++ example -->
+The same calls in C++. A field for the tower is bound with the hint `PROPERTY_HINT_LAYERS_NODE_TAGS`.
+
+**C++**
+```cpp
+// In FireTower::_bind_methods(), after set_targets() and get_targets().
+ADD_PROPERTY(PropertyInfo(Variant::INT, "targets", PROPERTY_HINT_LAYERS_NODE_TAGS), "set_targets", "get_targets");
+
+void FireTower::shoot() {
+	TypedArray<Node> enemies = get_tree()->get_nodes_with_any_tag(targets);
+	for (int i = 0; i < enemies.size(); i++) {
+		Node *enemy = Object::cast_to<Node>(enemies[i]);
+		if (!enemy->has_node_tag("boss")) {
+			fire_at(enemy);
+		}
+	}
+}
+
+void FireTower::set_on_fire(Node *p_enemy) {
+	p_enemy->set_node_tag("burning", true);
+}
+```
 
 ## Example
 
-<!-- chapter 3: link to the fire tower scene in the test project -->
+The fire tower as a scene, in GDScript and C#: [minimal-test-projects/node-tags](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/node-tags).
 
 ## Further
 
@@ -267,4 +293,14 @@ The console shows an error or a warning, and the game goes on.
 
 ## Measurements
 
-<!-- chapter 3: measurements -->
+Ryzen 9 9900X, Windows 11, editor builds with the same flags, called from GDScript. Baseline: `77e5712`, without node tags. With tags: `d4e2c1d`, creating nodes `2504e77`.
+
+| Action | Baseline | Expected | Measured |
+|---|---|---|---|
+| Memory of 10,000 plain nodes | 8,000 KB | at most 160 KB more | 8,160 KB, 160 KB more |
+| Create 10,000 plain nodes | 3.20 ms | at most 2 % more time | 3.24 ms, not decidable |
+| Check one tag by mask | one `is_in_group()`: 50.1 ns | at most the same time | 47.8 ns |
+| Check any of three tags | three `is_in_group()`: 194 ns | at most half the time | 47.7 ns |
+| List 100 of 10,000 nodes | one `get_nodes_in_group()`: 0.73 µs | at most twice the time | 0.75 µs |
+
+Creating nodes: 120 pairs of starts give +1.4 % for the median of the pairs, with a 95 % range from -0.3 % to +2.7 %. The 2 % are therefore not proven.
