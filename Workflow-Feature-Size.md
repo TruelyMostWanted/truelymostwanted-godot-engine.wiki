@@ -34,7 +34,7 @@ A feature is the sum of its tasks. Its size tells you early:
 | 🟡 **L** | up to 4000 | up to 160 | Still fine. |
 | 🟠 **XL** | up to 8000 | up to 320 | Big: many tasks, a long review. |
 | 🔴 **XXL** | up to 16000 | up to 640 | Very big: ask if it is really one feature. |
-| ⚫ **XXXL** | more | more | Burnt: split the feature. |
+| ⚫ **XXXL** | more | more | Burnt: next time plan it as several features. |
 
 - **Lines and files give two sizes.** The bigger one counts.
 - **A big feature is never stopped.** Only its tasks have a limit: [Pull Request Size](Workflow-Pull-Request-Size#2-the-sizes).

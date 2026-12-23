@@ -91,7 +91,7 @@ At the start of a feature the development director looks at the number and sizes
 
 | The feature has | Who builds |
 |---|---|
-| Only 🟣 XS and 🔵 S tasks, together up to 1500 lines | **Alone:** one developer, one task after another |
+| Only ⚪ XXS, 🟣 XS and 🔵 S tasks, together up to 1500 lines | **Alone:** one developer, one task after another |
 | A chain, each task needs the one before | **Alone**, whatever the size |
 | Several 🟢 M or 🟡 L tasks that need nothing from each other | **Team:** 2 to 5 developers, one task each |
 | One bigger task by itself | **Two developers:** code and unit tests at the same time. The tests follow the docs and the requirements, not the code. |
