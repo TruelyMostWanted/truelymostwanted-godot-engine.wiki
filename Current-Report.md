@@ -1,6 +1,6 @@
 # Current Report
 
-**Last update: 2026-12-23 11:54.** Nine features are merged: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) and [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116) from build 1, [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) from build 2. Next is build 3 with [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920), [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942), [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948), [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950), [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963), [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316), [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) and the fixes [#2639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2639) and [#2662](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2662). It is being planned.
+**Last update: 2026-12-23 12:00.** Nine features are merged: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) and [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116) from build 1, [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) from build 2. Build 3 is split into two parts. Part a is running: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920), [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942), [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) and the fix [#2639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2639). Part b follows: [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948), [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950), [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316), [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) and the fix [#2662](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2662) for [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953).
 
 This dashboard shows how far version 0.4.0 is, what runs now and what needs your decision.
 
@@ -9,7 +9,7 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 | Features merged this night (since 2026-12-23 04:00) | `██████░░░░` 9 / 15 (goal: 15 to 20 by 2026-12-23 12:00) |
 | Features of version 0.4.0 merged | 11 of 58 |
 | Features in work | 24 |
-| Features waiting for a build | 8 |
+| Features waiting for a build | 4 |
 | Red pull requests and red builds | 0 |
 | Waiting for you | [6](#needs-you) |
 
@@ -61,7 +61,7 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 
 | What | Since | State |
 |---|---|---|
-| Nothing | - | - |
+| Common build 3: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920), [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942), [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) | 2026-12-23 12:00 | running |
 
 ## Builds
 
@@ -69,6 +69,7 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 |---|---|---|---|---|
 | 1, tested | [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951), [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116) | 2026-12-23 04:15 | 2026-12-23 08:17 | [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921) [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922) [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116) merged, [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) waits |
 | 2, tested | [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951), [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) | 2026-12-23 08:43 | 2026-12-23 11:30 | [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925) [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949) [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) merged after a short build of their own, [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) and [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) go into build 3 |
+| 3 | [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920), [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942), [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) | 2026-12-23 12:00 | - | - |
 
 ---
 
@@ -76,6 +77,13 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 
 Since 2026-12-23 04:00, the newest first.
 
+- 2026-12-23 12:00: [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) learns the new start parameter `--user-dir` of [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949) ([#2671](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2671))
+- 2026-12-23 12:00: The wiki pages of [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) are published, with five screenshots
+- 2026-12-23 12:00: Common build 3 started ([#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963))
+- 2026-12-23 12:00: Build 3a has started. Ten parts were too many for one build, one red part would hold back all others
+- 2026-12-23 11:54: Merged: [PR #2670 - Optimize the search for class names before a run](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2670)
+- 2026-12-23 11:54: Task closed: [#2661 Optimize the search for class names before a run](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2661)
+- 2026-12-23 11:54: Task closed: [#2644 PERFORMANCE ⚡ Measure the time to write a video picture into a texture](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2644)
 - 2026-12-23 11:54: [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) are merged. The short build before: 3791 unit tests green, none red, all checks in GDScript and C# green
 - 2026-12-23 11:54: The fixes [#2659](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2659) for [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) and [#2662](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2662) for [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) are in their feature branches, [#2661](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2661) for [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) is written. None of them has run yet, build 3 tests them
 - 2026-12-23 11:51: Merged: [PR #2669 - Report background, focus and window changes on all platforms](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2669)
@@ -241,20 +249,20 @@ Since 2026-12-23 04:00, the newest first.
 | [#921 Add an event bus for broadcast events](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921) | MERGED 🟪 | 12 of 13 | - |
 | [#922 Add a tag bitmask for nodes next to string groups](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922) | MERGED 🟪 | 5 of 8 | - |
 | [#923 Add more specific values to the Error enum](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) | MERGED 🟪 | 8 of 10 | - |
-| [#951 Support streaming a video into a DrawableTexture2D](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) | MERGED 🟪 | 5 of 8 | - |
+| [#951 Support streaming a video into a DrawableTexture2D](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) | MERGED 🟪 | 6 of 8 | - |
 | [#1116 Add a SceneNotificationServer to send notifications to nodes](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116) | MERGED 🟪 | 8 of 9 | - |
 | [#925 Save and load HTTP responses as resources](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925) | MERGED 🟪 | 5 of 5 | - |
 | [#944 Report background, focus and window changes on all platforms](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) | MERGED 🟪 | 9 of 11 | - |
 | [#948 Report res:// files that are missing from the export](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) | IN PROGRESS 🟨 | 4 of 4 | waits for a build |
 | [#949 Add a start parameter to choose the user:// folder](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949) | MERGED 🟪 | 4 of 7 | - |
-| [#950 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) | IN PROGRESS 🟨 | 6 of 8 | waits for a build |
+| [#950 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) | IN PROGRESS 🟨 | 7 of 8 | waits for a build |
 | [#953 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) | MERGED 🟪 | 6 of 6 | - |
-| [#942 Add a Stopwatch class for performance measurement](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) | IN PROGRESS 🟨 | 3 of 3 | waits for a build |
-| [#797 Add queue and heap methods to Array](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) | IN PROGRESS 🟨 | 7 of 11 | waits for a build |
-| [#963 Support transition screens from tweens](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) | IN PROGRESS 🟨 | 2 of 3 | waits for a build |
-| [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | IN PROGRESS 🟨 | 15 of 16 | waits for a build |
+| [#797 Add queue and heap methods to Array](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) | IN PROGRESS 🟨 | 7 of 11 | 3 |
+| [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | IN PROGRESS 🟨 | 15 of 16 | 3 |
+| [#942 Add a Stopwatch class for performance measurement](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) | IN PROGRESS 🟨 | 3 of 3 | 3 |
+| [#963 Support transition screens from tweens](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) | IN PROGRESS 🟨 | 2 of 3 | 3 |
 | [#1316 Add a range slider with two handles](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) | IN PROGRESS 🟨 | 4 of 5 | waits for a build |
-| [#1551 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) | IN PROGRESS 🟨 | 4 of 5 | waits for a build |
+| [#1551 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) | IN PROGRESS 🟨 | 4 of 6 | waits for a build |
 
 ### In the builds and in work tonight
 
@@ -280,12 +288,12 @@ A task can be merged into its feature while the feature itself is not merged yet
 
 #### #950 Fix misleading class_name errors in headless and check-only runs
 
-6 of 8 tasks done. Build: waits for a build.
+7 of 8 tasks done. Build: waits for a build.
 
 <details>
 <summary>Tasks and pull requests of #950</summary>
 
-- [IN PROGRESS]🟨 [ISSUE #950 - FEATURE 📦 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) (6 of 8 tasks closed)
+- [IN PROGRESS]🟨 [ISSUE #950 - FEATURE 📦 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) (7 of 8 tasks closed)
   - [DONE]✅ [ISSUE #2421 - CODE 💻 Refactor the class name search of the editor into its own class](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2421), closed 2026-12-23 02:40
     - [MERGED]🟪 [PR #2442 - Move the class name search of the editor into GlobalClassScanner](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2442), merged 2026-12-23 02:40
   - [DONE]✅ [ISSUE #2422 - CODE 💻 Add fresh class names to runs without the editor](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2422), closed 2026-12-23 02:46
@@ -297,24 +305,14 @@ A task can be merged into its feature while the feature itself is not merged yet
   - [DONE]✅ [ISSUE #2641 - BUGFIX 🔨 Fix the class list that a mounted pack brings back](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2641), closed 2026-12-23 09:15
     - [MERGED]🟪 [PR #2646 - Fix the class list that a mounted pack brings back](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2646), merged 2026-12-23 09:14
   - [PLANNED]🟦 [ISSUE #2660 - PERFORMANCE ⚡ Measure the time to find the class names before a run](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2660)
-  - [PLANNED]🟦 [ISSUE #2661 - CODE 💻 Optimize the search for class names before a run](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2661)
+  - [DONE]✅ [ISSUE #2661 - CODE 💻 Optimize the search for class names before a run](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2661), closed 2026-12-23 11:54
+    - [MERGED]🟪 [PR #2670 - Optimize the search for class names before a run](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2670), merged 2026-12-23 11:54
 
 </details>
 
-#### #942 Add a Stopwatch class for performance measurement
-
-3 of 3 tasks done. Build: waits for a build.
-
-- [IN PROGRESS]🟨 [ISSUE #942 - FEATURE 📦 Add a Stopwatch class for performance measurement](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) (3 of 3 tasks closed)
-  - [DONE]✅ [ISSUE #2448 - CODE 💻 Add Stopwatch](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2448), closed 2026-12-23 04:17
-    - [MERGED]🟪 [PR #2604 - Add the Stopwatch class with its unit tests and class reference](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2604), merged 2026-12-23 04:17
-  - [DONE]✅ [ISSUE #2449 - FILES 📁 Add the checks and the level example of Stopwatch](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2449), closed 2026-12-23 04:23
-  - [DONE]✅ [ISSUE #2623 - BUGFIX 🔨 Fix the findings of the code review of Stopwatch](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2623), closed 2026-12-23 08:23
-    - [MERGED]🟪 [PR #2629 - Fix the findings of the code review of Stopwatch](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2629), merged 2026-12-23 08:22
-
 #### #797 Add queue and heap methods to Array
 
-7 of 11 tasks done. Build: waits for a build.
+7 of 11 tasks done. Build: 3.
 
 <details>
 <summary>Tasks and pull requests of #797</summary>
@@ -345,20 +343,9 @@ A task can be merged into its feature while the feature itself is not merged yet
 
 </details>
 
-#### #963 Support transition screens from tweens
-
-2 of 3 tasks done. Build: waits for a build.
-
-- [IN PROGRESS]🟨 [ISSUE #963 - FEATURE 📦 Support transition screens from tweens](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) (2 of 3 tasks closed)
-  - [DONE]✅ [ISSUE #2470 - CODE 💻 Add the transition step of Tween](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2470), closed 2026-12-23 04:33
-    - [MERGED]🟪 [PR #2607 - Add the transition step of Tween](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2607), merged 2026-12-23 04:33
-  - [PLANNED]🟦 [ISSUE #2471 - FILES 📁 Add the checks and the house example of the transition step](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2471)
-  - [DONE]✅ [ISSUE #2625 - BUGFIX 🔨 Fix the findings of the code review of tween transitions](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2625), closed 2026-12-23 08:22
-    - [MERGED]🟪 [PR #2627 - Fix the findings of the code review of tween transitions](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2627), merged 2026-12-23 08:21
-
 #### #920 Add DateTime Datatype and DateTimePicker Control
 
-15 of 16 tasks done. Build: waits for a build.
+15 of 16 tasks done. Build: 3.
 
 <details>
 <summary>Tasks and pull requests of #920</summary>
@@ -398,6 +385,28 @@ A task can be merged into its feature while the feature itself is not merged yet
 
 </details>
 
+#### #942 Add a Stopwatch class for performance measurement
+
+3 of 3 tasks done. Build: 3.
+
+- [IN PROGRESS]🟨 [ISSUE #942 - FEATURE 📦 Add a Stopwatch class for performance measurement](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) (3 of 3 tasks closed)
+  - [DONE]✅ [ISSUE #2448 - CODE 💻 Add Stopwatch](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2448), closed 2026-12-23 04:17
+    - [MERGED]🟪 [PR #2604 - Add the Stopwatch class with its unit tests and class reference](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2604), merged 2026-12-23 04:17
+  - [DONE]✅ [ISSUE #2449 - FILES 📁 Add the checks and the level example of Stopwatch](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2449), closed 2026-12-23 04:23
+  - [DONE]✅ [ISSUE #2623 - BUGFIX 🔨 Fix the findings of the code review of Stopwatch](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2623), closed 2026-12-23 08:23
+    - [MERGED]🟪 [PR #2629 - Fix the findings of the code review of Stopwatch](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2629), merged 2026-12-23 08:22
+
+#### #963 Support transition screens from tweens
+
+2 of 3 tasks done. Build: 3.
+
+- [IN PROGRESS]🟨 [ISSUE #963 - FEATURE 📦 Support transition screens from tweens](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) (2 of 3 tasks closed)
+  - [DONE]✅ [ISSUE #2470 - CODE 💻 Add the transition step of Tween](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2470), closed 2026-12-23 04:33
+    - [MERGED]🟪 [PR #2607 - Add the transition step of Tween](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2607), merged 2026-12-23 04:33
+  - [PLANNED]🟦 [ISSUE #2471 - FILES 📁 Add the checks and the house example of the transition step](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2471)
+  - [DONE]✅ [ISSUE #2625 - BUGFIX 🔨 Fix the findings of the code review of tween transitions](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2625), closed 2026-12-23 08:22
+    - [MERGED]🟪 [PR #2627 - Fix the findings of the code review of tween transitions](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2627), merged 2026-12-23 08:21
+
 #### #1316 Add a range slider with two handles
 
 4 of 5 tasks done. Build: waits for a build.
@@ -420,12 +429,12 @@ A task can be merged into its feature while the feature itself is not merged yet
 
 #### #1551 Add an ApplicationParameterServer to read the start parameters
 
-4 of 5 tasks done. Build: waits for a build.
+4 of 6 tasks done. Build: waits for a build.
 
 <details>
 <summary>Tasks and pull requests of #1551</summary>
 
-- [IN PROGRESS]🟨 [ISSUE #1551 - FEATURE 📦 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) (4 of 5 tasks closed)
+- [IN PROGRESS]🟨 [ISSUE #1551 - FEATURE 📦 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) (4 of 6 tasks closed)
   - [DONE]✅ [ISSUE #2473 - CODE 💻 Add ApplicationParameterServer and ApplicationParameter](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2473), closed 2026-12-23 09:15
     - [MERGED]🟪 [PR #2647 - Add ApplicationParameterServer and ApplicationParameter](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2647), merged 2026-12-23 09:15
   - [DONE]✅ [ISSUE #2474 - CODE 💻 Add the formatting of the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2474), closed 2026-12-23 09:33
@@ -435,6 +444,7 @@ A task can be merged into its feature while the feature itself is not merged yet
   - [PLANNED]🟦 [ISSUE #2476 - FILES 📁 Add the checks and the start example of the application parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2476)
   - [DONE]✅ [ISSUE #2655 - BUGFIX 🔨 Fix the findings of the second look at the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2655), closed 2026-12-23 11:22
     - [MERGED]🟪 [PR #2657 - Fix the findings of the second look at the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2657), merged 2026-12-23 11:22
+  - [PLANNED]🟦 [ISSUE #2671 - CODE 💻 Add --user-dir to the engine parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2671)
 
 </details>
 
@@ -900,12 +910,12 @@ Features merged since 2026-12-22.
 
 #### #951 Support streaming a video into a DrawableTexture2D
 
-5 of 8 tasks done.
+6 of 8 tasks done.
 
 <details>
 <summary>Tasks and pull requests of #951</summary>
 
-- [IN PROGRESS]🟨 [ISSUE #951 - FEATURE 📦 Support streaming a video into a DrawableTexture2D](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) (5 of 8 tasks closed), merged 2026-12-23 11:49
+- [IN PROGRESS]🟨 [ISSUE #951 - FEATURE 📦 Support streaming a video into a DrawableTexture2D](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) (6 of 8 tasks closed), merged 2026-12-23 11:49
   - [DONE]✅ [ISSUE #1919 - CODE 💻 Adjust the end of a WebM film to keep its last picture](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1919), closed 2026-12-22 14:29
     - [MERGED]🟪 [PR #2295 - Keep the last picture at the end of a WebM film](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2295), merged 2026-12-22 14:28
   - [DONE]✅ [ISSUE #1922 - CODE 💻 Extend VideoStreamPlayer with a target texture](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1922), closed 2026-12-22 15:12
@@ -917,7 +927,7 @@ Features merged since 2026-12-22.
   - [PLANNED]🟦 [ISSUE #2386 - PLAYTEST 🎮 Test the whole feature: Support streaming a video into a DrawableTexture2D](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2386)
   - [IN PROGRESS]🟨 [ISSUE #2400 - BUGFIX 🔨 Fix the findings of the code review of video into a texture](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2400)
     - [MERGED]🟪 [PR #2403 - Fix the findings of the code review of video into a texture](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2403), merged 2026-12-22 22:28
-  - [PLANNED]🟦 [ISSUE #2644 - PERFORMANCE ⚡ Measure the time to write a video picture into a texture](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2644)
+  - [DONE]✅ [ISSUE #2644 - PERFORMANCE ⚡ Measure the time to write a video picture into a texture](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2644), closed 2026-12-23 11:54
   - [DONE]✅ [ISSUE #2645 - CODE 💻 Optimize writing a video picture into a texture](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2645), closed 2026-12-23 09:16
     - [MERGED]🟪 [PR #2648 - Optimize writing a video picture into a texture](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2648), merged 2026-12-23 09:16
   - [MERGED]🟪 [PR #2667 - Support streaming a video into a DrawableTexture2D](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2667), merged 2026-12-23 11:49
