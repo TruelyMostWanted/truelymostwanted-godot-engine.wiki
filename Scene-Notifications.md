@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116)
 
 `SceneNotificationServer` tells the nodes you choose that something happened. They react in `_notification(what)`. On this page night falls in a village: lamps go on, shops close, animals lie down. Every name is explained in [[Class-SceneNotificationServer]].
@@ -49,7 +49,9 @@ The tab "Scene Notifications" of the debugger shows who was told:
 
 ![Sketch of the Scene Notifications tab: recording, still spreading, filtered, filter without a hit, too many and empty](images/Scene-Notifications/debugger-scene-notifications.png)
 
-<!-- chapter 3: screenshot images/Scene-Notifications/debugger-tab.png -->
+In the editor, while night is still being told:
+
+![The Scene Notifications tab while night is being told: 140 of 301 nodes](images/Scene-Notifications/debugger-tab.png)
 
 ## Data model and files
 
@@ -386,11 +388,11 @@ The game goes on in each case.
 
 The C++ examples above reach the server with `call()` and `connect()`. godot-cpp knows `SceneNotificationServer` by name only if you regenerate `extension_api.json` with this engine. Register `Lamp` and `Sky` in your extension like any other class.
 
-<!-- chapter 3: embed of the C++ example -->
+The test project builds the `Lamp` above as a GDExtension: [`native/src`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/unit-test-projects/scene-notifications/native/src).
 
 ## Example
 
-<!-- chapter 3: link to the folder scene-notifications in the test project -->
+To follow along, open the folder `scene-notifications/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/scene-notifications): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order. Its small village has no animals and spreads one node per frame.
 
 ## Further
 
@@ -403,4 +405,22 @@ The C++ examples above reach the server with `call()` and `connect()`. godot-cpp
 
 ## Measurements
 
-<!-- chapter 3: 10,000 nodes at once and spread, against propagate_notification() -->
+Ryzen 9 9900X, Windows 11, editor build with C# (engine `30359015e`, 2026-12-23).
+
+10,000 nodes with `_notification`, three runs:
+
+| Case | Expected | Measured |
+|---|---|---|
+| At once, `send_to_subtree()` against `propagate_notification()` | at most 2 times as long | 2.3 to 2.4 ms against 2.3 to 2.4 ms, median ratio 1.02 to 1.09, highest 1.19 |
+| Spread, 500 nodes per frame, after the first frame | under 1 ms per frame | median 0.24 to 0.25 ms, highest 0.42 ms |
+
+The editor during a flood of sendings (about 16 million with few nodes each, 190,000 with 200 paths each), mean time per editor frame, three runs. There is no fixed limit: the editor has to stay usable and to tell what it left out.
+
+| Sendings | Tab | Record off (last run) | Record on |
+|---|---|---|---|
+| Few nodes each | hidden | 0.74 ms | 0.77 ms |
+| Few nodes each | visible | 0.74 ms | 0.88 to 0.89 ms |
+| 200 paths each | hidden | 0.65 ms | 0.81 to 0.82 ms |
+| 200 paths each | visible | 0.65 ms | 0.94 to 0.95 ms |
+
+In the last run the slowest frame took 25 ms. The tab kept the last 1,000 sendings and told how many it left out. The editor took 27 MB (few nodes) and 72 MB (200 paths each) more memory, the same in every run.
