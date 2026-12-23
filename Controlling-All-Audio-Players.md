@@ -200,12 +200,12 @@ public partial class Captions : Label
 {
     public override void _Ready()
     {
-        AudioStreamPlayerServer.PlayingChanged += OnPlayingChanged;
+        AudioStreamPlayerServer.Singleton.PlayingChanged += OnPlayingChanged;
     }
 
     public override void _ExitTree()
     {
-        AudioStreamPlayerServer.PlayingChanged -= OnPlayingChanged;
+        AudioStreamPlayerServer.Singleton.PlayingChanged -= OnPlayingChanged;
     }
 
     private void OnPlayingChanged(Node player, bool playing)
@@ -233,8 +233,15 @@ radio_off,/root/Level/House/Radio,Fade Out,,0.0,1.5
 boss_music,Music,Cross Fade,res://music/boss.ogg,0.0,3.0
 ```
 
+[`CSVDeserializer.deserialize_from_file_into()`](Class-CSVDeserializer#deserialize_from_file_into) reads the rows into a list. Set the list as `commands` of an `AudioCommands`:
+
 ```gdscript
-var sounds: AudioCommands = ResourceLoader.load("res://audio/cutscene.csv", "AudioCommands")
+var sounds := AudioCommands.new()
+
+func _ready() -> void:
+	var commands: Array[AudioCommand] = []
+	CSVDeserializer.deserialize_from_file_into("res://audio/cutscene.csv", commands)
+	sounds.commands = commands
 
 func start() -> void:
 	AudioStreamPlayerServer.execute_commands(sounds)
@@ -244,7 +251,14 @@ func only_radio() -> void:
 ```
 
 ```csharp
-private AudioCommands _sounds = ResourceLoader.Load<AudioCommands>(path: "res://audio/cutscene.csv", typeHint: "AudioCommands");
+private AudioCommands _sounds = new AudioCommands();
+
+public override void _Ready()
+{
+    var commands = new Godot.Collections.Array<AudioCommand>();
+    CsvDeserializer.DeserializeFromFileInto(path: "res://audio/cutscene.csv", target: commands);
+    _sounds.Commands = commands;
+}
 
 public void Start()
 {

@@ -130,6 +130,38 @@ On invalid input, nothing changes:
 
 Runs all commands in order. If one fails, the others still run. Returns `OK` or the first error. On invalid input: `null` gives an error and `ERR_INVALID_PARAMETER`.
 
+The commands can come from a CSV file. [`CSVDeserializer.deserialize_from_file_into()`](Class-CSVDeserializer#deserialize_from_file_into) reads the rows into a list:
+
+**GDScript**
+```gdscript
+var sounds := AudioCommands.new()
+
+func _ready() -> void:
+	var commands: Array[AudioCommand] = []
+	CSVDeserializer.deserialize_from_file_into("res://audio/cutscene.csv", commands)
+	sounds.commands = commands
+
+func start() -> void:
+	AudioStreamPlayerServer.execute_commands(sounds)
+```
+
+**C#**
+```csharp
+private AudioCommands _sounds = new AudioCommands();
+
+public override void _Ready()
+{
+    var commands = new Godot.Collections.Array<AudioCommand>();
+    CsvDeserializer.DeserializeFromFileInto(path: "res://audio/cutscene.csv", target: commands);
+    _sounds.Commands = commands;
+}
+
+public void Start()
+{
+    AudioStreamPlayerServer.ExecuteCommands(commands: _sounds);
+}
+```
+
 ### find_player
 `Node` **find_player**(pattern: `String`) const
 
