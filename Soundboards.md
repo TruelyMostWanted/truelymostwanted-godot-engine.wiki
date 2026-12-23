@@ -394,7 +394,7 @@ The game goes on in each case.
 
 | What you see | Why |
 |---|---|
-| An error with the name of a sound | The name is not in the bank, or has no sound there. |
+| An error with the name of a sound | The name is not in the bank, or has no sound there. The Scene dock shows a warning. |
 | The pad is silent, without an error | It has no bank or no name. The Scene dock shows a warning. |
 | MIDI does nothing | `OS.open_midi_inputs()` is missing, or on Windows another program uses the device. |
 | A loop does not stop | "Toggle Mode" is off. Call `stop()`, and turn it on. |

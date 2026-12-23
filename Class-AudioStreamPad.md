@@ -58,6 +58,7 @@ The inspector shows a warning at the node in these cases:
 |---|---|
 | No `sound_bank` or no name | The pad is silent. |
 | A name that is not in the bank | Often a typing mistake. |
+| A name that is in the bank, but has no sound | The entry in the bank is still empty. The pad does not play this name. |
 | A sound that loops, with `toggle_mode` off | Nobody can stop it with the pad. |
 
 ## Properties
@@ -100,7 +101,7 @@ The file with the sounds. A new bank stops the pad. On invalid input: without a 
 
 Names in the bank. All play at once. For another sound on each press, put an `AudioStreamRandomizer` behind one name. The inspector offers the names of the bank. A change counts from the next press on.
 
-On invalid input: a name that is not in the bank, or has no sound, gives an error on each press. The other names still play. An empty list plays nothing and gives no error.
+On invalid input: a name that is not in the bank, or has no sound, gives an error on each press. The other names still play. An empty list plays nothing and gives no error. The editor shows a [warning](#description) at the node in all three cases.
 
 ### velocity_sensitive
 `bool` **velocity_sensitive**
@@ -133,6 +134,7 @@ Stops all sounds of the pad at once. A lit pad goes out and emits `toggled(false
 | Why is there no loop setting? | The sound loops itself, and `toggle_mode` switches it. (decided by the agent, 2026-12-19) | `rain.toggle_mode = true` |
 | Why 4 hits at once? | With 1, quick hits cut each other off. (decided by the agent, 2026-12-19) | `hihat.max_polyphony = 1` |
 | Does it need #927? | No. If #927 comes, the players of pads can be in its list, named after their sounds. (decided by the agent, 2026-12-19) | `kick.is_playing()` |
+| Does the editor warn about a name that is in the bank but has no sound? | Yes, before the game runs. (decided by me, 2026-12-23) | `The name "crash" has no sound in the bank "drums.tres".` |
 | Where does the sound come from? | From the middle, as with `AudioStreamPlayer`. A pad is part of the screen, not of the world. (decided by the agent, 2026-12-19) | `pad.bus = &"Drums"` |
 
 ## Example
