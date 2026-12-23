@@ -70,7 +70,8 @@ godot --headless --max-fps 30 -- --level=2 --name "Red Fox" --hardcore
 
 - `--level=2` and `--level 2` both give `2`. Only the first `=` counts.
 - The next word is the value if it does not start with a dash. Negative numbers are fine. To be sure, write `=`.
-- The engine itself only knows the form with a space. `--max-fps=30` is not used by it, so it is a parameter of the game.
+- The engine itself reads the form with a space. `--max-fps=30` is not used by it, so it is a parameter of the game.
+- The only exception is `--streaming-assets-path=...` in debug builds: there the engine only reads the form with `=`.
 - What the engine uses is never the value of another parameter. In `--custom foo.tscn` before `--`, the engine starts that scene.
 - Given twice, the last value counts. `get_values()` returns all.
 - `%20` arrives as a space, always.
@@ -147,10 +148,11 @@ On invalid input: an unknown name gives `false`, without an error.
 
 Returns the parameters as a list for `OS.create_instance()` and `OS.set_restart_on_exit()`. The new game gets the same parameters. `--` is added where it is needed.
 
-- A relative `--path` becomes the full path, because the game already stands in that folder.
+- A relative `--path` or `project.godot` becomes the full path, because the game already stands in that folder.
 - The connection to the editor is left out. Otherwise the second game would also connect to the debugger and the Game tab.
 - On invalid input: a filter that matches nothing gives an empty list.
 - It contains all values, also secret ones.
+- With `KIND_GAME` alone, the parameters of the engine are missing. If the list then starts with a scene file of the game, such as `save.tscn`, the engine starts that scene. Put `--` in front of such a list.
 - On Windows, `OS.create_process()` and `OS.execute()` lose a `"`, an empty value and a `\` at the end. The two calls above keep them.
 
 ### to_command_line
@@ -161,6 +163,7 @@ Returns the same list as one line of text, without the program. The quotes fit t
 - The value of every parameter in `hidden_names` is shown as `***`. On invalid input: a name that was not passed is ignored.
 - The password of `--remote-fs-password` is always hidden.
 - To start a game, use `to_arguments()`. The line is for people.
+- The command prompt of Windows replaces `%NAME%` in a line, also between quotes. No quotes can prevent that.
 
 ## Decisions
 
