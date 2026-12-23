@@ -156,11 +156,12 @@
 </details>
 
 <details>
-<summary><b>Arrays and C#</b> (3)</summary>
+<summary><b>Arrays and C#</b> (4)</summary>
 
 - [Array capacity](Array-Capacity)
 - [Packed Array Views](Packed-Array-Views)
 - [Children of a Type](Children-of-a-Type)
+- [Queues and heaps with Array](Array-Queues-And-Heaps)
 
 </details>
 
@@ -300,10 +301,11 @@
 </details>
 
 <details>
-<summary><b>Game flow</b> (6)</summary>
+<summary><b>Game flow</b> (7)</summary>
 
 - [Time](Time)
 - [Scene Transitions](Scene-Transitions)
+- [Tween Transitions](Tween-Transitions)
 - [Commands](Commands)
 - [Statistics](Statistics)
 - [Achievements](Achievements)
@@ -462,13 +464,15 @@
 </details>
 
 <details>
-<summary><b>Engine and scene tree</b> (5)</summary>
+<summary><b>Engine and scene tree</b> (7)</summary>
 
+- [Array](Class-Array)
 - [Engine](Class-Engine)
 - [Node](Class-Node)
 - [OS](Class-OS)
 - [SceneTree](Class-SceneTree)
 - [SeedServer](Class-SeedServer)
+- [Tween](Class-Tween)
 
 </details>
 
@@ -687,7 +691,7 @@
 </details>
 
 <details>
-<summary><b>Screens and progress</b> (7)</summary>
+<summary><b>Screens and progress</b> (8)</summary>
 
 - [LoadingScreen](Class-LoadingScreen)
 - [ProgressBarServer](Class-ProgressBarServer)
@@ -695,6 +699,7 @@
 - [ScreenshotServer](Class-ScreenshotServer)
 - [SplashScreen](Class-SplashScreen)
 - [TransitionScreen](Class-TransitionScreen)
+- [TransitionScreenTweener](Class-TransitionScreenTweener)
 - [ViewportServer](Class-ViewportServer)
 
 </details>

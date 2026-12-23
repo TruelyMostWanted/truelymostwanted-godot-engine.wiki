@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
 
 An `Array` can be a waiting line, a stack, a priority queue or a sorted list. This page builds a small battle with three of them: enemies wait at the gate, the unit with the smallest time acts next, and the best scores stay in order. Every name is explained in [[Class-Array]].
@@ -42,8 +42,6 @@ The tooltip explains each one:
 The finished battle:
 
 ![Battle screen with the next turns, the waiting line at the gate and the best scores](images/Array-Queues-And-Heaps/game-battle.png)
-
-<!-- chapter 3: real screenshots instead of the sketches -->
 
 ## Data model and files
 
@@ -352,15 +350,39 @@ The console shows an error and the game goes on.
 | A read-only array | an error, the array stays as it is. C# throws `InvalidOperationException` |
 | A `String` in an `Array[int]` | an error, the array stays as it is |
 
-![Debugger with three errors and the empty error list](images/Array-Queues-And-Heaps/debugger-errors.png)
+![Debugger with the errors of a wrong use](images/Array-Queues-And-Heaps/debugger-errors.png)
 
 ### C++ (GDExtension)
 
-<!-- chapter 3: C++ example -->
+The same waiting line and turn order in a GDExtension class. godot-cpp knows the new methods when its bindings are generated from the `extension_api.json` of this engine.
+
+```cpp
+TypedArray<String> gate; // Waiting line, the first one is at index 0.
+TypedArray<Array> turns; // Priority queue of [time, unit].
+
+void BattleQueue::add_to_gate(const String &p_name) {
+	gate.enqueue(p_name);
+}
+
+String BattleQueue::let_one_in() {
+	if (gate.is_empty()) {
+		return String(); // Nobody waits.
+	}
+	return gate.dequeue();
+}
+
+void BattleQueue::add_unit(Object *p_unit, int64_t p_time) {
+	turns.enqueue_by_priority(Array::make(p_time, p_unit));
+}
+```
+
+The whole class is in [`unit-test-projects/array-queues-and-heaps/native`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/unit-test-projects/array-queues-and-heaps/native).
 
 ## Example
 
-<!-- chapter 3: link to the battle scene in the test project -->
+In GDScript and C#: [`minimal-test-projects/array-queues-and-heaps`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/array-queues-and-heaps)
+
+The battle from above, with the waiting line, the next turns and the best scores.
 
 ## Further
 
@@ -372,4 +394,13 @@ The console shows an error and the game goes on.
 
 ## Measurements
 
-<!-- chapter 3: measurements -->
+Ryzen 9 9900X, Windows 11, editor build, called from GDScript, medians of 20 starts. Phone and web are not measured.
+
+| What | Expected | Measured |
+|---|---|---|
+| `pop_front()` + `push_back()`, 100,000 against 100 elements | at most 2 times | 1.07 times, 116 against 108 ns |
+| `push_front()`, 100,000 against 100 elements | at most 2 times | 1.25 times, 94 against 75 ns |
+| Read by index, before 109.7 ns | same within the noise | 109.5 ns |
+| `push_back()`, before 75.8 ns | same within the noise | 75.3 ns |
+| Memory of an empty array | 64 bytes, as before | 64 bytes |
+| Memory of an array in use | at most 8 bytes more | 8 bytes more |

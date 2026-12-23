@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963)
 
 A tween can run a whole transition as one of its steps: the picture goes dark, the next scene loads, the picture comes back, and then the next step starts. This page does it for a player who leaves a house and for stairs inside of it. Every name is explained in [[Class-Tween]] and [[Class-TransitionScreenTweener]].
@@ -23,8 +23,7 @@ A tween can run a whole transition as one of its steps: the picture goes dark, t
 &emsp;4.7\. [When something goes wrong](#when-something-goes-wrong)<br>
 &emsp;4.8\. [C++ (GDExtension)](#c-gdextension)<br>
 5\. [Example](#example)<br>
-6\. [Further](#further)<br>
-7\. [Measurements](#measurements)
+6\. [Further](#further)
 <!-- /toc -->
 
 ## When to use it
@@ -40,13 +39,11 @@ A tween can run a whole transition as one of its steps: the picture goes dark, t
 
 The tween waits while the garden loads. The door opens before it, the name of the place appears after it.
 
-![Sketch of the player leaving the house: wipe to black, loading, the garden appears, and the steps of the tween below](images/Tween-Transitions/game-leave-house.png)
+![The player leaves the house: wipe to black, loading bar, the garden appears](images/Tween-Transitions/game-leave-house.png)
 
 The script editor completes the name:
 
-![Sketch of the script editor with completion and help](images/Tween-Transitions/script-editor.png)
-
-<!-- chapter 3: screenshot images/Tween-Transitions/leave-house.png -->
+![Script editor with completion and help of tween_transition_screen](images/Tween-Transitions/script-editor.png)
 
 ## Data model and files
 
@@ -142,7 +139,7 @@ tween->call("tween_transition_screen", "res://garden.tscn", wipe);
 
 Leave the path out and set a covered callback. It runs once, when nothing can be seen.
 
-![Sketch of the stairs: fade to black, the player is moved, the upper floor appears](images/Tween-Transitions/game-stairs.png)
+![The stairs: the house, the fade to black, the upper floor](images/Tween-Transitions/game-stairs.png)
 
 **GDScript**
 ```gdscript
@@ -210,7 +207,7 @@ Here `create_tween()` is right, because the stairs stay. The callback also works
 
 Some players get sick from moving pictures. Give them the plain fade instead of the wipe.
 
-![Sketch of the same moment as a wipe and as a fade](images/Tween-Transitions/game-less-motion.png)
+![The same moment as a wipe and as a fade](images/Tween-Transitions/game-less-motion.png)
 
 **GDScript**
 ```gdscript
@@ -311,7 +308,7 @@ void Travel::on_transition_finished() {
 
 ### When something goes wrong
 
-![Sketch of the Errors tab with the two warnings and three errors](images/Tween-Transitions/debugger.png)
+![Errors tab with the two warnings and three errors](images/Tween-Transitions/debugger.png)
 
 | What you see | Why |
 |---|---|
@@ -326,11 +323,9 @@ void Travel::on_transition_finished() {
 
 The C++ examples use `call()` and `connect()` for the new step. godot-cpp knows `tween_transition_screen()` and `TransitionScreenTweener` by name only if you regenerate `extension_api.json` with this engine. In step 6, `step` is a `Ref<RefCounted>` and `Travel` an autoload, so both are still there after the scene change.
 
-<!-- chapter 3: embed of the C++ example -->
-
 ## Example
 
-<!-- chapter 3: embed of the house and the garden from the test project, GDScript and C# -->
+In GDScript and C#: [`minimal-test-projects/tween-transitions`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/tween-transitions)
 
 The house from above: the door leads to the garden, the stairs to the upper floor, and a switch turns on reduced motion.
 
@@ -341,7 +336,3 @@ The house from above: the door leads to the garden, the stairs to the upper floo
 - Works on Windows, Linux, macOS, Android, iOS and the web. Without threads, the next scene starts to load when the screen is dark.
 - Only one transition runs at a time.
 - Issue: [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963)
-
-## Measurements
-
-<!-- chapter 3: only if something is measured -->
