@@ -242,11 +242,11 @@ Night falls, and lamps, shops and animals react in their `_notification(what)`. 
 
 #### Add queue and heap methods to `Array`
 
-**State:** 🔵 Frozen · **Guide:** [Queues and heaps with Array](Array-Queues-And-Heaps) · **Issue:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
+**State:** 🔵 Frozen · **Guide:** [Queues, stacks and priorities with Array](Array-Queues-And-Heaps) · **Issue:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
 
 <a href="Array-Queues-And-Heaps"><img src="images/Array-Queues-And-Heaps/game-battle.png" alt="Battle screen with the next turns, the waiting line at the gate and the best scores" width="100%"></a>
 
-`Array` stays the one type for lists, stacks and queues. `pop_front()` and the new `enqueue()` / `dequeue()` become fast (today every call moves all elements), and `heap_push()`, `heap_pop()` and `heap_peek()` turn any array into a priority queue. `insert_sorted()` keeps an array sorted next to `bsearch()`. Works in GDScript, C# and C++, typed and untyped.
+`Array` stays the one type for lists, stacks and queues. `pop_front()` and the new `enqueue()` / `dequeue()` become fast (today every call moves all elements), and `enqueue_by_priority()`, `dequeue_by_priority()` and `peek_by_priority()` turn any array into a priority queue. Both ends also get the names you know from other languages, such as `add_front()`, `remove_back()`, `push()` and `pop()`. `insert_sorted()` keeps an array sorted next to `bsearch()`. Works in GDScript, C# and C++, typed and untyped.
 
 ---
 
