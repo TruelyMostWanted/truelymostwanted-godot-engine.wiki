@@ -1,6 +1,6 @@
 # Current Report
 
-**Last update: 2026-12-23 11:33.** Four features of build 1 are merged: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) and [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116). Build 2 is tested: [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) are green and get merged after a short build of their own. [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) and [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) are red, they are fixed and go into build 3. Build 3 is written: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920), [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942), [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963), [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316), [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) and the fix [#2639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2639).
+**Last update: 2026-12-23 11:37.** Four features of build 1 are merged: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) and [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116). Build 2 is tested: [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) are green and get merged after a short build of their own. [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) and [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) are red, they are fixed and go into build 3. Build 3 is written: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920), [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942), [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963), [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316), [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) and the fix [#2639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2639).
 
 This dashboard shows how far version 0.4.0 is, what runs now and what needs your decision.
 
@@ -76,6 +76,8 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 
 Since 2026-12-23 04:00, the newest first.
 
+- 2026-12-23 11:36: Three fixes have their issues: [#2659](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2659) for the missing warning of [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948), [#2661](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2661) for the search time of [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) (measured in [#2660](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2660)), [#2662](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2662) for gamepad A of [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953). They go into build 3
+- 2026-12-23 11:36: The short build of the five green features [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) has started
 - 2026-12-23 11:30: [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) is red: a real export with C# shows 14 of 15 warnings. [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) is red: too slow
 - 2026-12-23 11:30: Build 2 is tested: 3808 unit tests green, in the release template 3288 green. [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) are green
 - 2026-12-23 11:23: All findings of the second looks at [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) ([#2652](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2652)), [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) ([#2654](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2654)) and [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) ([#2655](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2655), 15 findings) are fixed. All seven parts of build 3 are written, nothing of them has run yet
@@ -228,8 +230,8 @@ Since 2026-12-23 04:00, the newest first.
 | [#944 Report background, focus and window changes on all platforms](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) | IN PROGRESS 🟨 | 9 of 11 | 2, running |
 | [#948 Report res:// files that are missing from the export](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) | IN PROGRESS 🟨 | 3 of 4 | 2, running |
 | [#949 Add a start parameter to choose the user:// folder](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949) | IN PROGRESS 🟨 | 4 of 7 | 2, running |
-| [#950 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) | IN PROGRESS 🟨 | 6 of 6 | 2, running |
-| [#953 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) | IN PROGRESS 🟨 | 5 of 5 | 2, running |
+| [#950 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) | IN PROGRESS 🟨 | 6 of 8 | 2, running |
+| [#953 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) | IN PROGRESS 🟨 | 5 of 6 | 2, running |
 | [#942 Add a Stopwatch class for performance measurement](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) | IN PROGRESS 🟨 | 3 of 3 | waits for a build |
 | [#797 Add queue and heap methods to Array](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) | IN PROGRESS 🟨 | 7 of 11 | waits for a build |
 | [#963 Support transition screens from tweens](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) | IN PROGRESS 🟨 | 2 of 3 | waits for a build |
@@ -361,12 +363,12 @@ A task can be merged into its feature while the feature itself is not merged yet
 
 #### #950 Fix misleading class_name errors in headless and check-only runs
 
-6 of 6 tasks done. Build: 2, running.
+6 of 8 tasks done. Build: 2, running.
 
 <details>
 <summary>Tasks and pull requests of #950</summary>
 
-- [IN PROGRESS]🟨 [ISSUE #950 - FEATURE 📦 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) (6 of 6 tasks closed)
+- [IN PROGRESS]🟨 [ISSUE #950 - FEATURE 📦 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) (6 of 8 tasks closed)
   - [DONE]✅ [ISSUE #2421 - CODE 💻 Refactor the class name search of the editor into its own class](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2421), closed 2026-12-23 02:40
     - [MERGED]🟪 [PR #2442 - Move the class name search of the editor into GlobalClassScanner](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2442), merged 2026-12-23 02:40
   - [DONE]✅ [ISSUE #2422 - CODE 💻 Add fresh class names to runs without the editor](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2422), closed 2026-12-23 02:46
@@ -377,17 +379,19 @@ A task can be merged into its feature while the feature itself is not merged yet
     - [MERGED]🟪 [PR #2611 - Fix the findings of the code review of the class names](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2611), merged 2026-12-23 04:42
   - [DONE]✅ [ISSUE #2641 - BUGFIX 🔨 Fix the class list that a mounted pack brings back](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2641), closed 2026-12-23 09:15
     - [MERGED]🟪 [PR #2646 - Fix the class list that a mounted pack brings back](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2646), merged 2026-12-23 09:14
+  - [PLANNED]🟦 [ISSUE #2660 - PERFORMANCE ⚡ Measure the time to find the class names before a run](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2660)
+  - [PLANNED]🟦 [ISSUE #2661 - CODE 💻 Optimize the search for class names before a run](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2661)
 
 </details>
 
 #### #953 Add a mute button node for games
 
-5 of 5 tasks done. Build: 2, running.
+5 of 6 tasks done. Build: 2, running.
 
 <details>
 <summary>Tasks and pull requests of #953</summary>
 
-- [IN PROGRESS]🟨 [ISSUE #953 - FEATURE 📦 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) (5 of 5 tasks closed)
+- [IN PROGRESS]🟨 [ISSUE #953 - FEATURE 📦 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) (5 of 6 tasks closed)
   - [DONE]✅ [ISSUE #2418 - ART 🧱 Add the two pictures of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2418), closed 2026-12-23 02:38
     - [MERGED]🟪 [PR #2429 - Add the two pictures of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2429), merged 2026-12-23 02:38
   - [DONE]✅ [ISSUE #2419 - CODE 💻 Add AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2419), closed 2026-12-23 02:44
@@ -397,6 +401,7 @@ A task can be merged into its feature while the feature itself is not merged yet
     - [MERGED]🟪 [PR #2621 - Fix the findings of the code review of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2621), merged 2026-12-23 05:02
   - [DONE]✅ [ISSUE #2642 - BUGFIX 🔨 Fix the test setup of the AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2642), closed 2026-12-23 09:17
     - [MERGED]🟪 [PR #2649 - Fix the test setup of the AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2649), merged 2026-12-23 09:17
+  - [PLANNED]🟦 [ISSUE #2662 - BUGFIX 🔨 Fix gamepad A and the blurry big icon of the mute button](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2662)
 
 </details>
 
