@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316)
 
 Let a player pick a span with one slider and two handles, such as a price from 1,000 € to 25,000 €. This page builds the filter of a shop. Every name is explained on its class page: [[Class-Interval]], [[Class-RangeSlider]], [[Class-HRangeSlider]], [[Class-VRangeSlider]].
@@ -26,8 +26,7 @@ Let a player pick a span with one slider and two handles, such as a price from 1
 &emsp;3.11\. [When something goes wrong](#when-something-goes-wrong)<br>
 &emsp;3.12\. [C++ (GDExtension)](#c-gdextension)<br>
 4\. [Example](#example)<br>
-5\. [Further](#further)<br>
-6\. [Measurements](#measurements)
+5\. [Further](#further)
 <!-- /toc -->
 
 ## Where you see it
@@ -623,7 +622,3 @@ The shop from above: six goods from 1,000 € to 24,900 €, the slider, two num
 - One value instead of two: `HSlider` and `VSlider`.
 - A duration instead of a number: [[Class-TimeSpanPicker]].
 - Issue: [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316)
-
-## Measurements
-
-<!-- chapter 3: the five positions of the uneven scale, next to HSlider -->

@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551)
 
 Start your game with parameters, such as a level or a player name, and read them in a script. Related: [[Class-ApplicationParameterServer]], [[Class-ApplicationParameter]], [[Command-Line-Runs]].
@@ -29,7 +29,7 @@ Start your game with parameters, such as a level or a player name, and read them
 
 In the editor, under Debug, "Customize Run Instances...". The lower part shows what the chosen game will get:
 
-![Sketch of the Run Instances window with the parameters and the command line of the second game](images/Application-Parameters/run-instances.png)
+![Run Instances with the parameters of the second game](images/Application-Parameters/final-run-instances.png)
 
 In a script:
 
@@ -231,7 +231,7 @@ You do not need `--` here, as long as the engine has no parameter with the same 
 
 The lower part also shows mistakes:
 
-![Sketch of the lower part without parameters, with a typo, with a missing quote and with a program in front](images/Application-Parameters/run-instances-states.png)
+![The lower part without parameters, with a typo, with a missing quote and with a program in front](images/Application-Parameters/final-run-instances-states.png)
 
 ### When something goes wrong
 

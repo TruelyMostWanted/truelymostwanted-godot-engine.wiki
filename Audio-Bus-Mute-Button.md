@@ -29,8 +29,6 @@ A button that turns the sound of one audio bus off and on and shows its state. T
 
 Next to the slider of a bus, or alone in a corner of the game:
 
-![Sketch of an audio menu with sliders and mute buttons, and of one mute button alone in a game](images/Audio-Bus-Mute-Button/game-audio-menu.png)
-
 The audio menu of the test project, with the bus Music muted:
 
 ![Audio menu with three sliders and mute buttons, Music muted, and one mute button alone in the corner](images/Audio-Bus-Mute-Button/audio-menu.png)

@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **LAST UPDATED IN:** -<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316)
 
 **Inherits:** [Interval](Class-Interval) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
@@ -52,7 +52,7 @@ Abstract base class for sliders with two handles, with which a player picks a lo
 
 Put an [HRangeSlider](Class-HRangeSlider) or a [VRangeSlider](Class-VRangeSlider) into your scene. `RangeSlider` itself is abstract. The range, the two values and their signals come from [Interval](Class-Interval): the whole range goes from [min_value](Class-Interval#min_value) to [max_value](Class-Interval#max_value), the two handles are [lower_value](Class-Interval#lower_value) and [upper_value](Class-Interval#upper_value).
 
-![Sketch of all states of the slider: normal, pointer, dragging, focus on each handle, locked, both handles on one spot, ticks](images/Range-Sliders/handle-states.png)
+![The two handles: idle, mouse over, both on one spot, focus on each, dragged with ticks, and not editable](images/Range-Sliders/final-handle-states.png)
 
 - **Order:** a handle stops at the other one, or at [min_distance](Class-Interval#min_distance) before it. It never pushes it and they never swap.
 - **Press:** a handle comes first. If the areas of both handles cover the pointer, the nearer one is taken. The part between the areas moves both handles, and their distance in values stays. A press on the empty track brings the nearest handle there and drags it on. The pressed handle gets the focus.

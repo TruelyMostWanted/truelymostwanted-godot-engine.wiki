@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **LAST UPDATED IN:** -<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)
 
 **Inherits:** [VBoxContainer](https://docs.godotengine.org/en/stable/classes/class_vboxcontainer.html) < [BoxContainer](https://docs.godotengine.org/en/stable/classes/class_boxcontainer.html) < [Container](https://docs.godotengine.org/en/stable/classes/class_container.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
@@ -95,7 +95,11 @@ Emitted each time the player changes the date: on a picked day, on every arrow s
 
 | Version | Type | Name | Description |
 |---|---|---|---|
-| 0.4.0 | `int` | buttons_height = `32` | Minimum height of days, arrows and the buttons of the month in pixels, as in `TimeSpanPicker`. Use 44 for touch. On invalid input: a negative number counts as 0, the buttons are then as high as their text needs. |
+| 0.4.0 | `int` | buttons_height = `24` | Minimum height of days, arrows and the buttons of the month in pixels, as in `TimeSpanPicker`. Use 44 for touch. On invalid input: a negative number counts as 0, the buttons are then as high as their text needs. |
+| 0.4.0 | `int` | weekday_font_size = `13` | Font size of the weekdays above the days. |
+| 0.4.0 | `StyleBox` | day_picked | Background of the picked day. |
+| 0.4.0 | `Color` | day_picked_font_color | Color of the number of the picked day. |
+| 0.4.0 | `StyleBox` | day_today | Frame of the current day. |
 
 Colors, fonts and icons come from the theme of `Button`, `OptionButton`, `SpinBox` and `Label`.
 

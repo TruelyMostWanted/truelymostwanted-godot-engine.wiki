@@ -40,11 +40,9 @@ A negative duration shows a minus in each field that is not zero: 2 hours and 30
 
 In a game, the player sets a duration with the number fields of a `TimeSpanPicker`:
 
-![Drawing of the TimeSpanPicker: filled, empty, disabled, at the upper limit, at the lower limit, and negative](images/Durations/time-span-picker-states.png)
+![The TimeSpanPicker: filled, empty, disabled, at the upper limit, at the lower limit, and negative](images/Durations/time-span-picker-states.png)
 
-![Drawing of a game menu with a TimeSpanPicker for minutes and seconds](images/Durations/game-timer-menu.png)
-
-The pictures of the picker on this page are drawings, until screenshots replace them.
+![A game menu with a TimeSpanPicker for minutes and seconds](images/Durations/game-timer-menu.png)
 
 ## Data model and files
 
@@ -272,7 +270,7 @@ public override void _Ready()
 
 `TimeSpanPickerButton` shows `04:00:00` and opens the same fields in a popup. It has the same limits and `_visible` properties. Enter, gamepad A or a click outside keeps the new duration, Esc or gamepad B brings the old one back.
 
-![Drawing of the TimeSpanPickerButton: closed, empty, disabled, with focus, popup open and popup at the limit](images/Durations/time-span-picker-buttons.png)
+![The TimeSpanPickerButton: closed, empty, disabled, with focus, popup open and popup at the limit](images/Durations/time-span-picker-buttons.png)
 
 ```gdscript
 button.value = chest.wait_time
@@ -290,7 +288,7 @@ button.PopupClosed += SaveGame;  // once, not on every step
 
 With `TimeSpanDialog`, your game gets the duration only on OK. Cancel changes nothing.
 
-![Drawing of the TimeSpanDialog: open and at the lower limit](images/Durations/time-span-picker-dialogs.png)
+![The TimeSpanDialog: open and at the lower limit](images/Durations/time-span-picker-dialogs.png)
 
 ```gdscript
 dialog.value = chest.wait_time

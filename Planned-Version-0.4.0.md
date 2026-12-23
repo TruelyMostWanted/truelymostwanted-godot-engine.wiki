@@ -190,7 +190,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 <a href="Dates-And-Times"><img src="images/DateTime/script-editor-date.png" alt="Sketch of the script editor: the hour of a date is changed, a warning for a change to a copy, and the error for month 13 in the output" width="100%"></a>
 
-[`DateTime`](Class-DateTime) is one value for a date and a time, for GDScript, C# and C++. You compare it, add days and save it. Inside it is UTC, and a player sees local time.
+[`DateTime`](Class-DateTime) is one value for a date and a time, for GDScript and C#. C++ extensions [use it through `Variant`](Durations#c-gdextension). You compare it, add days and save it. Inside it is UTC, and a player sees local time.
 
 - In C# it is `Godot.DateTime`, next to `System.DateTime`.
 - There is no database of time zone names, only fixed offsets and the zone of the system.
@@ -694,7 +694,7 @@ The engine reads `.osm` and `.osm.pbf` files, and `OpenStreetMap2D` shows a part
 
 **Needs:** [Add a `DateTime` class for dates and times](#add-a-datetime-class-for-dates-and-times)
 
-<a href="Dates-And-Times"><img src="images/DateTime/date-time-picker-states.png" alt="Sketch of the DateTimePicker: filled, empty, disabled, at the earliest limit, at the latest limit and with a Clear button" width="100%"></a>
+<a href="Dates-And-Times"><img src="images/Dates-And-Times/date-time-picker-states.png" alt="Drawing of the DateTimePicker: filled, empty, disabled, at the earliest limit, at the latest limit and with a Clear button" width="100%"></a>
 
 [`DateTimePicker`](Class-DateTimePicker) is a calendar with a clock for [`DateTime`](Class-DateTime) values. It also comes as a button ([`DateTimePickerButton`](Class-DateTimePickerButton)) and a dialog ([`DateTimeDialog`](Class-DateTimeDialog)), and the inspector uses it. It is part of the [`DateTime`](#add-a-datetime-class-for-dates-and-times) feature.
 

@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)
 
 A `DateTime` holds one moment, such as 24 December 2026 at 18:30. This page builds a guild event: it has a start, a countdown and a menu where the player picks the date. Every name is explained in [[Class-DateTime]], [[Class-DateTimePicker]], [[Class-DateTimePickerButton]] and [[Class-DateTimeDialog]]. For durations, see [[Durations]].
@@ -33,13 +33,13 @@ A `DateTime` holds one moment, such as 24 December 2026 at 18:30. This page buil
 
 ## Where you see it
 
-Export a `DateTime` and the inspector shows one row. A click opens a calendar. The row shows your local time, the tooltip also what is saved.
+Export a `DateTime` and the inspector shows one row. A click opens a calendar. The row shows your local time, as much of it as fits: `24 December 2026, 18:30`, `2026-12-24 18:30` or `2026-12-24`. The tooltip shows all of it, and what is saved.
 
-![Sketch of the inspector: rows with a date, without a date and read-only, the tooltip with local time and UTC, and the open calendar](images/DateTime/inspector-date-row.png)
+![The inspector: rows with a date, without a date and read-only, the open calendar, and the row in a wider dock](images/Dates-And-Times/inspector-date-row.png)
 
 In a game, the player picks a date with a `DateTimePicker`:
 
-![Sketch of the DateTimePicker: filled, empty, disabled, at the earliest limit, at the latest limit and with a Clear button](images/DateTime/date-time-picker-states.png)
+![The DateTimePicker: filled, empty, disabled, at the earliest limit, at the latest limit and with a Clear button](images/Dates-And-Times/date-time-picker-states.png)
 
 <!-- chapter 3: screenshots images/DateTime/ -->
 
@@ -233,7 +233,7 @@ Godot.DateTime godotDate = System.DateTime.Now;  // the same moment
 
 Add a `DateTimePicker` to your menu. Set the limits first, then the value. All of this is in the inspector too.
 
-![Sketch of a game menu: a guild event with the DateTimePicker in the page and a second date as a button](images/DateTime/game-event-date.png)
+![A game menu: a guild event with the DateTimePicker in the page and a second date as a button](images/Dates-And-Times/game-event-date.png)
 
 ```gdscript
 @onready var picker: DateTimePicker = $DateTimePicker
@@ -258,7 +258,7 @@ public override void _Ready()
 
 If the event has already started, the picker shows the current time: a `value` before `min_value` jumps to it, and `value_changed` does not come. The event keeps its old date.
 
-![Sketch of the settings: only a date, 12 hours with Sunday first, German, Arabic, only a time, with seconds](images/DateTime/date-time-picker-variants.png)
+![The settings: only a date, 12 hours with Sunday first, German, Arabic, only a time, with seconds](images/Dates-And-Times/date-time-picker-variants.png)
 
 - Only a day: `time_visible = false`. Only a time: `date_visible = false`.
 - Players in the USA: `first_weekday = Time.WEEKDAY_SUNDAY` and `twelve_hour_clock = true`.
@@ -269,7 +269,7 @@ If the event has already started, the picker shows the current time: a `value` b
 
 `DateTimePickerButton` shows `24 December 2026, 18:30` and opens the same calendar in a popup. Esc or gamepad B brings the old date back.
 
-![Sketch of the DateTimePickerButton: closed, empty, disabled, with focus and with the open popup](images/DateTime/date-time-picker-button.png)
+![The DateTimePickerButton: closed, empty, disabled, with focus and with the open popup](images/Dates-And-Times/date-time-picker-button.png)
 
 ```gdscript
 @onready var start_button: DateTimePickerButton = $StartButton
@@ -292,7 +292,7 @@ startButton.PopupClosed += SaveGame;  // once, not on every step
 
 With `DateTimeDialog`, your game gets the date only on OK. Cancel changes nothing.
 
-![Sketch of the DateTimeDialog: with a date, and empty with a grey OK button](images/DateTime/date-time-dialog.png)
+![The DateTimeDialog: with a date, and empty with a grey OK button](images/Dates-And-Times/date-time-dialog.png)
 
 ```gdscript
 dialog.value = event.starts_at
@@ -358,7 +358,13 @@ What a player types never gives an error in the console:
 
 ### C++ (GDExtension)
 
-<!-- chapter 3: C++ example -->
+An extension uses a date through `Variant`, the same way as a duration: the table and the limits are in [Durations](Durations#c-gdextension). Only the name of the type is another one, `GDEXTENSION_VARIANT_TYPE_DATE_TIME`. Not run yet:
+
+```cpp
+Variant opens_at = Variant::call_static(Variant::Type(GDEXTENSION_VARIANT_TYPE_DATE_TIME), "now");
+opens_at.call("add_days", 1);
+UtilityFunctions::print(opens_at.get("year"), " ", opens_at.call("to_text"));
+```
 
 ## Example
 
@@ -374,8 +380,13 @@ What a player types never gives an error in the console:
 - For the calendar of a game world, see [[Class-ClockCalendar]].
 - Issue: [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)
 
-![Sketch of the picker on a phone, upright and lying](images/DateTime/date-time-picker-touch.png)
+![The picker on a phone: upright, as a popup, and sideways](images/Dates-And-Times/date-time-picker-touch.png)
 
 ## Measurements
 
-<!-- chapter 3: measurements -->
+AMD Ryzen 9 9900X, Windows 11, editor build with C#. 10,000 calls, one run. No number was planned before. `Time.get_datetime_string_from_unix_time()` writes UTC without a format.
+
+| 10,000 dates to text | Expected | Measured |
+|---|---|---|
+| GDScript, `format()` | baseline first | 10,918 us, `Time` 6,573 us: 1.66 times |
+| C#, `ToString(format)` | baseline first | 5,355 us, `Time` 8,069 us: 0.66 times |
