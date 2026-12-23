@@ -55,6 +55,8 @@ Blank lines and lines with only a comment do not count.
 - **Planned size:** the sum of all planned tasks.
 - **Real size:** the finished feature, compared with the base branch it is merged into.
 
+Both stand in the FEATURE and in its pull request: [Tasks as Branches or Commits](Workflow-Task-Commits#4-where-you-see-the-size).
+
 ---
 
 **Part of:** [Agentic Workflows](Agentic-Workflows) · used by [Human in the Loop](Human-In-The-Loop) and [Full Agentic](Full-Agentic-Development)

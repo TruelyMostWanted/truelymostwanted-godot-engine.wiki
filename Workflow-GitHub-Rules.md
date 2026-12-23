@@ -49,7 +49,7 @@ gitGraph
 - The FEATURE is the parent. Its steps and tasks are sub-issues, in working order.
 - Decisions go into the [table of the FEATURE](Workflow-Questions-and-Decisions), one of its comments. What they change goes into the issue text.
 - All other comments are for talking. Only exception: [the five comments](Full-Agentic-Development#321-the-five-comments) in Full Agentic.
-- A label shows the size of a task, from `merge-request: xs` to `merge-request: xxl`. The issue keeps the estimate, the pull request gets the real size.
+- A label shows the size of a task, a feature or a pull request, from `size: xxs` to `size: xxxl`. It is the planned size until the work is done, then the real one: [where you see the size](Workflow-Task-Commits#4-where-you-see-the-size).
 
 ---
 

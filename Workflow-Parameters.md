@@ -79,7 +79,7 @@ The upper row wins:
 
 | Where | Example | Counts for |
 |---|---|---|
-| A line in the FEATURE issue | `- Workflow: HumanInTheLoop` | this feature. Works only for the workflow. |
+| A line in the FEATURE issue | `- Workflow: HumanInTheLoop`, `- Tasks as: Commits` | this feature. Works only for the workflow and for [tasks as branches or commits](Workflow-Task-Commits). |
 | An option of the counting script | `--max-agents-parallel 4` | this one call |
 | `project.ini` | `MAX_AGENTS_PARALLEL = 20` | the project |
 | Default | `15` | every project that leaves the line empty |
@@ -134,15 +134,16 @@ If the used part is unknown or older than 15 minutes, at most 2 agents may run.
 
 | Parameter | Unit | Default | Example | Meaning |
 |---|---|---|---|---|
-| `MAX_CPU_USAGE` | % | `75%` | `60%` | Processor load of everything the agents started, together. |
+| `HARDWARE_LIMITS_INCLUDE_OTHER_PROCESSES` | `true` or `false` | `false` | `true` | `true`: `MAX_CPU_USAGE`, `MAX_RAM_USAGE` and `MAX_GPU_USAGE` count the whole computer, your own programs included. `false`: only what the agents started. |
+| `MAX_CPU_USAGE` | % | `75%` | `60%` | Processor load. |
 | `MAX_CPU_CORES` | % | `60%` | `75%` | Share of the processor cores one build may use. The scripts never take more than `MAX_CPU_USAGE` minus 15 points, so that a build leaves room for the agents. In the example that makes 45 %. |
-| `MAX_RAM_USAGE` | % | `75%` | `60%` | Memory of everything the agents started, together. |
-| `MAX_GPU_USAGE` | % | `75%` | `60%` | Graphics card: load or memory, whichever is higher. Only what the agents started. |
+| `MAX_RAM_USAGE` | % | `75%` | `60%` | Memory. |
+| `MAX_GPU_USAGE` | % | `75%` | `60%` | Graphics card: load or memory, whichever is higher. |
 | `MAX_TOTAL_USAGE` | % | `75%` | `75%` | Safety net: processor, memory and graphics card of the **whole** computer, your own programs included. |
 | `MAX_TOTAL_GPU_USAGE` | % | (empty) | `off` | The same net for the graphics card alone. Empty: like `MAX_TOTAL_USAGE`. `off`: a game you play never stops the agents. |
 | `MAX_DISK_USAGE` | % | `70%` | `70%` | How busy the disk of `WORK_DIR` and the project is, whoever keeps it busy. Over 70 % for three measurements: builds, tests and working copies wait. Under 60 % for three: they go on. |
 
-**Two kinds of load.** `MAX_CPU_USAGE`, `MAX_RAM_USAGE` and `MAX_GPU_USAGE` count only what the agents started. Your game and your browser do not count. The two `TOTAL` limits look at the whole computer: if your game needs the power, the agents give way.
+**Two kinds of load.** `HARDWARE_LIMITS_INCLUDE_OTHER_PROCESSES` decides what `MAX_CPU_USAGE`, `MAX_RAM_USAGE` and `MAX_GPU_USAGE` count. With `false` it is only what the agents started, your game and your browser do not count. With `true` it is the whole computer. The two `TOTAL` limits always look at the whole computer: if your game needs the power, the agents give way.
 
 **The disk** always counts as a whole, like the `TOTAL` limits: for every file an agent writes, the virus scanner works too, under its own name. Measured is the share of time in which the disk had something to do. That says nothing about free space, which is `MIN_DISK_SPACE_LEFT`.
 
@@ -182,6 +183,7 @@ If the used part is unknown or older than 15 minutes, at most 2 agents may run.
 | `WORKFLOW` | `HumanInTheLoop` or `FullAgentic` | `HumanInTheLoop` | `FullAgentic` | [Which of the two workflows](Agentic-Workflows) counts. One FEATURE may differ. |
 | `AUTO_APPROVE_MERGES` | `true` or `false` | `true` | `false` | Who merges a finished feature: [both values](Full-Agentic-Development#334-optional-you-approve-every-merge). |
 | `FEATURE_BATCH_SIZE` | number | `5` | `5` | Features that share [one build](Full-Agentic-Development#333-one-build-for-several-features). |
+| `FEATURE_TASKS_AS` | `Branches` or `Commits` | `Branches` | `Commits` | How a task reaches the feature branch: [as a branch or as a commit](Workflow-Task-Commits). One FEATURE may differ. |
 | `CHAT_LANGUAGE` | text | `en` | `en` | Language of the chat with you. |
 | `ISSUE_LANGUAGE` | text | `en` | `en` | Language of issues, pull requests and wiki. |
 | `PERSON_ACCOUNTS` | text | (empty) | `my-account` | Your accounts on the platform, separated by spaces. Only their comments are orders. Empty: the owner of `REPO`. |
@@ -417,13 +419,14 @@ MAX_7DAY_LIMIT = 100%                                ; weekly usage from which n
 
 [HARDWARE_LIMITS]
 ; Load of the machine
+HARDWARE_LIMITS_INCLUDE_OTHER_PROCESSES = true       ; true: MAX_CPU_USAGE, MAX_RAM_USAGE and MAX_GPU_USAGE count the whole machine, your own programs included; false: only what Claude started (default false)
 MAX_CPU_USAGE = 60%                                  ; CPU, sum of all processes started by Claude (default 75%)
-MAX_CPU_CORES = 75%                                  ; share of the cores one build or compiler run may use (scons -j); at most MAX_CPU_USAGE - 15, room for the agents (default 60%)
+MAX_CPU_CORES = 75%                                  ; share of the cores one build or compiler run may use (scons -j); at most MAX_CPU_USAGE - 15, room for the agents, and never more than the limits leave when it starts (default 60%)
 MAX_RAM_USAGE = 60%                                  ; RAM, sum of all processes started by Claude (default 75%)
 MAX_GPU_USAGE = 60%                                  ; GPU load or memory (the higher one), sum of all processes started by Claude (default 75%)
 MAX_TOTAL_USAGE = 75%                                ; safety net: CPU, RAM and GPU of the whole machine, your own programs included (default 75%)
-MAX_TOTAL_GPU_USAGE = off                            ; the same net for the GPU alone (empty: as MAX_TOTAL_USAGE, off: a game never blocks)
-MAX_DISK_USAGE = 70%                                 ; busy time of the disk of WORK_DIR and the project, all programs; over it for 90 s: no build, test run, worktree, until it is under 60% (10 points less) (default 70%)
+MAX_TOTAL_GPU_USAGE = off                            ; the same net for the GPU alone (empty: as MAX_TOTAL_USAGE, off: a game never blocks; when MAX_GPU_USAGE counts the whole machine, that one has to be off too)
+MAX_DISK_USAGE = 70%                                 ; busy time of the disk of WORK_DIR and the project, all programs; over it for 90 s: no build, test run, worktree, until it is under 60% (10 points less) or 5 min under the limit (default 70%)
 
 [WORKSPACE_LIMITS]
 ; Worktrees and disk
@@ -445,6 +448,7 @@ PROFILE = engine                                     ; engine: a fork of Godot, 
 WORKFLOW = FullAgentic                               ; one FEATURE may differ with the line `- Workflow: FullAgentic`
 AUTO_APPROVE_MERGES = false                          ; FullAgentic: false = a finished feature waits for you before it is merged
 FEATURE_BATCH_SIZE = 5                               ; features per common build
+FEATURE_TASKS_AS = Commits                           ; Branches: a branch and a pull request per task; Commits: a task is one commit on the feature branch, one pull request per feature; one FEATURE may differ with the line `- Tasks as: Commits`, a feature that was begun keeps its way
 CHAT_LANGUAGE = en                                   ; language of the chat
 ISSUE_LANGUAGE = en                                  ; language of issues, pull requests and wiki
 PERSON_ACCOUNTS = my-account                         ; your accounts on the platform (empty: the owner of REPO)

@@ -12,6 +12,7 @@
   - [GitHub Rules](Workflow-GitHub-Rules)
   - [Pull Request Size](Workflow-Pull-Request-Size)
   - [Feature Size](Workflow-Feature-Size)
+  - [Tasks as Branches or Commits](Workflow-Task-Commits)
   - [The Team](Workflow-Team)
   - [Reading a Plan](Workflow-Reading-a-Plan)
   - [Questions and Decisions](Workflow-Questions-and-Decisions)
