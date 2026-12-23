@@ -1,6 +1,6 @@
 # Current Report
 
-**Last update: 2026-12-23 11:30.** Four features of build 1 are merged: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) and [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116). Build 2 is tested: [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) are green and get merged after a short build of their own. [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) and [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) are red, they are fixed and go into build 3. Build 3 is written: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920), [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942), [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963), [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316), [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) and the fix [#2639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2639).
+**Last update: 2026-12-23 11:33.** Four features of build 1 are merged: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) and [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116). Build 2 is tested: [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) are green and get merged after a short build of their own. [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) and [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) are red, they are fixed and go into build 3. Build 3 is written: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920), [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942), [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963), [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316), [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) and the fix [#2639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2639).
 
 This dashboard shows how far version 0.4.0 is, what runs now and what needs your decision.
 
@@ -226,7 +226,7 @@ Since 2026-12-23 04:00, the newest first.
 | [#1116 Add a SceneNotificationServer to send notifications to nodes](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116) | MERGED 🟪 | 8 of 9 | - |
 | [#925 Save and load HTTP responses as resources](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925) | IN PROGRESS 🟨 | 5 of 5 | 2, running |
 | [#944 Report background, focus and window changes on all platforms](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) | IN PROGRESS 🟨 | 9 of 11 | 2, running |
-| [#948 Report res:// files that are missing from the export](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) | IN PROGRESS 🟨 | 3 of 3 | 2, running |
+| [#948 Report res:// files that are missing from the export](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) | IN PROGRESS 🟨 | 3 of 4 | 2, running |
 | [#949 Add a start parameter to choose the user:// folder](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949) | IN PROGRESS 🟨 | 4 of 7 | 2, running |
 | [#950 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) | IN PROGRESS 🟨 | 6 of 6 | 2, running |
 | [#953 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) | IN PROGRESS 🟨 | 5 of 5 | 2, running |
@@ -320,14 +320,20 @@ A task can be merged into its feature while the feature itself is not merged yet
 
 #### #948 Report res:// files that are missing from the export
 
-3 of 3 tasks done. Build: 2, running.
+3 of 4 tasks done. Build: 2, running.
 
-- [IN PROGRESS]🟨 [ISSUE #948 - FEATURE 📦 Report res:// files that are missing from the export](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) (3 of 3 tasks closed)
+<details>
+<summary>Tasks and pull requests of #948</summary>
+
+- [IN PROGRESS]🟨 [ISSUE #948 - FEATURE 📦 Report res:// files that are missing from the export](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) (3 of 4 tasks closed)
   - [DONE]✅ [ISSUE #2425 - CODE 💻 Add the warning for project files missing from an export](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2425), closed 2026-12-23 02:44
     - [MERGED]🟪 [PR #2443 - Add the warning for project files missing from an export](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2443), merged 2026-12-23 02:43
   - [DONE]✅ [ISSUE #2426 - FILES 📁 Add the checks for files missing from an export](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2426), closed 2026-12-23 02:48
   - [DONE]✅ [ISSUE #2612 - BUGFIX 🔨 Fix the findings of the code review of the missing export files](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2612), closed 2026-12-23 04:54
     - [MERGED]🟪 [PR #2618 - Fix the findings of the code review of the missing export files](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2618), merged 2026-12-23 04:54
+  - [PLANNED]🟦 [ISSUE #2659 - BUGFIX 🔨 Fix the missing warning of an encrypted read in C#](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2659)
+
+</details>
 
 #### #949 Add a start parameter to choose the user:// folder
 
