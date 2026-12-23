@@ -69,6 +69,17 @@ Used by `stereo_side` of [AudioSpeaker2D](Class-AudioSpeaker2D#stereo_side) and 
 
 With surround, center, rear and side are added to left and right with a factor of 0.707 before that. The bass channel is left out, because a speaker feeds it by itself.
 
+#### Signal Descriptions
+
+##### bus_output_mode_changed(bus_index: `int`, mode: `BusOutputMode`)
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
+
+Emitted when `set_bus_output_mode()` gives the bus with the number `bus_index` another mode. `mode` is the new one. It is not emitted if the bus already has this mode. When a whole layout is loaded, only `bus_layout_changed` is emitted.
+
 #### Method Descriptions
 
 ##### get_bus_output_mode
@@ -92,6 +103,8 @@ Returns how the bus is heard. On invalid input: if there is no bus with this num
 `void` **set_bus_output_mode**(bus_idx: `int`, mode: `BusOutputMode`)
 
 Sets how the bus is heard, without a click. `Master` is allowed too. On invalid input: if there is no bus with this number, or the mode is unknown, an error and nothing changes.
+
+A new mode emits [bus_output_mode_changed](#bus_output_mode_changedbus_index-int-mode-busoutputmode).
 
 #### Feature #926
 
@@ -157,4 +170,4 @@ public override void _Ready()
 ##### Tutorials
 - [Audio speakers](Audio-Speakers)
 
-Members: [get_bus_output_mode](#get_bus_output_mode), [set_bus_output_mode](#set_bus_output_mode).
+Members: [bus_output_mode_changed](#bus_output_mode_changedbus_index-int-mode-busoutputmode), [get_bus_output_mode](#get_bus_output_mode), [set_bus_output_mode](#set_bus_output_mode).
