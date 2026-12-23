@@ -86,6 +86,7 @@ New here? [Make your own fork](Go-Fork-Yourself), [build it](How-To-Build-Locall
 
 - Rules: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/CONVENTIONS.md), architecture: [`truely/ARCHITECTURE.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/ARCHITECTURE.md), CI rules: [`truely/PIPELINE-CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/PIPELINE-CONVENTIONS.md), workflow per issue: [`truely/FEATURE-WORKFLOW.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md), order of work: [tracker #32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/32).
 - [Agentic Workflows](Agentic-Workflows): two ways to build a feature with AI agents, and which one fits.
+- [Parameters and Limits](Workflow-Parameters): the one file that controls the workflow, every setting and limit, and what to copy for a workflow of your own.
 - [Human in the Loop](Human-In-The-Loop): how a feature goes through four phases in small, reviewable tasks so a person stays in control of what AI agents build.
 - [Issue-Symbols](Issue-Symbols): what TRACKER ⏱️, FEATURE 📦, CONCEPT 💡, CONTRACT 🤝, CODE 💻, BUGFIX 🔨 and the other issue title prefixes mean.
 - [Design-Decisions](Design-Decisions): results of the concept issues.

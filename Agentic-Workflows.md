@@ -75,6 +75,8 @@ These pages count for both workflows. Look something up when you need it:
 | [Questions and Decisions](Workflow-Questions-and-Decisions) | Where are my answers kept? |
 | [Status and Reports](Workflow-Status-and-Reports) | What do the symbols of a report mean? |
 | [AI Costs](Workflow-AI-Costs) | Why is reading expensive? |
+| [Parameters and Limits](Workflow-Parameters) | Where is all of this controlled? What can I copy? |
+| [The Load Guard](Workflow-Load-Guard) | What happens when the computer gets too busy? |
 
 ---
 

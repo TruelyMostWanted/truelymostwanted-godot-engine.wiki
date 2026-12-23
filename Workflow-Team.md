@@ -103,6 +103,7 @@ At the start of a feature the development director looks at the number and sizes
 - **Own folder, own branch.** Building in parallel, merging one after another.
 - **One task stays one pull request**, even with two developers.
 - **The computer sets the limit:** memory, processor and usage.
+- **All limits in one place:** [Parameters and Limits](Workflow-Parameters)
 
 ---
 
