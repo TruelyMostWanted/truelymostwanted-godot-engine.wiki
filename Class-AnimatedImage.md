@@ -55,6 +55,8 @@ The file stays packed in memory, and a frame is read when you ask for it. The fo
 
 A frame time of 10 ms or less becomes 100 ms, as in web browsers. The picture may have at most 4096 x 4096 px.
 
+A GIF with a width or height of 0 is not loaded. What a frame of a GIF has outside of the picture is cut off, also when the first frame is larger than the picture.
+
 If the file is broken after the first frame, the good frames stay and a warning is printed. If not even the first frame can be read, loading fails.
 
 You can load and read frames on a thread. Do not use one object from two threads at the same time. On the web, files can be loaded from `user://` and from the exported game.
