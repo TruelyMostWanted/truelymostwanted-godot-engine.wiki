@@ -91,7 +91,10 @@ Emitted each time the player changes the duration: on every arrow step, also whi
 
 | Version | Type | Name | Description |
 |---|---|---|---|
-| 0.4.0 | `int` | buttons_height = `32` | Minimum height of the arrow buttons in pixels. Use 44 for touch. On invalid input: a negative number counts as 0, the buttons are then as high as their icon needs. |
+| 0.4.0 | `int` | buttons_height = `24` | Minimum height of the arrow buttons in pixels. Use 44 for touch. On invalid input: a negative number counts as 0, the buttons are then as high as their icon needs. |
+| 0.4.0 | `int` | unit_font_size = `13` | Font size of the names below the numbers. |
+| 0.4.0 | `StyleBox` | sign_pressed | Background of the minus button while the duration is negative. |
+| 0.4.0 | `Color` | sign_pressed_font_color | Color of the minus sign while the duration is negative. |
 
 Colors, fonts and icons come from the theme of `Button`, `SpinBox` and `Label`.
 

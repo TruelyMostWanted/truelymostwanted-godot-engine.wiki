@@ -34,19 +34,17 @@ A `TimeSpan` holds one duration, such as 4 hours or 2.4 ms. This page builds a c
 
 Export a `TimeSpan` and the inspector shows one row with five fields: days, hours, minutes, seconds and milliseconds. Type 90 minutes and it becomes 1 hour and 30 minutes.
 
-![Sketch of the inspector: TimeSpan rows with the fields d, h, m, s and ms, filled, zero, negative and read-only, and 90 minutes that become 1 hour and 30 minutes](images/Pickers/time-span-inspector-row.png)
+![Inspector with four TimeSpan rows: 4 hours, zero, minus 2 hours and 30 minutes, and a read-only one](images/Durations/inspector.png)
 
 A negative duration shows a minus in each field that is not zero: 2 hours and 30 minutes ago are `h -2` and `m -30`, the same numbers as `hours` and `minutes` in a script.
 
 In a game, the player sets a duration with the number fields of a `TimeSpanPicker`:
 
-![Sketch of the TimeSpanPicker: filled, empty, disabled, at the upper limit, at the lower limit and negative](images/Pickers/time-span-picker-states.png)
+![Drawing of the TimeSpanPicker: filled, empty, disabled, at the upper limit, at the lower limit, and negative](images/Durations/time-span-picker-states.png)
 
-The same in the engine: first the inspector, then a game menu.
+![Drawing of a game menu with a TimeSpanPicker for minutes and seconds](images/Durations/game-timer-menu.png)
 
-![Inspector with four TimeSpan rows: 4 hours, zero, minus 2 hours and 30 minutes, and a read-only one](images/Durations/inspector.png)
-
-![Game menu with a TimeSpanPicker for minutes and seconds](images/Durations/game-menu.png)
+The pictures of the picker on this page are drawings, until screenshots replace them.
 
 ## Data model and files
 
@@ -274,9 +272,7 @@ public override void _Ready()
 
 `TimeSpanPickerButton` shows `04:00:00` and opens the same fields in a popup. It has the same limits and `_visible` properties. Enter, gamepad A or a click outside keeps the new duration, Esc or gamepad B brings the old one back.
 
-![Sketch of the TimeSpanPickerButton: closed, empty, disabled, with focus, popup open and popup at the limit](images/Pickers/time-span-picker-buttons.png)
-
-![TimeSpanPickerButton with its popup open at the limit of 2 hours](images/Durations/button.png)
+![Drawing of the TimeSpanPickerButton: closed, empty, disabled, with focus, popup open and popup at the limit](images/Durations/time-span-picker-buttons.png)
 
 ```gdscript
 button.value = chest.wait_time
@@ -294,9 +290,7 @@ button.PopupClosed += SaveGame;  // once, not on every step
 
 With `TimeSpanDialog`, your game gets the duration only on OK. Cancel changes nothing.
 
-![Sketch of the TimeSpanDialog: open and at the lower limit](images/Pickers/time-span-picker-dialogs.png)
-
-![TimeSpanDialog at the shortest duration of 1 minute](images/Durations/dialog.png)
+![Drawing of the TimeSpanDialog: open and at the lower limit](images/Durations/time-span-picker-dialogs.png)
 
 ```gdscript
 dialog.value = chest.wait_time

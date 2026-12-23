@@ -176,7 +176,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 **State:** 🔵 Frozen · **Guide:** [Durations](Durations) · **Issue:** [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)
 
-<a href="Durations"><img src="images/Pickers/time-span-picker-states.png" alt="Sketch of the TimeSpanPicker: filled, empty, disabled, at the upper limit, at the lower limit and negative" width="100%"></a>
+<a href="Durations"><img src="images/Durations/time-span-picker-states.png" alt="Drawing of the TimeSpanPicker: filled, empty, disabled, at the upper limit, at the lower limit, and negative" width="100%"></a>
 
 [`TimeSpan`](Class-TimeSpan) is one value for a duration, read as days, hours, minutes, seconds or milliseconds. [`DateTime`](Class-DateTime) calculates with it and [`Stopwatch`](Class-Stopwatch) gives it back, so it is built first. With [`TimeSpanPicker`](Class-TimeSpanPicker) a player sets a duration.
 
