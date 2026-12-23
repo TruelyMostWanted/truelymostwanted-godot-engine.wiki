@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950)
 
 Run and check the scripts of a game without opening the editor, for example on a build server. Every class with a `class_name` is known, also in a fresh copy without an import. This page uses one class `Enemy` and one small tool script. The details are in [[Class-ProjectSettings]].
@@ -30,7 +30,12 @@ Run and check the scripts of a game without opening the editor, for example on a
 
 Only on the command line. There is nothing to switch on or off.
 
-![Sketch of the command line: today a fresh copy does not know the class Enemy, planned it does](images/Command-Line-Runs/fresh-copy.png)
+A fresh copy, without an import:
+
+```text
+$ godot --headless --script tools/print_enemy.gd
+Health: 10
+```
 
 ## Data model and files
 
@@ -95,7 +100,7 @@ public partial class PrintEnemy : SceneTree
 
 With `[GlobalClass]`, a GDScript file can use the C# class by its name too. That is where the list of class names counts. C# itself finds its classes when it builds.
 
-<!-- chapter 3: verify the C# script from the command line, not run yet -->
+A class name can be used only once in a project. If you keep both the GDScript and the C# `Enemy` in one project, leave out `[GlobalClass]` in `units/Enemy.cs`.
 
 **C++ (GDExtension)**
 ```cpp
@@ -140,11 +145,26 @@ Exit code 0 means the script is fine, 1 means it has an error. Any GDScript file
 
 Change `class_name Enemy` to `class_name Monster`, forget the tool script, and check it again:
 
-![Sketch of the command line: the check of a script that still uses the old class name fails](images/Command-Line-Runs/class-renamed.png)
+```text
+$ godot --headless --check-only --script tools/print_enemy.gd
+SCRIPT ERROR: Parse Error: Could not find type "Enemy" in the current scope.
+   at: GDScript::reload (res://tools/print_enemy.gd:4)
+SCRIPT ERROR: Parse Error: Identifier "Enemy" not declared in the current scope.
+   at: GDScript::reload (res://tools/print_enemy.gd:4)
+ERROR: Failed to load script "res://tools/print_enemy.gd" with error "Parse error".
+$ echo $?
+1
+```
 
 If you only move `enemy.gd` to another folder, nothing has to be changed. Both scripts pass:
 
-![Sketch of the command line: after moving the class file both scripts pass the check](images/Command-Line-Runs/class-moved.png)
+```text
+$ godot --headless --check-only --script tools/print_enemy.gd
+$ echo $?
+0
+$ godot --headless --script tools/print_enemy.gd
+Health: 10
+```
 
 ### 5. List all classes
 
@@ -194,11 +214,40 @@ exit ${failed:-0}
 
 Scripts that use an autoload fail this check, see the table below. Leave them out.
 
-Every check reads all class names again. With 1000 scripts that is about 0.16 seconds per file. In a large project, check only the files that changed: `git diff --name-only --diff-filter=d main -- "*.gd"` instead of `git ls-files "*.gd"`.
+Every check reads all class names again. With 1000 scripts that is less than 0.1 seconds per file. In a large project, check only the files that changed: `git diff --name-only --diff-filter=d main -- "*.gd"` instead of `git ls-files "*.gd"`.
 
 ### When something goes wrong
 
-![Sketch of the command line: a typo, a deleted class, the verbose line and a damaged cache file](images/Command-Line-Runs/still-an-error.png)
+A typo:
+
+```text
+$ godot --headless --check-only --script tools/print_enemy.gd
+SCRIPT ERROR: Parse Error: Could not find type "Enemi" in the current scope.
+   at: GDScript::reload (res://tools/print_enemy.gd:4)
+SCRIPT ERROR: Parse Error: Identifier "Enemi" not declared in the current scope.
+   at: GDScript::reload (res://tools/print_enemy.gd:4)
+ERROR: Failed to load script "res://tools/print_enemy.gd" with error "Parse error".
+$ echo $?
+1
+```
+
+How many classes were found:
+
+```text
+$ godot --verbose --headless --script tools/print_enemy.gd
+...
+Global classes: 1 in 2 scripts, read in 2 ms.
+...
+Health: 10
+```
+
+A damaged cache file:
+
+```text
+$ godot --headless --script tools/print_enemy.gd
+ERROR: ConfigFile parse error at res://.godot/global_script_class_cache.cfg:0: Unterminated string.
+Health: 10
+```
 
 | You see | Reason |
 |---|---|
@@ -216,7 +265,7 @@ godot-cpp already knows `get_global_class_list()`. The list holds only classes o
 
 ## Example
 
-The two scripts of step 1. <!-- chapter 3: link to the folder in the test project -->
+The scripts of steps 1 and 5: [command-line-runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/command-line-runs) in the test project.
 
 ## Further
 
@@ -228,4 +277,13 @@ The two scripts of step 1. <!-- chapter 3: link to the folder in the test projec
 
 ## Measurements
 
-<!-- chapter 3: time added to an empty run with 100 and 5000 scripts, start from the editor -->
+AMD Ryzen 9 9900X, Windows 11, editor build with C#, scripts of 100 lines. Time added is measured against the engine without the feature.
+
+| What | Expected | Measured |
+|---|---|---|
+| 5000 scripts, time added (two runs) | at most 1 s | 0.665 and 0.558 s |
+| 100 scripts, time added (two runs) | at most 0.05 s | 0.008 and -0.004 s |
+| 1000 checks in a row, 1000 scripts (one run) | at most 10 minutes | 6.0 minutes |
+| 5000 scripts: editor start (one run) | 5.158 s, as without the feature | 4.481 s |
+| 5000 scripts: import (one run) | 5.152 s, as without the feature | 4.388 s |
+| 5000 scripts: game started from the editor (one run) | 0.300 s, as without the feature | 0.272 s |
