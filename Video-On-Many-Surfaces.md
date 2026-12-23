@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)
 
 One film runs on every TV of your level, on a billboard and in the menu. The video is decoded once. This page builds it for a music video in a club. Related: [[Class-VideoStreamPlayer]], [[WebM-Video]], [[Video-Files]].
@@ -305,4 +305,13 @@ The club from above, with two channels and a square screen.
 
 ## Measurements
 
-<!-- chapter 3: time per picture with and without mipmaps, on a computer, a phone and the web -->
+- Ryzen 9 9900X, GeForce RTX 3080, Windows 11, editor build, five runs per renderer. Phone and web are not measured.
+
+| What | Expected | Measured, Forward+ | Measured, Mobile | Measured, Compatibility |
+|---|---|---|---|---|
+| Clear and copy, 1920 x 1080 | at most 0.03 ms | 0.0156 (0.0146 to 0.0160) | 0.0159 (0.0155 to 0.0162) | 0.0179 (0.0179 to 0.0183) |
+| Clear and copy, 3840 x 2160 | at most 0.11 ms | 0.0558 (0.0551 to 0.0571) | 0.0557 (0.0550 to 0.0561) | 0.0602 (0.0600 to 0.0611) |
+| Clear, copy and mipmaps, 1920 x 1080 | at most 0.23 ms | 0.0353 (0.0351 to 0.0363) | 0.0272 (0.0271 to 0.0284) | 0.1537 (0.1485 to 0.1547) |
+| Copies while paused for 10 s | 0 | 0 | 0 | 0 |
+| Copies compared with new pictures in 10 s | the same number | the same | the same | the same |
+| Memory while a film plays, with mipmaps | at most 8 MiB more | not repeated after #2645 | not repeated after #2645 | not repeated after #2645 |

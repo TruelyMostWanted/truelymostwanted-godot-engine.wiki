@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949)
 
 Start your game with its own `user://` folder, so a test never touches your real save game. The exact rules are in [[Class-OS]].

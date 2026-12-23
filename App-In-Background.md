@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944)
 
 A player gets a call, switches the browser tab or minimizes the window. Your game hears about it once, in time to save. This page adds it to a small platformer. Related: [[Class-ApplicationServer]], [[Class-Window]], [[Statistics]], [[Achievements]].

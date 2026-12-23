@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925)
 
 Keep the answer of a server as a file, or write one by hand. On this page a leaderboard still shows its last list when the network is gone, and you test what happens when the server is down. Sending a request is explained in [[HTTP-Requests]], every name in [[Class-HTTPResponse]].
