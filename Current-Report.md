@@ -1,8 +1,8 @@
 # Current Report
 
-**Last update: 2026-12-23 03:11 UTC.** The common build of six written features starts next: [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948), [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950), [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) and two of the older ones.
+**Last update: 2026-12-23 03:22 UTC.** Running now: the first common build with six features, [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116). The second build comes after it, with [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953). In work: [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (DateTime) and [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) (Stopwatch).
 
-**2 of 58 features** of version 0.4.0 are merged as a whole. 29 are in work, 27 are planned.
+**2 of 58 features** of version 0.4.0 are merged as a whole. 30 are in work, 26 are planned.
 
 What the symbols mean: [Status and Reports](Workflow-Status-and-Reports).
 
@@ -72,7 +72,7 @@ Features merged since 2026-12-22.
 
 The last one worked on comes first. A task can be merged into its feature while the feature itself is not merged yet.
 
-- [IN PROGRESS]🟨 [ISSUE #920 - FEATURE 📦 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (3 of 14 tasks closed)
+- [IN PROGRESS]🟨 [ISSUE #920 - FEATURE 📦 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (4 of 14 tasks closed)
   - [PLANNED]🟦 [ISSUE #2427 - ART 🧱 Add the editor icons of DateTime and its three controls](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2427)
   - [PLANNED]🟦 [ISSUE #2428 - UI/UX 🎨 Add the calendar page of the DateTimePicker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2428)
   - [PLANNED]🟦 [ISSUE #2430 - UI/UX 🎨 Add the DateTimePicker control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2430)
@@ -88,8 +88,13 @@ The last one worked on comes first. A task can be merged into its feature while 
   - [PLANNED]🟦 [ISSUE #2438 - CODE 💻 Extend binary files, the network and GDScript with DateTime](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2438)
   - [DONE]✅ [ISSUE #2439 - CODE 💻 Add the C# struct Godot.DateTime: create, read, compare, .NET](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2439)
     - [MERGED]🟪 [PR #2447 - Add the C# struct Godot.DateTime: create, read, compare, .NET](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2447)
-  - [IN PROGRESS]🟨 [ISSUE #2440 - CODE 💻 Extend the C# struct Godot.DateTime with calculating, changing and text](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2440)
+  - [DONE]✅ [ISSUE #2440 - CODE 💻 Extend the C# struct Godot.DateTime with calculating, changing and text](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2440)
+    - [MERGED]🟪 [PR #2605 - Extend the C# struct Godot.DateTime with calculating, changing and text](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2605)
   - [PLANNED]🟦 [ISSUE #2441 - CODE 💻 Add DateTime to the C# marshalling and source generators](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2441)
+- [IN PROGRESS]🟨 [ISSUE #942 - FEATURE 📦 Add a Stopwatch class for performance measurement](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) (1 of 2 tasks closed)
+  - [DONE]✅ [ISSUE #2448 - CODE 💻 Add Stopwatch](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2448)
+    - [MERGED]🟪 [PR #2604 - Add the Stopwatch class with its unit tests and class reference](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2604)
+  - [PLANNED]🟦 [ISSUE #2449 - FILES 📁 Add the checks and the level example of Stopwatch](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2449)
 - [IN PROGRESS]🟨 [ISSUE #950 - FEATURE 📦 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) (4 of 4 tasks closed)
   - [DONE]✅ [ISSUE #2421 - CODE 💻 Refactor the class name search of the editor into its own class](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2421)
     - [MERGED]🟪 [PR #2442 - Move the class name search of the editor into GlobalClassScanner](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2442)
@@ -526,14 +531,13 @@ The last one worked on comes first. A task can be merged into its feature while 
 ## Not started
 
 <details>
-<summary>27 planned features</summary>
+<summary>26 planned features</summary>
 
 - [PLANNED]🟦 [ISSUE #919 - FEATURE 📦 Load and save large data files in the background](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919) (16 tasks)
 - [PLANNED]🟦 [ISSUE #932 - EPIC 🧩 Draw thousands of Y-sorted sprites with one node](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/932) (15 tasks)
 - [PLANNED]🟦 [ISSUE #936 - FEATURE 📦 Support OpenStreetMap data and map nodes](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936) (13 tasks)
 - [PLANNED]🟦 [ISSUE #937 - FEATURE 📦 Add charts that show data in a running game](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937) (12 tasks)
 - [PLANNED]🟦 [ISSUE #939 - FEATURE 📦 Add toast notifications](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939) (7 tasks)
-- [PLANNED]🟦 [ISSUE #942 - FEATURE 📦 Add a Stopwatch class for performance measurement](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) (2 tasks)
 - [PLANNED]🟦 [ISSUE #945 - FEATURE 📦 Support 64 collision layers](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/945) (1 task)
 - [PLANNED]🟦 [ISSUE #954 - FEATURE 📦 Add TexturePath2D and TexturePath3D for a texture band along a path](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954) (5 tasks)
 - [PLANNED]🟦 [ISSUE #955 - FEATURE 📦 Add a CallablePad that calls functions](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955) (3 tasks)
