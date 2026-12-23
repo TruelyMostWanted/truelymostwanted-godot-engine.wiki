@@ -1,6 +1,6 @@
 # Current Report
 
-**Last update: 2026-12-23 12:21.** Nine features are merged: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) and [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116) from build 1, [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) from build 2. Build 3 is split into two parts. Part a is running: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920), [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942), [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) and the fix [#2639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2639). Part b follows: [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948), [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950), [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316), [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) and the fix [#2662](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2662) for [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953).
+**Last update: 2026-12-23 12:34.** Nine features are merged: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) and [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116) from build 1, [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) from build 2. Build 3 is split into two parts. Part a is running: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920), [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942), [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) and the fix [#2639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2639). Part b follows: [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948), [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950), [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316), [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) and the fix [#2662](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2662) for [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953).
 
 This dashboard shows how far version 0.4.0 is, what runs now and what needs your decision.
 
@@ -77,6 +77,17 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 
 Since 2026-12-23 04:00, the newest first.
 
+- 2026-12-23 12:34: Merged: [PR #2677 - Let stock godot-cpp compile against the API dump again](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2677)
+- 2026-12-23 12:34: Task closed: [#2639 BUGFIX 🔨 Let stock godot-cpp compile against the API dump again](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2639)
+- 2026-12-23 12:34: [#2639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2639) is merged: the usual godot-cpp compiles against this engine again, a test extension uses `TimeSpan` through `Variant`. 3794 unit tests green. Only tested on Windows
+- 2026-12-23 12:30: Merged: [PR #2676 - Keep the painted cells when shared cells are dropped or pasted](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2676)
+- 2026-12-23 12:30: Task closed: [#2348 BUGFIX 🔨 Keep the painted cells when shared cells are dropped or pasted](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2348)
+- 2026-12-23 12:27: Merged: [PR #2675 - Add --user-dir to the engine parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2675)
+- 2026-12-23 12:27: Task closed: [#2671 Add --user-dir to the engine parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2671)
+- 2026-12-23 12:26: Merged: [PR #2674 - Fix shared tile cells and exits in inherited levels](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2674)
+- 2026-12-23 12:26: Task closed: [#2672 BUGFIX 🔨 Remove the compiler warnings of the DateTimePicker test](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2672)
+- 2026-12-23 12:26: Task closed: [#2323 BUGFIX 🔨 Fix shared tile cells and exits in inherited levels](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2323)
+- 2026-12-23 12:25: Merged: [PR #2673 - Remove the compiler warnings of the DateTimePicker test](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2673)
 - 2026-12-23 12:20: Work on [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786) goes on while the pipeline runs
 - 2026-12-23 12:20: The GDExtension error of `TimeSpan` goes first: [#2639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2639) gets a build of its own and is merged before build 3a
 - 2026-12-23 12:20: From now on only Windows with .NET is built on the PC. Everything else is tested on GitHub Actions, as you decided. The full pipeline runs for the state with the nine merged features
@@ -261,11 +272,11 @@ Since 2026-12-23 04:00, the newest first.
 | [#950 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) | IN PROGRESS 🟨 | 7 of 8 | waits for a build |
 | [#953 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) | MERGED 🟪 | 6 of 6 | - |
 | [#797 Add queue and heap methods to Array](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) | IN PROGRESS 🟨 | 7 of 11 | 3 |
-| [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | IN PROGRESS 🟨 | 15 of 16 | 3 |
+| [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | IN PROGRESS 🟨 | 16 of 17 | 3 |
 | [#942 Add a Stopwatch class for performance measurement](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) | IN PROGRESS 🟨 | 3 of 3 | 3 |
 | [#963 Support transition screens from tweens](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) | IN PROGRESS 🟨 | 2 of 3 | 3 |
 | [#1316 Add a range slider with two handles](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) | IN PROGRESS 🟨 | 4 of 5 | waits for a build |
-| [#1551 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) | IN PROGRESS 🟨 | 4 of 6 | waits for a build |
+| [#1551 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) | IN PROGRESS 🟨 | 5 of 6 | waits for a build |
 
 ### In the builds and in work tonight
 
@@ -348,12 +359,12 @@ A task can be merged into its feature while the feature itself is not merged yet
 
 #### #920 Add DateTime Datatype and DateTimePicker Control
 
-15 of 16 tasks done. Build: 3.
+16 of 17 tasks done. Build: 3.
 
 <details>
 <summary>Tasks and pull requests of #920</summary>
 
-- [IN PROGRESS]🟨 [ISSUE #920 - FEATURE 📦 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (15 of 16 tasks closed)
+- [IN PROGRESS]🟨 [ISSUE #920 - FEATURE 📦 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (16 of 17 tasks closed)
   - [DONE]✅ [ISSUE #2427 - ART 🧱 Add the editor icons of DateTime and its three controls](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2427), closed 2026-12-23 04:48
     - [MERGED]🟪 [PR #2614 - Add the editor icons of DateTime and its three controls](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2614), merged 2026-12-23 04:48
   - [DONE]✅ [ISSUE #2428 - UI/UX 🎨 Add the calendar page of the DateTimePicker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2428), closed 2026-12-23 05:02
@@ -385,6 +396,8 @@ A task can be merged into its feature while the feature itself is not merged yet
     - [MERGED]🟪 [PR #2628 - Add AM/PM, Now and Clear to the DateTimePicker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2628), merged 2026-12-23 08:22
   - [DONE]✅ [ISSUE #2654 - BUGFIX 🔨 Fix the findings of the second look at DateTime](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2654), closed 2026-12-23 11:22
     - [MERGED]🟪 [PR #2658 - Fix the findings of the second look at DateTime](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2658), merged 2026-12-23 11:22
+  - [DONE]✅ [ISSUE #2672 - BUGFIX 🔨 Remove the compiler warnings of the DateTimePicker test](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2672), closed 2026-12-23 12:26
+    - [MERGED]🟪 [PR #2673 - Remove the compiler warnings of the DateTimePicker test](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2673), merged 2026-12-23 12:25
 
 </details>
 
@@ -432,12 +445,12 @@ A task can be merged into its feature while the feature itself is not merged yet
 
 #### #1551 Add an ApplicationParameterServer to read the start parameters
 
-4 of 6 tasks done. Build: waits for a build.
+5 of 6 tasks done. Build: waits for a build.
 
 <details>
 <summary>Tasks and pull requests of #1551</summary>
 
-- [IN PROGRESS]🟨 [ISSUE #1551 - FEATURE 📦 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) (4 of 6 tasks closed)
+- [IN PROGRESS]🟨 [ISSUE #1551 - FEATURE 📦 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) (5 of 6 tasks closed)
   - [DONE]✅ [ISSUE #2473 - CODE 💻 Add ApplicationParameterServer and ApplicationParameter](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2473), closed 2026-12-23 09:15
     - [MERGED]🟪 [PR #2647 - Add ApplicationParameterServer and ApplicationParameter](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2647), merged 2026-12-23 09:15
   - [DONE]✅ [ISSUE #2474 - CODE 💻 Add the formatting of the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2474), closed 2026-12-23 09:33
@@ -447,7 +460,8 @@ A task can be merged into its feature while the feature itself is not merged yet
   - [PLANNED]🟦 [ISSUE #2476 - FILES 📁 Add the checks and the start example of the application parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2476)
   - [DONE]✅ [ISSUE #2655 - BUGFIX 🔨 Fix the findings of the second look at the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2655), closed 2026-12-23 11:22
     - [MERGED]🟪 [PR #2657 - Fix the findings of the second look at the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2657), merged 2026-12-23 11:22
-  - [PLANNED]🟦 [ISSUE #2671 - CODE 💻 Add --user-dir to the engine parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2671)
+  - [DONE]✅ [ISSUE #2671 - CODE 💻 Add --user-dir to the engine parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2671), closed 2026-12-23 12:27
+    - [MERGED]🟪 [PR #2675 - Add --user-dir to the engine parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2675), merged 2026-12-23 12:27
 
 </details>
 
@@ -455,6 +469,36 @@ A task can be merged into its feature while the feature itself is not merged yet
 ### Other features in work
 
 The last one worked on comes first.
+
+#### #786 Share painted tile cells between TileMapLayers
+
+7 of 12 tasks done.
+
+<details>
+<summary>Tasks and pull requests of #786</summary>
+
+- [IN PROGRESS]🟨 [ISSUE #786 - FEATURE 📦 Share painted tile cells between TileMapLayers](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786) (7 of 12 tasks closed)
+  - [DONE]✅ [ISSUE #1751 - CODE 💻 Add the TileMapCells resource](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1751), closed 2026-12-22 14:27
+    - [MERGED]🟪 [PR #2293 - Add the TileMapCells resource](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2293), merged 2026-12-22 14:27
+  - [DONE]✅ [ISSUE #1755 - CODE 💻 Extend TileMapLayer with shared cells](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1755), closed 2026-12-22 15:03
+    - [MERGED]🟪 [PR #2315 - Extend TileMapLayer with shared cells](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2315), merged 2026-12-22 15:03
+  - [DONE]✅ [ISSUE #1758 - CODE 💻 Extend TileMapPathGraph with shared exits](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1758), closed 2026-12-22 16:16
+    - [MERGED]🟪 [PR #2324 - Extend TileMapPathGraph with shared exits](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2324), merged 2026-12-22 16:16
+  - [DONE]✅ [ISSUE #1759 - CODE 💻 Adjust undo and coordinate conversion to shared cells](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1759), closed 2026-12-22 17:02
+    - [MERGED]🟪 [PR #2339 - Adjust undo and coordinate conversion to shared cells](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2339), merged 2026-12-22 17:02
+  - [DONE]✅ [ISSUE #1761 - UI/UX 🎨 Add the Shared Cells field to the inspector](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1761), closed 2026-12-22 17:40
+    - [MERGED]🟪 [PR #2353 - Add the Shared Cells field to the inspector](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2353), merged 2026-12-22 17:40
+  - [PLANNED]🟦 [ISSUE #1765 - UI/UX 🎨 Add the shared cells note to the TileMap editor](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1765)
+  - [PLANNED]🟦 [ISSUE #1769 - CODE 💻 Add the project checks and the measurement of shared cells](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1769)
+  - [PLANNED]🟦 [ISSUE #1773 - FILES 📁 Add the example level with walls, shadow and minimap](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1773)
+  - [DONE]✅ [ISSUE #2323 - BUGFIX 🔨 Fix shared tile cells and exits in inherited levels](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2323), closed 2026-12-23 12:26
+    - [MERGED]🟪 [PR #2674 - Fix shared tile cells and exits in inherited levels](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2674), merged 2026-12-23 12:26
+  - [DONE]✅ [ISSUE #2348 - BUGFIX 🔨 Keep the painted cells when shared cells are dropped or pasted](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2348), closed 2026-12-23 12:30
+    - [MERGED]🟪 [PR #2676 - Keep the painted cells when shared cells are dropped or pasted](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2676), merged 2026-12-23 12:30
+  - [PLANNED]🟦 [ISSUE #2360 - PLAYTEST 🎮 Test the whole feature: Share painted tile cells between TileMapLayers (part 1)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2360)
+  - [PLANNED]🟦 [ISSUE #2361 - PLAYTEST 🎮 Test the whole feature: Share painted tile cells between TileMapLayers (part 2)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2361)
+
+</details>
 
 #### #946 Add a BitmaskEdit control for bit flags
 
@@ -566,34 +610,6 @@ The last one worked on comes first.
   - [PLANNED]🟦 [ISSUE #2043 - FILES 📁 Add the example project of the soundboard guide](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2043)
   - [PLANNED]🟦 [ISSUE #2373 - PLAYTEST 🎮 Test the whole feature: Add a Pad base class and AudioStreamPad for soundboards (part 1)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2373)
   - [PLANNED]🟦 [ISSUE #2374 - PLAYTEST 🎮 Test the whole feature: Add a Pad base class and AudioStreamPad for soundboards (part 2)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2374)
-
-</details>
-
-#### #786 Share painted tile cells between TileMapLayers
-
-5 of 12 tasks done.
-
-<details>
-<summary>Tasks and pull requests of #786</summary>
-
-- [IN PROGRESS]🟨 [ISSUE #786 - FEATURE 📦 Share painted tile cells between TileMapLayers](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786) (5 of 12 tasks closed)
-  - [DONE]✅ [ISSUE #1751 - CODE 💻 Add the TileMapCells resource](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1751), closed 2026-12-22 14:27
-    - [MERGED]🟪 [PR #2293 - Add the TileMapCells resource](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2293), merged 2026-12-22 14:27
-  - [DONE]✅ [ISSUE #1755 - CODE 💻 Extend TileMapLayer with shared cells](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1755), closed 2026-12-22 15:03
-    - [MERGED]🟪 [PR #2315 - Extend TileMapLayer with shared cells](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2315), merged 2026-12-22 15:03
-  - [DONE]✅ [ISSUE #1758 - CODE 💻 Extend TileMapPathGraph with shared exits](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1758), closed 2026-12-22 16:16
-    - [MERGED]🟪 [PR #2324 - Extend TileMapPathGraph with shared exits](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2324), merged 2026-12-22 16:16
-  - [DONE]✅ [ISSUE #1759 - CODE 💻 Adjust undo and coordinate conversion to shared cells](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1759), closed 2026-12-22 17:02
-    - [MERGED]🟪 [PR #2339 - Adjust undo and coordinate conversion to shared cells](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2339), merged 2026-12-22 17:02
-  - [DONE]✅ [ISSUE #1761 - UI/UX 🎨 Add the Shared Cells field to the inspector](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1761), closed 2026-12-22 17:40
-    - [MERGED]🟪 [PR #2353 - Add the Shared Cells field to the inspector](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2353), merged 2026-12-22 17:40
-  - [PLANNED]🟦 [ISSUE #1765 - UI/UX 🎨 Add the shared cells note to the TileMap editor](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1765)
-  - [PLANNED]🟦 [ISSUE #1769 - CODE 💻 Add the project checks and the measurement of shared cells](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1769)
-  - [PLANNED]🟦 [ISSUE #1773 - FILES 📁 Add the example level with walls, shadow and minimap](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1773)
-  - [PLANNED]🟦 [ISSUE #2323 - BUGFIX 🔨 Fix shared tile cells and exits in inherited levels](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2323)
-  - [PLANNED]🟦 [ISSUE #2348 - BUGFIX 🔨 Keep the painted cells when shared cells are dropped or pasted](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2348)
-  - [PLANNED]🟦 [ISSUE #2360 - PLAYTEST 🎮 Test the whole feature: Share painted tile cells between TileMapLayers (part 1)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2360)
-  - [PLANNED]🟦 [ISSUE #2361 - PLAYTEST 🎮 Test the whole feature: Share painted tile cells between TileMapLayers (part 2)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2361)
 
 </details>
 
@@ -1131,12 +1147,12 @@ Features merged since 2026-12-22.
 
 #### #966 Add TimeSpan Datatype and TimeSpanPicker Control
 
-19 of 20 tasks done.
+20 of 20 tasks done.
 
 <details>
 <summary>Tasks and pull requests of #966</summary>
 
-- [DONE]✅ [ISSUE #966 - FEATURE 📦 Add TimeSpan Datatype and TimeSpanPicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966) (19 of 20 tasks closed), merged 2026-12-23 01:24
+- [DONE]✅ [ISSUE #966 - FEATURE 📦 Add TimeSpan Datatype and TimeSpanPicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966) (20 of 20 tasks closed), merged 2026-12-23 01:24
   - [DONE]✅ [ISSUE #2077 - CODE 💻 Add the TimeSpan struct for one duration](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2077), closed 2026-12-22 05:33
     - [MERGED]🟪 [PR #2234 - Add the TimeSpan struct for one duration](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2234), merged 2026-12-22 05:33
   - [DONE]✅ [ISSUE #2079 - CODE 💻 Add TimeSpan as a Variant type](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2079), closed 2026-12-22 07:37
@@ -1173,7 +1189,8 @@ Features merged since 2026-12-22.
     - [MERGED]🟪 [PR #2402 - Fix the findings of the code review of TimeSpan](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2402), merged 2026-12-22 22:27
   - [DONE]✅ [ISSUE #2409 - BUGFIX 🔨 Fix the sizes and hidden fields of the TimeSpan controls](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2409), closed 2026-12-23 01:05
     - [MERGED]🟪 [PR #2410 - Fix the first size of the TimeSpanDialog and the tests of the TimeSpan controls](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2410), merged 2026-12-23 01:05
-  - [IN PROGRESS]🟨 [ISSUE #2639 - BUGFIX 🔨 Let stock godot-cpp compile against the API dump again](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2639)
+  - [DONE]✅ [ISSUE #2639 - BUGFIX 🔨 Let stock godot-cpp compile against the API dump again](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2639), closed 2026-12-23 12:34
+    - [MERGED]🟪 [PR #2677 - Let stock godot-cpp compile against the API dump again](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2677), merged 2026-12-23 12:34
   - [MERGED]🟪 [PR #2411 - Add TimeSpan and the controls to set a duration](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2411), merged 2026-12-23 01:24
   - [MERGED]🟪 [TEST-PR #129 - Add the test project of durations](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/pull/129), merged 2026-12-23 01:25
 
@@ -1234,7 +1251,6 @@ Features merged since 2026-12-22.
 
 - [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948): `FileAccess.OpenEncrypted()` in C# gives no warning in a real export.
 - [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951), [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953): not tested on the web, on phones, Linux and macOS.
-- C++ extensions: since `TimeSpan` ([#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)) the usual godot-cpp no longer compiles against this engine. The AI repairs this next.
 - [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950): collecting the class names of 5000 scripts takes 1.487 s, expected at most 1 s. For 100 scripts 0.094 s, expected at most 0.05 s.
 - [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116): nobody has scrolled a list of 200 paths yet. The flood test meets the requirement.
 - [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921): the suggestions of event names in the script editor are not played, only unit tested.
