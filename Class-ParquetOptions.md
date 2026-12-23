@@ -32,6 +32,7 @@ How a Parquet file is written and read.
 8\. [Decisions](#decisions)<br>
 &emsp;8.1\. [Why an own enum and not `FileAccess.CompressionMode`?](#why-an-own-enum-and-not-fileaccesscompressionmode)<br>
 &emsp;8.2\. [Are there Project Settings for Parquet?](#are-there-project-settings-for-parquet)<br>
+&emsp;8.3\. [Is 65536 the best group size?](#is-65536-the-best-group-size)<br>
 9\. [Example](#example)<br>
 10\. [Guides](#guides)
 <!-- /toc -->
@@ -112,6 +113,8 @@ How objects become values: enum form, color form, name case and selection, see [
 
 How many records the writer collects before it packs them and writes them. More records in a group need more memory while writing. On invalid input: a number below 1 or above 1048576 is an error and changes nothing.
 
+The writer stores this number in the file, as the entry `truely.records_per_group` at its end. A file that the Tables dock saves again keeps it. Reading needs no setting: a reader takes groups of any size.
+
 ## Method Descriptions
 
 ### create_from_project_settings
@@ -132,6 +135,10 @@ options.compression = ParquetOptions.COMPRESSION_GZIP
 ### Are there Project Settings for Parquet?
 
 No. The defaults fit, and a file says itself how it is packed. (decided by the agent, 2026-12-19)
+
+### Is 65536 the best group size?
+
+It is the default for now. The sizes 500, 5,000 and 65,536 are measured on a small and a large table, see [Measurements](Compact-Table-Files#measurements). Then I decide the default again. (decided by me, 2026-12-23)
 
 ## Example
 

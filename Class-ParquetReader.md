@@ -33,6 +33,7 @@ Reads a Parquet file record by record, or one column alone.
 5\. [Decisions](#decisions)<br>
 &emsp;5.1\. [How do I see that a value is missing?](#how-do-i-see-that-a-value-is-missing)<br>
 &emsp;5.2\. [Why "record" here and "row" in `DataTableReader`?](#why-record-here-and-row-in-datatablereader)<br>
+&emsp;5.3\. [Can a script read the group size of a file?](#can-a-script-read-the-group-size-of-a-file)<br>
 6\. [Example](#example)<br>
 7\. [Guides](#guides)
 <!-- /toc -->
@@ -49,6 +50,8 @@ Reads a Parquet file record by record, or one column alone.
 `open()` reads only the end of the file: names, types and places of the columns. After that you jump to any record, or take one column. A record is a `Dictionary`; a missing value is not in it.
 
 With `columns` of the options the records hold only these columns, and the others are never unpacked.
+
+`open()` also reads the group size that the writer stored, the entry `truely.records_per_group`. The Tables dock takes it when it saves the file again. Every other entry at the end of the file is skipped.
 
 In memory is one page per column, often 1 MiB, and the list of its different values. A page or list of more than 64 MiB fails with `ERR_OUT_OF_MEMORY`.
 
@@ -164,6 +167,10 @@ for index in reader.get_missing_records("level"):
 ### Why "record" here and "row" in `DataTableReader`?
 
 Each family keeps its word: the readers of a data file say record, everything about tables says row. (decided by the agent, 2026-12-19)
+
+### Can a script read the group size of a file?
+
+No. Only saving a file again needs it, and that is done by the Tables dock. A script that writes a new file sets `ParquetOptions.records_per_group` itself. (decided by the agent, 2026-12-23)
 
 ## Example
 

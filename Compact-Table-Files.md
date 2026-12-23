@@ -210,6 +210,7 @@ A price in the log is wrong, or you want a new column.
 - **Nothing is written before you save.** The dock keeps your changes of all pages. Changed cells are yellow, new rows green.
 - **Save writes the whole file again**, first as `drops.parquet.tmp`. If it fails or you cancel it, the old file and your changes are still there. The disk needs room for both files.
 - **Memory:** saving holds one group of records (65,536 by default) and your changes, never the whole file.
+- **Group size:** the file remembers how many records one group holds, and Save keeps that number. A file that does not say it gets groups of at least 65,536 records, or as large as its largest group if it has several.
 - **Another type for a column:** the dock first counts the values that do not fit and asks. If you go on, they become empty.
 - **An empty cell** is a missing value, not 0.
 - After a save, undo starts anew.
@@ -218,6 +219,8 @@ A price in the log is wrong, or you want a new column.
 ### 6. Write a log that does not fit into memory
 
 The writer keeps one group of 65,536 records in memory. Name the columns first, so every record may leave some out.
+
+The file remembers this number, so the Tables dock saves it again with the same group size. Set another one with `ParquetOptions.records_per_group`.
 
 **GDScript**
 ```gdscript
@@ -347,6 +350,8 @@ private void SetPrice(BinaryLayout layout, int index, int price)
 
 - **Serialize As > Parquet** writes a list from the inspector into a file.
 - **Deserialize From** reads it back and shows first which columns fit your variables.
+- **Settings...** in Serialize As opens the Settings window that all formats share. For Parquet it holds **Compression** and **Records Per Group**, and below them the group **Mapping**, where you leave a variable out. The picture shows the two settings inside the dialog.
+- **Replace** or **Append** in Deserialize From, as for every format. Replace is selected each time the dialog opens: the value in the inspector becomes the content of the file. Append adds to what is there, and is not remembered. Ctrl+Z takes the whole load back in one step.
 
 ![Serialize As Parquet](images/Compact-Table-Files/serialize-as-parquet.png)
 
@@ -384,3 +389,12 @@ private void SetPrice(BinaryLayout layout, int index, int price)
 ## Measurements
 
 <!-- chapter 3: Expected | Measured of the concept -->
+
+Group sizes, measured before the default of `records_per_group` is decided: 500, 5,000 and 65,536, each on 1,000 and on 100,000 records of the item log, with zstd.
+
+| Case | Expected | Measured |
+|---|---|---|
+| File size, per group size and table | baseline first | |
+| All records loaded, per group size and table | baseline first | |
+| One record in the middle read, per group size and table | baseline first | |
+| Memory while writing, per group size and table | baseline first | |

@@ -26,6 +26,7 @@ Writes a Parquet file record by record.
 5\. [Decisions](#decisions)<br>
 &emsp;5.1\. [Column `level` first appears in record 70,000. What happens?](#column-level-first-appears-in-record-70000-what-happens)<br>
 &emsp;5.2\. [Can I add records to a file that exists?](#can-i-add-records-to-a-file-that-exists)<br>
+&emsp;5.3\. [Which group size has a file after it is saved again?](#which-group-size-has-a-file-after-it-is-saved-again)<br>
 6\. [Example](#example)<br>
 7\. [Guides](#guides)
 <!-- /toc -->
@@ -42,6 +43,8 @@ Writes a Parquet file record by record.
 Take it when the records do not fit into memory, or come one by one. A record is a `Dictionary` with the column names as keys. The writer collects `records_per_group` records, packs them and writes them to `<path>.tmp`. `close()` puts the file in place.
 
 **The columns** come from `layout` of the options. Without a layout they come from the first group: all names and types in it. After that a new column is an error, because the first group is already written.
+
+**The group size** stays in the file: `close()` writes `records_per_group` as the entry `truely.records_per_group` into the list of entries at the end of the file. So a file that is saved again keeps its group size, also when it holds only one group.
 
 **Without `close()`** nothing is there: a writer that is freed or that had an error deletes the temp file, and the old file stays.
 
@@ -111,6 +114,10 @@ var writer := ParquetWriter.open("user://drops.parquet", options)
 ### Can I add records to a file that exists?
 
 No. The list of groups is at the end of the file, so it has to be written again. Write one file per day or match. In the editor, Edit Mode of the Tables dock adds rows and writes the file again. (decided by the agent, 2026-12-19)
+
+### Which group size has a file after it is saved again?
+
+The one of its entry `truely.records_per_group`. A file without it gets, with one group, the larger of its record count and 65,536, and with several groups the record count of the largest. The same holds for an entry that is no whole number from 1 to 1048576, or that is smaller than one of the groups. (decided by me, 2026-12-23)
 
 ## Example
 
