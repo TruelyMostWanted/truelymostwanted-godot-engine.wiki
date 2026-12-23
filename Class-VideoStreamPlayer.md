@@ -199,7 +199,7 @@ player.Play();
 
 ### Version 0.4.0
 
-Features: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) (Planned), [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564) (Planned), [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602) (Planned). When a feature is released, its rows and texts move into the sections above.
+Features: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) (Frozen), [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564) (Planned), [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602) (Frozen). When a feature is released, its rows and texts move into the sections above.
 
 #### Properties
 
@@ -228,7 +228,7 @@ Features: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-eng
 ##### transitions
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
 
 `VideoStreamTransitions` **transitions** = `null`
@@ -242,7 +242,7 @@ The own list of this player. It is asked before the list of the project setting 
 ##### execute
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
 
 `Error` **execute**(command: `VideoCommand`)
@@ -272,7 +272,7 @@ On invalid input: `null` or a `command` value outside the enum gives `ERR_INVALI
 ##### execute_commands
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
 
 `Error` **execute_commands**(commands: `VideoCommands`)
@@ -319,7 +319,7 @@ Returns the current film: an entry of the playlist, or `stream` itself for other
 ##### is_transitioning
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
 
 `bool` **is_transitioning**() const
@@ -410,7 +410,7 @@ On invalid input: the same as in `finish_track()`.
 ##### transition_to
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
 
 `void` **transition_to**(stream: `VideoStream`, transition: `VideoStreamTransition` = null)
@@ -445,7 +445,7 @@ On invalid input: `null` as `stream`, or a player outside the scene tree, gives 
 #### Transitions
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
 
 The player can change from one film to another while both play, as a [VideoStreamTransition](Class-VideoStreamTransition) describes it. It finds the transition in its own list or in the list of the project. `play()` and all other members stay as they are. Guide: [Video transitions](Video-Transitions).
@@ -537,7 +537,7 @@ introPlayer.FinishTrack(); // As at the end of the film.
 #### Video commands
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
 
 The player runs a [VideoCommand](Class-VideoCommand), or a whole [VideoCommands](Class-VideoCommands) list, as data. A TV remote, a cutscene track of an `AnimationPlayer` or a modder's file can so play, skip and fade films without a script of their own. The calls are named as on the audio players. Guide: [Video commands](Video-Commands).

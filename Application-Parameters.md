@@ -229,6 +229,8 @@ Try it in an exported game. A game started from the editor does not restart itse
 
 You do not need `--` here, as long as the engine has no parameter with the same name. With `--`, you are always safe. What you typed in an older project stays as it is.
 
+A program in front of `%command%` starts the game for you. **Stop** in the editor then ends only that program, and the game may keep running.
+
 The lower part also shows mistakes:
 
 ![The lower part without parameters, with a typo, with a missing quote and with a program in front](images/Application-Parameters/final-run-instances-states.png)

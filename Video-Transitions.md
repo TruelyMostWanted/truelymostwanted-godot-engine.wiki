@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
 
 With one line of script, a video player changes from one film to another, without an empty frame. A `VideoStreamTransition` says how it looks: at once, as a crossfade, through a color, or with your own shader. This page builds a TV with channels, then one list of changes for the whole game. Every name is explained in [[Class-VideoStreamTransition]], [[Class-VideoStreamTransitionRule]], [[Class-VideoStreamTransitions]] and [[Class-VideoStreamPlayer]].

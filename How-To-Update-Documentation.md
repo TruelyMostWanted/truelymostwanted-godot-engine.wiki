@@ -65,7 +65,7 @@ def get_doc_path():
 <editor> --headless --doctool .
 ```
 (`<editor>` = `bin/godot.windows.editor.x86_64.mono.exe`, `bin/godot.linuxbsd.editor.x86_64.mono` or `bin/godot.macos.editor.arm64.mono`; same on all systems)
-- Fill in `brief_description` (one sentence), `description`, and each member. Code examples go in `[codeblocks]` with `[gdscript]` and `[csharp]`.
+- Fill in `brief_description` (one sentence that says what the class **is**, the same as the first sentence of its wiki page), `description`, and each member. Code examples go in `[codeblocks]` with `[gdscript]` and `[csharp]`.
 <!-- embed: doc/classes/DataTableGrid.xml#L1-L5 -->
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -134,10 +134,10 @@ grid.CellEdited += (row, column, value) =&gt; GD.Print(row, " ", column, " = ", 
 ```bash
 git clone https://github.com/TruelyMostWanted/truelymostwanted-godot-engine.wiki.git ../truelymostwanted-godot-engine.wiki
 ```
-- **Class page:** copy `Template-Class-Reference.md` to `Class-<Class>.md`. Order: Responsibility, Description, Constructors, Properties, Methods, Operators, Signals, Enumerations, Constants, Theme Properties, the descriptions (Property, Method, Signal), Decisions, Example (optional, one minimal case), Guides (every How-To guide page that links the class), Planned Changes.
+- **Class page:** copy `Template-Class-Reference.md` to `Class-<Class>.md`. The first sentence says what the class **is**. Below it, **Not to be confused with** has one line for every similar class, function or Godot name, for example `PaintEditor.get_paint_canvas()` and `CanvasItem.get_canvas()`. Order of the sections: Responsibility, Description, Constructors, Properties, Methods, Operators, Signals, Enumerations, Constants, Theme Properties, the descriptions (Property, Method, Signal), Decisions, Example (optional, one minimal case), Guides (every How-To guide page that links the class), Planned Changes.
 - **Planned changes of a released class:** the sections at the top show only what is released, with the `Version` column (`Godot` or our version). Everything planned stands in ONE section `## Planned Changes`, always the last one, grouped by version (`### Version 0.4.0`, later `### Version 0.4.1`): Properties, Methods, Signals, Enumerations, Constants (tables), then their descriptions (each with the box of its feature), then the notes and decisions of each feature. A class that is new (no released version yet) gets a normal class page as always, with no Planned Changes section. When a feature is released, its rows and texts move into the sections at the top, and the box at the top gets `LAST UPDATED IN` and the issue and PR under `FEATURES`. The box at the top: `CREATED IN` (`Godot` for Godot's classes), `LAST UPDATED IN`, `STATUS`, `FEATURES`.
 - **Planned version page:** copy [Template-Planned-Version](Template-Planned-Version) to `Planned-Version-<version>.md`.
-- **Guide page:** copy `Template-Guide.md`. What it is for, how it works, then one heading per task, each with **GDScript**, **C#** and **C++ (GDExtension)** code. No method tables: they belong on the class page.
+- **Guide page:** copy `Template-Guide.md`. Two or more new classes or similar terms? Then it starts with `## Terms`: every term with the first sentence of its class page, an everyday comparison where it helps, how the parts belong together, and a labeled picture when there is a screen. Then what it is for, how it works, then one heading per task, each with **GDScript**, **C#** and **C++ (GDExtension)** code. No method tables: they belong on the class page.
 - **C# examples use named arguments**, so the code explains itself: `cells.SetCell(coords: new Vector2I(x: 2, y: 3))`, not `cells.SetCell(new Vector2I(2, 3))`. The only exception is a call where a name is not possible or says nothing, such as `GD.Print(text)`.
 - Hot paths get a `## Measurements` section at the bottom (time, memory, platforms), the same numbers as in the issue.
 - Add the guide to the topic table in `Home.md` and to `_Sidebar.md`; class pages go in `_Sidebar.md` too.
@@ -188,6 +188,7 @@ git add -A; git commit -m "Data grid: guide and class reference (#479)"; git pus
 - [ ] `>` written as `&gt;`, deprecated API has `deprecated="..."` pointing to the new API.
 - [ ] `doc-status` and `make-rst` pass.
 - [ ] `Class-<Class>` page per new or changed class, guide page per feature, both with GDScript, C# and C++.
+- [ ] Several new classes: the guide starts with `## Terms`. The sentence is the same in guide, class page and XML.
 - [ ] C# examples use named arguments.
 - [ ] `Home` and `_Sidebar` updated, images in `images/<Page>/`.
 - [ ] `wiki-embed.py` and `wiki-toc.py` run without errors; wiki pushed to `master`.

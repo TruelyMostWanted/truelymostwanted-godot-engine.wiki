@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
 
 A video command is one film action as data: play, next film, lower the film sound. This page builds a TV remote and the end of a cutscene with commands on a `VideoStreamPlayer`. Every name is explained in [[Class-VideoCommand]], [[Class-VideoCommands]] and [[Class-VideoStreamPlayer]].

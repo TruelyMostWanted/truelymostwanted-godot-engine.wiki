@@ -230,7 +230,7 @@ tween->call("tween_transition_screen", "res://garden.tscn", reduced ? Ref<Packed
 
 ### 5. Start it from the pause menu
 
-A tween stops while the game is paused. Let this one run, and end the pause while the picture is dark.
+A tween stops while the game is paused. Let this one run, and end the pause while the picture is dark. If the title cannot be loaded, the covered callback is not called, so the last line ends the pause in that case too.
 
 **GDScript**
 ```gdscript
@@ -238,6 +238,7 @@ func quit_to_title() -> void:
 	var tween := get_tree().create_tween()
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_transition_screen("res://title.tscn").set_covered_callback(end_pause)
+	tween.tween_callback(end_pause)
 
 func end_pause() -> void:
 	get_tree().paused = false
@@ -250,6 +251,7 @@ public void QuitToTitle()
     Tween tween = GetTree().CreateTween();
     tween.SetPauseMode(mode: Tween.TweenPauseMode.Process);
     tween.TweenTransitionScreen(path: "res://title.tscn").SetCoveredCallback(callback: Callable.From(action: EndPause));
+    tween.TweenCallback(callback: Callable.From(action: EndPause));
 }
 
 private void EndPause()
@@ -265,6 +267,7 @@ void PauseMenu::quit_to_title() {
 	tween->set_pause_mode(Tween::TWEEN_PAUSE_PROCESS);
 	Ref<RefCounted> step = tween->call("tween_transition_screen", "res://title.tscn");
 	step->call("set_covered_callback", callable_mp(this, &PauseMenu::end_pause));
+	tween->tween_callback(callable_mp(this, &PauseMenu::end_pause));
 }
 
 void PauseMenu::end_pause() {

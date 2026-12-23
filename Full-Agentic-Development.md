@@ -147,7 +147,7 @@ flowchart TD
 | REQUIREMENTS ✅ | comment 4 | feature planner | Numbered sentences, each with its proof | **read it** |
 | CONCEPT 💡 | comment 5 | feature planner | How it works, its data, new folders and classes, platforms it cannot run on | can skip it |
 | MOCKUP 📐 | issue | UI/UX designer | A picture of every screen in every state | **look at it** |
-| DOCS 📚 | issue | feature planner | Class pages and guide, in the wiki | **read it** |
+| DOCS 📚 | issue | feature planner | Class pages and guide, in the wiki. The guide explains similar names first (`Terms`). | **read it** |
 | 🟪 APPROVE FEATURE 📝 | issue | you | Yes, or a list of changes | **decide** |
 
 - **Every issue type has a form:** [Issue symbols](Issue-Symbols#in-issue-titles)
