@@ -272,6 +272,11 @@ You cannot add to a finished file. Write one file per match or day.
 var request := ParquetSerializer.request_serialize_to_file("user://drops.parquet", drops)
 request.changed.connect(func(): $Bar.value = request.get_ratio())
 request.failed.connect(func(_error): print(request.get_result().get_error_message()))
+while request.is_running():
+    await get_tree().process_frame
+# The functions above hold the request, and the request holds them: without this it stays in memory.
+for connection in request.changed.get_connections() + request.failed.get_connections():
+    connection.signal.disconnect(connection.callable)
 ```
 
 **C#**
