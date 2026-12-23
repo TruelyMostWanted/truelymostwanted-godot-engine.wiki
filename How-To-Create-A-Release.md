@@ -40,6 +40,7 @@ A release is a tested state of `truely-godot-engine` with editors and export tem
 What users see of it: [Releases](Releases).
 
 ## Naming
+- Stages and version numbers: [Release policy](Release-Policy).
 - Files: `Truely<truely>-Godot<godot>-<Status>_<hash>_<platform>`, e.g. `Truely0.3.1-Godot4.8-RC3_a1b2c3d_windows-x86_64.zip`, `…_windows-x86_64_dotnet.zip`, `…_export-templates.tpz`, `…_export-templates_dotnet.tpz`.
 - Tag: `truely-<truely>-godot<godot>-<status>`, lower case, no hash, e.g. `truely-0.3.1-godot4.8-rc3`. Title of the post: `Truely 0.3.1 (Godot 4.8 RC3, a1b2c3d)`.
 - A stable base has no status: `Truely0.4.0-Godot4.8_a1b2c3d_…`, tag `truely-0.4.0-godot4.8`.

@@ -22,6 +22,8 @@
 
 # Versions
 
+- [Release policy](Release-Policy)
+
 <details>
 <summary><b>What's New?</b> (8)</summary>
 

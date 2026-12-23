@@ -1,6 +1,6 @@
 # Releases
 
-Every release of this engine has its own version number, **Truely v&lt;MAJOR.MINOR.PATCH&gt;**, and names the Godot version it is based on. The Truely number tells you what kind of change a release brings; the Godot base tells you which Godot features, fixes and export templates it matches.
+Every release of this engine has its own version number, **Truely v&lt;MAJOR.MINOR.PATCH&gt;**, and names the Godot version it is based on. The Truely number tells you what kind of change a release brings; the Godot base tells you which Godot features, fixes and export templates it matches. The stages of a version (Development, Beta, Release Candidate, Stable) stand in the [release policy](Release-Policy).
 
 <!-- toc -->
 **Contents**

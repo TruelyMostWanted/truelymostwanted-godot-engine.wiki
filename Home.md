@@ -43,7 +43,7 @@ Choose what you want to work on. Each topic opens a page with its guides.
 | [0.3.3](Whats-New-0.3.3) | The current version |
 | Older | [0.3.2](Whats-New-0.3.2) · [0.3.1](Whats-New-0.3.1) · [0.3.0](Whats-New-0.3.0) · [0.2.2](Whats-New-0.2.2) · [0.2.1](Whats-New-0.2.1) · [0.2.0](Whats-New-0.2.0) · [0.1.0](Whats-New-0.1.0) |
 
-Every feature in one line: [Features overview](Features-Overview). Names of the downloads: [Releases](Releases).
+Every feature in one line: [Features overview](Features-Overview). Names of the downloads: [Releases](Releases). Version numbers and stages: [Release policy](Release-Policy).
 
 ## Change the engine
 
