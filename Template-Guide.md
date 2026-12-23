@@ -12,9 +12,9 @@
 >
 > **Mockups.** Every editor step and `## Where you see it` show a picture; a game situation may show one too. Pictures are finished graphics in the style of Godot (theme colors, icons, font),
 > one PNG per screen and state, numbered markers with a legend under the picture, never ASCII art or code blocks. Path `images/<Page>/<name>.png`; alt text starts with "Sketch of ..." while planned.
-> In chapter 3 a real screenshot replaces the sketch (`<!-- chapter 3: screenshot ... -->`).
+> In phase 2 a real screenshot replaces the sketch (`<!-- phase 2: screenshot ... -->`).
 >
-> Version box: 🟡 Planned (written in chapter 1, before the code) -> 🔵 Frozen -> 🟢 Released in FINALIZE; it stays. While planned, code is typed by hand from the class pages; embeds and measurements wait as `<!-- chapter 3: ... -->` comments.
+> Version box: 🟡 Planned (written in phase 1, before the code) -> 🔵 Frozen (by APPROVE FEATURE) -> 🟢 Released in FINISH; it stays. While planned, code is typed by hand from the class pages; embeds and measurements wait as `<!-- phase 2: ... -->` comments.
 > Order: When to use it > Where you see it > Data model and files > Use it > Example > Further > Measurements (only if measured).
 > Code from the repository only via `<!-- embed: path#Lx-Ly -->` markers. Every code block has a language tag. Facts from the code of the base branch, never invented API.
 > Add the page to its topic in `Home`, the `Topic-*` page and `_Sidebar`. Contents: wiki/toc.py (push.sh runs it). No private paths or repository names. English.
@@ -62,7 +62,7 @@
 1. {{Marker 1: what it is.}}
 2. {{Marker 2: what it is.}}
 
-<!-- chapter 3: screenshot images/{{Page}}/{{name}}.png -->
+<!-- phase 2: screenshot images/{{Page}}/{{name}}.png -->
 
 ## Data model and files
 
@@ -123,7 +123,7 @@
 
 {{The whole game situation of this page as one small example, in GDScript and in C#.}}
 
-<!-- chapter 3: link to the folder {{folder}} in the test project -->
+<!-- phase 2: link to the folder {{folder}} in the test project -->
 
 ## Further
 

@@ -1,7 +1,7 @@
 > Template for a class reference page (#1615). Copy it to a page named `Class-<ClassName>`, replace every `{{...}}`, keep the sections that apply in this order, remove this note.
 >
-> ClassRef page `Class-<Class>.md`: the form of every class page in the wiki (model: Class-AudioStream), from the contract to the release.
-> Version box (ref/chapter-1.md, Version box): 🟡 Planned (names still open) -> 🔵 Frozen (agreed, being built) -> 🟢 Released; it stays, content checked against the class XML.
+> ClassRef page `Class-<Class>.md`: the form of every class page in the wiki (model: Class-AudioStream), from the plan to the release.
+> Version box: 🟡 Planned (written in phase 1, before the code) -> 🔵 Frozen (by APPROVE FEATURE, while being built) -> 🟢 Released in FINISH; it stays, content checked against the class XML.
 > Keep the sections that apply, in this order, delete the others and all comments. Members alphabetical. Contents: wiki/toc.py (push.sh runs it).
 > Open name: write the proposal into the tables and list it under `## Open Names`; confirmed: it moves to `## Decisions`.
 > Everything is on this page, the issue only links it.
