@@ -169,7 +169,7 @@ flowchart TD
 | 🟪 APPROVE FEATURE 📝 | Does the human approve it? | Yes, or a list of changes. |
 
 - **The AI asks, you answer.** One question at a time, in plain words, with a recommendation.
-- **Answers are kept.** They go into the issue they belong to and into the table of questions and decisions in the FEATURE.
+- **Answers are kept.** They go into the issue they belong to and into the [table of questions and decisions](Workflow-Questions-and-Decisions), a comment of the FEATURE.
 - **It exists already?** Then the feature is closed with a link. Parts of it go into the concept.
 
 **Before you say yes:** [Reading a Plan](Workflow-Reading-a-Plan) shows the three things to look at, and how big a feature should be.

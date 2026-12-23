@@ -58,14 +58,15 @@ The red thread from idea to merge. Every feature of this engine goes this way: i
 ## Step 2: Plan it
 | Part | Lives in | Content |
 |---|---|---|
-| BRAINSTORM, RESEARCH | comments 1 and 2 of the FEATURE | Ideas, and what already exists |
-| REQUIREMENTS | comment 3 | Numbered sentences `REQ-1`, `REQ-2`, …, each with values and a proof |
-| CONCEPT | comment 4 | How it works, its data, new folders and classes. Does it work in the engine? |
+| DECISIONS | comment 1 of the FEATURE | Every question and its answer |
+| BRAINSTORM, RESEARCH | comments 2 and 3 | Ideas, and what already exists |
+| REQUIREMENTS | comment 4 | Numbered sentences `REQ-1`, `REQ-2`, …, each with values and a proof |
+| CONCEPT | comment 5 | How it works, its data, new folders and classes. Does it work in the engine? |
 | MOCKUP | issue, only with a screen | A picture of every screen in every state |
 | DOCS | issue, pages in this wiki | [Class pages and guide](How-To-Update-Documentation), **before** the code |
 
 - **Platforms:** Windows, Linux, macOS, Android, iOS **and Web** (one thread, files only in `user://` and the PCK, little memory). The CONCEPT says what doesn't work where.
-- **Decisions** are rows in the table of the FEATURE: [Questions and decisions](Workflow-Questions-and-Decisions).
+- **Decisions** are rows in the comment DECISIONS of the FEATURE: [Questions and decisions](Workflow-Questions-and-Decisions).
 - **The class pages are the contract.** The code follows them exactly.
 
 ## Step 3: Get the approval

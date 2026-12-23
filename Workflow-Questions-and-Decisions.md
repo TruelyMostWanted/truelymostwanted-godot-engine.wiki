@@ -13,7 +13,11 @@ Where every answer is kept, so that nothing gets lost.
 
 ## 1. The table in the FEATURE
 
-**One table in every FEATURE**, from the first question to the last:
+**One table for every FEATURE**, from the first question to the last. It is a comment of the FEATURE:
+
+- **New features:** the first comment, `DECISIONS ⚖️`.
+- **Older features:** a later comment, linked at the top of the description.
+- The description stays short. The table can grow as long as it has to.
 
 | Question | Decision | Decided by |
 |---|---|---|

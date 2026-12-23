@@ -35,7 +35,7 @@ Every type has a form on GitHub. *File* shows the form, *create* opens a new iss
 
 Every task is a real sub-issue of its feature, and every feature of its tracker. Tasks are done in the order they are listed.
 
-**Comments, not issues.** In [Full Agentic](Full-Agentic-Development#321-the-four-comments), `BRAINSTORM 🧠`, `RESEARCH ✒️`, `REQUIREMENTS ✅` and `CONCEPT 💡` are the first four comments of the FEATURE. They have no form.
+**Comments, not issues.** In [Full Agentic](Full-Agentic-Development#321-the-five-comments), `DECISIONS ⚖️`, `BRAINSTORM 🧠`, `RESEARCH ✒️`, `REQUIREMENTS ✅` and `CONCEPT 💡` are the first five comments of the FEATURE. They have no form.
 
 ## Only in Human in the Loop
 

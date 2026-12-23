@@ -18,7 +18,7 @@
 &emsp;3.1\. [Overview](#31-overview)<br>
 &emsp;&emsp;3.1.1\. [Roles](#311-roles)<br>
 &emsp;3.2\. [Phase 1: feature planning](#32-phase-1-feature-planning)<br>
-&emsp;&emsp;3.2.1\. [The four comments](#321-the-four-comments)<br>
+&emsp;&emsp;3.2.1\. [The five comments](#321-the-five-comments)<br>
 &emsp;3.3\. [Phase 2: autonomous delivery](#33-phase-2-autonomous-delivery)<br>
 &emsp;&emsp;3.3.1\. [What is in a task?](#331-what-is-in-a-task)<br>
 &emsp;&emsp;3.3.2\. [Why a second look?](#332-why-a-second-look)<br>
@@ -115,7 +115,7 @@ All agents and their jobs: [The Team](Workflow-Team)
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
     F["FEATURE 📦<br>What do we want?"] --> B["BRAINSTORM 🧠<br>What comes to mind?"]
-    subgraph CO["Four comments under the FEATURE"]
+    subgraph CO["Comments under the FEATURE"]
         B --> R["RESEARCH ✒️<br>What does already exist?"]
         R -->|"nothing, or only parts"| RQ["REQUIREMENTS ✅<br>What does it need to pass?"]
         RQ --> C["CONCEPT 💡<br>How does it work?"]
@@ -138,11 +138,12 @@ flowchart TD
 
 | Step | Lives in | Who | What comes out | You |
 |---|---|---|---|---|
-| FEATURE 📦 | issue | feature director | One goal, and the table of [questions and decisions](Workflow-Questions-and-Decisions) | give the goal |
-| BRAINSTORM 🧠 | comment 1 | feature planner | Ideas: must, nice, out. Open questions. | can skip it |
-| RESEARCH ✒️ | comment 2 | feature planner | What already exists | can skip it |
-| REQUIREMENTS ✅ | comment 3 | feature planner | Numbered sentences, each with its proof | **read it** |
-| CONCEPT 💡 | comment 4 | feature planner | How it works, its data, new folders and classes, platforms it cannot run on | can skip it |
+| FEATURE 📦 | issue | feature director | One goal in plain words | give the goal |
+| DECISIONS ⚖️ | comment 1 | feature director | Every question and its answer: [Questions and decisions](Workflow-Questions-and-Decisions) | look things up |
+| BRAINSTORM 🧠 | comment 2 | feature planner | Ideas: must, nice, out. Open questions. | can skip it |
+| RESEARCH ✒️ | comment 3 | feature planner | What already exists | can skip it |
+| REQUIREMENTS ✅ | comment 4 | feature planner | Numbered sentences, each with its proof | **read it** |
+| CONCEPT 💡 | comment 5 | feature planner | How it works, its data, new folders and classes, platforms it cannot run on | can skip it |
 | MOCKUP 📐 | issue | UI/UX designer | A picture of every screen in every state | **look at it** |
 | DOCS 📚 | issue | feature planner | Class pages and guide, in the wiki | **read it** |
 | 🟪 APPROVE FEATURE 📝 | issue | you | Yes, or a list of changes | **decide** |
@@ -157,14 +158,16 @@ Your yes freezes the plan. The AI can never give it.
 
 **Before you say yes:** [Reading a Plan](Workflow-Reading-a-Plan) shows the three things to look at.
 
-#### 3.2.1. The four comments
+#### 3.2.1. The five comments
 
-BRAINSTORM, RESEARCH, REQUIREMENTS and CONCEPT stand under the FEATURE. One page tells the whole story.
+DECISIONS, BRAINSTORM, RESEARCH, REQUIREMENTS and CONCEPT stand under the FEATURE. One page tells the whole story: the short description says what we want, everything else stands below it.
 
 1. **Created at once**, right after the FEATURE and in this order.
-2. **Exactly four.** They are edited, never doubled. GitHub keeps old versions.
+2. **Exactly five.** They are edited, never doubled. GitHub keeps old versions.
 3. **Never deleted.**
 4. **Easy to find.** Each starts with its name, and the FEATURE links them.
+
+**Older features** have four of them, starting with BRAINSTORM. Their table of decisions is a later comment, linked at the top of the FEATURE.
 
 All other comments are for talking.
 
@@ -286,7 +289,7 @@ It never does these things alone:
 - publish a release
 - change the frozen plan
 - loosen or remove a test
-- delete anything for good, such as a feature branch or one of the four comments
+- delete anything for good, such as a feature branch or one of the five comments
 
 What it decided without you stands on the [Action-Decision-Dashboard](Workflow-Questions-and-Decisions#2-the-action-decision-dashboard) and in the issue.
 

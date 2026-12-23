@@ -43,7 +43,7 @@ flowchart LR
 |---|---|---|---|
 | **Orchestrator** | Keeps the overview, starts the directors, publishes texts, merges finished features. | always | Opus |
 | **Feature director** | Leads the plan up to the finished tasks. Talks with you. | per feature | Fable |
-| Feature planner | FEATURE, its four comments, DOCS. | per feature | Fable |
+| Feature planner | FEATURE, its comments, DOCS. | per feature | Fable |
 | UI/UX designer | MOCKUP. Later compares the screenshots with it. | with a user interface | Opus |
 | Task planner | Cuts the feature into complete tasks. | per feature | Fable |
 | **Development director** | Decides: alone or in parallel. Keeps the order, solves conflicts, merges tasks. | per feature | Opus |

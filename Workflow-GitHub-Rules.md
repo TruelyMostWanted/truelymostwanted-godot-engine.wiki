@@ -47,7 +47,8 @@ gitGraph
 
 - No work without an issue. All types and their forms: [Issue symbols](Issue-Symbols#in-issue-titles)
 - The FEATURE is the parent. Its steps and tasks are sub-issues, in working order.
-- Decisions go into the issue text. Comments are for talking. Only exception: [the four comments](Full-Agentic-Development#321-the-four-comments) in Full Agentic.
+- Decisions go into the [table of the FEATURE](Workflow-Questions-and-Decisions), one of its comments. What they change goes into the issue text.
+- All other comments are for talking. Only exception: [the five comments](Full-Agentic-Development#321-the-five-comments) in Full Agentic.
 - A label shows the size of a task, from `merge-request: xs` to `merge-request: xxl`. The issue keeps the estimate, the pull request gets the real size.
 
 ---
