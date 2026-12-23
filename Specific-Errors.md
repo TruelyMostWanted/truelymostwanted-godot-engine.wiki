@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
 
 Your functions can fail for many reasons, and `Error` has a fitting value for each. This page starts with a crafting function of your own. Then it builds a save menu that tells the player why saving failed and what to do about it. Every name is explained in [[Class-GlobalScope]].
@@ -24,8 +24,7 @@ Your functions can fail for many reasons, and `Error` has a fitting value for ea
 &emsp;3.9\. [When something goes wrong](#when-something-goes-wrong)<br>
 &emsp;3.10\. [C++ (GDExtension)](#c-gdextension)<br>
 4\. [Example](#example)<br>
-5\. [Further](#further)<br>
-6\. [Measurements](#measurements)
+5\. [Further](#further)
 <!-- /toc -->
 
 ## Where you see it
@@ -37,8 +36,6 @@ The finished save menu:
 The script editor suggests the new errors next to the old ones.
 
 ![Script editor with the lists of general errors and file errors](images/Specific-Errors/script-editor-completion.png)
-
-<!-- chapter 3: real screenshots instead of the sketches -->
 
 ## Data model and files
 
@@ -330,9 +327,7 @@ int general = error & 255; // 269 becomes 13, ERR_FILE_CANT_WRITE.
 
 ## Example
 
-<!-- chapter 3: link to the save menu in the test project -->
-
-The crafting menu of step 1, and the save menu of this page, with a button "Try again" that calls `save_game()` once more.
+The crafting menu of step 1 and the save menu of this page, with a button "Try again": [specific-errors](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/specific-errors) in the test project, in GDScript and C#.
 
 ## Further
 
@@ -340,7 +335,3 @@ The crafting menu of step 1, and the save menu of this page, with a button "Try 
 - Web: files lie in memory first. A full browser storage is not reported. There are no servers.
 - Errors with a message and a path: [[Load-Results]].
 - Issue: [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
-
-## Measurements
-
-<!-- chapter 3: none planned -->

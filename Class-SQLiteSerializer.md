@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.3.3](Whats-New-0.3.3)<br>
-> **LAST UPDATED IN:** [0.3.3](Whats-New-0.3.3)<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810)
+> **FEATURES:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -36,7 +36,7 @@ The declared type carries the type name after the affinity, such as `INTEGER boo
 
 A missing table is created. An existing table matches when it has a column of the same name and affinity for every variable: its rows and the rows of its inner tables are replaced; a missing column is added with a warning. A table without the key column, with a column of another affinity, or with an extra `NOT NULL` column without default is left as it is (`ERR_INVALID_DATA`). One call runs in one `SAVEPOINT`, so it also works inside a transaction of the caller.
 
-Errors: a `null` or closed database gives `ERR_UNCONFIGURED`, a read-only database `ERR_FILE_CANT_WRITE`, a table name that is empty, holds a `.` or starts with `sqlite_` `ERR_INVALID_PARAMETER`, a variable named `key`, `index`, `parent` or `value` `ERR_DUPLICATE_SYMBOL`, a database held by a request `ERR_BUSY`.
+Errors: a `null` or closed database gives `ERR_UNCONFIGURED`, a read-only database `ERR_FILE_CANT_WRITE` (`ERR_READ_ONLY` with `application/run/specific_errors` on), a table name that is empty, holds a `.` or starts with `sqlite_` `ERR_INVALID_PARAMETER`, a variable named `key`, `index`, `parent` or `value` `ERR_DUPLICATE_SYMBOL`, a database held by a request `ERR_BUSY`.
 
 The `try_` call returns a [DataResult](Class-DataResult) and prints nothing. The `request_` call returns a [LoadRequest](Class-LoadRequest).
 

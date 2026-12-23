@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
-> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#668](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/668)
+> **FEATURES:** [#668](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/668) [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -74,7 +74,7 @@ The resource is serialized on the calling thread. A worker compresses the bytes 
 - `flags`: the `ResourceSaver.SaverFlags` the save was requested with.
 - `path`: the target path, as given to `save_threaded_request()` (or `Resource.resource_path` if that was empty).
 - `progress`: share of the uncompressed bytes written, from `0.0` to `1.0`. `0.0` while waiting and for savers that write by path; `1.0` once `STATE_FINISHED`.
-- `result`: `null` while `STATE_RUNNING`. A canceled request holds `ERR_SKIP`. If writing succeeded but the target could not be replaced, `error_message` names the kept temporary file.
+- `result`: `null` while `STATE_RUNNING`. A canceled request holds `ERR_SKIP` (`ERR_CANCELED` with `application/run/specific_errors` on). With the setting on, a failed one holds the exact cause of the file if the system names it. If writing succeeded but the target could not be replaced, `error_message` names the kept temporary file.
 - `state`: changes only on the main thread, in the same flush that emits `finished` or `failed`.
 
 ## Method Descriptions

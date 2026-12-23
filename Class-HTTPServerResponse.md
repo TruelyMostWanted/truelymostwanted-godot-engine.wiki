@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
-> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#671](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/671)
+> **FEATURES:** [#671](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/671) [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
 
 **Inherits:** RefCounted < Object
 
@@ -54,10 +54,10 @@ private async void OnStatus(HttpServerRequest request, HttpServerResponse respon
 | 0.3.0 | int (Error) | `set_header(name: String, value: String)` |
 
 ## Method Descriptions
-- **add_header**: adds a header line, even if one with that name exists (for example a second `Set-Cookie`). Returns `ERR_INVALID_PARAMETER` for an invalid name or a value with a line break or NUL; `ERR_ALREADY_IN_USE` after a send.
+- **add_header**: adds a header line, even if one with that name exists (for example a second `Set-Cookie`). Returns `ERR_INVALID_PARAMETER` for an invalid name or a value with a line break or NUL; `ERR_ALREADY_IN_USE` after a send (`ERR_ALREADY_DONE` with `application/run/specific_errors` on).
 - **is_sent**: `true` once `send` or a variant returned `OK`.
-- **send**: queues the answer with status `200` to `599`, body and content type. An empty content type keeps one set with `set_header`. The server writes `Content-Length` and `Connection` itself; such headers from the game are dropped. For HEAD only headers are written. Returns `ERR_UNAVAILABLE` if the response can no longer be sent (second send, server stopped, `408`/`500` already answered, connection closed while the request was read). A client that leaves while the handler runs is noticed only when the answer is written: `send` returns `OK`, then `request_failed` passes `0`. Returns `ERR_INVALID_PARAMETER` for a status outside `200` to `599` or a content type with a line break.
-- **send_file**: sends the file at `path`, relative to `HTTPServer.file_root`, in chunks of 64 KiB over the next frames. An empty content type comes from the file extension, else `application/octet-stream`. `path` must stay inside the root: an empty or absolute path, any `:`, a backslash or a `..` segment returns `ERR_FILE_BAD_PATH`; percent signs are not decoded. A missing file or a folder returns `ERR_FILE_NOT_FOUND`, an empty `file_root` `ERR_UNCONFIGURED`. In all these cases the client gets `404` without your headers and the response counts as sent. `ERR_UNAVAILABLE` as for `send`. The timeout restarts with every chunk. Imported `res://` files (such as `.png`) need the export filter for non-resource files. Symbolic links in a `user://` root are followed.
+- **send**: queues the answer with status `200` to `599`, body and content type. An empty content type keeps one set with `set_header`. The server writes `Content-Length` and `Connection` itself; such headers from the game are dropped. For HEAD only headers are written. Returns `ERR_UNAVAILABLE` if the response can no longer be sent (second send, server stopped, `408`/`500` already answered, connection closed while the request was read). With `application/run/specific_errors` on, the error names the cause: `ERR_ALREADY_DONE` after an earlier `send`, `ERR_CLOSED` when the connection is closed; while the connection is still open after an answer of the server itself, it stays `ERR_UNAVAILABLE`. A client that leaves while the handler runs is noticed only when the answer is written: `send` returns `OK`, then `request_failed` passes `0`. Returns `ERR_INVALID_PARAMETER` for a status outside `200` to `599` or a content type with a line break.
+- **send_file**: sends the file at `path`, relative to `HTTPServer.file_root`, in chunks of 64 KiB over the next frames. An empty content type comes from the file extension, else `application/octet-stream`. `path` must stay inside the root: an empty or absolute path, any `:`, a backslash or a `..` segment returns `ERR_FILE_BAD_PATH`; percent signs are not decoded. A missing file or a folder returns `ERR_FILE_NOT_FOUND`, an empty `file_root` `ERR_UNCONFIGURED`. In all these cases the client gets `404` without your headers and the response counts as sent. If the response can no longer be sent, the errors of `send`. The timeout restarts with every chunk. Imported `res://` files (such as `.png`) need the export filter for non-resource files. Symbolic links in a `user://` root are followed.
 - **send_json**: sends `data` converted with `JSON.stringify`, content type `application/json`. See `send`.
 - **send_text**: sends the text as UTF-8. See `send`.
 - **set_header**: sets a header, replacing every header with the same name (compared without case). Same errors as `add_header`.

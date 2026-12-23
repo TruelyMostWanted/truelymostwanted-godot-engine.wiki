@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
-> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#527](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/527)
+> **FEATURES:** [#527](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/527) [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
 
 **Inherits:** [Container](https://docs.godotengine.org/en/stable/classes/class_container.html)
 
@@ -99,7 +99,7 @@ A [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatable
 
 ### load_finished(error: int)
 
-Emitted when `load_table()` ends: `OK` when all rows are loaded, `ERR_SKIP` when cancelled with `cancel_load()`, or the read error. The rows read before an error or a cancel stay in `table`.
+Emitted when `load_table()` ends: `OK` when all rows are loaded, `ERR_SKIP` when cancelled with `cancel_load()` (`ERR_CANCELED` with `application/run/specific_errors` on), or the read error. The rows read before an error or a cancel stay in `table`.
 
 ### load_progressed(progress: float)
 
@@ -199,7 +199,7 @@ Override to change the text on the left of the status bar. The default is `"12 /
 ### cancel_load
 `void` **cancel_load**()
 
-Stops the running `load_table()`. The rows read so far stay in `table`, and `load_finished` is emitted with `ERR_SKIP`. Does nothing if no load is running.
+Stops the running `load_table()`. The rows read so far stay in `table`, and `load_finished` is emitted with `ERR_SKIP` (`ERR_CANCELED` with `application/run/specific_errors` on). Does nothing if no load is running.
 
 ### get_grid
 `DataTableGrid` **get_grid**() const
@@ -234,7 +234,7 @@ Returns `true` while a `load_table()` runs. The table is not editable or sortabl
 ### load_table
 `Error` **load_table**(path: `String`, schema: `DataTableSchema` = null, options: `SerializerOptions` = null)
 
-Loads the file at `path` in the background into a new `table`: a worker thread opens it with a `DataTableReader` and reads chunks of 4096 rows; the first rows show after the first chunk. Returns `ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED` at once, before a running load is touched. Every other result, also an error of opening the file, comes with `load_finished`. A running load is cancelled first (`load_finished` with `ERR_SKIP`); setting `table` cancels it too. While loading, the grid is not editable or sortable, search is read-only, and Esc calls `cancel_load()`. Web builds without threads load 4 ms per frame on the main thread.
+Loads the file at `path` in the background into a new `table`: a worker thread opens it with a `DataTableReader` and reads chunks of 4096 rows; the first rows show after the first chunk. Returns `ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED` at once, before a running load is touched. Every other result, also an error of opening the file, comes with `load_finished`. A running load is cancelled first (`load_finished` as after `cancel_load()`); setting `table` cancels it too. While loading, the grid is not editable or sortable, search is read-only, and Esc calls `cancel_load()`. Web builds without threads load 4 ms per frame on the main thread.
 
 ### set_empty_text
 `void` **set_empty_text**(text: `String`)

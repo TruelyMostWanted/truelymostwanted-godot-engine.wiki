@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#70](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/70)
+> **FEATURES:** [#70](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/70) [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -48,7 +48,7 @@ In C#, `ResourceSaver.TrySave(resource, path, out Error error)` offers the usual
 `Error` **error** = `3`
 - `Error get_error()`
 
-`OK` if the save succeeded. Otherwise the code of the saver, for example `ERR_CANT_CREATE` or `ERR_FILE_CANT_WRITE` for a path that cannot be written, `ERR_FILE_UNRECOGNIZED` if no saver handles the resource or the extension, or `ERR_INVALID_PARAMETER` for a `null` resource or an empty path.
+`OK` if the save succeeded. Otherwise the code of the saver, for example `ERR_CANT_CREATE` or `ERR_FILE_CANT_WRITE` for a path that cannot be written, `ERR_FILE_UNRECOGNIZED` if no saver handles the resource or the extension, or `ERR_INVALID_PARAMETER` for a `null` resource or an empty path. With `application/run/specific_errors` on, the exact cause: `ERR_FILE_DISK_FULL`, `ERR_FILE_IS_DIRECTORY`, `ERR_FILE_NO_PERMISSION` or `ERR_FILE_ALREADY_IN_USE`.
 
 ### error_message
 `String` **error_message** = `""`

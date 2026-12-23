@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.2.2](Whats-New-0.2.2)<br>
-> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#399](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/399)
+> **FEATURES:** [#399](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/399) [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
 
 **Inherits:** [CanvasLayer](https://docs.godotengine.org/en/stable/classes/class_canvaslayer.html) < [Node](Class-Node) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -114,7 +114,7 @@ Emitted when the screen has faded out (over the new scene, or over the unchanged
 
 ### load_failed(error: `Error`)
 
-Emitted instead of `loaded` when `next_scene` cannot be loaded or built (the step `scene` of `get_load_progress()` failed or was canceled), or after `loaded` when the scene cannot be changed. The scene does not change and the screen fades out over the current scene. With `free_current_scene_before_loading` the old scene is already freed, so no scene is left: connect to this signal to change to a fallback scene. See `get_load_error()`.
+Emitted instead of `loaded` when `next_scene` cannot be loaded or built (the step `scene` of `get_load_progress()` failed or was canceled), or after `loaded` when the scene cannot be changed. The scene does not change and the screen fades out over the current scene. If the scene was canceled or its loading never started, `error` is `ERR_SKIP`; with `application/run/specific_errors` on it is `ERR_CANCELED` or `ERR_NOT_STARTED`. With `free_current_scene_before_loading` the old scene is already freed, so no scene is left: connect to this signal to change to a fallback scene. See `get_load_error()`.
 
 ### loaded()
 

@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **EXTENDED IN:** [0.1.0](Whats-New-0.1.0), [0.2.0](Whats-New-0.2.0), [0.2.1](Whats-New-0.2.1), [0.2.2](Whats-New-0.2.2), [0.3.0](Whats-New-0.3.0), [0.3.1](Whats-New-0.3.1), [0.3.2](Whats-New-0.3.2), [0.3.3](Whats-New-0.3.3)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#3](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3) [#5](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/5) [#8](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/8) and 38 more [!238](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/238) [!417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/417) [!426](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/426) and 33 more
+> **FEATURE:** [#3](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3) [#5](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/5) [#8](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/8) and 38 more [!238](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/238) [!417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/417) [!426](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/426) and 33 more [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
 
 **Inherits:** Object, see [Godot's page](https://docs.godotengine.org/en/stable/classes/class_projectsettings.html)
 
@@ -12,17 +12,24 @@ The settings of a project. This page lists only what this engine adds for unit t
 <!-- toc -->
 **Contents**
 
-1\. [Guides](#guides)<br>
-2\. [Planned Changes](#planned-changes)<br>
-&emsp;2.1\. [debug/tests/timeout](#debugteststimeout)<br>
-&emsp;2.2\. [Start parameters](#start-parameters)<br>
-&emsp;2.3\. [Decisions](#decisions)<br>
-&emsp;2.4\. [Global classes in runs without the editor](#global-classes-in-runs-without-the-editor)
+1\. [application/run/specific_errors](#applicationrunspecific_errors)<br>
+2\. [Guides](#guides)<br>
+3\. [Planned Changes](#planned-changes)<br>
+&emsp;3.1\. [debug/tests/timeout](#debugteststimeout)<br>
+&emsp;3.2\. [Start parameters](#start-parameters)<br>
+&emsp;3.3\. [Decisions](#decisions)<br>
+&emsp;3.4\. [Global classes in runs without the editor](#global-classes-in-runs-without-the-editor)
 <!-- /toc -->
+
+## application/run/specific_errors
+
+`bool` **application/run/specific_errors** = `false`
+
+If `true`, functions of the engine return exact causes of an error, such as `ERR_FILE_DISK_FULL` in place of `ERR_FILE_CANT_WRITE`. It is off in a project that does not have it yet, and on in a project made with this engine. A change counts from the next start. Which function returns what: [@GlobalScope](Class-GlobalScope). Since 0.4.0.
 
 ## Guides
 
-- No guide yet.
+- [Specific errors](Specific-Errors)
 
 ## Planned Changes
 

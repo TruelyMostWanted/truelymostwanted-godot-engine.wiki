@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
-> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#671](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/671)
+> **FEATURES:** [#671](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/671) [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
 
 **Inherits:** RefCounted < Object
 
@@ -87,10 +87,10 @@ None.
 - **add_route**: calls the callable for every request with the method whose path matches the pattern. `{name}` segments match one non-empty segment and go to `HTTPServerRequest.parameters`. A second call with the same method and pattern replaces the handler. HEAD uses the GET route unless a HEAD route exists. Other methods on a matching path get `405` with `Allow`, except OPTIONS, which goes to `request_received`. If the callable fails, the server answers `500`.
 - **get_local_port**: returns the listening port, or `0` if not listening. After `listen(0)` it is the port the system chose.
 - **is_available**: `false` on the web, `true` elsewhere.
-- **listen**: starts listening on the port (`0` = system choice) and the bind address (an IP or `"*"` for every interface). With `tls_options` (from `TLSOptions.server()`) every connection is HTTPS; client options return `ERR_INVALID_PARAMETER`, a build without TLS `ERR_UNAVAILABLE`. A plain HTTP request on a TLS port is closed without an answer. Returns `ERR_ALREADY_IN_USE` if already listening, `ERR_UNAVAILABLE` on the web, or the error of `TCPServer.listen`. Prints a warning for a non-loopback address while `allowed_hosts` has its default.
+- **listen**: starts listening on the port (`0` = system choice) and the bind address (an IP or `"*"` for every interface). With `tls_options` (from `TLSOptions.server()`) every connection is HTTPS; client options return `ERR_INVALID_PARAMETER`, a build without TLS `ERR_UNAVAILABLE`. A plain HTTP request on a TLS port is closed without an answer. Returns `ERR_ALREADY_IN_USE` if already listening (`ERR_ALREADY_RUNNING` with `application/run/specific_errors` on), `ERR_UNAVAILABLE` on the web, or the error of `TCPServer.listen`. Prints a warning for a non-loopback address while `allowed_hosts` has its default.
 - **poll**: accepts, reads, calls handlers and writes. The engine calls it every frame, so only call it yourself for an answer within the same frame. No time budget. Main thread only.
 - **remove_route**: removes the route for the method and pattern.
-- **stop**: stops listening and closes every connection. Later `send` calls return `ERR_UNAVAILABLE`. The server also stops when its last reference is dropped.
+- **stop**: stops listening and closes every connection. Later `send` calls on an unanswered response return `ERR_UNAVAILABLE` (`ERR_CLOSED` with `application/run/specific_errors` on). The server also stops when its last reference is dropped.
 
 ## Example
 See [[HTTP-Server]]. Callback from the test project:
