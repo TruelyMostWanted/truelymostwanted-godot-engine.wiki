@@ -1,6 +1,6 @@
 # Current Report
 
-**Last update: 2026-12-23 09:05.** Four features of build 1 are merged: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) and [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116). [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) waits because it is too slow. Build 2 has started with [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953). In work: [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) (range slider), [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (DateTime, three tasks are left) and the error since [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966): GDExtensions no longer compile with the normal godot-cpp.
+**Last update: 2026-12-23 09:11.** Four features of build 1 are merged: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) and [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116). [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) waits because it is too slow. Build 2 ([#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950), [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953)) is compiled and half tested. [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) get a fix now, then the build goes on. In work: [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (DateTime, two tasks are left), [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) (range slider, one task is left) and [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) (start parameters).
 
 This dashboard shows how far version 0.4.0 is, what runs now and what needs your decision.
 
@@ -58,7 +58,7 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 |---|---|---|
 | Common build 2: [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950), [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) | 2026-12-23 08:43 | running |
 | [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | 2026-12-23 04:15 | being written, 13 of 15 tasks done |
-| [#1316 Add a range slider with two handles](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) | 2026-12-23 04:15 | being written, 2 of 4 tasks done |
+| [#1316 Add a range slider with two handles](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) | 2026-12-23 04:15 | being written, 3 of 4 tasks done |
 | [#1551 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) | 2026-12-23 04:15 | being written, 0 of 4 tasks done |
 
 ## Builds
@@ -74,6 +74,10 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 
 Since 2026-12-23 04:00, the newest first.
 
+- 2026-12-23 09:10: Merged: [PR #2643 - Extend RangeSlider with keys, gamepad and screen reader](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2643)
+- 2026-12-23 09:10: Task closed: [#2462 Extend RangeSlider with keys, gamepad and screen reader](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2462)
+- 2026-12-23 09:10: [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316): keys, gamepad and screen reader of the range slider are in the feature branch ([#2462](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2462)). Only the example project is left
+- 2026-12-23 09:10: The fixes of build 2 have started: [#2641](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2641) for [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) and [#2642](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2642) for [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953). Work on [#2433](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2433) of [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) and [#2473](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2473) of [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) goes on
 - 2026-12-23 09:05: Build 2: the checks in GDScript and C# are done. [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) and [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949) are green so far, playtests and exports follow. [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) has one real bug and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) a wrong test setup, both get a fix
 - 2026-12-23 08:58: Merged: [PR #2640 - Add the DateTimeDialog window](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2640)
 - 2026-12-23 08:58: Task closed: [#2432 Add the DateTimeDialog window](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2432)
@@ -188,10 +192,10 @@ Since 2026-12-23 04:00, the newest first.
 | [#944 Report background, focus and window changes on all platforms](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) | IN PROGRESS 🟨 | 9 of 11 | 2, running |
 | [#948 Report res:// files that are missing from the export](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) | IN PROGRESS 🟨 | 3 of 3 | 2, running |
 | [#949 Add a start parameter to choose the user:// folder](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949) | IN PROGRESS 🟨 | 4 of 7 | 2, running |
-| [#950 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) | IN PROGRESS 🟨 | 5 of 5 | 2, running |
-| [#953 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) | IN PROGRESS 🟨 | 4 of 4 | 2, running |
+| [#950 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) | IN PROGRESS 🟨 | 5 of 6 | 2, running |
+| [#953 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) | IN PROGRESS 🟨 | 4 of 5 | 2, running |
 | [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | IN PROGRESS 🟨 | 13 of 15 | not in a build yet |
-| [#1316 Add a range slider with two handles](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) | IN PROGRESS 🟨 | 2 of 4 | not in a build yet |
+| [#1316 Add a range slider with two handles](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) | IN PROGRESS 🟨 | 3 of 4 | not in a build yet |
 | [#1551 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) | IN PROGRESS 🟨 | 0 of 4 | not in a build yet |
 | [#942 Add a Stopwatch class for performance measurement](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) | IN PROGRESS 🟨 | 3 of 3 | waits for a build |
 | [#797 Add queue and heap methods to Array](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) | IN PROGRESS 🟨 | 7 of 11 | waits for a build |
@@ -312,12 +316,12 @@ A task can be merged into its feature while the feature itself is not merged yet
 
 #### #950 Fix misleading class_name errors in headless and check-only runs
 
-5 of 5 tasks done. Build: 2, running.
+5 of 6 tasks done. Build: 2, running.
 
 <details>
 <summary>Tasks and pull requests of #950</summary>
 
-- [IN PROGRESS]🟨 [ISSUE #950 - FEATURE 📦 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) (5 of 5 tasks closed)
+- [IN PROGRESS]🟨 [ISSUE #950 - FEATURE 📦 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) (5 of 6 tasks closed)
   - [DONE]✅ [ISSUE #2421 - CODE 💻 Refactor the class name search of the editor into its own class](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2421), closed 2026-12-23 02:40
     - [MERGED]🟪 [PR #2442 - Move the class name search of the editor into GlobalClassScanner](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2442), merged 2026-12-23 02:40
   - [DONE]✅ [ISSUE #2422 - CODE 💻 Add fresh class names to runs without the editor](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2422), closed 2026-12-23 02:46
@@ -326,17 +330,18 @@ A task can be merged into its feature while the feature itself is not merged yet
   - [DONE]✅ [ISSUE #2424 - FILES 📁 Add the example of command-line runs in three languages](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2424), closed 2026-12-23 02:51
   - [DONE]✅ [ISSUE #2608 - BUGFIX 🔨 Fix the findings of the code review of the class names](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2608), closed 2026-12-23 04:42
     - [MERGED]🟪 [PR #2611 - Fix the findings of the code review of the class names](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2611), merged 2026-12-23 04:42
+  - [PLANNED]🟦 [ISSUE #2641 - BUGFIX 🔨 Fix the class list that a mounted pack brings back](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2641)
 
 </details>
 
 #### #953 Add a mute button node for games
 
-4 of 4 tasks done. Build: 2, running.
+4 of 5 tasks done. Build: 2, running.
 
 <details>
 <summary>Tasks and pull requests of #953</summary>
 
-- [IN PROGRESS]🟨 [ISSUE #953 - FEATURE 📦 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) (4 of 4 tasks closed)
+- [IN PROGRESS]🟨 [ISSUE #953 - FEATURE 📦 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) (4 of 5 tasks closed)
   - [DONE]✅ [ISSUE #2418 - ART 🧱 Add the two pictures of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2418), closed 2026-12-23 02:38
     - [MERGED]🟪 [PR #2429 - Add the two pictures of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2429), merged 2026-12-23 02:38
   - [DONE]✅ [ISSUE #2419 - CODE 💻 Add AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2419), closed 2026-12-23 02:44
@@ -344,6 +349,7 @@ A task can be merged into its feature while the feature itself is not merged yet
   - [DONE]✅ [ISSUE #2420 - FILES 📁 Add the checks and the audio menu example of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2420), closed 2026-12-23 02:48
   - [DONE]✅ [ISSUE #2619 - BUGFIX 🔨 Fix the findings of the code review of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2619), closed 2026-12-23 05:02
     - [MERGED]🟪 [PR #2621 - Fix the findings of the code review of AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2621), merged 2026-12-23 05:02
+  - [PLANNED]🟦 [ISSUE #2642 - BUGFIX 🔨 Fix the test setup of the AudioBusMuteButton](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2642)
 
 </details>
 
@@ -388,17 +394,18 @@ A task can be merged into its feature while the feature itself is not merged yet
 
 #### #1316 Add a range slider with two handles
 
-2 of 4 tasks done. Build: not in a build yet.
+3 of 4 tasks done. Build: not in a build yet.
 
 <details>
 <summary>Tasks and pull requests of #1316</summary>
 
-- [IN PROGRESS]🟨 [ISSUE #1316 - FEATURE 📦 Add a range slider with two handles](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) (2 of 4 tasks closed)
+- [IN PROGRESS]🟨 [ISSUE #1316 - FEATURE 📦 Add a range slider with two handles](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) (3 of 4 tasks closed)
   - [DONE]✅ [ISSUE #2460 - CODE 💻 Add Interval](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2460), closed 2026-12-23 08:23
     - [MERGED]🟪 [PR #2630 - Add Interval, a control base with two values in order](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2630), merged 2026-12-23 08:23
   - [DONE]✅ [ISSUE #2461 - CODE 💻 Add RangeSlider, HRangeSlider and VRangeSlider](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2461), closed 2026-12-23 08:45
     - [MERGED]🟪 [PR #2638 - Add RangeSlider, HRangeSlider and VRangeSlider](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2638), merged 2026-12-23 08:44
-  - [IN PROGRESS]🟨 [ISSUE #2462 - CODE 💻 Extend RangeSlider with keys, gamepad and screen reader](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2462)
+  - [DONE]✅ [ISSUE #2462 - CODE 💻 Extend RangeSlider with keys, gamepad and screen reader](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2462), closed 2026-12-23 09:10
+    - [MERGED]🟪 [PR #2643 - Extend RangeSlider with keys, gamepad and screen reader](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2643), merged 2026-12-23 09:10
   - [PLANNED]🟦 [ISSUE #2463 - FILES 📁 Add the checks and the shop example of the range slider](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2463)
 
 </details>
