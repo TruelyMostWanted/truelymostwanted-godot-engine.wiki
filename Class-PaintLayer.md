@@ -8,7 +8,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-The pixels of one layer, and the methods that paint on them.
+One layer of a picture: its pixels, its opacity and whether it is shown.
 
 <!-- toc -->
 **Contents**

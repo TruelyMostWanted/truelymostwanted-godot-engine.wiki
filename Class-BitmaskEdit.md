@@ -181,7 +181,7 @@ The property of `Control`, with another default: `MOUSE_FILTER_PASS`, so a swipe
 
 Path in the project settings that holds the names. Two forms work:
 
-- A group with one setting per bit: `layer_names/2d_physics` reads `layer_names/2d_physics/layer_1`, `layer_2` and so on. The inspector suggests these groups.
+- A group with one setting per bit: `layer_names/2d_physics` reads `layer_names/2d_physics/layer_1`, `layer_2` and so on. The inspector suggests these groups, also the node tags in `layer_names/node_tags` ([#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)).
 - One setting with a list of texts (`PackedStringArray` or `Array`), such as `game/targets`.
 
 If the setting changes, the names change at once. On invalid input: if the path does not exist or holds something else, the bits have no names from there. There is no error, but the scene dock shows a warning.

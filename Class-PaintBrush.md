@@ -8,7 +8,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-How a brush looks: size, hardness, opacity and shape.
+The settings of a brush: size, hardness, opacity and shape.
 
 <!-- toc -->
 **Contents**
