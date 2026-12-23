@@ -103,6 +103,7 @@ texture.Picture.GetLayer(index: 0).DrawStroke(points: points, color: Colors.Red,
 - A texture without pixels: the window asks for width, height and background first.
 - A texture that code has drawn on: the window starts with these pixels.
 - A float format: a message, and nothing changes.
+- A drawn texture larger than 4096 px per side: a message with the reason, and nothing changes.
 - A read-only file: the button is grey.
 
 ##### Platforms

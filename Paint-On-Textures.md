@@ -225,8 +225,8 @@ private readonly UndoRedo _undoRedo = new();
 private void OnCanvasStepFinished(PaintStep step)
 {
     _undoRedo.CreateAction(name: step.GetActionName());
-    _undoRedo.AddDoMethod(callable: Callable.From(action: step.Apply));
-    _undoRedo.AddUndoMethod(callable: Callable.From(action: step.Revert));
+    _undoRedo.AddDoMethod(callable: new Callable(target: step, method: PaintStep.MethodName.Apply));
+    _undoRedo.AddUndoMethod(callable: new Callable(target: step, method: PaintStep.MethodName.Revert));
     _undoRedo.CommitAction(execute: false);
 }
 
@@ -375,6 +375,7 @@ GetNode<PaintLayerPanel>(path: "%Layers").AddThemeConstantOverride(name: "row_he
 | "This layer is hidden." on the canvas | The active layer is not visible | Show it, or choose another layer |
 | The player cannot paint, nothing happens | `picture` is `null`, or `editable` is `false` | Set a picture, set `editable` to `true` |
 | A message about float colors | The texture has the format RGBAH or RGBAF | Use RGBA8 for painted textures |
+| A message that the texture is too large | A side of the drawn texture is above 4096 px | Use a smaller texture |
 | A drawing made with `blit_rect()` is gone after loading | Only a `picture` is saved | `texture.picture = PaintPicture.create_from_image(texture.get_image())` |
 | A stroke comes back after undo | The step was committed with `true`, or steps were taken back in another order | `commit_action(false)`, and leave the order to `UndoRedo` |
 | `create()` gives `null` and an error | A side is below 1 or above 4096 | Use a smaller picture |
