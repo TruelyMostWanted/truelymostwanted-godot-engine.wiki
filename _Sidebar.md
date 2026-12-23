@@ -258,13 +258,14 @@
 </details>
 
 <details>
-<summary><b>2D and tile maps</b> (8)</summary>
+<summary><b>2D and tile maps</b> (9)</summary>
 
 - [Sprite sheet](Sprite-Sheet)
 - [TileSet Coordinate Axes](TileSet-Coordinate-Axes)
 - [Tile Map Pathfinding](Tile-Map-Pathfinding)
 - [Tile Map Path Graph Debug](Tile-Map-Path-Graph-Debug)
 - [Tile map quadrants](Tile-Map-Quadrants)
+- [Tile cell statistics](Tile-Cell-Statistics)
 - [Mask2D](Mask2D)
 - [2D rendering performance](2D-Rendering-Performance)
 - [World-space progress bars](World-Space-Progress-Bars)

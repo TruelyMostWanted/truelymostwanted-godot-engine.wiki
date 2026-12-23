@@ -121,6 +121,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 ### TileMaps
 
 - [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786) [Share painted tile cells between `TileMapLayer` nodes](#share-painted-tile-cells-between-tilemaplayer-nodes)
+- [#2729](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2729) [Add statistics of painted tile cells to the inspector](#add-statistics-of-painted-tile-cells-to-the-inspector)
 - [#933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933) [Add a path graph node for free paths in 2D](#add-a-path-graph-node-for-free-paths-in-2d)
 
 ### Navigation
@@ -593,6 +594,18 @@ A `SpriteLayer` draws thousands of sprites at free positions, for example a fore
 <a href="Shared-Tile-Cells"><img src="images/Shared-Tile-Cells/shared-cells-viewport.png" alt="Walls painted in one layer get their shadow at once, until the layer is made unique" width="100%"></a>
 
 Painted cells and their path data live in a resource, [`TileMapCells`](Class-TileMapCells), that several `TileMapLayer` nodes share. Before you paint, the editor shows that the cells are shared. "Make Unique" gives one layer its own copy.
+
+---
+
+#### Add statistics of painted tile cells to the inspector
+
+**State:** 🟡 In review · **Guide:** [Tile Cell Statistics](Tile-Cell-Statistics) · **Issue:** [#2729](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2729)
+
+**Needs:** [Share painted tile cells between `TileMapLayer` nodes](#share-painted-tile-cells-between-tilemaplayer-nodes)
+
+<a href="Tile-Cell-Statistics"><img src="images/Tile-Cell-Statistics/cell-statistics-inspector.png" alt="Sketch of the section Cell Statistics in the inspector: totals, and one row per tile with its picture, cells and share" width="100%"></a>
+
+Select a `TileMapLayer` or a [`TileMapCells`](Class-TileMapCells) file, and the inspector shows what is painted: the number of cells, the smallest and largest coordinate, and every tile with its picture, its count and its share. A click on a tile selects its cells in the map. Cells whose tile is missing in the TileSet stand on top with a warning. Nothing is saved for it: names and pictures come from the layers that show the cells.
 
 ---
 
