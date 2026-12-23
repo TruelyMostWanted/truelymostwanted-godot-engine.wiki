@@ -34,7 +34,9 @@ In the editor, in the window "Run Instances":
 
 ![Sketch of the Run Instances window with one folder per player](images/User-Data-Folder/run-instances.png)
 
-<!-- chapter 3: screenshots of both -->
+The window "Run Instances" with one folder per player:
+
+![Window Run Instances with two instances, each with its own --user-dir](images/User-Data-Folder/shot-run-instances.png)
 
 ## Data model and files
 
@@ -186,11 +188,9 @@ godot --editor --path my_game --user-dir .godot/test_user
 
 The C++ example uses only methods that Godot already has, so godot-cpp knows them all. Register `StartCounter` in your extension like any other class.
 
-<!-- chapter 3: embed of the C++ example -->
-
 ## Example
 
-<!-- chapter 3: embed of the start counter from the test project, GDScript and C# -->
+In GDScript and C#: [`minimal-test-projects/user-data-folder`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/user-data-folder)
 
 The start counter from above, with one line for a normal start and one for a start in its own folder.
 

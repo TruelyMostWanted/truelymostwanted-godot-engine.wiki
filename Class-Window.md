@@ -1,5 +1,11 @@
 # Window
 
+> [!IMPORTANT]
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURES:** [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944)
+
 **Inherits:** [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) < [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Base class for all windows, dialogs, and popups.
@@ -9,24 +15,17 @@ Base class for all windows, dialogs, and popups.
 <!-- toc -->
 **Contents**
 
-1\. [Guides](#guides)<br>
-2\. [Planned Changes](#planned-changes)<br>
-&emsp;2.1\. [Responsibility](#responsibility)<br>
-&emsp;2.2\. [Decisions](#decisions)
+1\. [Responsibility](#responsibility)<br>
+2\. [Signals](#signals)<br>
+3\. [Decisions](#decisions)<br>
+&emsp;3.1\. [Why does `restored` come before `maximized`?](#why-does-restored-come-before-maximized)<br>
+&emsp;3.2\. [Is there a signal for fullscreen?](#is-there-a-signal-for-fullscreen)<br>
+&emsp;3.3\. [What about a script that has a `minimized` of its own?](#what-about-a-script-that-has-a-minimized-of-its-own)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
-## Guides
-
-- No guide yet.
-
-## Planned Changes
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944)
-
-### Responsibility
+## Responsibility
 
 - **Does:** says when this window is minimized, maximized and back again.
 - **Does not:** say whether the whole game is in the background (that is [ApplicationServer](Class-ApplicationServer)).
@@ -34,27 +33,7 @@ Base class for all windows, dialogs, and popups.
 - **Data model:** [#1046](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1046), `Window`
 - **Guide:** [App in the background](App-In-Background)
 
-**GDScript**
-```gdscript
-func _ready() -> void:
-	get_window().maximized.connect(show_restore_icon)
-	get_window().restored.connect(show_maximize_icon)
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    GetWindow().Maximized += ShowRestoreIcon;
-    GetWindow().Restored += ShowMaximizeIcon;
-}
-
-public override void _ExitTree()
-{
-    GetWindow().Maximized -= ShowRestoreIcon;
-    GetWindow().Restored -= ShowMaximizeIcon;
-}
-```
+## Signals
 
 | Signal | Parameters |
 |---|---|
@@ -91,9 +70,9 @@ public override void _ExitTree()
 
 Windows inside another window (`gui_embed_subwindows`) send none, the game inside the editor neither.
 
-### Decisions
+## Decisions
 
-#### Why does `restored` come before `maximized`?
+### Why does `restored` come before `maximized`?
 
 Whoever does something on `minimized` needs one sure way back. `restored` always comes after `minimized`.
 
@@ -102,7 +81,7 @@ get_window().minimized.connect(stop_preview)
 get_window().restored.connect(start_preview)
 ```
 
-#### Is there a signal for fullscreen?
+### Is there a signal for fullscreen?
 
 No. The game switches to fullscreen itself and knows it. `mode` answers it at any time.
 
@@ -111,6 +90,42 @@ if get_window().mode == Window.MODE_FULLSCREEN:
 	hide_title_bar()
 ```
 
-#### What about a script that has a `minimized` of its own?
+### What about a script that has a `minimized` of its own?
 
 A script that extends `Window` and has a variable, function or signal named `minimized`, `maximized` or `restored` gets an error now. The name in the script has to change.
+
+## Example
+
+**GDScript**
+```gdscript
+func _ready() -> void:
+	get_window().maximized.connect(show_restore_icon)
+	get_window().restored.connect(show_maximize_icon)
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    GetWindow().Maximized += ShowRestoreIcon;
+    GetWindow().Restored += ShowMaximizeIcon;
+}
+
+public override void _ExitTree()
+{
+    GetWindow().Maximized -= ShowRestoreIcon;
+    GetWindow().Restored -= ShowMaximizeIcon;
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+void TitleBar::_ready() {
+    get_window()->connect("maximized", callable_mp(this, &TitleBar::show_restore_icon));
+    get_window()->connect("restored", callable_mp(this, &TitleBar::show_maximize_icon));
+}
+```
+
+## Guides
+
+- [App in the background](App-In-Background)

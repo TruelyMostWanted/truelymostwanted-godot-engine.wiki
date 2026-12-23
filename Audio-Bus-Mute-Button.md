@@ -31,7 +31,9 @@ Next to the slider of a bus, or alone in a corner of the game:
 
 ![Sketch of an audio menu with sliders and mute buttons, and of one mute button alone in a game](images/Audio-Bus-Mute-Button/game-audio-menu.png)
 
-<!-- chapter 3: screenshot images/Audio-Bus-Mute-Button/audio-menu.png -->
+The audio menu of the test project, with the bus Music muted:
+
+![Audio menu with three sliders and mute buttons, Music muted, and one mute button alone in the corner](images/Audio-Bus-Mute-Button/audio-menu.png)
 
 ## Data model and files
 
@@ -253,11 +255,9 @@ In a menu with Apply and Cancel, keep `store` on. The button shows the new choic
 
 The C++ examples above reach `bus_name`, `mute_on_zero` and `store` with `set()` and use the nodes as `Button` and `Slider`. godot-cpp knows `AudioBusMuteButton` and `AudioBusHSlider` by name only if you regenerate `extension_api.json` with this engine. Register `AudioMenu` in your extension like any other class.
 
-<!-- chapter 3: embed of the C++ example -->
-
 ## Example
 
-<!-- chapter 3: embed of the audio menu from the test project, GDScript and C# -->
+In GDScript and C#: [`minimal-test-projects/audio-bus-mute-button`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/audio-bus-mute-button)
 
 The audio menu from above with three buses, and one mute button alone in the corner.
 

@@ -42,8 +42,6 @@ One film runs on every TV of your level, on a billboard and in the menu. The vid
 
 ![Sketch of a club with the same music video on three TVs, on a billboard and in the menu](images/Video-On-Many-Surfaces/game-club.png)
 
-<!-- chapter 3: screenshot images/Video-On-Many-Surfaces/club.png -->
-
 ## Data model and files
 
 - The film is a file, such as `res://videos/music.webm`.
@@ -286,11 +284,9 @@ player->connect("finished", Callable(get_node<MeshInstance3D>("TV1"), "hide"));
 
 The C++ examples above set `target_texture` with `set()`. godot-cpp knows `set_target_texture()` by name only if you regenerate `extension_api.json` with this engine. Register `Club` in your extension like any other class.
 
-<!-- chapter 3: embed of the C++ example -->
-
 ## Example
 
-<!-- chapter 3: embed of the club from the test project, GDScript and C# -->
+In GDScript and C#: [`minimal-test-projects/video-on-many-surfaces`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/video-on-many-surfaces)
 
 The club from above, with two channels and a square screen.
 

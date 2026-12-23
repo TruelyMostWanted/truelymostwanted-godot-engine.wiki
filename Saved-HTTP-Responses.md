@@ -30,7 +30,9 @@ A saved answer is a resource. It opens in the inspector:
 
 ![Sketch of the inspector: a new answer, a text body, a picture as body and an error answer](images/Saved-HTTP-Responses/inspector.png)
 
-<!-- chapter 3: screenshot images/Saved-HTTP-Responses/insp-http-response.png -->
+A saved answer with a text body in the inspector:
+
+![Inspector of a saved HTTPResponse with Result, Status Code, Headers and Text](images/Saved-HTTP-Responses/insp-http-response.png)
 
 ## Data model and files
 
@@ -242,11 +244,35 @@ OnResponseReceived(response: notFound);
 
 ### C++ (GDExtension)
 
-<!-- chapter 3: example from the test project -->
+godot-cpp knows the new methods of `HTTPResponse` by name only if you regenerate `extension_api.json` with this engine, so the example uses `call()`.
+
+```cpp
+#include <godot_cpp/classes/resource_loader.hpp>
+#include <godot_cpp/classes/resource_saver.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+// Save a good answer.
+void save_answer(const Ref<Resource> &p_response) {
+    if (bool(p_response->call("is_success"))) {
+        p_response->call("remove_header", "Set-Cookie"); // a secret of this player
+        ResourceSaver::get_singleton()->save(p_response, "user://leaderboard.tres");
+    }
+}
+
+// Show the saved answer when the network is gone.
+void show_saved() {
+    Ref<Resource> saved = ResourceLoader::get_singleton()->load("user://leaderboard.tres");
+    if (saved.is_valid()) {
+        UtilityFunctions::print(saved->call("get_json"));
+    }
+}
+```
 
 ## Example
 
-<!-- chapter 3: embed of the test project, folder res://saved-http-responses/ -->
+The leaderboard of this page in GDScript and C#: [`minimal-test-projects/saved-http-responses`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/saved-http-responses)
 
 ## Further
 

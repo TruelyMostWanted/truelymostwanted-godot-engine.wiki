@@ -39,11 +39,15 @@ On the desktop: what comes when the player minimizes, maximizes or clicks away.
 
 ![Four desktops with the game minimized, back, maximized and behind another window, each with its signals](images/App-In-Background/desktop-windows.png)
 
+The pause menu in the example game on Windows, after the player is back:
+
+![The example game on Windows with the pause menu after the return](images/App-In-Background/shot-game-back.png)
+
 In the editor: the button **Simulate Background** in the Game workspace.
 
 ![Toolbar of the Game workspace with the new button off, on and disabled](images/App-In-Background/game-workspace.png)
 
-<!-- chapter 3: real screenshots instead of the sketches -->
+![The button Simulate Background with its tooltip in the Game workspace](images/App-In-Background/shot-simulate-background.png)
 
 ## Data model and files
 
@@ -324,11 +328,44 @@ The game inside the editor cannot be minimized. To test step 6, run it in its ow
 
 ### C++ (GDExtension)
 
-<!-- chapter 3: example -->
+`ApplicationServer` is reached by its name, so godot-cpp needs no regenerated `extension_api.json`. Register `SaveGame` in your extension like any other class and bind nothing else: `callable_mp` is enough.
+
+```cpp
+#include <godot_cpp/classes/config_file.hpp>
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/variant/callable_method_pointer.hpp>
+
+using namespace godot;
+
+class SaveGame : public Node {
+    GDCLASS(SaveGame, Node)
+
+    int level = 3;
+    int coins = 42;
+
+    void save_game() {
+        Ref<ConfigFile> file;
+        file.instantiate();
+        file->set_value("player", "level", level);
+        file->set_value("player", "coins", coins);
+        file->save("user://savegame.cfg");
+    }
+
+protected:
+    static void _bind_methods() {}
+
+public:
+    void _ready() override {
+        Object *server = Engine::get_singleton()->get_singleton("ApplicationServer");
+        server->connect("background_entered", callable_mp(this, &SaveGame::save_game));
+    }
+};
+```
 
 ## Example
 
-<!-- chapter 3: embed the example of the test project -->
+The platformer of this page in GDScript and C#: [`minimal-test-projects/app-in-background`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/app-in-background)
 
 ## Further
 
@@ -339,4 +376,7 @@ The game inside the editor cannot be minimized. To test step 6, run it in its ow
 
 ## Measurements
 
-<!-- chapter 3: time per frame on the desktop, time to save on Android -->
+| What | Expected | Measured |
+|---|---|---|
+| Time per frame on the desktop | no number planned | not measured |
+| Time to save on Android | no number planned | not measured |
