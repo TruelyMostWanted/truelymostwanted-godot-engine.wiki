@@ -97,6 +97,8 @@ git switch -c 21-code-path-prefix-rules          # a task, from the feature bran
 - Unit tests belong to the task of their class: one per requirement, expected values from the class pages, never from the code.
 - Commit as often as you like. Never `--no-verify`: if a hook reformats a file, stage it again and commit.
 - A task needs no engine build: a trial compile of the changed files, the hooks and the lint are enough.
+- Existing tests stay as they are. A script stops the merge when one was changed or loosened without a reason: [the checks](How-To-Test-And-Check#checks-that-guard-the-tests-and-the-plan).
+- After a larger task the unit tests of the feature run early, in one shared build folder.
 - The pull request goes into the feature branch and is squashed. It says what was not compiled or not run:
 ```bash
 gh pr create --base 03-feature-path-prefix-server --head 21-code-path-prefix-rules
@@ -142,7 +144,7 @@ The files are written with the tasks (FILES), the checks run on the common build
 
 ## Step 9: Finish and merge
 - The feature passes the five checks: API, bindings, documentation, build, test project ([`FEATURE-WORKFLOW.md`, section 6](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md#6-acceptance-definition-of-done)).
-- Green = build without errors or warnings, all unit tests, Example and Test in both languages, `--doctool` without diff, no console errors.
+- [Locally green](How-To-Test-And-Check#two-kinds-of-green) = build without errors or warnings, all unit tests, Example and Test in both languages, `--doctool` without diff, no console errors.
 - Class pages, guide and glossary match the code: [How-To-Update-Documentation](How-To-Update-Documentation).
 - The feature goes into the main branch with a **merge commit**, so its task commits stay. **Keep the feature branch.** More: [GitHub rules](Workflow-GitHub-Rules).
 ```bash

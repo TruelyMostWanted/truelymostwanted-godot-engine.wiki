@@ -39,7 +39,7 @@ flowchart LR
 |---|---|---|
 | **In one sentence** | The AI builds, you decide at every step. | You approve the plan, the AI delivers. |
 | **Phases** | 4 | 2 |
-| **Gates of the person** | 5 | 1 |
+| **Gates of the person** | 5 | 1, or 2 with [`AUTO_APPROVE_MERGES = false`](Full-Agentic-Development#334-optional-you-approve-every-merge) |
 | **Planning** | 9 issues, decided together | 4 issues, you look at the pictures, the docs and the requirements |
 | **Setting** | `WORKFLOW=HumanInTheLoop` | `WORKFLOW=FullAgentic` |
 | **Who plans the tasks** | AI, you approve them | AI |
@@ -92,7 +92,7 @@ These pages count for both workflows. Look something up when you need it:
 - **The plan comes first.** Nothing is built before APPROVE FEATURE.
 - **Small steps.** One task is one issue and one pull request, [small enough to read](Workflow-Pull-Request-Size).
 - **Nothing gets lost.** Every decision stands in its issue and on the [Action-Decision-Dashboard](Workflow-Questions-and-Decisions#2-the-action-decision-dashboard).
-- **Only green work gets in.** Tests are never loosened.
+- **Only [locally green](How-To-Test-And-Check#two-kinds-of-green) work gets in.** Tests are never loosened.
 - **A release is published only by the person.**
 
 ---

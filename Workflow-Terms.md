@@ -23,6 +23,10 @@ The words used on all workflow pages.
 | **Agent** | An AI with one job. It knows only what it reads. |
 | **Phase** | One part of the way, with one job. |
 | **Gate** | The work waits for your yes. Shown in 🟪. |
+| **Locally green** | The common build with its tests and playtests is green. Enough to merge a feature. [More](How-To-Test-And-Check#two-kinds-of-green) |
+| **CI green** | The pipeline of exactly that commit is green on every platform that has a runner. Needed for a release. [More](How-To-Test-And-Check#two-kinds-of-green) |
+| **`AUTO_APPROVE_MERGES`** | `true`: the AI merges a finished feature itself. `false`: it waits for your yes. [More](Full-Agentic-Development#334-optional-you-approve-every-merge) |
+| **Test guard** | A script that stops a merge when an existing test was changed or loosened without a reason. [More](How-To-Test-And-Check#checks-that-guard-the-tests-and-the-plan) |
 
 ---
 

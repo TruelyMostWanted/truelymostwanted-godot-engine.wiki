@@ -248,7 +248,20 @@ A full build takes long and needs the whole computer. So about five features sha
 - **Second build**, after review and fixes: all unit tests again, then the [playtests](How-To-Test-And-Check#step-8-editor-playtest).
 - **Features of one theme go together**, for example `TimeSpan`, `DateTime`, `Stopwatch`. The themes: [planned version](Planned-Version-0.4.0#features)
 - **Red?** That feature gets a BUGFIX. The others go on.
-- **Only green features reach the main branch.** Tests are never loosened.
+- **Only [locally green](How-To-Test-And-Check#two-kinds-of-green) features reach the main branch.** A release needs CI green.
+- **Tests are never loosened.** A script watches the existing tests, another one compares the built API with the approved class pages: [the checks](How-To-Test-And-Check#checks-that-guard-the-tests-and-the-plan).
+
+#### 3.3.4. Optional: you approve every merge
+
+The parameter `AUTO_APPROVE_MERGES` decides who merges a finished feature into the main branch.
+
+| Value | What happens |
+|---|---|
+| `true` (default) | The AI merges every locally green feature at once. |
+| `false` | The finished feature waits for your yes in the issue 🟪 APPROVE COMPLETION. The AI goes on with the next features and lists what waits. |
+
+- Task merges into the feature branch never wait.
+- The merge script checks the parameter itself, so it cannot be forgotten.
 
 ---
 
@@ -261,6 +274,8 @@ A full build takes long and needs the whole computer. So about five features sha
 | A small gap nobody sees from outside | decides and writes it down |
 | A gap in the public API, look or behavior | asks you, and works on something else |
 | The plan contradicts itself | asks you |
+| The built API differs from the approved class page | asks you, also when it merges on its own |
+| An existing test has to change | writes the reason into the table. A loosened check: asks you |
 | The same thing fails twice | stops this feature and reports |
 
 **You are away?** Open questions wait in the table with a recommendation. The work goes on elsewhere.

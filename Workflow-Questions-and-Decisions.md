@@ -24,7 +24,8 @@ Where every answer is kept, so that nothing gets lost.
 
 - **Rows are never deleted.** A changed mind gets a new row that names the old one.
 - **No answer yet?** The row says "open", with a recommendation.
-- **Answers from a chat or a comment** are copied here at once.
+- **Answers from a chat or a comment** are copied here at once. Only comments of the maintainer count, see [safety](Workflow-GitHub-Rules#7-safety-of-a-public-repository).
+- **Rows a script asks for:** a changed existing test needs its reason here, and every difference between the built API and the class page stands here as an open question: [the checks](How-To-Test-And-Check#checks-that-guard-the-tests-and-the-plan).
 - **All features together:** [Action-Decision-Dashboard](#2-the-action-decision-dashboard)
 
 ---

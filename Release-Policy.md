@@ -42,7 +42,7 @@ The stage names apply from version 0.4.0 on. Earlier releases keep their names, 
 2. After a batch of features (five by default) a development run builds and tests all platforms: **Dev**.
 3. All features of the version are in: **Beta**.
 4. No known blocker: **Release Candidate**.
-5. The full CI is green for exactly that commit: **Stable**. Only the maintainer publishes a release. See [How to create a release](How-To-Create-A-Release).
+5. Exactly that commit is [CI green](How-To-Test-And-Check#two-kinds-of-green): **Stable**. Only the maintainer publishes a release. See [How to create a release](How-To-Create-A-Release).
 
 ## Truely and Godot versions
 

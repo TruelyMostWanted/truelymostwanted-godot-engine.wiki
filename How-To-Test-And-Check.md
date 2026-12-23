@@ -1,6 +1,6 @@
 # How to test and check a change
 
-Before a feature is merged, everything must be green **locally**. The full CI of all platforms runs later, when a batch goes to `truely-godot-engine-releases`. This page is the whole local run, in order: build, unit tests, class reference, pre-commit, C# glue, test project in GDScript and C#, editor playtest.
+Before a feature is merged, everything must be [locally green](#two-kinds-of-green). The full CI of all platforms runs later, when a batch goes to `truely-godot-engine-releases`. This page is the whole local run, in order: build, unit tests, class reference, pre-commit, C# glue, test project in GDScript and C#, editor playtest.
 
 <!-- toc -->
 **Contents**
@@ -17,9 +17,11 @@ Before a feature is merged, everything must be green **locally**. The full CI of
 10\. [Step 7: Test project, Example and Test](#step-7-test-project-example-and-test)<br>
 11\. [Step 8: Editor playtest](#step-8-editor-playtest)<br>
 12\. [Measurements and tolerance](#measurements-and-tolerance)<br>
-13\. [What only the CI checks](#what-only-the-ci-checks)<br>
-14\. [Watch out](#watch-out)<br>
-15\. [Checklist](#checklist)
+13\. [Two kinds of green](#two-kinds-of-green)<br>
+14\. [Checks that guard the tests and the plan](#checks-that-guard-the-tests-and-the-plan)<br>
+15\. [What only the CI checks](#what-only-the-ci-checks)<br>
+16\. [Watch out](#watch-out)<br>
+17\. [Checklist](#checklist)
 <!-- /toc -->
 
 ## At a glance
@@ -296,6 +298,31 @@ Measurements are shown as `Expected | Measured`, the expected value written down
 - Always show both numbers. The expected value is never raised afterwards.
 - No tolerance for unit tests and exact values.
 
+## Two kinds of green
+
+"Green" always says which one is meant.
+
+| Name | What is green | Enough for |
+|---|---|---|
+| **Locally green** | The common build on Windows with .NET: build without warnings, the unit tests of the feature, doctool, pre-commit, test project in GDScript and C#, playtest, no `ERROR` or `WARNING` in the console. | Merging a feature into `truely-godot-engine`. |
+| **CI green** | The pipeline of exactly that commit, on every platform that has a runner. A platform without a free runner is named as **not tested**, it does not count as green. | A release. |
+
+- A feature that is only locally green can still fail on another platform. The development pipeline after each batch finds that, see [What only the CI checks](#what-only-the-ci-checks).
+- No release without CI green. The release script refuses any other commit.
+
+## Checks that guard the tests and the plan
+
+Three scripts run for every feature. Nobody has to remember them.
+
+| Check | When | What it finds | What happens then |
+|---|---|---|---|
+| **Test guard** | Before every task merge and before the feature is merged | An existing test was changed, loosened or deleted: a removed test case, fewer checks, a new skip or early return, a changed number in a check, a limit or a tolerance. New tests are always fine. | The merge stops until the reason stands in the [decision table](Workflow-Questions-and-Decisions) of the feature. A loosened check is a question to the person. |
+| **API against the docs** | In the common build, after doctool. Before the build as far as the class XML shows it. | The built API differs from the approved class page: a name, a type, an argument, a default, a signal, an enum value. | Every difference becomes a question to the person. The AI never decides it, the code follows the page. |
+| **Early unit tests** | After a larger task, or after several small ones | A unit test of the feature fails, long before the common build. | The task goes back to its developer. |
+
+- **Early unit tests** run only the test filters of the feature, never the whole suite, no C# glue, no playtest. They use one shared build folder that stays warm, so only the changed files are compiled. When the common build runs, they are skipped and the next run covers them. No merge waits for them.
+- An example of the test guard: a feature changes the height of a picker, and three size checks of another picker change with it. That can be right, but it must be said.
+
 ## What only the CI checks
 
 - The full CI ([`runner.yml`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/.github/workflows/runner.yml)) runs when `truely-godot-engine` goes to `truely-godot-engine-releases`, or by hand:
@@ -316,7 +343,7 @@ gh workflow run runner.yml --ref <branch> -f pre-release=true
 
 ## Watch out
 
-- **Locally green before merge:** build (0 warnings), unit tests, doctool clean, pre-commit, assemblies, test project in GDScript and C#, playtest for UI.
+- **[Locally green](#two-kinds-of-green) before merge:** build (0 warnings), unit tests, doctool clean, pre-commit, assemblies, test project in GDScript and C#, playtest for UI.
 - **Both languages**, **one statement per line**, **a bug fix comes with a test** that failed before.
 - **No ERROR / WARNING** from the feature in the console.
 - Test crashes only in CI -> `[SceneTree]` tag missing, or module test without `#ifdef MODULE_..._ENABLED`.
