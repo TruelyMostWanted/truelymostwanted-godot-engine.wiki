@@ -1069,9 +1069,11 @@ Features merged since 2026-12-22.
 ## Red or not tested
 
 - C++ extensions: since `TimeSpan` ([#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)) the usual godot-cpp no longer compiles against this engine. The AI repairs this next.
-- [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951): copying a 1080p picture takes 0.032 to 0.038 ms, expected at most 0.03 ms. Measured once, it is measured again.
-- [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116): three of four times with very many notifications are 9 to 19 % above the last build. Measured once, it is measured again.
-- [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923): green so far, the tests in an exported game are missing.
+- [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951): copying a 1080p picture takes 0.031 to 0.038 ms, expected at most 0.03 ms. Measured again 15 times, over the limit each time.
+- [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116): nobody has scrolled a list of 200 paths yet. The flood test meets the requirement.
+- [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921): two of 27 tests are red in the release template. The tests are wrong, not the engine ([#2631](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2631)).
+- [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922): creating nodes may cost at most 2 % more, this could not be decided. Web is not tested.
+- [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923): a full disk, Android and a new project are not tested.
 - Features of builds 2 and 3: not compiled together, not tested yet.
 
 ---
