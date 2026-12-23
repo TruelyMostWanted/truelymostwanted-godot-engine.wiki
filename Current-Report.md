@@ -1,6 +1,6 @@
 # Current Report
 
-**Last update: 2026-12-23 09:43.** Four features of build 1 are merged: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) and [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116). Build 2 with seven features is being tested. [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) (range slider) and [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (DateTime) are written: a second look has read them, the findings are being fixed. In work: [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) (start parameters, two tasks are left).
+**Last update: 2026-12-23 10:31.** Four features of build 1 are merged: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) and [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116). Build 2 with seven features: all unit tests, checks and five playtests are green, measurements and exports are open. [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (DateTime), [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) (range slider) and [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) (start parameters) are written, their findings are fixed before build 3.
 
 This dashboard shows how far version 0.4.0 is, what runs now and what needs your decision.
 
@@ -9,7 +9,7 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 | Features merged this night (since 2026-12-23 04:00) | `███░░░░░░░` 4 / 15 (goal: 15 to 20 by 2026-12-23 12:00) |
 | Features of version 0.4.0 merged | 6 of 58 |
 | Features in work | 29 |
-| Features waiting for a build | 5 |
+| Features waiting for a build | 6 |
 | Red pull requests and red builds | 0 |
 | Waiting for you | [3](#needs-you) |
 
@@ -31,8 +31,8 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 &emsp;5.4\. [Not started](#not-started)<br>
 6\. [Red or not tested](#red-or-not-tested)<br>
 7\. [Decided by the AI](#decided-by-the-ai)<br>
-&emsp;7.1\. [#920 Add DateTime Datatype and DateTimePicker Control](#920-add-datetime-datatype-and-datetimepicker-control)<br>
-&emsp;7.2\. [#1551 Add an ApplicationParameterServer to read the start parameters](#1551-add-an-applicationparameterserver-to-read-the-start-parameters)<br>
+&emsp;7.1\. [#1551 Add an ApplicationParameterServer to read the start parameters](#1551-add-an-applicationparameterserver-to-read-the-start-parameters)<br>
+&emsp;7.2\. [#920 Add DateTime Datatype and DateTimePicker Control](#920-add-datetime-datatype-and-datetimepicker-control)<br>
 &emsp;7.3\. [#951 Support streaming a video into a DrawableTexture2D](#951-support-streaming-a-video-into-a-drawabletexture2d)<br>
 &emsp;7.4\. [#932 Draw thousands of Y-sorted sprites with one node](#932-draw-thousands-of-y-sorted-sprites-with-one-node)<br>
 &emsp;7.5\. [#961 Add CollisionChunk3D for merged static colliders](#961-add-collisionchunk3d-for-merged-static-colliders)<br>
@@ -59,7 +59,6 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 | What | Since | State |
 |---|---|---|
 | Common build 2: [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951), [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) | 2026-12-23 08:43 | running |
-| [#1551 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) | 2026-12-23 04:15 | being written, 2 of 4 tasks done |
 
 ## Builds
 
@@ -74,12 +73,19 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 
 Since 2026-12-23 04:00, the newest first.
 
+- 2026-12-23 10:31: [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) is written, with its example project ([#2475](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2475), [#2476](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2476)). Nothing of it has run yet. The second look has started
+- 2026-12-23 10:31: Second look at [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) is complete: 21 findings, 3 of them major. They are fixed in [#2654](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2654) before build 3
+- 2026-12-23 09:46: [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950): collecting the class names of 5000 scripts takes 1.487 s, at most 1 s was planned. It is measured again
+- 2026-12-23 09:45: Merged: [PR #2653 - Extend Run Instances with the parameters of the chosen game](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2653)
+- 2026-12-23 09:45: Task closed: [#2475 Extend Run Instances with the parameters of the chosen game](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2475)
+- 2026-12-23 09:44: Build 2: the playtests of [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925), [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944), [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) and [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) are green
 - 2026-12-23 09:42: [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) and [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) are written, with their example projects ([#2433](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2433), [#2434](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2434), [#2463](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2463)). Nothing of it has run yet
 - 2026-12-23 09:42: [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551): the command line can be written from the parameters ([#2474](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2474))
 - 2026-12-23 09:42: Second look at [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920), first half (the type, C#, the checks): 10 findings, 2 of them major. The second half (calendar, dialog, inspector) is being read
 - 2026-12-23 09:42: Second look at [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) done: 10 findings, 3 of them bugs. They are fixed in [#2652](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2652) before build 3
 - 2026-12-23 09:33: Merged: [PR #2651 - Add the formatting of the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2651)
 - 2026-12-23 09:33: Task closed: [#2474 Add the formatting of the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2474)
+- 2026-12-23 09:32: Build 2: 3808 unit tests and the checks of all seven features are green, none red
 - 2026-12-23 09:18: Task closed: [#2433 Add the DateTime row of the inspector](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2433)
 - 2026-12-23 09:18: [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951): the video fills the texture once instead of twice ([#2645](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2645)). Build 2 measures whether it is fast enough now
 - 2026-12-23 09:18: [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551): the server for the start parameters is written ([#2473](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2473))
@@ -189,7 +195,6 @@ Since 2026-12-23 04:00, the newest first.
 - 2026-12-23 04:18: Merged: [PR #2605 - Extend the C# struct Godot.DateTime with calculating, changing and text](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2605)
 - 2026-12-23 04:17: Merged: [PR #2604 - Add the Stopwatch class with its unit tests and class reference](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2604)
 - 2026-12-23 04:17: Task closed: [#2448 Add Stopwatch](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2448)
-- 2026-12-23 04:15: Work started: [#1551 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551)
 - 2026-12-23 04:15: Work on [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) started
 - 2026-12-23 04:15: Common build 1 started ([#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921) [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922) [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116))
 
@@ -212,12 +217,12 @@ Since 2026-12-23 04:00, the newest first.
 | [#949 Add a start parameter to choose the user:// folder](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949) | IN PROGRESS 🟨 | 4 of 7 | 2, running |
 | [#950 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) | IN PROGRESS 🟨 | 6 of 6 | 2, running |
 | [#953 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) | IN PROGRESS 🟨 | 5 of 5 | 2, running |
-| [#1551 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) | IN PROGRESS 🟨 | 2 of 4 | not in a build yet |
 | [#942 Add a Stopwatch class for performance measurement](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) | IN PROGRESS 🟨 | 3 of 3 | waits for a build |
 | [#797 Add queue and heap methods to Array](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) | IN PROGRESS 🟨 | 7 of 11 | waits for a build |
 | [#963 Support transition screens from tweens](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) | IN PROGRESS 🟨 | 2 of 3 | waits for a build |
-| [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | IN PROGRESS 🟨 | 14 of 15 | waits for a build |
+| [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | IN PROGRESS 🟨 | 14 of 16 | waits for a build |
 | [#1316 Add a range slider with two handles](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) | IN PROGRESS 🟨 | 3 of 5 | waits for a build |
+| [#1551 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) | IN PROGRESS 🟨 | 3 of 4 | waits for a build |
 
 ### In the builds and in work tonight
 
@@ -376,23 +381,6 @@ A task can be merged into its feature while the feature itself is not merged yet
 
 </details>
 
-#### #1551 Add an ApplicationParameterServer to read the start parameters
-
-2 of 4 tasks done. Build: not in a build yet.
-
-<details>
-<summary>Tasks and pull requests of #1551</summary>
-
-- [IN PROGRESS]🟨 [ISSUE #1551 - FEATURE 📦 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) (2 of 4 tasks closed)
-  - [DONE]✅ [ISSUE #2473 - CODE 💻 Add ApplicationParameterServer and ApplicationParameter](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2473), closed 2026-12-23 09:15
-    - [MERGED]🟪 [PR #2647 - Add ApplicationParameterServer and ApplicationParameter](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2647), merged 2026-12-23 09:15
-  - [DONE]✅ [ISSUE #2474 - CODE 💻 Add the formatting of the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2474), closed 2026-12-23 09:33
-    - [MERGED]🟪 [PR #2651 - Add the formatting of the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2651), merged 2026-12-23 09:33
-  - [PLANNED]🟦 [ISSUE #2475 - UI/UX 🎨 Extend Run Instances with the parameters of the chosen game](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2475)
-  - [PLANNED]🟦 [ISSUE #2476 - FILES 📁 Add the checks and the start example of the application parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2476)
-
-</details>
-
 #### #942 Add a Stopwatch class for performance measurement
 
 3 of 3 tasks done. Build: waits for a build.
@@ -450,12 +438,12 @@ A task can be merged into its feature while the feature itself is not merged yet
 
 #### #920 Add DateTime Datatype and DateTimePicker Control
 
-14 of 15 tasks done. Build: waits for a build.
+14 of 16 tasks done. Build: waits for a build.
 
 <details>
 <summary>Tasks and pull requests of #920</summary>
 
-- [IN PROGRESS]🟨 [ISSUE #920 - FEATURE 📦 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (14 of 15 tasks closed)
+- [IN PROGRESS]🟨 [ISSUE #920 - FEATURE 📦 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (14 of 16 tasks closed)
   - [DONE]✅ [ISSUE #2427 - ART 🧱 Add the editor icons of DateTime and its three controls](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2427), closed 2026-12-23 04:48
     - [MERGED]🟪 [PR #2614 - Add the editor icons of DateTime and its three controls](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2614), merged 2026-12-23 04:48
   - [DONE]✅ [ISSUE #2428 - UI/UX 🎨 Add the calendar page of the DateTimePicker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2428), closed 2026-12-23 05:02
@@ -485,6 +473,7 @@ A task can be merged into its feature while the feature itself is not merged yet
     - [MERGED]🟪 [PR #2613 - Add DateTime to the C# marshalling and source generators](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2613), merged 2026-12-23 04:46
   - [DONE]✅ [ISSUE #2624 - UI/UX 🎨 Add AM/PM, Now and Clear to the DateTimePicker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2624), closed 2026-12-23 08:22
     - [MERGED]🟪 [PR #2628 - Add AM/PM, Now and Clear to the DateTimePicker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2628), merged 2026-12-23 08:22
+  - [PLANNED]🟦 [ISSUE #2654 - BUGFIX 🔨 Fix the findings of the second look at DateTime](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2654)
 
 </details>
 
@@ -504,6 +493,24 @@ A task can be merged into its feature while the feature itself is not merged yet
     - [MERGED]🟪 [PR #2643 - Extend RangeSlider with keys, gamepad and screen reader](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2643), merged 2026-12-23 09:10
   - [PLANNED]🟦 [ISSUE #2463 - FILES 📁 Add the checks and the shop example of the range slider](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2463)
   - [PLANNED]🟦 [ISSUE #2652 - BUGFIX 🔨 Fix the findings of the second look at the range slider](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2652)
+
+</details>
+
+#### #1551 Add an ApplicationParameterServer to read the start parameters
+
+3 of 4 tasks done. Build: waits for a build.
+
+<details>
+<summary>Tasks and pull requests of #1551</summary>
+
+- [IN PROGRESS]🟨 [ISSUE #1551 - FEATURE 📦 Add an ApplicationParameterServer to read the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) (3 of 4 tasks closed)
+  - [DONE]✅ [ISSUE #2473 - CODE 💻 Add ApplicationParameterServer and ApplicationParameter](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2473), closed 2026-12-23 09:15
+    - [MERGED]🟪 [PR #2647 - Add ApplicationParameterServer and ApplicationParameter](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2647), merged 2026-12-23 09:15
+  - [DONE]✅ [ISSUE #2474 - CODE 💻 Add the formatting of the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2474), closed 2026-12-23 09:33
+    - [MERGED]🟪 [PR #2651 - Add the formatting of the start parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2651), merged 2026-12-23 09:33
+  - [DONE]✅ [ISSUE #2475 - UI/UX 🎨 Extend Run Instances with the parameters of the chosen game](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2475), closed 2026-12-23 09:45
+    - [MERGED]🟪 [PR #2653 - Extend Run Instances with the parameters of the chosen game](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2653), merged 2026-12-23 09:45
+  - [PLANNED]🟦 [ISSUE #2476 - FILES 📁 Add the checks and the start example of the application parameters](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2476)
 
 </details>
 
@@ -1174,16 +1181,17 @@ Features merged since 2026-12-22.
 
 Choices the plans left open. Any of them can still be changed.
 
+### [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) Add an ApplicationParameterServer to read the start parameters
+
+- Quotes around a typed start parameter are removed before the start, on every system. Before, some of them reached the game. This can change what an existing project gets.
+- `--path` given twice: the second starts from the first, as in the engine.
+
 ### [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) Add DateTime Datatype and DateTimePicker Control
 
 - In the inspector a date changes once, when its popup closes, so one popup is one undo step.
 - The calendar is 263 px high, and 347 px for touch, as in the pictures of the MOCKUP. Its text says 269 and 353 px.
 - From right to left, L1 and R1 of the gamepad lie like the arrows of the header: L1 is the next month there.
 - A gamepad leaves the days with Up in the first row, and with Down in the last one or before a grey day.
-
-### [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) Add an ApplicationParameterServer to read the start parameters
-
-- `--path` given twice: the second starts from the first, as in the engine.
 
 ### [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) Support streaming a video into a DrawableTexture2D
 
