@@ -157,13 +157,13 @@ git add -A; git commit -m "Data grid: guide and class reference (#479)"; git pus
 ## Step 6: Update the glossary
 - New classes, servers or workflow words get an entry in `GLOSSARY.md`, in the same pull request (CONVENTIONS 1.5).
 - A new feature area also gets a row in the file index: area, classes, source, tests.
-<!-- embed: GLOSSARY.md#L263-L265 -->
+<!-- embed: GLOSSARY.md#L584-L586 -->
 ```markdown
 | Area | Classes | Source | Tests |
 |---|---|---|---|
-| Settings framework | `SettingsServer`, `SettingsServerManager`, `RecordSettingsServer` | `servers/settings/settings_server*.*`, `settings_server_manager.*`, `list_settings_server.*` | `tests/servers/test_settings_server.cpp`, `test_settings_float_precision.cpp` |
+| Settings framework | `SettingsServer`, `SettingsServerManager`, `RecordSettingsServer` | `servers/settings/settings_server*.*`, `settings_server_manager.*`, `record_settings_server.*` | `tests/servers/test_settings_server.cpp`, `test_settings_float_precision.cpp` |
 ```
-<sub>[`GLOSSARY.md`, lines 263–265](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/GLOSSARY.md#L263-L265)</sub>
+<sub>[`GLOSSARY.md`, lines 584–586](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/20138824d9518d43108af3f5bac911fc2892c9aa/GLOSSARY.md#L584-L586)</sub>
 <!-- /embed -->
 
 ## Release notes

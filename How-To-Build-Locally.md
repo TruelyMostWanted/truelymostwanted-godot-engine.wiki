@@ -117,7 +117,7 @@ param(
 ## Step 4: C# glue and packages
 The .NET editor needs two more steps after **every** build that changed classes. The Windows commands from the workflow:
 
-<!-- embed: truely/FEATURE-WORKFLOW.md#L106-L113 -->
+<!-- embed: truely/FEATURE-WORKFLOW.md#L122-L129 -->
 ```markdown
 # 1. Build the editor with Mono
 ./truely/build.ps1 module_mono_enabled=yes
@@ -128,7 +128,7 @@ The .NET editor needs two more steps after **every** build that changed classes.
 # 3. Build the C# assemblies and put them into the local NuGet folder
 python modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin --godot-platform=windows --push-nupkgs-local P:/Projects/GitHub/nuget-local
 ```
-<sub>[`truely/FEATURE-WORKFLOW.md`, lines 106–113](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/truely/FEATURE-WORKFLOW.md#L106-L113)</sub>
+<sub>[`truely/FEATURE-WORKFLOW.md`, lines 122–129](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/20138824d9518d43108af3f5bac911fc2892c9aa/truely/FEATURE-WORKFLOW.md#L122-L129)</sub>
 <!-- /embed -->
 
 **Linux**

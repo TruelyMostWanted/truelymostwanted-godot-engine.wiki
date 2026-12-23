@@ -199,7 +199,7 @@ void EditorInspectorPlugin::_bind_compatibility_methods() {
   - the number in the name (`_92322`) is the PR or issue of the change.
 - CI step "Check for GDExtension compatibility" compares with the last stable Godot:
 
-<!-- embed: .github/workflows/linux_builds.yml#L263-L267 -->
+<!-- embed: .github/workflows/linux_builds.yml#L177-L181 -->
 ```yaml
 # Check API backwards compatibility
 - name: Check for GDExtension compatibility – JSON check
@@ -207,7 +207,7 @@ void EditorInspectorPlugin::_bind_compatibility_methods() {
   run: |
     ./misc/scripts/validate_extension_api.sh "${{ matrix.bin }}"
 ```
-<sub>[`.github/workflows/linux_builds.yml`, lines 263–267](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/.github/workflows/linux_builds.yml#L263-L267)</sub>
+<sub>[`.github/workflows/linux_builds.yml`, lines 177–181](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/20138824d9518d43108af3f5bac911fc2892c9aa/.github/workflows/linux_builds.yml#L177-L181)</sub>
 <!-- /embed -->
 
 - An intended break goes into `misc/extension_api_validation/<version>/` with an explanation ([README](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/misc/extension_api_validation/README.md)). Our own new classes are not part of that stable API, so this only matters for Godot's existing methods. Another reason to add methods instead of changing them.
@@ -216,7 +216,7 @@ void EditorInspectorPlugin::_bind_compatibility_methods() {
 
 - Use the **old** name, expect the **new** behavior, inside `#ifndef DISABLE_DEPRECATED`. Write the old file as a string in the test, so the test shows exactly which old format it protects.
 
-<!-- embed: tests/scene/test_audio_command.cpp#L457-L472 -->
+<!-- embed: tests/scene/test_audio_command.cpp#L384-L399 -->
 ```cpp
 #ifndef DISABLE_DEPRECATED
 TEST_CASE("[AudioCommands] A .tres with the old type AudioCommandList loads as AudioCommands") {
@@ -235,7 +235,7 @@ TEST_CASE("[AudioCommands] A .tres with the old type AudioCommandList loads as A
 }
 #endif // DISABLE_DEPRECATED
 ```
-<sub>[`tests/scene/test_audio_command.cpp`, lines 457–472](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/tests/scene/test_audio_command.cpp#L457-L472)</sub>
+<sub>[`tests/scene/test_audio_command.cpp`, lines 384–399](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/20138824d9518d43108af3f5bac911fc2892c9aa/tests/scene/test_audio_command.cpp#L384-L399)</sub>
 <!-- /embed -->
 
 ## Step 7: Update everything else

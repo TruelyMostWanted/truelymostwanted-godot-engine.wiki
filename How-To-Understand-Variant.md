@@ -219,13 +219,13 @@ FUNCBINDR(sin, sarray("angle_rad"), Variant::UTILITY_FUNC_TYPE_MATH);
 - Fine at the API boundary (a call per click, per load). Slow per frame for thousands of items.
 - Rule of this fork, [`truely/ARCHITECTURE.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/ARCHITECTURE.md) 4.1 and 4.2:
 
-<!-- embed: truely/ARCHITECTURE.md#L384-L386 -->
+<!-- embed: truely/ARCHITECTURE.md#L388-L390 -->
 ```markdown
 - Code that runs every frame uses `LocalVector`, packed arrays and `HashMap` with `StringName` keys.
 - It uses no `Dictionary`, no `Variant`, no `String` comparison and no allocation per frame.
 - `Variant` and `Dictionary` belong at the API boundary.
 ```
-<sub>[`truely/ARCHITECTURE.md`, lines 384–386](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/truely/ARCHITECTURE.md#L384-L386)</sub>
+<sub>[`truely/ARCHITECTURE.md`, lines 388–390](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/20138824d9518d43108af3f5bac911fc2892c9aa/truely/ARCHITECTURE.md#L388-L390)</sub>
 <!-- /embed -->
 
 ## How to extend it (and when not to)
