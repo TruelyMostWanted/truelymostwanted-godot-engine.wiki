@@ -66,9 +66,11 @@ Like every control in the scene tree, use it only on the main thread. From anoth
 
 | Version | Type | Name |
 |---|---|---|
+| 0.4.0 | `HorizontalAlignment` | alignment = `0` (left, overrides `Button`) |
 | 0.4.0 | `bool` | [clear_button_visible](#clear_button_visible) = `false` |
 | 0.4.0 | `bool` | [date_visible](#date_visible) = `true` |
 | 0.4.0 | `Time.Weekday` | [first_weekday](#first_weekday) = `1` |
+| 0.4.0 | `HorizontalAlignment` | icon_alignment = `2` (right, overrides `Button`) |
 | 0.4.0 | `DateTime` | [max_value](#max_value) = `DateTime()` |
 | 0.4.0 | `DateTime` | [min_value](#min_value) = `DateTime()` |
 | 0.4.0 | `bool` | [now_button_visible](#now_button_visible) = `true` |
@@ -77,6 +79,7 @@ Like every control in the scene tree, use it only on the main thread. From anoth
 | 0.4.0 | `bool` | [seconds_visible](#seconds_visible) = `false` |
 | 0.4.0 | `String` | [text_format](#text_format) = `""` |
 | 0.4.0 | `bool` | [time_visible](#time_visible) = `true` |
+| 0.4.0 | `bool` | toggle_mode = `true` (overrides `BaseButton`) |
 | 0.4.0 | `bool` | [twelve_hour_clock](#twelve_hour_clock) = `false` |
 | 0.4.0 | `DateTime` | [value](#value) = `DateTime()` |
 
@@ -167,7 +170,7 @@ Shows a third field for the seconds, see [DateTimePicker.seconds_visible](Class-
 - `void set_text_format(format: String)`
 - `String get_text_format()`
 
-The format of the text on the button, with the letters of [DateTime.format](Class-DateTime#format). Empty means automatic: `24 December 2026, 18:30`, only the visible parts, and `6:30 PM` with `twelve_hour_clock`. On invalid input such as `"HH:xx"`: an error, the button shows the fixed text of `to_text()`.
+The format of the text on the button, with the letters of [DateTime.format](Class-DateTime#format). Empty means automatic: `24 December 2026, 18:30`, only the visible parts, and `6:30 PM` with `twelve_hour_clock`. On invalid input such as `"HH:xx"`: an error, the button shows the fixed text of `to_text()` in the zone of `offset_minutes`.
 
 ### time_visible
 `bool` **time_visible** = `true`

@@ -330,7 +330,7 @@ The date as text in your own format, with the letters of C#: `"d MMMM yyyy, HH:m
 
 `MM` is the month and `mm` the minute. `hh` counts to 12, unlike in `TimeSpan`: 18:30 needs `"HH:mm"`. Names and AM/PM go through the translations of the game, the keys are the English words. All other signs stay as they are. An empty date gives `""`.
 
-On invalid input: an unknown letter such as in `"HH:xx"`, or an offset that no zone has, shows an error in the console and returns the fixed text of `to_text()`.
+On invalid input: an unknown letter such as in `"HH:xx"` shows an error in the console and returns the fixed text of `to_text()` in the zone of `offset_minutes`. An offset that no zone has shows an error too and returns the fixed text in local time.
 
 In C#: `ToString(format: "d MMMM yyyy, HH:mm")`. Unlike in .NET, a single letter such as `"d"` is the day, not a whole format.
 
@@ -354,7 +354,7 @@ Creates a date from ISO 8601 text, as `to_text()` gives it. Use it for JSON file
 
 The texts of `Time.get_datetime_string_from_system(true)` are in UTC but do not say so: pass `DateTime.UTC`. Digits after the sixth one of a second are cut. On invalid input such as `"24.12.2026"`, `"2026-02-30"` or an offset that no zone has in `offset_minutes`: an error in the console, returns an empty date. A moment out of range gives the earliest or latest date, with an error.
 
-In C#: `Parse(text: "2026-12-24T18:30:00+01:00")`.
+In C#: `Parse(text: "2026-12-24T18:30:00+01:00")`, or the constructor `new Godot.DateTime(text: "2026-12-24T18:30:00+01:00")`.
 
 ### from_unix_microseconds
 `DateTime` **from_unix_microseconds**(unix_microseconds: int) static

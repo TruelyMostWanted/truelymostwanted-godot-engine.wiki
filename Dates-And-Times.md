@@ -202,13 +202,13 @@ An empty date is before every other date, so the first visit counts. A player ca
 Scenes and resources save a `DateTime` on their own. For JSON files, tables and servers, turn it into text and back:
 
 ```gdscript
-var json := JSON.stringify({"starts_at": starts_at.to_text(DateTime.UTC)})  # {"starts_at":"2026-12-24T17:30:00Z"}
+var json := JSON.stringify({"starts_at": starts_at.to_text(DateTime.UTC)})  # such as {"starts_at":"2026-12-24T17:30:00Z"}
 var data: Dictionary = JSON.parse_string(json)
 starts_at = DateTime.from_text(data["starts_at"])
 ```
 
 ```csharp
-string text = StartsAt.ToString(offsetMinutes: Godot.DateTime.Utc);  // 2026-12-24T17:30:00Z
+string text = StartsAt.ToString(offsetMinutes: Godot.DateTime.Utc);  // such as 2026-12-24T17:30:00Z
 StartsAt = Godot.DateTime.Parse(text: text);
 ```
 
@@ -218,7 +218,7 @@ A text without "Z" or "+01:00" means local time.
 
 ```gdscript
 var changed := DateTime.from_unix_time(FileAccess.get_modified_time("user://save.dat"))
-print(changed.unix_time)  # 1798133400.0
+print(changed.unix_time)  # seconds since 1970, such as 1798133400.0
 ```
 
 ```csharp
@@ -226,6 +226,8 @@ var changed = Godot.DateTime.FromUnixTime(unixTime: FileAccess.GetModifiedTime(f
 System.DateTime netDate = changed;               // UTC
 Godot.DateTime godotDate = System.DateTime.Now;  // the same moment
 ```
+
+`user://save.dat` is your save file. If it does not exist yet, `get_modified_time()` gives 0 with an error, and the date is 1 January 1970.
 
 ### 8. Let the player pick a date
 
@@ -254,6 +256,8 @@ public override void _Ready()
 }
 ```
 
+If the event has already started, the picker shows the current time: a `value` before `min_value` jumps to it, and `value_changed` does not come. The event keeps its old date.
+
 ![Sketch of the settings: only a date, 12 hours with Sunday first, German, Arabic, only a time, with seconds](images/DateTime/date-time-picker-variants.png)
 
 - Only a day: `time_visible = false`. Only a time: `date_visible = false`.
@@ -268,17 +272,20 @@ public override void _Ready()
 ![Sketch of the DateTimePickerButton: closed, empty, disabled, with focus and with the open popup](images/DateTime/date-time-picker-button.png)
 
 ```gdscript
-button.text_format = "d MMM, HH:mm"  # 24 Dec, 18:30
-button.value = event.starts_at
-button.value_changed.connect(func(value: DateTime) -> void: event.starts_at = value)
-button.popup_closed.connect(save_game)  # once, not on every step
+@onready var start_button: DateTimePickerButton = $StartButton
+
+start_button.text_format = "d MMM, HH:mm"  # 24 Dec, 18:30
+start_button.value = event.starts_at
+start_button.value_changed.connect(func(value: DateTime) -> void: event.starts_at = value)
+start_button.popup_closed.connect(save_game)  # once, not on every step
 ```
 
 ```csharp
-button.TextFormat = "d MMM, HH:mm";  // 24 Dec, 18:30
-button.Value = guildEvent.StartsAt;
-button.ValueChanged += (value) => guildEvent.StartsAt = value;
-button.PopupClosed += SaveGame;  // once, not on every step
+var startButton = GetNode<DateTimePickerButton>(path: "StartButton");
+startButton.TextFormat = "d MMM, HH:mm";  // 24 Dec, 18:30
+startButton.Value = guildEvent.StartsAt;
+startButton.ValueChanged += (value) => guildEvent.StartsAt = value;
+startButton.PopupClosed += SaveGame;  // once, not on every step
 ```
 
 ### 10. Ask in a dialog
@@ -301,23 +308,26 @@ dialog.PopupCentered();
 
 ### 11. Ask for a birthday
 
-A birthday is a day, not a moment. Use UTC for picking and showing, so nobody sees the day before. It may stay empty.
+A birthday is a day, not a moment. Use UTC for picking and showing, so nobody sees the day before. It may stay empty. This is a second button, next to the one of step 9.
 
 ```gdscript
-button.time_visible = false
-button.clear_button_visible = true
-button.offset_minutes = DateTime.UTC
-button.placeholder_text = "Your birthday"
+@onready var birthday_button: DateTimePickerButton = $BirthdayButton
+
+birthday_button.time_visible = false
+birthday_button.clear_button_visible = true
+birthday_button.offset_minutes = DateTime.UTC
+birthday_button.placeholder_text = "Your birthday"
 
 func show_birthday(birthday: DateTime) -> void:
 	label.text = "Unknown" if birthday.is_empty() else birthday.format("d MMMM", DateTime.UTC)
 ```
 
 ```csharp
-button.TimeVisible = false;
-button.ClearButtonVisible = true;
-button.OffsetMinutes = Godot.DateTime.Utc;
-button.PlaceholderText = "Your birthday";
+var birthdayButton = GetNode<DateTimePickerButton>(path: "BirthdayButton");
+birthdayButton.TimeVisible = false;
+birthdayButton.ClearButtonVisible = true;
+birthdayButton.OffsetMinutes = Godot.DateTime.Utc;
+birthdayButton.PlaceholderText = "Your birthday";
 
 private void ShowBirthday(Godot.DateTime birthday)
 {

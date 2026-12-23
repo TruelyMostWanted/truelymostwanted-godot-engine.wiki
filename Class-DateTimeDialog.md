@@ -66,6 +66,7 @@ Like every window in the scene tree, use it only on the main thread. From anothe
 | 0.4.0 | `bool` | [date_visible](#date_visible) = `true` |
 | 0.4.0 | `Time.Weekday` | [first_weekday](#first_weekday) = `1` |
 | 0.4.0 | `DateTime` | [max_value](#max_value) = `DateTime()` |
+| 0.4.0 | `Vector2i` | min_size = `Vector2i(174, 70)` (overrides `Window`) |
 | 0.4.0 | `DateTime` | [min_value](#min_value) = `DateTime()` |
 | 0.4.0 | `bool` | [now_button_visible](#now_button_visible) = `true` |
 | 0.4.0 | `int` | [offset_minutes](#offset_minutes) = `DateTime.LOCAL_TIME` |
