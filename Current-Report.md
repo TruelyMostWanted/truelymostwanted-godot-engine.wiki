@@ -1,6 +1,6 @@
 # Current Report
 
-**Last update: 2026-12-23 06:57.** Running now: the last checks of the first common build ([#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951), [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116)): repeated measurements, then the template tests. [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) has new names and is tested again in build 3. In work: the review findings of [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) ([#2623](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2623)), [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (DateTime), and an error since [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966): GDExtensions no longer compile with the normal godot-cpp.
+**Last update: 2026-12-23 07:20.** Running now: the last checks of the first common build ([#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951), [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116)): repeated measurements, then the template tests. [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) has new names and is tested again in build 3. In work: the review findings of [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) ([#2623](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2623)), [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (DateTime), and an error since [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966): GDExtensions no longer compile with the normal godot-cpp.
 
 This dashboard shows how far version 0.4.0 is, what runs now and what needs your decision.
 
@@ -11,7 +11,7 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 | Features in work | 31 |
 | Features waiting for a build | 9 |
 | Red pull requests and red builds | 0 |
-| Waiting for you | [1](#needs-you) |
+| Waiting for you | [2](#needs-you) |
 
 [Needs you](#needs-you) · [Now running](#now-running) · [Builds](#builds) · [Timeline of the night](#timeline-of-the-night) · [Features](#features) · [Red or not tested](#red-or-not-tested) · [Decided by the AI](#decided-by-the-ai) · [Symbols](#symbols) · [How this page is made](#how-this-page-is-made)
 
@@ -48,6 +48,7 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 
 ## Needs you
 
+- [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963): should step 5 of the guide show how to end the pause when a transition is refused? Recommendation: yes. It holds nothing back
 - [#945](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/945) (64 collision layers) waits for APPROVE FEATURE. It is not built before. Approve here: [APPROVE FEATURE #1102](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1102)
 
 ## Now running
@@ -55,7 +56,7 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 | What | Since | State |
 |---|---|---|
 | Common build 1: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921), [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922), [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923), [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951), [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116) | 2026-12-23 04:15 | running |
-| [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | 2026-12-23 04:15 | being written, 9 of 14 tasks done |
+| [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | 2026-12-23 04:15 | being written, 9 of 15 tasks done |
 
 ## Builds
 
@@ -70,6 +71,9 @@ This dashboard shows how far version 0.4.0 is, what runs now and what needs your
 
 Since 2026-12-23 04:00, the newest first.
 
+- 2026-12-23 07:25: Second look at [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) done: 7 findings, one bug, in the example project. They are fixed in [#2625](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2625) before build 3
+- 2026-12-23 07:15: The findings of the second look at [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) are fixed in [#2623](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2623). Not compiled yet
+- 2026-12-23 07:05: Task [#2430](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2430) of [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) is split, the second half is [#2624](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2624). Work on [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) goes on
 - 2026-12-23 06:58: Pause is over. Started: the rest of build 1, the search for the godot-cpp error of [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966), the review findings of [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942), the split of task [#2430](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2430) of [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)
 - 2026-12-23 05:28: Build 1: compiled, 3755 unit tests green, none red, checks and playtests done. Template tests and repeated measurements follow after the pause
 - 2026-12-23 05:18: Pause of the usage limit until 06:56. Build 1 finishes its running step
@@ -136,9 +140,9 @@ Since 2026-12-23 04:00, the newest first.
 | [#949 Add a start parameter to choose the user:// folder](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949) | IN PROGRESS 🟨 | 4 of 7 | 2, next |
 | [#950 Fix misleading class_name errors in headless and check-only runs](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) | IN PROGRESS 🟨 | 5 of 5 | 2, next |
 | [#953 Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) | IN PROGRESS 🟨 | 4 of 4 | 2, next |
-| [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | IN PROGRESS 🟨 | 9 of 14 | not in a build yet |
+| [#920 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) | IN PROGRESS 🟨 | 9 of 15 | not in a build yet |
 | [#942 Add a Stopwatch class for performance measurement](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) | IN PROGRESS 🟨 | 2 of 3 | waits for a build |
-| [#963 Support transition screens from tweens](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) | IN PROGRESS 🟨 | 1 of 2 | waits for a build |
+| [#963 Support transition screens from tweens](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) | IN PROGRESS 🟨 | 1 of 3 | waits for a build |
 
 ### In the builds and in work tonight
 
@@ -443,12 +447,12 @@ A task can be merged into its feature while the feature itself is not merged yet
 
 #### #920 Add DateTime Datatype and DateTimePicker Control
 
-9 of 14 tasks done. Build: not in a build yet.
+9 of 15 tasks done. Build: not in a build yet.
 
 <details>
 <summary>Tasks and pull requests of #920</summary>
 
-- [IN PROGRESS]🟨 [ISSUE #920 - FEATURE 📦 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (9 of 14 tasks closed)
+- [IN PROGRESS]🟨 [ISSUE #920 - FEATURE 📦 Add DateTime Datatype and DateTimePicker Control](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) (9 of 15 tasks closed)
   - [DONE]✅ [ISSUE #2427 - ART 🧱 Add the editor icons of DateTime and its three controls](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2427), closed 2026-12-23 04:48
     - [MERGED]🟪 [PR #2614 - Add the editor icons of DateTime and its three controls](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2614), merged 2026-12-23 04:48
   - [DONE]✅ [ISSUE #2428 - UI/UX 🎨 Add the calendar page of the DateTimePicker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2428), closed 2026-12-23 05:02
@@ -472,6 +476,7 @@ A task can be merged into its feature while the feature itself is not merged yet
     - [MERGED]🟪 [PR #2605 - Extend the C# struct Godot.DateTime with calculating, changing and text](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2605), merged 2026-12-23 04:18
   - [DONE]✅ [ISSUE #2441 - CODE 💻 Add DateTime to the C# marshalling and source generators](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2441), closed 2026-12-23 04:46
     - [MERGED]🟪 [PR #2613 - Add DateTime to the C# marshalling and source generators](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2613), merged 2026-12-23 04:46
+  - [PLANNED]🟦 [ISSUE #2624 - UI/UX 🎨 Add AM/PM, Now and Clear to the DateTimePicker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2624)
 
 </details>
 
@@ -487,12 +492,13 @@ A task can be merged into its feature while the feature itself is not merged yet
 
 #### #963 Support transition screens from tweens
 
-1 of 2 tasks done. Build: waits for a build.
+1 of 3 tasks done. Build: waits for a build.
 
-- [IN PROGRESS]🟨 [ISSUE #963 - FEATURE 📦 Support transition screens from tweens](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) (1 of 2 tasks closed)
+- [IN PROGRESS]🟨 [ISSUE #963 - FEATURE 📦 Support transition screens from tweens](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) (1 of 3 tasks closed)
   - [DONE]✅ [ISSUE #2470 - CODE 💻 Add the transition step of Tween](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2470), closed 2026-12-23 04:33
     - [MERGED]🟪 [PR #2607 - Add the transition step of Tween](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2607), merged 2026-12-23 04:33
   - [PLANNED]🟦 [ISSUE #2471 - FILES 📁 Add the checks and the house example of the transition step](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2471)
+  - [PLANNED]🟦 [ISSUE #2625 - BUGFIX 🔨 Fix the findings of the code review of tween transitions](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2625)
 
 
 ### Other features in work
