@@ -1,6 +1,6 @@
 # How to develop a feature
 
-The red thread from idea to merge. Every change to this engine goes this way: issue → branch → code → build → test → docs → merge. Each step links to the page with the details.
+The red thread from idea to merge. Every feature of this engine goes this way: issue → plan → approval → tasks → common build → merge. A person approves the plan, AI agents do the rest: [Full Agentic](Full-Agentic-Development). This page shows the technical steps. They are the same when you build by hand.
 
 <!-- toc -->
 **Contents**
@@ -9,26 +9,28 @@ The red thread from idea to merge. Every change to this engine goes this way: is
 2\. [Where the files go](#where-the-files-go)<br>
 3\. [Naming](#naming)<br>
 4\. [Step 1: Write the issue](#step-1-write-the-issue)<br>
-5\. [Step 2: Create the branch](#step-2-create-the-branch)<br>
-6\. [Step 3: Implement](#step-3-implement)<br>
-7\. [Step 4: Build with Mono](#step-4-build-with-mono)<br>
-8\. [Step 5: Test in the test project](#step-5-test-in-the-test-project)<br>
-9\. [Step 6: Document](#step-6-document)<br>
-10\. [Step 7: Accept and merge](#step-7-accept-and-merge)<br>
-11\. [Step 8: CI and release](#step-8-ci-and-release)<br>
-12\. [Watch out](#watch-out)<br>
-13\. [From GDScript, C# or GDExtension?](#from-gdscript-c-or-gdextension)<br>
-14\. [Checklist](#checklist)
+5\. [Step 2: Plan it](#step-2-plan-it)<br>
+6\. [Step 3: Get the approval](#step-3-get-the-approval)<br>
+7\. [Step 4: Cut the tasks](#step-4-cut-the-tasks)<br>
+8\. [Step 5: Create the branches](#step-5-create-the-branches)<br>
+9\. [Step 6: Build a task](#step-6-build-a-task)<br>
+10\. [Step 7: Common build with Mono](#step-7-common-build-with-mono)<br>
+11\. [Step 8: Test in the test project](#step-8-test-in-the-test-project)<br>
+12\. [Step 9: Finish and merge](#step-9-finish-and-merge)<br>
+13\. [Step 10: CI and release](#step-10-ci-and-release)<br>
+14\. [Watch out](#watch-out)<br>
+15\. [From GDScript, C# or GDExtension?](#from-gdscript-c-or-gdextension)<br>
+16\. [Checklist](#checklist)
 <!-- /toc -->
 
 ## At a glance
-1. Write the **issue** (English, template, labels, implementation plan, platforms).
-2. Create the **branch** `NN-type-name` from `truely-godot-engine`.
-3. **Implement**, commit often; the pre-commit hook must pass.
-4. **Build** with Mono, regenerate the C# glue, run the unit tests.
-5. **Test** in the test project: Example and Test, in GDScript and C#.
-6. **Document**: class reference XML, wiki, glossary.
-7. Tick the five **acceptance checks**, then **merge**. Keep the branch.
+1. Write the **issue** of the feature.
+2. Make the **plan**: requirements, concept, mockup, class pages and guide.
+3. **APPROVE FEATURE**: a person says yes. Nothing is built before.
+4. Cut the plan into **tasks**, each one issue, one branch, one pull request.
+5. **Build** each task: code, unit tests, class reference. The hooks must pass.
+6. **Common build** with Mono: all unit tests, Example and Test in GDScript and C#, playtest.
+7. **Finish**: check the docs, merge, report. Keep the feature branch.
 
 ## Where the files go
 | What | Where |
@@ -36,41 +38,74 @@ The red thread from idea to merge. Every change to this engine goes this way: is
 | Rules for code and issues | [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/CONVENTIONS.md) |
 | Which class kind for what | [`truely/ARCHITECTURE.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/ARCHITECTURE.md) |
 | What only the CI checks | [`truely/PIPELINE-CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/PIPELINE-CONVENTIONS.md) |
-| The workflow in full | [`truely/FEATURE-WORKFLOW.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md) |
-| Issue and PR templates | [`.github/ISSUE_TEMPLATE/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/.github/ISSUE_TEMPLATE), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/.github/PULL_REQUEST_TEMPLATE.md) |
+| Branches, build and merge in full | [`truely/FEATURE-WORKFLOW.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md) |
+| Issue forms | [Issue symbols](Issue-Symbols#in-issue-titles): every type with its form |
+| Pull request template | [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/.github/PULL_REQUEST_TEMPLATE.md) |
 | Tests in GDScript and C# | [truelymostwanted-godot-engine-testing](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing), one folder per guide |
 
 ## Naming
-- Branch: `<issue>-<type>-<short-name>`, issue number at least two digits: `03-feature-path-prefix-server`, `123-bug-…`. Type = `feature`, `refactoring`, `bug`, `concept`.
-- Test folder and wiki guide: the **topic**, not the branch: guide `Path-Prefixes`, folder `res://path-prefixes/`.
+- Feature branch: `<issue>-feature-<short-name>`, issue number at least two digits: `03-feature-path-prefix-server`.
+- Task branch: `<issue>-<kind>-<short-name>`, kind = `code`, `ui`, `art`, `files`: `1627-code-table-spec`.
+- Test folder and wiki guide: the **topic**, not the branch: guide `Path-Prefixes`, folder `path-prefixes/`.
 - Commits and PR titles: what it does, issue at the end: `Subtitles dock: timing tools (#443)`.
 
 ## Step 1: Write the issue
 - Search first: `gh issue list --state all --search "<word>"`. Reuse what the fork already has ([`GLOSSARY.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/GLOSSARY.md)).
-- Use the template: `[Feature] …` (`feature_request.yml`), `[Refactoring] …`, `[Bug] …`, `[Concept] …`, `[Task] …`. In English.
+- One idea = one FEATURE. A class and its editor part belong together. Two ideas are two features.
+- Use the form of the type: [Issue symbols](Issue-Symbols#in-issue-titles). In English.
 - Labels: one `type:`, at least one `area:` (`core`, `scene`, `servers`, `editor`, …), up to three `topic:`.
-- **Implementation plan:** New (files, classes), Changed (files with line links), Steps. Say what you checked: does it work in the engine?
-- **Platforms:** Windows, Linux, macOS, Android, iOS **and Web** (one thread, files only in `user://` and the PCK, little memory). Write down what doesn't work where.
-- Editor parts get a rough sketch in the issue.
 
-## Step 2: Create the branch
+## Step 2: Plan it
+| Part | Lives in | Content |
+|---|---|---|
+| BRAINSTORM, RESEARCH | comments 1 and 2 of the FEATURE | Ideas, and what already exists |
+| REQUIREMENTS | comment 3 | Numbered sentences `REQ-1`, `REQ-2`, …, each with values and a proof |
+| CONCEPT | comment 4 | How it works, its data, new folders and classes. Does it work in the engine? |
+| MOCKUP | issue, only with a screen | A picture of every screen in every state |
+| DOCS | issue, pages in this wiki | [Class pages and guide](How-To-Update-Documentation), **before** the code |
+
+- **Platforms:** Windows, Linux, macOS, Android, iOS **and Web** (one thread, files only in `user://` and the PCK, little memory). The CONCEPT says what doesn't work where.
+- **Decisions** are rows in the table of the FEATURE: [Questions and decisions](Workflow-Questions-and-Decisions).
+- **The class pages are the contract.** The code follows them exactly.
+
+## Step 3: Get the approval
+- The issue `APPROVE FEATURE 📝` links the mockup, the docs and the requirements. A person reads these three: [Reading a plan](Workflow-Reading-a-Plan).
+- Done on this issue is the yes. It is the only gate.
+
+## Step 4: Cut the tasks
+- One task = one kind (CODE, UI/UX, ART, FILES) = one issue = one pull request, [small enough to read](Workflow-Pull-Request-Size).
+- Order from the inside to the outside: data → logic → nodes → icons → controls → editor → test project.
+- The list stands under `## Tasks` of the FEATURE.
+
+## Step 5: Create the branches
 Same on all systems:
 ```bash
 git switch truely-godot-engine
 git pull
-git switch -c 03-feature-path-prefix-server
+git switch -c 03-feature-path-prefix-server      # the feature
+git switch -c 21-code-path-prefix-rules          # a task, from the feature branch
 ```
+- A feature branch always starts from `truely-godot-engine`, never from another feature branch.
 
-## Step 3: Implement
+## Step 6: Build a task
 - Pick the class kind: data = `Resource`, runtime state = playback, shared state = server, `Node` only as a thin link to the scene.
 - Pick the how-to for your part:
   - classes: [Nodes and resources](How-To-Nodes-And-Resources), [server](How-To-Add-A-Server), [module](How-To-Add-A-Module), [file format](How-To-Add-A-File-Format), [GUI control](How-To-Add-A-GUI-Control), [change or deprecate API](How-To-Change-And-Deprecate-API)
   - editor: [dock](How-To-Add-A-Dock), [main screen tab](How-To-Add-A-Main-Screen-Tab), [Inspector](How-To-Customize-The-Inspector), [importer and context menu](How-To-Add-An-Importer-And-Context-Menu), [icons and theme](How-To-Add-Icons-And-Theme)
   - settings: [Project Settings](How-To-Add-Project-Settings), [Editor Settings](How-To-Add-Editor-Settings)
 - Own files first; in Godot's files only one line with `// Fork:` (see [How-To-Sync-With-Godot](How-To-Sync-With-Godot)).
+- Unit tests belong to the task of their class: one per requirement, expected values from the class pages, never from the code.
 - Commit as often as you like. Never `--no-verify`: if a hook reformats a file, stage it again and commit.
+- A task needs no engine build: a trial compile of the changed files, the hooks and the lint are enough.
+- The pull request goes into the feature branch and is squashed. It says what was not compiled or not run:
+```bash
+gh pr create --base 03-feature-path-prefix-server --head 21-code-path-prefix-rules
+gh pr merge --squash --delete-branch      # only a task branch is deleted
+```
 
-## Step 4: Build with Mono
+## Step 7: Common build with Mono
+About five finished features share one build.
+
 **Windows (PowerShell)**
 ```powershell
 ./truely/build.ps1 module_mono_enabled=yes tests=yes
@@ -91,8 +126,10 @@ python3 modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin 
 ```
 - Regenerate the glue after **every** change to a bound class, or C# won't see it.
 - Unit tests, doctool and the CI-only rules: [How-To-Test-And-Check](How-To-Test-And-Check).
+- A mistake becomes a BUGFIX task of its feature, with a test that shows it. Tests are never loosened.
 
-## Step 5: Test in the test project
+## Step 8: Test in the test project
+The files are written with the tasks (FILES), the checks run on the common build.
 - New topic: `./tools/new-feature.ps1 -Name path-prefixes` (Linux/macOS: `pwsh ...`, PowerShell 7, untested). Changed topic: use its folder.
 - **Example** (`Example.gd`, `Example.cs`): the snippets of the wiki guide, in order, with `print()`.
 - **Test** (`Test.gd`, `Test.cs`): the whole API plus edge cases, with `expect()`.
@@ -101,33 +138,21 @@ python3 modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin 
 ./tools/run-checks.ps1 -Godot <engine>/bin/godot.windows.editor.x86_64.mono.exe -Feature path-prefixes
 ```
 - Linux/macOS: `pwsh ./tools/run-checks.ps1 -Godot <engine>/bin/godot.linuxbsd.editor.x86_64.mono -Feature path-prefixes` (macOS: `godot.macos.editor.arm64.mono`; untested). Details: [How-To-Test-And-Check](How-To-Test-And-Check#step-7-test-project-example-and-test).
-- Post the result table as a comment in the issue.
+- A feature with a screen is also played: every state next to its picture in the MOCKUP.
 
-## Step 6: Document
-- Class reference XML, wiki class page and guide, glossary: [How-To-Update-Documentation](How-To-Update-Documentation).
-
-## Step 7: Accept and merge
-- Tick the five checks in the issue:
-<!-- embed: truely/CONVENTIONS.md#L226-L230 -->
-```markdown
-- [ ] C++ data structures and API created
-- [ ] C#/GDScript bindings created and registered
-- [ ] Documentation written (class reference in `doc/classes/` and wiki page: GDScript, C#, GDExtension)
-- [ ] Test build on the current platform done (no errors or warnings)
-- [ ] Tested in the test project (`res://<guide>/`: Example and Test) with a Mono build, in GDScript and in C#
-```
-<sub>[`truely/CONVENTIONS.md`, lines 226–230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/truely/CONVENTIONS.md#L226-L230)</sub>
-<!-- /embed -->
-- Local green = build without errors or warnings, unit tests, Example and Test in both languages, `--doctool` without diff.
-- **Keep the branch.** A feature with tasks: each task is squashed into the feature branch, the feature goes in with a merge commit. See [GitHub rules](Workflow-GitHub-Rules). A small change without tasks is one squash:
+## Step 9: Finish and merge
+- The feature passes the five checks: API, bindings, documentation, build, test project ([`FEATURE-WORKFLOW.md`, section 6](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md#6-acceptance-definition-of-done)).
+- Green = build without errors or warnings, all unit tests, Example and Test in both languages, `--doctool` without diff, no console errors.
+- Class pages, guide and glossary match the code: [How-To-Update-Documentation](How-To-Update-Documentation).
+- The feature goes into the main branch with a **merge commit**, so its task commits stay. **Keep the feature branch.** More: [GitHub rules](Workflow-GitHub-Rules).
 ```bash
-gh pr create --base truely-godot-engine --head 03-feature-path-prefix-server --fill
-gh pr merge --squash
+gh pr create --base truely-godot-engine --head 03-feature-path-prefix-server
+gh pr merge --merge
 ```
-- PR text follows the PR template: Changes, API, Tests, Measurements, Not in this PR.
-- Comments in issues and PRs in first person, no prefixes like "(Owner, date)".
+- A small fix that belongs to no feature has no tasks. It goes in with one squash.
+- The [report](Full-Agentic-Development#5-the-report) says what is open, what was decided and what was measured.
 
-## Step 8: CI and release
+## Step 10: CI and release
 - Pushes to feature branches and merges into `truely-godot-engine` start **no** CI.
 - The full CI runs when `truely-godot-engine` goes to `truely-godot-engine-releases`: [How-To-Create-A-Release](How-To-Create-A-Release).
 - Unsure about one platform? Start it by hand: `gh workflow run runner.yml --ref <branch>`.
@@ -135,9 +160,9 @@ gh pr merge --squash
 
 ## Watch out
 - C# doesn't know the new class → glue not regenerated or assemblies not rebuilt.
-- CI red on the release branch, green locally → a rule MSVC lets through; see `PIPELINE-CONVENTIONS.md`. Fix it **on the feature branch** and squash-merge again.
+- CI red on the release branch, green locally → a rule MSVC lets through; see `PIPELINE-CONVENTIONS.md`. Fix it **on the feature branch** and merge again.
 - Old changes come back twice when you work on a merged branch → first `git merge truely-godot-engine` into the feature branch.
-- `--delete-branch` on merge → never; feature branches stay forever.
+- `--delete-branch` on a feature → never; feature branches stay forever. Only task branches are deleted.
 - No commits on `master`, no edits to `version.py`, no push to `upstream`.
 - PR opened against `godotengine/godot` → check the *base repository*: it must be `TruelyMostWanted/truelymostwanted-godot-engine`.
 
@@ -145,12 +170,14 @@ gh pr merge --squash
 - Every bound API is usable from all three; that is the point of `_bind_methods()`. Each feature is tested in GDScript and C#, and the wiki shows C++ (GDExtension) too.
 
 ## Checklist
-- [ ] Issue with template, labels, implementation plan, platforms.
-- [ ] Branch `NN-type-name` from `truely-godot-engine`.
-- [ ] Code by the conventions, hooks pass.
-- [ ] Mono build, glue, assemblies, unit tests, doctool clean.
-- [ ] Example and Test in GDScript and C#, result in the issue.
-- [ ] XML, wiki, glossary.
-- [ ] Five checks ticked, merged, branch kept.
+- [ ] FEATURE with labels, requirements, concept, platforms.
+- [ ] Class pages and guide written, mockup drawn.
+- [ ] APPROVE FEATURE is Done.
+- [ ] Tasks cut, each with its own branch and pull request.
+- [ ] Code by the conventions, unit tests, hooks pass.
+- [ ] Common build: Mono, glue, assemblies, unit tests, doctool clean.
+- [ ] Example and Test in GDScript and C#, playtest.
+- [ ] XML, wiki, glossary match the code.
+- [ ] Merged with a merge commit, feature branch kept, report written.
 
 See also: [How-To-Test-And-Check](How-To-Test-And-Check), [How-To-Update-Documentation](How-To-Update-Documentation), [How-To-Sync-With-Godot](How-To-Sync-With-Godot), [How-To-Create-A-Release](How-To-Create-A-Release)

@@ -44,7 +44,7 @@ gitGraph
 
 ## 2. Issues
 
-- No work without an issue.
+- No work without an issue. All types and their forms: [Issue symbols](Issue-Symbols#in-issue-titles)
 - The FEATURE is the parent. Its steps and tasks are sub-issues, in working order.
 - Decisions go into the issue text. Comments are for talking. Only exception: [the four comments](Full-Agentic-Development#321-the-four-comments) in Full Agentic.
 - A label shows the size of a task, from `merge-request: xs` to `merge-request: xxl`. The issue keeps the estimate, the pull request gets the real size.
@@ -85,8 +85,8 @@ gitGraph
 ## 6. How the texts are written
 
 - Short and direct, with one thread from top to bottom.
-- Built with the template of their type.
-- Titled `TYPE symbol Title`, for example `CONTRACT 🤝 Name the API of DataTableReader`.
+- Built with the [form of their type](Issue-Symbols#in-issue-titles). Pull requests have [a template](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/.github/PULL_REQUEST_TEMPLATE.md) too.
+- Titled `TYPE symbol Title`, for example `CODE 💻 Implement the resource class VideoCommand`.
 - Something is open? It is asked, not hidden.
 
 Whoever knows Godot should understand any issue without opening the code.

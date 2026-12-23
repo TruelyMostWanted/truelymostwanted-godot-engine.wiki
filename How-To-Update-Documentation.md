@@ -155,7 +155,7 @@ git add -A; git commit -m "Data grid: guide and class reference (#479)"; git pus
 ```
 
 ## Step 6: Update the glossary
-- New classes, servers or workflow words get an entry in `GLOSSARY.md`, in the same issue (CONVENTIONS 1.5).
+- New classes, servers or workflow words get an entry in `GLOSSARY.md`, in the same pull request (CONVENTIONS 1.5).
 - A new feature area also gets a row in the file index: area, classes, source, tests.
 <!-- embed: GLOSSARY.md#L263-L265 -->
 ```markdown

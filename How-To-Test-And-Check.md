@@ -30,7 +30,7 @@ Before a feature is merged, everything must be green **locally**. The full CI of
 5. Regenerate C# glue, build assemblies.
 6. Test project: Example and Test in GDScript **and** C#.
 7. Editor playtest for anything with UI.
-8. Post the results as a comment in the issue.
+8. The results go into the pull request, for a feature into its report.
 
 ## How it works
 
@@ -301,6 +301,6 @@ gh workflow run runner.yml --ref <branch> -f pre-release=true
 - [ ] Glue regenerated, assemblies built and pushed to local NuGet.
 - [ ] Test project: Example + Test, GDScript + C#, `run-checks.ps1` passed, no `ERROR`.
 - [ ] Editor playtest; Output clean.
-- [ ] Results as a comment in the issue.
+- [ ] Results in the pull request or the report of the feature.
 
 See also: [How to choose a class kind](How-To-Nodes-And-Resources), [How to change or deprecate an API](How-To-Change-And-Deprecate-API).

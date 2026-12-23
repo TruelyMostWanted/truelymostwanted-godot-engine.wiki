@@ -35,7 +35,7 @@ flowchart LR
     class D top
 ```
 
-| | [Human in the Loop](Human-In-The-Loop) | [Full Agentic](Full-Agentic-Development) (draft) |
+| | [Human in the Loop](Human-In-The-Loop) | [Full Agentic](Full-Agentic-Development) |
 |---|---|---|
 | **In one sentence** | The AI builds, you decide at every step. | You approve the plan, the AI delivers. |
 | **Phases** | 4 | 2 |
@@ -57,7 +57,7 @@ flowchart LR
 | the look has to be tried out on the way | the MOCKUP shows every state |
 | you want to know the code well | you want to use the result |
 
-The project has a default, the setting `WORKFLOW`. A single feature can choose differently: then it stands in its FEATURE issue. From Human in the Loop to Full Agentic it can change at any time: tasks and pull requests look the same in both. The other way, the plan may need more detail first.
+The project has a default, the setting `WORKFLOW`. In this engine it is Full Agentic. A single feature can choose differently: then it stands in its FEATURE issue. From Human in the Loop to Full Agentic it can change at any time: tasks and pull requests look the same in both. The other way, the plan may need more detail first.
 
 ---
 
@@ -96,4 +96,4 @@ These pages count for both workflows. Look something up when you need it:
 
 ---
 
-**See also:** [Develop a feature from A to Z](How-To-Develop-A-Feature) for the technical steps · [Issue Symbols](Issue-Symbols) for all title prefixes
+**See also:** [Develop a feature from A to Z](How-To-Develop-A-Feature) for the technical steps · [Issue Symbols](Issue-Symbols) for all issue types and their forms

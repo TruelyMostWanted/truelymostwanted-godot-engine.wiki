@@ -1,7 +1,7 @@
 # Agentic AI Workflow: Full Agentic Development
 
 > [!NOTE]
-> **Draft.** This workflow is a proposal and not in use yet.
+> Every new feature of this engine is built this way.
 
 **Abstract.** You decide **what** is built, the AI does the rest. It plans a feature on paper, with pictures and docs. You approve the plan. Then the AI builds, tests and merges alone. All work stays in small issues and pull requests, so you can check it at any time.
 
@@ -147,6 +147,7 @@ flowchart TD
 | DOCS 📚 | issue | feature planner | Class pages and guide, in the wiki | **read it** |
 | 🟪 APPROVE FEATURE 📝 | issue | you | Yes, or a list of changes | **decide** |
 
+- **Every issue type has a form:** [Issue symbols](Issue-Symbols#in-issue-titles)
 - **No screen, no MOCKUP.** Then the DOCS follow the CONCEPT.
 - **The docs are the contract.** They come before the code, and the code follows them exactly.
 - **New folders and classes** stand in the CONCEPT. All other files are named by the tasks.
@@ -218,14 +219,20 @@ flowchart TD
 
 #### 3.3.1. What is in a task?
 
-| Part | For | Content |
-|---|---|---|
-| **Top** | you | Goal, size, what works afterwards |
-| **Details**, folded in | the agent | Requirements with values, signatures, every file it changes, tests, what must be built before |
+A task is short, written as for a human developer. It links the plan and copies nothing.
 
-The details are complete. The agent never needs the plan.
+| Part | Content |
+|---|---|
+| **Goal** | What the task adds, in one or two lines |
+| **Steps** | What to do, with one link to the class page, the MOCKUP or the guide |
+| **Files** | Every file it adds, changes or removes |
+| **Needs** | The tasks that must be merged before |
+| **Notes** | Only what stands nowhere else |
+| **Acceptance** | When it is done |
 
-**All files at a glance:** a script collects the files of all tasks into one folded list in the FEATURE. The development director uses it too: only tasks with different files run in parallel.
+- **Four kinds:** CODE 💻, UI/UX 🎨, ART 🧱, FILES 📁. Their forms: [Issue symbols](Issue-Symbols#in-issue-titles)
+- **All tasks at a glance:** the list under `## Tasks` of the FEATURE, in working order.
+- **At the same time:** only tasks with different files.
 
 #### 3.3.2. Why a second look?
 
