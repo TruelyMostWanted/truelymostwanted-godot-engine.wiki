@@ -333,13 +333,19 @@ What a player types never gives an error in the console:
 
 ### C++ (GDExtension)
 
-Not run. Needs godot-cpp bindings generated from the `extension_api.json` of this build (`--dump-extension-api`), stock godot-cpp has no `TimeSpan`.
+An extension uses a duration through `Variant`, with an unmodified godot-cpp. Build it with both dumps of this engine: `--dump-extension-api` and `--dump-gdextension-interface-json`. The second one brings the name `GDEXTENSION_VARIANT_TYPE_TIME_SPAN`.
 
-```cpp
-TimeSpan wait_time = TimeSpan::from_hours(4);
-wait_time = wait_time + TimeSpan::from_minutes(30);
-UtilityFunctions::print(wait_time); // 04:30:00
-```
+| Wanted | C++ |
+|---|---|
+| Create | `Variant::call_static(Variant::Type(GDEXTENSION_VARIANT_TYPE_TIME_SPAN), "from_minutes", 90.0)` |
+| Read and write members | `span.get("total_minutes")`, `span.set("days", 2)` |
+| Call methods | `span.call("add_hours", 1.0)`, `span.call("to_text")` |
+| Compare and calculate | `a < b`, `Variant::evaluate(Variant::OP_ADD, a, b, result, valid)` |
+| Use the controls | `picker->set("value", span)`, `picker->get("value")`, `picker->call("get_value")` |
+
+- **Not possible:** a C++ class `TimeSpan`, and typed methods such as `picker->set_value(span)`. The API dump leaves them out, because godot-cpp only compiles with the types of Godot itself ([#2639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2639)).
+- **Your own methods:** use `Variant` as the type of the argument or the return value. GDScript passes a `TimeSpan` and gets one back.
+- **The number of the type can change** with a new version of the engine. Use the name and build the extension again.
 
 ## Example
 

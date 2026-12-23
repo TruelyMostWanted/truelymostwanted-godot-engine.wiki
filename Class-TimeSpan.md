@@ -93,6 +93,8 @@ A `float` is rounded to the nearest microsecond, a half away from zero: `from_mi
 
 Two durations of the same length are the same key in a `Dictionary`, and `in` finds them in an `Array`. `wait_time == null` is `false`, without an error. In an `if`, a duration of zero counts as `false`, every other one as `true`.
 
+A C++ extension uses it through `Variant`, there is no C++ class `TimeSpan` in godot-cpp: see [Durations](Durations#c-gdextension).
+
 ## Constructors
 
 | Signature | Description |
