@@ -40,7 +40,7 @@ A list of [VideoCommand](Class-VideoCommand)s, savable as one CSV row per comman
 
 A `VideoCommands` holds the film commands of a TV, a cutscene or a menu. Edit it in the inspector and save it as `.tres`, JSON, INI or CSV, as [AudioCommands](Class-AudioCommands). [`VideoStreamPlayer.execute_commands()`](Class-VideoStreamPlayer#video-commands) runs all of them in order; `find_command()` picks one for a button.
 
-As CSV, the header row names the [VideoCommand](Class-VideoCommand) fields, and each further row is one command. Columns that all commands leave at the default are left out; empty cells keep the default. A CSV has no type of its own, so load it with a type hint.
+As CSV, the header row names the [VideoCommand](Class-VideoCommand) fields, and each further row is one command. Columns that all commands leave at the default are left out; empty cells keep the default. A CSV file holds no type, so `ResourceLoader` loads it as a [CSV](Class-CSV), never as a `VideoCommands`: read the rows with [`CSVDeserializer.deserialize_from_file_into()`](Class-CSVDeserializer#deserialize_from_file_into) into an `Array[VideoCommand]` and set it as [commands](#commands).
 
 There is no `preload_streams()` as on `AudioCommands`: a film opens only when it plays, and opening it early would hold a decoder.
 
@@ -95,7 +95,7 @@ Returns the first command whose [`command_name`](Class-VideoCommand#command_name
 
 ### Why the same file formats as `AudioCommands`?
 
-A modder who knows a sound list can write a film list. The same loader and saver serve both. (decided by the agent, 2026-12-20)
+A modder who knows a sound list can write a film list. The same serializers and deserializers of the format modules serve both. (decided by the agent, 2026-12-20; how a CSV file is read changed on 2026-12-24, see the [decision table](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602#issuecomment-8019308062))
 
 ### Why no project setting with a default list, as `audio/mixer/default_commands`?
 
@@ -104,13 +104,19 @@ That list is for a server. Film lists belong to one player, in its scene. (decid
 ## Example
 **GDScript**
 ```gdscript
-var remote: VideoCommands = ResourceLoader.load("res://tv/remote.csv", "VideoCommands")
+var commands: Array[VideoCommand] = []
+CSVDeserializer.deserialize_from_file_into("res://tv/remote.csv", commands)
+var remote := VideoCommands.new()
+remote.commands = commands
 $Remote/Next.pressed.connect($TV.execute.bind(remote.find_command(&"skip")))
 ```
 
 **C#**
 ```csharp
-var remote = ResourceLoader.Load<VideoCommands>(path: "res://tv/remote.csv", typeHint: "VideoCommands");
+var commands = new Godot.Collections.Array<VideoCommand>();
+CsvDeserializer.DeserializeFromFileInto(path: "res://tv/remote.csv", target: commands);
+var remote = new VideoCommands();
+remote.Commands = commands;
 var tv = GetNode<VideoStreamPlayer>(path: "TV");
 GetNode<Button>(path: "Remote/Next").Pressed += () => tv.Execute(command: remote.FindCommand(name: "skip"));
 ```

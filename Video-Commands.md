@@ -50,7 +50,7 @@ In the game, the four buttons of the remote each run one command:
 
 ## Data model and files
 
-A command list is a `VideoCommands` resource. This is `res://tv/remote.csv`, one row per command:
+A command list is a `VideoCommands` resource. Its commands can come from a CSV file, one row per command. This is `res://tv/remote.csv`:
 
 ```text
 command_name,command
@@ -70,15 +70,18 @@ Add a `VideoStreamPlayer` named `TV`. Choose a `VideoStreamPlaylist` with five f
 
 ### 2. Run one command per button
 
-`find_command()` picks a command by its name. The button runs it on the player.
+[`CSVDeserializer.deserialize_from_file_into()`](Class-CSVDeserializer#deserialize_from_file_into) reads the rows of `remote.csv` into a list of commands, which becomes `commands` of a `VideoCommands`. `find_command()` picks a command by its name. The button runs it on the player.
 
 **GDScript**
 ```gdscript
 extends Node3D
 
-var remote: VideoCommands = ResourceLoader.load("res://tv/remote.csv", "VideoCommands")
+var remote := VideoCommands.new()
 
 func _ready() -> void:
+	var commands: Array[VideoCommand] = []
+	CSVDeserializer.deserialize_from_file_into("res://tv/remote.csv", commands)
+	remote.commands = commands
 	for pair in [["Restart", &"restart"], ["Back", &"back"], ["Next", &"skip"], ["End", &"end"]]:
 		var button: Button = get_node("Remote/" + pair[0])
 		button.pressed.connect($TV.execute.bind(remote.find_command(pair[1])))
@@ -90,7 +93,10 @@ public partial class Bar : Node3D
 {
     public override void _Ready()
     {
-        var remote = ResourceLoader.Load<VideoCommands>(path: "res://tv/remote.csv", typeHint: "VideoCommands");
+        var commands = new Godot.Collections.Array<VideoCommand>();
+        CsvDeserializer.DeserializeFromFileInto(path: "res://tv/remote.csv", target: commands);
+        var remote = new VideoCommands();
+        remote.Commands = commands;
         var tv = GetNode<VideoStreamPlayer>(path: "TV");
         string[,] pairs = { { "Restart", "restart" }, { "Back", "back" }, { "Next", "skip" }, { "End", "end" } };
         for (int i = 0; i < pairs.GetLength(dimension: 0); i++)
@@ -105,12 +111,17 @@ public partial class Bar : Node3D
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/button.hpp>
-#include <godot_cpp/classes/resource_loader.hpp>
+#include <godot_cpp/classes/class_db_singleton.hpp>
 
 using namespace godot;
 
 void Bar::_ready() {
-	Ref<Resource> remote = ResourceLoader::get_singleton()->load("res://tv/remote.csv", "VideoCommands");
+	ClassDBSingleton *db = ClassDBSingleton::get_singleton();
+	Array commands;
+	commands.set_typed(Variant::OBJECT, StringName("VideoCommand"), Variant());
+	db->class_call_static("CSVDeserializer", "deserialize_from_file_into", String("res://tv/remote.csv"), commands);
+	Ref<Resource> remote = db->instantiate("VideoCommands");
+	remote->set("commands", commands);
 	Node *tv = get_node<Node>("TV");
 	const char *buttons[] = { "Restart", "Back", "Next", "End" };
 	const char *names[] = { "restart", "back", "skip", "end" };
@@ -209,6 +220,7 @@ void Cutscene::_on_end() {
 | "'Transition To' cannot load 'res://films/credit.webm'. The film goes on." | A path is wrong. Nothing changes. |
 | "'Set Speed' needs a speed above 0, got 0." | Use "Pause" to stop the picture. |
 | The cutscene list never ends with `finished` | **Loop** of the playlist is on at the start. Turn it off for a cutscene. |
+| No button of the remote does anything, and the output names `deserialize_from_file_into` | `remote.csv` is missing or a row cannot be read. The list stays empty, so `find_command()` gives `null`. |
 | A command does nothing and gives `ERR_UNCONFIGURED` | The player is not in the scene tree, or it has no stream. |
 
 ### C++ (GDExtension)
