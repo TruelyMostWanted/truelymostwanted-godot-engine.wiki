@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **LAST UPDATED IN:** -<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
 
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
@@ -37,7 +37,7 @@ Plays an audio bus equally loud everywhere.
 
 - **Does:** switches on that a bus is heard without a place, with its own volume.
 - **Does not:** have a place (that is [AudioSpeaker2D](Class-AudioSpeaker2D) and [AudioSpeaker3D](Class-AudioSpeaker3D)), or play a file (that is [AudioStreamPlayer](Class-AudioStreamPlayer))
-- **Used by:** your scenes and scripts. It tells [AudioServer](Class-AudioServer#planned-changes) how loud the bus is at its place.
+- **Used by:** your scenes and scripts. It tells [AudioServer](Class-AudioServer) how loud the bus is at its place.
 - **Data model:** [#1462](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1462), `AudioSpeaker`
 
 ## Description

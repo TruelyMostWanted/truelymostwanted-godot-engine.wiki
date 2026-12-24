@@ -179,7 +179,7 @@
 </details>
 
 <details>
-<summary><b>Audio</b> (6)</summary>
+<summary><b>Audio</b> (7)</summary>
 
 - [Audio mixer](Audio-Mixer)
 - [Audio commands](Audio-Commands)
@@ -187,6 +187,7 @@
 - [Audio Stream Track Info](Audio-Track-Information)
 - [Audio Waveform](Audio-Waveform)
 - [Audio Bus Slider](Audio-Bus-Slider)
+- [Audio speakers](Audio-Speakers)
 
 </details>
 
@@ -378,7 +379,7 @@
 </details>
 
 <details>
-<summary><b>Audio</b> (21)</summary>
+<summary><b>Audio</b> (25)</summary>
 
 - [AudioBusHSlider](Class-AudioBusHSlider)
 - [AudioBusVSlider](Class-AudioBusVSlider)
@@ -387,6 +388,10 @@
 - [AudioMixerChannel](Class-AudioMixerChannel)
 - [AudioMixerLayout](Class-AudioMixerLayout)
 - [AudioMixerServer](Class-AudioMixerServer)
+- [AudioServer](Class-AudioServer)
+- [AudioSpeaker](Class-AudioSpeaker)
+- [AudioSpeaker2D](Class-AudioSpeaker2D)
+- [AudioSpeaker3D](Class-AudioSpeaker3D)
 - [AudioStream](Class-AudioStream)
 - [AudioStreamMP3](Class-AudioStreamMP3)
 - [AudioStreamOggVorbis](Class-AudioStreamOggVorbis)

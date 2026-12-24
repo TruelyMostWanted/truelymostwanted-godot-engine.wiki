@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **LAST UPDATED IN:** -<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
 
 **Inherits:** [Node3D](https://docs.godotengine.org/en/stable/classes/class_node3d.html)
@@ -49,7 +49,7 @@ Plays an audio bus at a place in 3D.
 
 - **Does:** works out how loud and how dull a bus is at its place in 3D, for every listener.
 - **Does not:** have a place in 2D (that is [AudioSpeaker2D](Class-AudioSpeaker2D)), or play a file (that is [AudioStreamPlayer3D](Class-AudioStreamPlayer3D))
-- **Used by:** your scenes and scripts. It tells [AudioServer](Class-AudioServer#planned-changes) how loud the bus is at its place.
+- **Used by:** your scenes and scripts. It tells [AudioServer](Class-AudioServer) how loud the bus is at its place.
 - **Data model:** [#1462](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1462), `AudioSpeaker3D`
 
 ## Description

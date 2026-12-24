@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
 
 One song comes out of as many speakers as you like. It is decoded once, and all speakers are exactly together. This page builds a club with a DJ, then a cinema and a car radio. Every name is explained in [[Class-AudioSpeaker3D]], [[Class-AudioSpeaker2D]], [[Class-AudioSpeaker]] and [[Class-AudioServer]].
@@ -43,8 +43,6 @@ One song comes out of as many speakers as you like. It is decoded once, and all 
 ## Where you see it
 
 ![Sketch of a club with six speakers, and of a car radio from outside and from inside](images/Audio-Speakers/game-club-and-car.png)
-
-<!-- chapter 3: screenshot images/Audio-Speakers/club.png -->
 
 ## Data model and files
 
@@ -109,9 +107,9 @@ void Club::start_music() {
 2. Move it to its box and set "Max Distance".
 3. Copy it for every other box.
 
-The music is heard only through the speakers now. The blue lines show how far each one reaches:
+The music is heard only through the speakers now. The large circle around the selected speaker shows how far it reaches, the small cone with the red dot where it points. A yellow triangle in the scene tree marks a speaker that needs a look, such as one with a bus that does not exist:
 
-![Sketch of the scene tree, the range in the 3D view and the warnings](images/Audio-Speakers/scene-and-warnings.png)
+![The editor with a selected AudioSpeaker3D: its range in the 3D view, its values in the inspector and a warning triangle in the scene tree](images/Audio-Speakers/editor-3d-range.png)
 
 The same with a script:
 
@@ -166,7 +164,7 @@ void Speakers::_ready() {
 
 Turn on "Emission Angle" and rotate the node. Beside and behind the box it sounds duller.
 
-![Sketch of the inspector of the three speakers](images/Audio-Speakers/inspector-speakers.png)
+![The inspector of AudioSpeaker, AudioSpeaker2D and AudioSpeaker3D](images/Audio-Speakers/editor-inspector.png)
 
 ### 5. Choose how the bus is heard
 
@@ -178,7 +176,7 @@ Nothing to do in most games. The menu of the bus has "Output" for the other case
 | Direct And Speaker Nodes | Music that is everywhere, and louder near a box |
 | Speaker Nodes Only | A radio that must never be heard everywhere, not even in the next level |
 
-![Sketch of the Audio panel with the output of a bus](images/Audio-Speakers/audio-panel.png)
+![The Audio panel with the speaker button of a bus and the list of its outputs](images/Audio-Speakers/editor-audio-panel.png)
 
 ![Sketch of what is heard with every output](images/Audio-Speakers/output-modes.png)
 
@@ -325,13 +323,11 @@ void Bar::add_jukebox(const Vector2 &p_place) {
 
 The C++ examples above use `set()`, `call()` and `instantiate()` for the new names. godot-cpp knows the three speakers and `set_bus_output_mode()` by name only if you regenerate `extension_api.json` with this engine. Register `Club`, `Speakers`, `Cinema`, `Car` and `Bar` in your extension like any other class.
 
-<!-- chapter 3: embed of the C++ example -->
-
 ## Example
 
-<!-- chapter 3: embed of the club from the test project, GDScript and C# -->
+The club from above with two songs, a film with two boxes, and a car radio in front of the door, in GDScript and C#: [`minimal-test-projects/audio-speakers`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/audio-speakers)
 
-The club from above with two songs, a film with two boxes, and a car radio in front of the door.
+All checks: [`unit-test-projects/audio-speakers`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/unit-test-projects/audio-speakers)
 
 ## Further
 
@@ -344,4 +340,12 @@ The club from above with two songs, a film with two boxes, and a car radio in fr
 
 ## Measurements
 
-<!-- chapter 3: time of 1, 8 and 32 speakers against players, desktop and web -->
+AMD Ryzen 9 9900X, Windows 11, editor build with C#, GDScript, headless (dummy audio driver). Time of the mixer for one second of sound in microseconds, median of 5 runs. "Before" is the engine without the speakers. The web is not measured.
+
+| Check | Expected | Measured |
+|---|---|---|
+| No sound | as before: 295 | 318 |
+| One song, no speakers | as before: 830 | 838 |
+| 1 speaker | at most as long as 1 `AudioStreamPlayer3D`: 1037 | 1073 |
+| 8 speakers on one bus | at most as long as 8 players: 3776 | 2703 |
+| 32 speakers on one bus | at most as long as 32 players: 12950 | 8063 |
