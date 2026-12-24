@@ -77,12 +77,16 @@ The inspector shows a warning at the node in these cases:
 ### events
 `NamedEvents` **events**
 
+Setter: `set_events(events: NamedEvents) -> void`. Getter: `get_events() -> NamedEvents`.
+
 What the pad sends when it is pressed, or when it goes on with `toggle_mode`. Several pads can share the file. A change counts from the next press on.
 
 On invalid input: `null`, or a file without events, sends nothing and gives no error.
 
 ### events_when_off
 `NamedEvents` **events_when_off**
+
+Setter: `set_events_when_off(events_when_off: NamedEvents) -> void`. Getter: `get_events_when_off() -> NamedEvents`.
 
 What the pad sends when it goes off: by a second press, by another pad of its `button_group`, or by a script. Only with `toggle_mode`. If it is `null`, the pad goes off and sends nothing.
 

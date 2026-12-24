@@ -58,12 +58,16 @@ It works the same on all platforms and on the web. Sending from another thread f
 ### event_name
 `StringName` **event_name**
 
+Setter: `set_event_name(event_name: StringName) -> void`. Getter: `get_event_name() -> StringName`.
+
 Name of the event, such as `dragon/appears`. The inspector offers the names of the project setting `application/events/declared_names`. Any other text can be typed.
 
 On invalid input: an empty name can be saved, because the inspector creates it first. Sending it gives an error.
 
 ### payload
 `Variant` **payload**
+
+Setter: `set_payload(payload: Variant) -> void`. Getter: `get_payload() -> Variant`.
 
 The value that every listener gets. In the inspector, the pen beside it picks the type. `null` means that the event has no value. For several values, take a `Dictionary`. A file cannot hold a node, so send its name or path.
 

@@ -56,6 +56,8 @@ It works the same on all platforms and on the web. Sending from another thread f
 ### events
 `Array[NamedEvent]` **events**
 
+Setter: `set_events(events: Array[NamedEvent]) -> void`. Getter: `get_events() -> Array[NamedEvent]`.
+
 The events in the order in which they are sent. The same event can be there twice, with different values. A change in one of them also emits `changed` of this file.
 
 On invalid input: an empty entry is left out when the events are sent, because the inspector creates it first. A value that is no `NamedEvent` is refused by the array with an error.
