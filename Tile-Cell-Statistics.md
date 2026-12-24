@@ -151,9 +151,9 @@ HashMap<Vector2i, int> count_tiles_of_source(const Ref<TileMapCells> &p_cells, i
 
 ## Example
 
-<!-- after the build: link to the folder tile_cell_statistics of the test project -->
+<!-- after the build: link to the folder tile-cell-statistics of the test project -->
 
-The test project gets the folder `tile_cell_statistics` with the level of this page.
+The test project gets the folder `tile-cell-statistics` with the level of this page.
 
 ## Further
 
