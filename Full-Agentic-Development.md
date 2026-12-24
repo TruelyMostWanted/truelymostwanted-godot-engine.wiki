@@ -236,7 +236,7 @@ The first line says where it belongs, for example `CODE 💻 · Child of #40 - B
 | **Docs** | Links to the class page and the guide. They are the contract: whoever builds the task reads them first |
 | **Acceptance** | One box for each requirement: what this task does of it, with a link to the requirement |
 
-- **Short:** 300 to 800 characters, best about 500. Acceptance, the first line and link addresses do not count. A real one: [#2949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2949)
+- **Short:** 300 to 1,000 characters, best about 500. Acceptance, the first line and link addresses do not count. A real one: [#2949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2949)
 - **No files and no lines before it is done.** Afterwards `How it was done` shows the steps you would have done by hand, with links to the files and lines.
 - **How many tasks?** The size of the feature decides. A small one is [one single task](Workflow-Pull-Request-Size#4-how-many-tasks-for-a-feature).
 - **Four kinds:** CODE 💻, UI/UX 🎨, ART 🧱, FILES 📁. A task with several kinds is named after the one with the most lines. Their forms: [Issue symbols](Issue-Symbols#in-issue-titles)
