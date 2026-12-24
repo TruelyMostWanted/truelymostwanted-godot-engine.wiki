@@ -1,6 +1,6 @@
 # Night report 2026-12-24: the eleven features of 0.4.0
 
-State of 08:40.
+State of 08:42.
 
 **Of the eleven features only two are finished: #955 (merged) and #960 (closed). Nine are not merged.**
 
@@ -22,13 +22,13 @@ Red:
 - [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) video transitions: 7 loudness checks fail on the own build of bf333262d3. The cause is only modelled, neither confirmed nor refuted.
 - [#2729](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2729) tile statistics: REQ-22 is not met (part 4). A faster lookup and a fix of the Share column (#2991) are pushed (9913b24b0), neither built nor tested.
 - [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) audio commands: the last built state fails 1 unit test (REQ-9, JSON, INI, CSV). The fix (#2980) is pushed but was not built (3ce1967474); 0 of its 7 boxes are proven. The build order made it wait for #2729, whose build did not start.
-- [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961) CollisionChunk3D: the common lint is red for one pushed commit without a task number (see Questions).
+- [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961) CollisionChunk3D: the long measurement is red on 1c15b321f7. With Godot Physics, `bake_to_gridmap_ratio` (REQ-21) is 18.277 instead of at most 1.5 (part 4). Each of its 5 rounds printed 2 console errors (`Object was freed or unreferenced while a signal is being emitted from it`). The cause is not known. Also the common lint is red for one pushed commit without a task number (see Questions).
 
 State of the nine:
 
 | Feature | State | Missing before the merge |
 |---|---|---|
-| #961 CollisionChunk3D | own build 1c15b321f7 green; headless 86 passed, 0 failed; windows dark, light, 200 %, example green | long measurement still running at 08:40; box 9 of #2983; unit test for REQ-22; pictures against the mockup; proof (preview 26 of 31, not published) |
+| #961 CollisionChunk3D | **red** (REQ-21); own build 1c15b321f7 green; headless 86 passed, 0 failed; windows dark, light, 200 %, example green | REQ-21 with Godot Physics; the console errors; box 9 of #2983; unit test for REQ-22; pictures against the mockup; proof (preview 26 of 31, not published) |
 | #1239 EventPad | never built | base not merged in (all 15 worktree slots taken; the GLOSSARY conflict is prepared) |
 | #1417 video transitions | **red**, bf333262d3 | the 7 checks |
 | #1564 video playlists | never built (syntax check only) | build, 33 new unit tests never run, window checks |
@@ -95,9 +95,12 @@ Build and tasks:
 | #2729 REQ-22, count 160,000 cells, median of 7, quiet machine, editor build da4751fcf9 | 1.15 ms | 1.68 ms (+46 %), red |
 | #955, 100,000 presses against CallableButton, editor build, Ryzen 9 9900X, in use | at most 1.2 times | 0.89 to 1.13 times |
 | #1577, cut to `track_changed`, WASAPI (first sound not measured) | 25 ms to first sound | 6.9 ms, at most 13.8; not proven |
-| #961, characters on a closed floor | at most 70 % of the time | missing |
-| #961 long measurement | missing | no result yet at 08:40 |
+| #961, moving characters, merged against single walls (REQ-20, 21), Jolt / Godot Physics, median of 5 | at most 0.70 times | 0.618 / 0.377 times, met |
+| #961 `bake_to_gridmap_ratio` (REQ-21), Jolt | at most 1.5 times | 0.332 times, met |
+| #961 `bake_to_gridmap_ratio` (REQ-21), Godot Physics | at most 1.5 times | 18.277 times (17.782 to 18.709), red |
 | #952 REQ-24 | missing | not proven |
+
+#961 runs on the editor build 1c15b321f7; all its other limits are met. With Godot Physics the bake takes 14.74 ms (Jolt 14.34 ms), and the GridMap time it is divided by is 0.79 ms (Jolt 43.39 ms).
 
 ## 5. Pull requests
 
