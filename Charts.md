@@ -1187,6 +1187,8 @@ void WaveEditor::connect_buttons() {
 }
 ```
 
+A and B of a gamepad work only after your game has added them to the actions `ui_accept` and `ui_cancel` in its input map, because Godot gives these two no gamepad button. In the project settings, open Input Map, switch on Show Built-in Actions, and add Joypad Button 0 to `ui_accept` and Joypad Button 1 to `ui_cancel`.
+
 ### 22. Save the points
 
 A series is a resource. Save it as a file, or save only the lists:

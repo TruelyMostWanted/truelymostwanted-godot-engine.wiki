@@ -46,7 +46,7 @@ Use `RadarChart` to compare a few things in several abilities, such as two heroe
 - **Values:** the first value of a [ChartSeries](Class-ChartSeries) is on the first axis, the second one on the second.
 - **Range:** one for all axes, set in [value_axis](#value_axis). An automatic one always has 0 in it, so for positive values the center is 0.
 - **Outside a fixed range:** a smaller value is drawn in the center, a larger one at the edge. The tooltip shows the real one.
-- **Grid:** rings with straight sides, at round numbers. The numbers stand at the first axis.
+- **Grid:** rings with straight sides, at round numbers. The numbers stand at the first axis, at 80% of `font_size`.
 - **Several series:** all lines are drawn over all areas. Areas let each other shine through.
 - **Missing value or gap:** the line ends before it and goes on after it. The area beside it stays empty.
 - **Fewer than three axes:** points and a line, but no area. The scene dock shows a warning.
@@ -81,7 +81,7 @@ Like every control in the scene tree, use it only on the main thread. From anoth
 | 0.4.0 | `Color` | grid_color = as token `border` | The rings. Token: `border`. |
 | 0.4.0 | `Color` | axis_color = as token `text_muted` | The axes. Token: `text_muted`. |
 | 0.4.0 | `Color` | title_color = as token `text` | Names of the axes. Token: `text`. |
-| 0.4.0 | `int` | grid_separation = `46` | Smallest space between two rings in pixels. Below 8 counts as 8. |
+| 0.4.0 | `int` | grid_separation = `16` | Smallest space between two rings in pixels. Below 8 counts as 8. |
 | 0.4.0 | `int` | fill_opacity = `25` | How strongly an area is filled, in percent from 0 to 100. Outside counts as the nearest end. |
 | 0.4.0 | `int` | line_width = `2` | Width of the lines in pixels. Below 1 counts as 1. |
 

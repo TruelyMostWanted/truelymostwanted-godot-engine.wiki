@@ -54,7 +54,7 @@ Use `LineChartEdit` where a player shapes data, such as the number of enemies pe
 - **Mouse:** a click chooses a point, dragging moves it, a double click on a free place adds one, a right click deletes one. A single click on a free place only ends the selection.
 - **Touch:** tap, drag and double tap do the same. Swiping beside a point scrolls the page. For deleting, give the player a button that calls [remove_selected_point](#remove_selected_point).
 - **Keyboard:** left and right choose the next point on that side. Enter picks it up, arrows move it where they point, Enter lets go. This is the same from every corner: with a corner at the top, up makes the value smaller. Insert adds a point after it, Delete removes it. Up, down and Tab go to the next control.
-- **Gamepad:** directions choose, A picks up and lets go, B puts back. Add and delete are buttons of your game.
+- **Gamepad:** directions choose, A picks up and lets go, B puts back. A and B work only after your game has added them to the actions `ui_accept` and `ui_cancel` in its input map, because Godot gives these two no gamepad button. Add and delete are buttons of your game.
 - **Taking back:** Escape during a move puts the point back.
 - **Steps of the arrow keys:** [x_snap](#x_snap) and [value_snap](#value_snap). Without them, a fiftieth of the range.
 - **Limits of a move:** a point stops at its neighbours and at the edge of the range. During a move the range stands still, after it an automatic range adapts. For a player, a fixed range is easier.
