@@ -55,7 +55,7 @@ In `Commits` a developer may commit as often as it likes while it builds; none o
 
 ## 4. Where you see the size
 
-One label `size: <class>` stands on every task, every feature and every pull request. It shows the planned size until the task or feature is done, then the real one. The planned size is written into the text before the label changes, so it is never lost.
+One label `size: <class>` stands on every task and every feature: it is the estimate and is never removed or changed afterwards. A task that was estimated as L and turned out as M keeps the label L; the M stands in the table of the pull request. The label of a pull request is its real size.
 
 | Size | Label | Task: lines of code / code files | Feature: lines of code / code files |
 |---|---|---|---|
@@ -94,17 +94,17 @@ Section `## Size` of the body.
 
 ### 4.3. In the pull request of the feature
 
-Section `## Task sizes`: one line for the whole feature, then one row per commit in working order. A row never holds two commits. `🟢 M → 🔵 S` means planned M, real S; one symbol means both are the same.
+Section `## Task sizes`: one line for the whole feature, then one row per commit in working order. A row never holds two commits. Expected is the size label of the task issue. Measured, lines of code and code files belong to exactly this commit. A later commit of the same task and a task without an estimate have `–` under Expected.
 
 Feature: 🔵 S → 🟣 XS (planned about 900 lines, 3 of 3 tasks with a size; real 261 lines, 7 code files)
 
-| Size | Task | Commit |
-|---|---|---|
-| 🟢 M → 🔵 S | #31 | 1a2b3c4d |
-| 🟣 XS → ⚪ XXS | #32 | 5e6f7a8b |
-| ⚪ XXS | #31 | 9c0d1e2f |
+| Expected | Measured | Task Issue | Commit | Lines of Code | Code Files |
+|---|---|---|---|---|---|
+| 🟢 M | 🔵 S | #31 | 1a2b3c4d | 160 | 1 |
+| 🟣 XS | ⚪ XXS | #32 | 5e6f7a8b | 30 | 2 |
+| – | ⚪ XXS | #31 | 9c0d1e2f | 30 | 1 |
 
-Task and commit are links. With `Branches` the table is the same; the commit is the squash commit of the task on the feature branch.
+Task issue and commit are links. The sums of the whole feature stand in the line above the table. With `Branches` the table is the same; the commit is the squash commit of the task on the feature branch.
 
 ---
 
