@@ -188,6 +188,7 @@
 - [Audio Waveform](Audio-Waveform)
 - [Audio Bus Slider](Audio-Bus-Slider)
 - [Audio speakers](Audio-Speakers)
+- [Action Boards](Action-Boards)
 - [Soundboards](Soundboards)
 
 </details>
@@ -441,6 +442,7 @@
 <summary><b>Commands and cheats</b> (12)</summary>
 
 - [CallableButton](Class-CallableButton)
+- [CallablePad](Class-CallablePad)
 - [CallableServer](Class-CallableServer)
 - [CheatCode](Class-CheatCode)
 - [CheatStep](Class-CheatStep)
