@@ -75,12 +75,16 @@ The inspector shows a warning at the node in these cases:
 ### calls
 `NamedCalls` **calls**
 
+Setter: `set_calls(calls: NamedCalls) -> void`. Getter: `get_calls() -> NamedCalls`.
+
 What the pad calls when it is pressed, or when it goes on with `toggle_mode`. The calls run in their order. Several pads and buttons can share the file. A change counts from the next press on.
 
 On invalid input: `null`, or a file without calls, calls nothing and gives no error. An empty entry in the file is left out.
 
 ### calls_when_off
 `NamedCalls` **calls_when_off**
+
+Setter: `set_calls_when_off(calls_when_off: NamedCalls) -> void`. Getter: `get_calls_when_off() -> NamedCalls`.
 
 What the pad calls when it goes off: by a second press, by another pad of its `button_group`, or by a script. Only with `toggle_mode`. If it is `null`, the pad goes off and calls nothing.
 
