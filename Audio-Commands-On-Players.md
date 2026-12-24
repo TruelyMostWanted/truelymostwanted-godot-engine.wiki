@@ -75,7 +75,7 @@ fade_time = 0.5
 commands = Array[AudioCommand]([SubResource("AudioCommand_n"), SubResource("AudioCommand_r"), SubResource("AudioCommand_d"), SubResource("AudioCommand_u")])
 ```
 
-In CSV the command is written by its name, such as `Restart Track`. Lists of 0.3 load as before.
+In CSV the command is written by its name, such as `restart_track`. Lists of 0.3 load as before.
 
 ## Use it
 
