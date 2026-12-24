@@ -93,7 +93,7 @@ Threads and Web: a command is plain data and costs nothing until it runs. It run
 | 0.4.0 | `COMMAND_STOP` | 1 | Stops the player. See `VideoStreamPlayer.stop()`. |
 | 0.4.0 | `COMMAND_PAUSE` | 2 | Pauses the player, as `paused = true`. |
 | 0.4.0 | `COMMAND_RESUME` | 3 | Resumes a paused player, as `paused = false`. |
-| 0.4.0 | `COMMAND_TOGGLE` | 4 | Stops a player that plays or is paused; plays a stopped one like `COMMAND_PLAY`. Made for one button. |
+| 0.4.0 | `COMMAND_TOGGLE` | 4 | Stops a player that plays or is paused; plays a stopped one: the film that is set, from its start. Uses no field. Made for one button. |
 | 0.4.0 | `COMMAND_PLAY_TRACK` | 5 | Goes to the film at `track_index` of the playlist. See [`play_track()`](Class-VideoStreamPlayer#playlists). |
 | 0.4.0 | `COMMAND_PLAY_NEXT` | 6 | Goes one film forward. See [`play_next_track()`](Class-VideoStreamPlayer#playlists). |
 | 0.4.0 | `COMMAND_PLAY_PREVIOUS` | 7 | Goes one film back. See [`play_previous_track()`](Class-VideoStreamPlayer#playlists). |
@@ -167,7 +167,7 @@ The path of a [VideoStreamTransition](Class-VideoStreamTransition) for "Transiti
 - `void set_volume_db(value: float)`
 - `float get_volume_db()`
 
-The target volume of the film sound in dB for "Set Volume". Values below -80 dB count as -80 dB, as on the player.
+The target volume of the film sound in dB for "Set Volume". Values below -80 dB count as -80 dB, as on the player. A value that is no number (NaN) is refused with `ERR_INVALID_PARAMETER`.
 
 ## Decisions
 

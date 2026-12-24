@@ -253,14 +253,14 @@ Runs `command` on this player at once and returns `OK`, or an error; on an error
 |---|---|---|
 | Play | `stream = load(stream_path)` if not empty, `play()`, then `stream_position = position` | the path is no film: `ERR_FILE_NOT_FOUND`; no stream at all: `ERR_UNCONFIGURED` |
 | Stop, Pause, Resume | `stop()`, `paused = true`, `paused = false` | never |
-| Toggle | `stop()` if it plays or is paused, else as Play | as Play |
-| Play Track | `play_track(track_index)` | no playlist: `ERR_UNAVAILABLE`; index outside: `ERR_INVALID_PARAMETER` |
-| Play Next, Play Previous | `play_next_track()`, `play_previous_track()` | no playlist: `ERR_UNAVAILABLE` |
-| Restart Track, Finish Track | `restart_track()`, `finish_track()` | no playlist: `ERR_UNAVAILABLE` |
-| Set Volume | moves `volume_db` to the value in `fade_time` seconds | never |
+| Toggle | `stop()` if it plays or is paused, else `play()`: the film that is set, from its start. It uses no field of the command | no stream at all: `ERR_UNCONFIGURED` |
+| Play Track | `play_track(track_index)` | no playlist: `ERR_UNAVAILABLE`; index outside, or an empty playlist: `ERR_INVALID_PARAMETER` |
+| Play Next, Play Previous | `play_next_track()`, `play_previous_track()` | no playlist, or an empty one: `ERR_UNAVAILABLE` |
+| Restart Track, Finish Track | `restart_track()`, `finish_track()` | no playlist, or an empty one: `ERR_UNAVAILABLE` |
+| Set Volume | moves `volume_db` to the value in `fade_time` seconds | `volume_db` of the command is no number (NaN): `ERR_INVALID_PARAMETER` |
 | Set Speed | `speed_scale = speed_scale` of the command | 0 or less: `ERR_INVALID_PARAMETER` |
 | Seek | `stream_position = position` | nothing plays: `ERR_UNCONFIGURED` |
-| Transition To | `transition_to(load(stream_path), load(transition_path) or null)` | empty or bad `stream_path`, bad `transition_path`: `ERR_FILE_NOT_FOUND` |
+| Transition To | `transition_to(load(stream_path), load(transition_path) or null)` | empty or bad `stream_path`, a film that cannot be opened, an empty playlist, bad `transition_path`: `ERR_FILE_NOT_FOUND` |
 
 - **Set Volume:** the move starts where the volume stands now, also during another move, and ends exactly at the value. It steps every frame, without a click. It follows `process_mode`, as a `Tween`: in a pause it waits, unless the player runs in a pause. While no move runs, the player does no work for it. Setting `volume_db` by hand ends the move.
 - **Not in the tree:** every command gives `ERR_UNCONFIGURED` and changes nothing, as `play()`. A player that leaves the tree during a move ends the move.
@@ -576,3 +576,5 @@ private void OnEnd()
 | Why no `VideoStreamPlayerServer`? | A game has one to three film players, each with a decoder, and reaches them by node. A server can come later; the calls stay. (decided by the agent, 2026-12-20) |
 | Why does a list run at once and not one after the other in time? | As on the audio players. Timing belongs to the `AnimationPlayer` or a `Timer`. (decided by the agent, 2026-12-20) |
 | Why does Set Volume not fade the picture? | The picture is the job of `modulate` or a [transition](#transitions). (decided by the agent, 2026-12-20) |
+| Why does Toggle not use `stream_path` and `position`? | On a stopped player it plays the film that is set, from its start. The inspector hides the fields of Toggle, so a hidden value never surprises. (decided by the agent as stand-in, 2026-12-24, see the [decision table](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602#issuecomment-8019308062)) |
+| What does `execute()` return for an empty playlist, a film that cannot be opened and a volume that is no number? | Empty playlist: `ERR_UNAVAILABLE` for Play Next, Play Previous, Restart Track and Finish Track, `ERR_INVALID_PARAMETER` for Play Track. Transition To a film that cannot be opened, or to an empty playlist: `ERR_FILE_NOT_FOUND`. A volume that is NaN: `ERR_INVALID_PARAMETER`. Nothing changes in all of them. (decided by the agent as stand-in, 2026-12-24, see the [decision table](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602#issuecomment-8019308062)) |
