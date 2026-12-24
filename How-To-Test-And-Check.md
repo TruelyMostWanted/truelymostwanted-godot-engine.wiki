@@ -144,8 +144,8 @@ Same on all systems:
 <editor> --headless --test --test-case="*[Cutscene]*"
 ```
 
-- The first runs all, the second only yours (tag or name, `*` wildcards). The end shows `test cases: N | N passed | 0 failed`.
-- Filter while working; run all once before the merge, as you may break another test.
+- The first runs all, the second only yours (tag or name, `*` wildcards). Locally use the second, for the tests that name a requirement (`REQ-n`) of your feature. The end shows `test cases: N | N passed | 0 failed`.
+- The whole suite runs in the pipeline on GitHub. It finds a test of another feature that you broke.
 
 ## Step 4: Class reference without a diff
 
@@ -162,9 +162,9 @@ git status
 Same on all systems (install once: `python -m pip install pre-commit`, then `pre-commit install`):
 ```bash
 pre-commit run --files <changed files>
-pre-commit run --all-files
 ```
 
+- **Only what belongs to the change:** format and lint check each commit, and only the files it changes. Never the whole repository.
 - Hooks run on every commit: format, spelling, line endings, header guards, copyright, class reference XML, C# format, SVG, `actionlint` (with shellcheck, for the workflows), `gitleaks` (secrets in the staged changes), and the pipeline lint:
 
 <!-- embed: .pre-commit-config.yaml#L235-L240 -->
@@ -204,7 +204,7 @@ pre-commit run --all-files
 
 In bash (Git Bash on Windows; `python3` on Linux/macOS):
 ```bash
-python truely/pipeline_lint.py --base truely-godot-engine $(git diff --name-only truely-godot-engine -- '*.cpp' '*.h')
+python truely/pipeline_lint.py --base HEAD~1 $(git diff --name-only HEAD~1 -- '*.cpp' '*.h')
 ```
 
 - Rules P1-P14, each with the CI failure that taught it: `PIPELINE-CONVENTIONS.md`, section 2. Every new CI failure becomes a new rule.

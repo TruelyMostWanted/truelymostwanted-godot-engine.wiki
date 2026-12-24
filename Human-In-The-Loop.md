@@ -325,7 +325,7 @@ flowchart TD
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 28, "padding": 7, "wrappingWidth": 280}}}%%
 flowchart TD
-    IN["From phase 3<br>No task left"] --> T["TEST RUN<br>Full build, all unit tests"]
+    IN["From phase 3<br>No task left"] --> T["TEST RUN<br>Full build, unit tests of the feature"]
     T --> L["SECOND LOOK<br>Another agent reads the whole feature"]
     L -->|"findings or red tests"| X["FIX 🔨"]
     L -->|"nothing found"| P["PLAYTEST 🎮<br>Examples, screenshots, measurements"]

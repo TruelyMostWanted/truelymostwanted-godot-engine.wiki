@@ -192,7 +192,7 @@ flowchart TD
     C -.->|"red"| B
     C -->|"green"| M["MERGE TASK<br>One pull request into the feature branch"]
     M -->|"next task"| B
-    M -->|"no task left"| T["TEST RUN<br>Common build, all unit tests"]
+    M -->|"no task left"| T["TEST RUN<br>Common build, unit tests of its features"]
     T --> L["SECOND LOOK<br>Another agent reads the whole feature"]
     L -->|"findings or red tests"| X["FIX 🔨<br>One round"]
     L -->|"nothing found"| P["PLAYTEST 🎮<br>All tests again, examples, screenshots"]
