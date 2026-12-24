@@ -436,6 +436,8 @@ If the stream plays already at full volume, nothing changes and no signal comes.
 
 ### 8. Keep the music when the scene changes
 
+This step needs the `AudioStreamPlayerServer` of [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) and works once #927 is merged.
+
 A player in the scene goes away with the scene. A global player stays:
 
 **GDScript**
