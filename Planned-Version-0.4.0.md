@@ -97,8 +97,6 @@ After [Version 0.3.3](Whats-New-0.3.3)
 - [#929](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/929) [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards)
 - [#955](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955) [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions)
 - [#1239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1239) [Add an `EventPad` that sends events](#add-an-eventpad-that-sends-events)
-- [#930](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/930) [Add playback of `.mid` files](#add-playback-of-mid-files)
-- [#956](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/956) [Add MIDI output to devices](#add-midi-output-to-devices)
 
 ### Images
 
@@ -157,7 +155,6 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 ### Editor
 
-- [#957](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/957) [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock)
 
 ### Parameters
 
@@ -473,7 +470,7 @@ An [`AudioCommand`](Class-AudioCommand) runs right on an audio player or a speak
 
 #### Add playback of `.mid` files
 
-**State:** ⚪ Idea · **Issue:** [#930](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/930)
+**State:** ⏸️ On hold, not part of 0.4.0 · **Issue:** [#930](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/930)
 
 Play `.mid` files. It needs a SoundFont synthesizer.
 
@@ -481,7 +478,7 @@ Play `.mid` files. It needs a SoundFont synthesizer.
 
 #### Add MIDI output to devices
 
-**State:** ⚪ Idea · **Issue:** [#956](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/956)
+**State:** ⏸️ On hold, not part of 0.4.0 · **Issue:** [#956](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/956)
 
 Send MIDI to devices. MIDI input exists as `InputEventMIDI`, the output is missing.
 
@@ -808,7 +805,7 @@ A slider with two handles, as shops use it to filter by price: the range goes fr
 
 #### Add a `PianoRoll` control and a read-only MIDI dock
 
-**State:** ⚪ Idea · **Issue:** [#957](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/957)
+**State:** ⏸️ On hold, not part of 0.4.0 · **Issue:** [#957](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/957)
 
 A `PianoRoll` control and a read-only MIDI dock in the editor. Nice to have.
 
