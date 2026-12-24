@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **LAST UPDATED IN:** -<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#929](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/929)
 
 **Inherits:** [Button](https://docs.godotengine.org/en/stable/classes/class_button.html) < [BaseButton](https://docs.godotengine.org/en/stable/classes/class_basebutton.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)

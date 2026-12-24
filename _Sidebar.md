@@ -179,7 +179,7 @@
 </details>
 
 <details>
-<summary><b>Audio</b> (7)</summary>
+<summary><b>Audio</b> (8)</summary>
 
 - [Audio mixer](Audio-Mixer)
 - [Audio commands](Audio-Commands)
@@ -188,6 +188,7 @@
 - [Audio Waveform](Audio-Waveform)
 - [Audio Bus Slider](Audio-Bus-Slider)
 - [Audio speakers](Audio-Speakers)
+- [Soundboards](Soundboards)
 
 </details>
 
@@ -379,7 +380,7 @@
 </details>
 
 <details>
-<summary><b>Audio</b> (25)</summary>
+<summary><b>Audio</b> (27)</summary>
 
 - [AudioBusHSlider](Class-AudioBusHSlider)
 - [AudioBusVSlider](Class-AudioBusVSlider)
@@ -396,6 +397,7 @@
 - [AudioStreamMP3](Class-AudioStreamMP3)
 - [AudioStreamOggVorbis](Class-AudioStreamOggVorbis)
 - [AudioStreamOpus](Class-AudioStreamOpus)
+- [AudioStreamPad](Class-AudioStreamPad)
 - [AudioStreamPlaybackOpus](Class-AudioStreamPlaybackOpus)
 - [AudioStreamPlaybackPlaylist](Class-AudioStreamPlaybackPlaylist)
 - [AudioStreamPlayer](Class-AudioStreamPlayer)
@@ -406,6 +408,7 @@
 - [AudioWaveform](Class-AudioWaveform)
 - [AudioWaveformData](Class-AudioWaveformData)
 - [AudioWaveformTexture](Class-AudioWaveformTexture)
+- [SoundBank](Class-SoundBank)
 
 </details>
 
@@ -824,10 +827,12 @@
 </details>
 
 <details>
-<summary><b>User interface</b> (2)</summary>
+<summary><b>User interface</b> (4)</summary>
 
 - [Container separation properties](Class-Container-Separation-Properties)
 - [FlexContainer](Class-FlexContainer)
+- [Pad](Class-Pad)
+- [PadConfig](Class-PadConfig)
 
 </details>
 
@@ -872,6 +877,7 @@
 - [Releases](Releases)
 - [BUILDING.md](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/BUILDING.md)
 - [GLOSSARY.md](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/GLOSSARY.md)
+- [Glossary](Glossary)
 
 **Change the engine**
 - Start here

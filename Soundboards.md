@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#929](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/929)
 
 A soundboard is a set of colored pads that play sounds by mouse, finger, key, gamepad or MIDI. This page builds a drum kit and a board with background noise for a game master. Every name is explained in [[Class-AudioStreamPad]], [[Class-Pad]], [[Class-PadConfig]] and [[Class-SoundBank]].
@@ -49,7 +49,7 @@ A pad at rest is dark. It gets its full color while it is pressed or while its l
 
 ![Sketch of a pad in four colors: at rest, mouse over, pressed, on, focus and disabled](images/Soundboards/pad-states.png)
 
-<!-- chapter 3: screenshot images/Soundboards/drum-kit.png -->
+![Screenshot of eight pads in a game: the upper four are at rest, the lower four are on](images/Soundboards/pads-on.png)
 
 ## Data model and files
 
@@ -410,11 +410,9 @@ The game goes on in each case.
 
 The C++ example of step 10 needs only classes of Godot, because a pad is a `Button` and `Pad` is the name of a type in the theme. Register `RoundPads` in your extension like any other class.
 
-<!-- chapter 3: example with a class that extends Pad -->
-
 ## Example
 
-<!-- chapter 3: link to the folder soundboards in the test project -->
+In GDScript and C#: [`minimal-test-projects/soundboards`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/soundboards)
 
 ## Further
 
@@ -427,4 +425,9 @@ The C++ example of step 10 needs only classes of Godot, because a pad is a `Butt
 
 ## Measurements
 
-<!-- chapter 3: 16 pads in one frame against 16 calls of AudioStreamPlayer.play() -->
+AMD Ryzen 9 9900X, Windows 11, Mono editor, debug build. Five runs, the median counts.
+
+| What | Expected | Measured |
+|---|---|---|
+| 16 pads pressed in one frame against 16 calls of `AudioStreamPlayer.play()` | at most 1.5 times | 1.41 times |
+| Files read by a press | 0 | 0 |
