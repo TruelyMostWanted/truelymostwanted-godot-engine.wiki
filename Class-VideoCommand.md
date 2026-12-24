@@ -34,6 +34,7 @@ One action of a film player as data, such as "next film" or "lower the film soun
 &emsp;6.3\. [Why are the numbers not those of `AudioCommand`?](#why-are-the-numbers-not-those-of-audiocommand)<br>
 &emsp;6.4\. [Why no command for `loop` or `loop_track`?](#why-no-command-for-loop-or-loop_track)<br>
 &emsp;6.5\. [Why no `channel` or `group`?](#why-no-channel-or-group)<br>
+&emsp;6.6\. [Why do saved files say `play_next` and not `Play Next`?](#why-do-saved-files-say-play_next-and-not-play-next)<br>
 7\. [Example](#example)<br>
 8\. [Guides](#guides)
 <!-- /toc -->
@@ -49,7 +50,7 @@ One action of a film player as data, such as "next film" or "lower the film soun
 
 A `VideoCommand` is to a film what [AudioCommand](Class-AudioCommand) is to a sound. Run it with [`VideoStreamPlayer.execute()`](Class-VideoStreamPlayer#video-commands), or collect many in a [VideoCommands](Class-VideoCommands) list. The names and the order of the commands are those of `AudioCommand` where they mean the same. There is no queue, no one-shot and no "stop all": a film player has none of them.
 
-All stored values are flat. Films and transitions are paths, not resources, so a list saves as `.tres`, JSON, INI or CSV with one row per command. Text files write `command` by its name, such as `Play Next`; numbers are read too.
+All stored values are flat. Films and transitions are paths, not resources, so a list saves as `.tres`, JSON, INI or CSV with one row per command. Text files write `command` by its name in lower case, such as `play_next`; `Play Next` and numbers are read too.
 
 Each command uses only some fields; the inspector shows only those, and the others are kept but ignored:
 
@@ -195,6 +196,17 @@ As in #1589: `loop_track` is in the shared playlist file, so one command would c
 ### Why no `channel` or `group`?
 
 There is no server for film players, so nothing to name. The command runs where `execute()` is called. (decided by the agent, 2026-12-20)
+
+### Why do saved files say `play_next` and not `Play Next`?
+
+The engine writes every enum this way since 0.3.3, so a film list reads like every other data file. A file written by hand can use any of the three forms; these rows are the same command. (decided by the agent as stand-in, 2026-12-24, see the [decision table](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602#issuecomment-8019308062))
+
+```text
+command_name,command
+skip,play_next
+skip,Play Next
+skip,6
+```
 
 ## Example
 **GDScript**

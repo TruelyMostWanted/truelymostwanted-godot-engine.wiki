@@ -40,14 +40,14 @@ A list of [VideoCommand](Class-VideoCommand)s, savable as one CSV row per comman
 
 A `VideoCommands` holds the film commands of a TV, a cutscene or a menu. Edit it in the inspector and save it as `.tres`, JSON, INI or CSV, as [AudioCommands](Class-AudioCommands). [`VideoStreamPlayer.execute_commands()`](Class-VideoStreamPlayer#video-commands) runs all of them in order; `find_command()` picks one for a button.
 
-As CSV, the header row names the [VideoCommand](Class-VideoCommand) fields, and each further row is one command. Columns that all commands leave at the default are left out; empty cells keep the default. A CSV file holds no type, so `ResourceLoader` loads it as a [CSV](Class-CSV), never as a `VideoCommands`: read the rows with [`CSVDeserializer.deserialize_from_file_into()`](Class-CSVDeserializer#deserialize_from_file_into) into an `Array[VideoCommand]` and set it as [commands](#commands).
+As CSV, the header row names the [VideoCommand](Class-VideoCommand) fields, and each further row is one command. A saved file has a column for every field and writes `command` in lower case, such as `play_next`. A file written by hand can leave columns out and say `Play Next`; an empty cell keeps the default. A CSV file holds no type, so `ResourceLoader` loads it as a [CSV](Class-CSV), never as a `VideoCommands`: read the rows with [`CSVDeserializer.deserialize_from_file_into()`](Class-CSVDeserializer#deserialize_from_file_into) into an `Array[VideoCommand]` and set it as [commands](#commands).
 
 There is no `preload_streams()` as on `AudioCommands`: a film opens only when it plays, and opening it early would hold a decoder.
 
 Threads and Web: a list is plain data. Loading it is one file read; nothing runs until a player runs it.
 
 
-A remote file can look like this:
+A remote file written by hand can look like this:
 
 ```text
 command_name,command
@@ -95,7 +95,7 @@ Returns the first command whose [`command_name`](Class-VideoCommand#command_name
 
 ### Why the same file formats as `AudioCommands`?
 
-A modder who knows a sound list can write a film list. The same serializers and deserializers of the format modules serve both. (decided by the agent, 2026-12-20; how a CSV file is read changed on 2026-12-24, see the [decision table](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602#issuecomment-8019308062))
+A modder who knows a sound list can write a film list. The same serializers and deserializers of the format modules serve both. (decided by the agent, 2026-12-20; how a CSV file is read, and what a saved file holds, changed on 2026-12-24, see the [decision table](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602#issuecomment-8019308062))
 
 ### Why no project setting with a default list, as `audio/mixer/default_commands`?
 
