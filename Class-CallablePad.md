@@ -49,7 +49,7 @@ What happens if something is wrong. The other calls of the pad still run in each
 | Case | What happens |
 |---|---|
 | No function has the name, or its object was freed | One warning per name. Once a function is there, the next press calls it. |
-| Too many, too few or wrong values | An error on each press, with the function and the reason. |
+| Too many, too few or wrong values | An error on each press, with the function and the reason. For a method of the engine only in the editor and in debug builds: a release game does not check the values, and too few can crash it. |
 | A call without a name | An error on each press. |
 
 Nothing is called in the editor, and nothing while the pad is outside the scene tree. So a pad that is lit when the scene starts calls nothing, and neither does one that leaves the scene. A function may give the pad other calls or remove it with `queue_free()`: the calls of this press still run to the end. It works the same on all platforms and on the web. Use it from the main thread.
@@ -86,7 +86,7 @@ On invalid input: `null`, or a file without calls, calls nothing and gives no er
 
 Setter: `set_calls_when_off(calls_when_off: NamedCalls) -> void`. Getter: `get_calls_when_off() -> NamedCalls`.
 
-What the pad calls when it goes off: by a second press, by another pad of its `button_group`, or by a script. Only with `toggle_mode`. If it is `null`, the pad goes off and calls nothing.
+What the pad calls when it goes off: by a second press, by another pad of its `button_group`, or by a script. Only with `toggle_mode`. If it is `null`, the pad goes off and calls nothing. A disabled pad calls nothing, also when its group or a script switches it off.
 
 On invalid input: the same as for `calls`.
 
