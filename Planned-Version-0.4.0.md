@@ -155,6 +155,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 ### Editor
 
+- Nothing in 0.4.0. On hold: [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock)
 
 ### Parameters
 
