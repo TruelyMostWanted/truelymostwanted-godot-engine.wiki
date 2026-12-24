@@ -149,17 +149,22 @@ static func _check(needs: Dictionary, id: String, way: Array, checked: Dictionar
 		return "%s needs %s, which does not exist." % [way.back(), id]
 	if way.size() == MAX_STEPS:
 		return "%s is more than %d steps deep." % [way[0], MAX_STEPS]
+	var steps := 1
 	for need: String in needs[id]:
 		var mistake := _check(needs, need, way + [id], checked)
 		if mistake:
 			return mistake
-	checked[id] = true
+		steps = maxi(steps, checked[need] + 1)
+	if steps > MAX_STEPS:
+		return "%s is more than %d steps deep." % [id, MAX_STEPS]
+	checked[id] = steps
 	return ""
 ```
 
 **C#**
 ```csharp
 // Needs.cs
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -193,7 +198,7 @@ public static class Needs
     /// <summary>The first mistake in the table as a text: an id that does not exist, or a circle. Empty if all is well.</summary>
     public static string FindMistake(Dictionary<string, string[]> needs)
     {
-        var isChecked = new HashSet<string>();
+        var isChecked = new Dictionary<string, int>();
         foreach (string id in needs.Keys)
         {
             string mistake = Check(needs: needs, id: id, way: [], isChecked: isChecked);
@@ -218,13 +223,13 @@ public static class Needs
         order.Add(item: id);
     }
 
-    private static string Check(Dictionary<string, string[]> needs, string id, List<string> way, HashSet<string> isChecked)
+    private static string Check(Dictionary<string, string[]> needs, string id, List<string> way, Dictionary<string, int> isChecked)
     {
         if (way.Contains(item: id))
         {
             return "Circle: " + string.Join(separator: " -> ", values: way.Skip(count: way.IndexOf(item: id)).Append(element: id));
         }
-        if (isChecked.Contains(item: id))
+        if (isChecked.ContainsKey(key: id))
         {
             return "";
         }
@@ -236,6 +241,7 @@ public static class Needs
         {
             return $"{way[0]} is more than {MaxSteps} steps deep.";
         }
+        int steps = 1;
         foreach (string need in needs[id])
         {
             string mistake = Check(needs: needs, id: need, way: [.. way, id], isChecked: isChecked);
@@ -243,8 +249,13 @@ public static class Needs
             {
                 return mistake;
             }
+            steps = Math.Max(val1: steps, val2: isChecked[need] + 1);
         }
-        isChecked.Add(item: id);
+        if (steps > MaxSteps)
+        {
+            return $"{id} is more than {MaxSteps} steps deep.";
+        }
+        isChecked[id] = steps;
         return "";
     }
 }
@@ -783,7 +794,9 @@ Call `find_mistake()` before the other functions, as `load_needs()` does. They e
 
 ## Example
 
-<!-- chapter 3: links to the example and the test in the test project -->
+To follow along, open the folder `skill-trees-quests-and-recipes/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/skill-trees-quests-and-recipes): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order and prints every result. `data/` holds the JSON files and both quest graphs.
+
+The [checks](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/unit-test-projects/skill-trees-quests-and-recipes) call the same scripts with good and faulty files, in both languages.
 
 ## Further
 
@@ -795,4 +808,13 @@ Call `find_mistake()` before the other functions, as `load_needs()` does. They e
 
 ## Measurements
 
-<!-- chapter 3: check, missing and open for 100 and 1,000 entries, expected | measured -->
+Windows 11, Ryzen 9 9900X, editor build (Mono), without a window, GDScript, mean of 20 runs. Every entry needs two earlier ones. `measure/measure_needs.gd` of the checks prints the table.
+
+| Case | Expected | Measured |
+|---|---|---|
+| `find_mistake()`, 100 entries | - | 0.24 ms |
+| `find_mistake()`, 1,000 entries | at most 10 ms | 2.61 ms |
+| `get_missing()`, 100 entries | - | 0.04 ms |
+| `get_missing()`, 1,000 entries | - | 0.12 ms |
+| `get_open()`, 100 entries | - | 0.07 ms |
+| `get_open()`, 1,000 entries | - | 0.65 ms |
