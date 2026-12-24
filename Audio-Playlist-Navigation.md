@@ -69,7 +69,7 @@ streams = Array[AudioStream]([ExtResource("1"), ExtResource("2"), ExtResource("3
 1. Create an `AudioStreamPlaylist`, add four songs and save it as `radio.tres`, as in [[Audio-Player-Fades-And-Playlists]].
 2. Leave **Loop** of the playlist on. Then the list has no end: after the last song comes the first one, and before the first one the last. Leave **Loop Track** off, or one song plays again and again.
 3. Add an `AudioStreamPlayer` named `Music`. Choose `radio.tres` as **Stream** and turn on **Autoplay**.
-4. Add a `Label` named `Title`, four `Button` nodes named `Restart` (text `<`), `Previous` (`<<`), `Next` (`>>`) and `Finish` (`>`), and an `ItemList` named `Songs`.
+4. Add a `Label` named `Title`, an `HBoxContainer` named `Buttons` and an `ItemList` named `Songs`. Into `Buttons` come four `Button` nodes named `Restart` (text `<`), `Previous` (`<<`), `Next` (`>>`) and `Finish` (`>`).
 
 **Loop**, **Loop Track** and **Shuffle** belong to the playlist. **Loop** repeats the list, **Loop Track** the song that plays. A `VideoStreamPlaylist` has the same three.
 
@@ -86,10 +86,10 @@ extends VBoxContainer
 @onready var songs := music.stream as AudioStreamPlaylist
 
 func _ready() -> void:
-	$Next.pressed.connect(func() -> void: music.play_next_track())
-	$Previous.pressed.connect(func() -> void: music.play_previous_track())
-	$Restart.pressed.connect(func() -> void: music.restart_track())
-	$Finish.pressed.connect(func() -> void: music.finish_track())
+	$Buttons/Next.pressed.connect(func() -> void: music.play_next_track())
+	$Buttons/Previous.pressed.connect(func() -> void: music.play_previous_track())
+	$Buttons/Restart.pressed.connect(func() -> void: music.restart_track())
+	$Buttons/Finish.pressed.connect(func() -> void: music.finish_track())
 	music.track_changed.connect(_on_track_changed)
 
 func _on_track_changed(index: int, _stream: AudioStream) -> void:
@@ -110,10 +110,10 @@ public partial class Radio : VBoxContainer
     {
         _music = GetNode<AudioStreamPlayer>(path: "Music");
         _songs = (AudioStreamPlaylist)_music.Stream;
-        GetNode<Button>(path: "Next").Pressed += () => _music.PlayNextTrack();
-        GetNode<Button>(path: "Previous").Pressed += () => _music.PlayPreviousTrack();
-        GetNode<Button>(path: "Restart").Pressed += () => _music.RestartTrack();
-        GetNode<Button>(path: "Finish").Pressed += () => _music.FinishTrack();
+        GetNode<Button>(path: "Buttons/Next").Pressed += () => _music.PlayNextTrack();
+        GetNode<Button>(path: "Buttons/Previous").Pressed += () => _music.PlayPreviousTrack();
+        GetNode<Button>(path: "Buttons/Restart").Pressed += () => _music.RestartTrack();
+        GetNode<Button>(path: "Buttons/Finish").Pressed += () => _music.FinishTrack();
         _music.TrackChanged += OnTrackChanged;
     }
 
@@ -135,10 +135,10 @@ using namespace godot;
 
 void Radio::_ready() {
 	music = get_node<AudioStreamPlayer>("Music");
-	get_node<Button>("Next")->connect("pressed", callable_mp(this, &Radio::_on_next_pressed));
-	get_node<Button>("Previous")->connect("pressed", callable_mp(this, &Radio::_on_previous_pressed));
-	get_node<Button>("Restart")->connect("pressed", callable_mp(this, &Radio::_on_restart_pressed));
-	get_node<Button>("Finish")->connect("pressed", callable_mp(this, &Radio::_on_finish_pressed));
+	get_node<Button>("Buttons/Next")->connect("pressed", callable_mp(this, &Radio::_on_next_pressed));
+	get_node<Button>("Buttons/Previous")->connect("pressed", callable_mp(this, &Radio::_on_previous_pressed));
+	get_node<Button>("Buttons/Restart")->connect("pressed", callable_mp(this, &Radio::_on_restart_pressed));
+	get_node<Button>("Buttons/Finish")->connect("pressed", callable_mp(this, &Radio::_on_finish_pressed));
 	music->connect("track_changed", callable_mp(this, &Radio::_on_track_changed));
 }
 
