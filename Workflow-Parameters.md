@@ -182,7 +182,7 @@ If the used part is unknown or older than 15 minutes, at most 2 agents may run.
 | `PROFILE` | `engine` or `game` | (empty) | `engine` | `engine`: a fork of Godot. `game`: a Godot project. |
 | `WORKFLOW` | `HumanInTheLoop` or `FullAgentic` | `HumanInTheLoop` | `FullAgentic` | [Which of the two workflows](Agentic-Workflows) counts. One FEATURE may differ. |
 | `AUTO_APPROVE_MERGES` | `true` or `false` | `true` | `false` | Who merges a finished feature: [both values](Full-Agentic-Development#334-optional-you-approve-every-merge). |
-| `FEATURE_BATCH_SIZE` | number | `5` | `5` | Features that share [one build](Full-Agentic-Development#333-one-build-for-several-features). |
+| `FEATURE_BATCH_SIZE` | number | `5` | `8` | Features that share [one build](Full-Agentic-Development#333-one-build-for-several-features). |
 | `FEATURE_TASKS_AS` | `Branches` or `Commits` | `Branches` | `Commits` | How a task reaches the feature branch: [as a branch or as a commit](Workflow-Task-Commits). One FEATURE may differ. |
 | `CHAT_LANGUAGE` | text | `en` | `en` | Language of the chat with you. |
 | `ISSUE_LANGUAGE` | text | `en` | `en` | Language of issues, pull requests and wiki. |
@@ -447,7 +447,7 @@ MAX_PLAYTESTS = 2                                    ; Godot started by Claude w
 PROFILE = engine                                     ; engine: a fork of Godot, game: a Godot project
 WORKFLOW = FullAgentic                               ; one FEATURE may differ with the line `- Workflow: FullAgentic`
 AUTO_APPROVE_MERGES = false                          ; FullAgentic: false = a finished feature waits for you before it is merged
-FEATURE_BATCH_SIZE = 5                               ; features per common build
+FEATURE_BATCH_SIZE = 8                               ; features per common build
 FEATURE_TASKS_AS = Commits                           ; Branches: a branch and a pull request per task; Commits: a task is one commit on the feature branch, one pull request per feature; one FEATURE may differ with the line `- Tasks as: Commits`, a feature that was begun keeps its way
 CHAT_LANGUAGE = en                                   ; language of the chat
 ISSUE_LANGUAGE = en                                  ; language of issues, pull requests and wiki

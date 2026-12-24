@@ -29,7 +29,7 @@ The red thread from idea to merge. Every feature of this engine goes this way: i
 3. **APPROVE FEATURE**: a person says yes. Nothing is built before.
 4. Cut the plan into **tasks**, each one issue, one branch, one pull request.
 5. **Build** each task: code, unit tests, class reference. The hooks must pass.
-6. **Common build** with Mono: all unit tests, Example and Test in GDScript and C#, playtest.
+6. **Common build** with Mono: the unit tests of its features, Example and Test in GDScript and C#, playtest.
 7. **Finish**: check the docs, merge, report. Keep the feature branch.
 
 ## Where the files go
@@ -74,7 +74,9 @@ The red thread from idea to merge. Every feature of this engine goes this way: i
 - Done on this issue is the yes. It is the only gate.
 
 ## Step 4: Cut the tasks
-- One task = one kind (CODE, UI/UX, ART, FILES) = one issue = one pull request, [small enough to read](Workflow-Pull-Request-Size).
+- The estimated lines of code decide the number: up to 250 lines one task does everything, up to 500 one or two, above it more. The table: [How many tasks for a feature?](Workflow-Pull-Request-Size#4-how-many-tasks-for-a-feature)
+- ART and risky parts, such as changes to the core of Godot, are always tasks of their own.
+- One task = one issue = one pull request, [small enough to read](Workflow-Pull-Request-Size). It says what to do on half a page: [What is in a task?](Full-Agentic-Development#331-what-is-in-a-task)
 - Order from the inside to the outside: data → logic → nodes → icons → controls → editor → test project.
 - The list stands under `## Tasks` of the FEATURE.
 
@@ -100,6 +102,7 @@ git switch -c 21-code-path-prefix-rules          # a task, from the feature bran
 - A task needs no engine build: a trial compile of the changed files, the hooks and the lint are enough.
 - Existing tests stay as they are. A script stops the merge when one was changed or loosened without a reason: [the checks](How-To-Test-And-Check#checks-that-guard-the-tests-and-the-plan).
 - After a larger task the unit tests of the feature run early, in one shared build folder.
+- After the **last** task the feature is built and runs its own tests. It does not wait for other features.
 - The pull request goes into the feature branch and is squashed. It says what was not compiled or not run:
 ```bash
 gh pr create --base 03-feature-path-prefix-server --head 21-code-path-prefix-rules
@@ -107,7 +110,7 @@ gh pr merge --squash --delete-branch      # only a task branch is deleted
 ```
 
 ## Step 7: Common build with Mono
-About five finished features share one build.
+Eight finished features share one build. It is the final proof, with only the tests of these features: [why](Full-Agentic-Development#333-one-build-for-several-features).
 
 **Windows (PowerShell)**
 ```powershell
@@ -145,7 +148,7 @@ The files are written with the tasks (FILES), the checks run on the common build
 
 ## Step 9: Finish and merge
 - The feature passes the five checks: API, bindings, documentation, build, test project ([`FEATURE-WORKFLOW.md`, section 6](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md#6-acceptance-definition-of-done)).
-- [Locally green](How-To-Test-And-Check#two-kinds-of-green) = build without errors or warnings, all unit tests, Example and Test in both languages, `--doctool` without diff, no console errors.
+- [Locally green](How-To-Test-And-Check#two-kinds-of-green) = build without errors or warnings, the unit tests of the feature, Example and Test in both languages, `--doctool` without diff, no console errors.
 - Class pages, guide and glossary match the code: [How-To-Update-Documentation](How-To-Update-Documentation).
 - The feature goes into the main branch with a **merge commit**, so its task commits stay. **Keep the feature branch.** More: [GitHub rules](Workflow-GitHub-Rules).
 ```bash
@@ -176,8 +179,9 @@ gh pr merge --merge
 - [ ] FEATURE with labels, requirements, concept, platforms.
 - [ ] Class pages and guide written, mockup drawn.
 - [ ] APPROVE FEATURE is Done.
-- [ ] Tasks cut, each with its own branch and pull request.
+- [ ] Tasks cut, as few as the size allows, each with its own branch and pull request.
 - [ ] Code by the conventions, unit tests, hooks pass.
+- [ ] Feature built after its last task, its own tests green.
 - [ ] Common build: Mono, glue, assemblies, unit tests, doctool clean.
 - [ ] Example and Test in GDScript and C#, playtest.
 - [ ] XML, wiki, glossary match the code.

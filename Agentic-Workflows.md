@@ -93,7 +93,7 @@ These pages count for both workflows. Look something up when you need it:
 ## 5. The same in both
 
 - **The plan comes first.** Nothing is built before APPROVE FEATURE.
-- **Small steps.** One task is one issue and one pull request, [small enough to read](Workflow-Pull-Request-Size).
+- **Small steps.** One task is one issue and one pull request, [small enough to read](Workflow-Pull-Request-Size). A small feature is [one single task](Workflow-Pull-Request-Size#4-how-many-tasks-for-a-feature).
 - **Nothing gets lost.** Every decision stands in its issue and on the [Action-Decision-Dashboard](Workflow-Questions-and-Decisions#2-the-action-decision-dashboard).
 - **Only [locally green](How-To-Test-And-Check#two-kinds-of-green) work gets in.** Tests are never loosened.
 - **A release is published only by the person.**

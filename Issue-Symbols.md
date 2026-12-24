@@ -1,6 +1,6 @@
 # Issue symbols
 
-Every issue title starts with a role word and its symbol, then the title: `CODE 💻 Implement the resource class VideoCommand`. The role tells what kind of issue it is. The first line of the issue repeats it as a tag, with a link to its parent.
+Every issue title starts with a role word and its symbol, then the title: `CODE 💻 Implement the resource class VideoCommand`. The role tells what kind of issue it is. The first line of the issue repeats it as a tag, with a link to its parent. A task also names the task before and after it.
 
 <!-- toc -->
 **Contents**

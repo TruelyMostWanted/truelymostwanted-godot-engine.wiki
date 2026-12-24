@@ -9,7 +9,8 @@ How big a task may be, so that a person can really read it. A whole feature has 
 1\. [Why size matters](#1-why-size-matters)<br>
 2\. [The sizes](#2-the-sizes)<br>
 3\. [What counts?](#3-what-counts)<br>
-4\. [More about the numbers](#4-more-about-the-numbers)
+4\. [How many tasks for a feature?](#4-how-many-tasks-for-a-feature)<br>
+5\. [More about the numbers](#5-more-about-the-numbers)
 <!-- /toc -->
 
 
@@ -37,7 +38,7 @@ An AI reads 3000 lines at once. You do not. Small pull requests help everyone:
 | 🔴 **XXL** | up to 2000 | up to 40 | Too big: split it. |
 | ⚫ **XXXL** | more | more | Burnt: far too big. |
 
-- **Planned:** at most 600 lines. Aim for 🟢 **M**, code always grows a little.
+- **Planned:** at most 🟢 **M**, 500 lines. Code always grows a little.
 - **While building:** at 800 lines or 18 code files the AI stops, and the task is split.
 - **Lines and files give two sizes.** The bigger one counts.
 - **One topic stays together.** Never cut in the middle of a thought to reach a number.
@@ -59,7 +60,25 @@ So a pull request with 30 images or 10 3D characters is still ⚪ **XXS**. You l
 
 ---
 
-## 4. More about the numbers
+## 4. How many tasks for a feature?
+
+A small feature needs no list of tasks. One task does it all.
+
+| Size of the feature | Lines of code, estimated | Tasks |
+|---|---|---|
+| ⚪ XXS, 🟣 XS, 🔵 S | up to 250 | **1** task that does everything: code, UI, tests, files |
+| 🟢 M | up to 500 | **1**, or **2** when code and UI are clearly separate |
+| 🟡 L | up to 800 | about **2 to 3** |
+| 🟠 XL and above | more | split by area, each task at most 🟢 M |
+
+- **From 🟡 L on** the numbers are guidance. The task planner decides by content.
+- **Always a task of its own:** ART (new icons, models, sounds), and risky parts such as changes to the core of Godot.
+- **One task may hold several kinds.** Its title and label are the kind with the most lines.
+- **These are the sizes of a task** from the table above. The size label of a FEATURE has a wider scale: [Feature Size](Workflow-Feature-Size).
+
+---
+
+## 5. More about the numbers
 
 - **Changed lines** are the added and the deleted ones together. Blank lines and lines with only a comment do not count.
 - The `.h` and the `.cpp` of one class count as **one** file.

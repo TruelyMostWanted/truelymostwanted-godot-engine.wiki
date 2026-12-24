@@ -71,7 +71,7 @@ flowchart LR
 | Product owner | You. The feature director prepares the decisions. |
 | Scrum master | Orchestrator |
 | Developers | Developers and artists |
-| Sprint | About five features with one common build |
+| Sprint | Eight features with one common build |
 | Sprint review | The report and your comments |
 
 </details>
@@ -91,6 +91,7 @@ At the start of a feature the development director looks at the number and sizes
 
 | The feature has | Who builds |
 |---|---|
+| One small task that does everything, [up to 🔵 S](Workflow-Pull-Request-Size#4-how-many-tasks-for-a-feature) | **Alone:** one developer |
 | Only ⚪ XXS, 🟣 XS and 🔵 S tasks, together up to 1500 lines | **Alone:** one developer, one task after another |
 | A chain, each task needs the one before | **Alone**, whatever the size |
 | Several 🟢 M or 🟡 L tasks that need nothing from each other | **Team:** 2 to 5 developers, one task each |

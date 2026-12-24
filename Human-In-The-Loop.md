@@ -216,11 +216,11 @@ flowchart TD
 
 | Step | What comes out |
 |---|---|
-| PLAN TASKS | The feature cut into tasks. Each has one topic, one kind and one pull request. |
+| PLAN TASKS | The feature cut into tasks. Each has one topic and one pull request. |
 | ORDER TASKS | The tasks in working order. They are merged in the same order. |
 | 🟪 APPROVE TASKS | Yes to the list, or changes. |
 
-**Keep together what belongs together.** Split only when a task gets bigger than 🟡 L, is useful alone, or blocks many others.
+**Keep together what belongs together.** A small feature is one single task. A bigger one is split by area, each task at most 🟢 M.
 
 #### 3.3.1. In which order?
 
@@ -236,27 +236,16 @@ From the inside to the outside. Every task needs only the ones before it.
 | 6 | UI/UX 🎨 | Inspectors, docks and windows | `UI/UX 🎨 Redesign the piano roll dock` |
 | 7 | FILES 📁 | Test project, scenes, resources, examples | `FILES 📁 Add the time span picker examples` |
 
-- **The number of tasks is free.** A row can have several or none.
+- **The size of the feature decides the number of tasks:** [How many tasks for a feature?](Workflow-Pull-Request-Size#4-how-many-tasks-for-a-feature) In a small feature one task holds all rows, except ART.
 - **The title** is kind, verb, topic. The verb is Add, Extend, Adjust, Refactor or Redesign.
 - **Unit tests** belong to their CODE task.
 
 #### 3.3.2. What is in a task?
 
-First the goal in one or two lines, the size, and what must be built before. Then the steps:
+The same five parts as in Full Agentic: Problem, Proposal, Goal, Docs, Acceptance. The table: [What is in a task?](Full-Agentic-Development#331-what-is-in-a-task)
 
-| Step | CODE 💻 | UI/UX 🎨 | ART 🧱 | FILES 📁 |
-|---|---|---|---|---|
-| **1** | Read and understand | Read and understand | Read and understand | Read and understand |
-| **2** | Create the class | Build the scene | Look at the model | Create the folders |
-| **3** | Implement | Look | Make | Resources |
-| **4** | Write the unit tests | Behavior | Import | Scenes |
-| **5** | Document it | Try it | Look at it in the editor | Scripts |
-| **6** | Try it in the test project | Check and hand over | Check and hand over | Play through |
-| **7** | Check and hand over | | | Check and hand over |
-
-- A step that is not needed falls away.
-- Each step names its requirements and files. There is no list of all files to read first: an agent needs only the ones of its task.
-- The last step holds REVIEW TASK and the merge.
+- Acceptance has one more box: REVIEW TASK, your yes to the pull request.
+- When the task is done, `How it was done` shows the steps, files and lines.
 
 ---
 
@@ -360,7 +349,7 @@ flowchart TD
 
 | Step | What comes out |
 |---|---|
-| TEST RUN | One full build and all unit tests. |
+| TEST RUN | The feature is built and runs its own unit tests. Then the common build runs them again. |
 | SECOND LOOK | A list of mistakes and slow places in the whole feature. |
 | FIX 🔨 | A BUGFIX with a test for each mistake. |
 | PLAYTEST 🎮 | Examples in GDScript and C#, screenshots, expected against measured. |
@@ -369,7 +358,7 @@ flowchart TD
 | 🟪 APPROVE COMPLETION | Yes, or what is still missing. |
 | CLOSE 🏁 | The feature is in the main branch, all its issues are closed. |
 
-- **One build for several features.** About five finished ones can share it.
+- **One build for several features.** Eight finished ones share it, with only their tests. It is the final proof.
 - **One review sees the whole feature.** It finds what no single task shows, for example a memory leak.
 - **Fast enough?** The requirements have the number. Without one, the AI measures and you decide.
 - **Making it faster** never changes the public names. All tests run again.

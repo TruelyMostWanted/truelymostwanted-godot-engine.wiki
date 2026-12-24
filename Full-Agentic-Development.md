@@ -212,11 +212,11 @@ flowchart TD
 
 | Step | Runs | Who | What comes out |
 |---|---|---|---|
-| PLAN TASKS | per feature | task planner or feature director | One complete issue per task, at most [600 lines](Workflow-Pull-Request-Size) |
+| PLAN TASKS | per feature | task planner or feature director | One issue per task, [as few tasks as the size allows](Workflow-Pull-Request-Size#4-how-many-tasks-for-a-feature) |
 | BUILD TASK | per task | development director, for ART the art director | Code, unit tests, class reference |
 | CHECK TASK | per task | scripts | Compiles, hooks pass, size, files and names match |
 | MERGE TASK | per task | script | One squashed pull request |
-| TEST RUN | for several features | scripts, QA director | Full build, all unit tests |
+| TEST RUN | per feature after its last task, then together | scripts, QA director | A build and the unit tests of the feature. Then one full build for several features, with their unit tests |
 | SECOND LOOK | per feature | reviewer | A list of mistakes |
 | FIX 🔨 | one round | developer | A BUGFIX task, with a test for each mistake |
 | PLAYTEST 🎮 | for several features | scripts, UI/UX designer, playtester when red | Examples in GDScript and C#, screenshots, measurements |
@@ -224,18 +224,23 @@ flowchart TD
 
 #### 3.3.1. What is in a task?
 
-A task is short, written as for a human developer. It links the plan and copies nothing.
+A task is short, about half a page. You see at once what is to do. It links the plan and copies nothing.
+
+The first line says where it belongs, for example `CODE 💻 · Child of #40 - Before #43 - After #41`. This task comes after #41 and before #43. A task without a neighbor leaves that part out. Then five parts:
 
 | Part | Content |
 |---|---|
-| **Goal** | What the task adds, in one or two lines |
-| **Steps** | What to do, with one link to the class page, the MOCKUP or the guide |
-| **Files** | Every file it adds, changes or removes |
-| **Needs** | The tasks that must be merged before |
-| **Notes** | Only what stands nowhere else |
-| **Acceptance** | When it is done |
+| **Problem** | What is missing today, 1 to 3 points |
+| **Proposal** | What this task adds, 1 to 3 points |
+| **Goal** | What somebody can do afterwards, 1 to 3 points |
+| **Docs** | Links to the class page and the guide. They are the contract: whoever builds the task reads them first |
+| **Acceptance** | One box for each requirement: what this task does of it, with a link to the requirement |
 
-- **Four kinds:** CODE 💻, UI/UX 🎨, ART 🧱, FILES 📁. Their forms: [Issue symbols](Issue-Symbols#in-issue-titles)
+- **Short:** 300 to 800 characters, best about 500. Acceptance, the first line and link addresses do not count. A real one: [#2949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2949)
+- **No files and no lines before it is done.** Afterwards `How it was done` shows the steps you would have done by hand, with links to the files and lines.
+- **How many tasks?** The size of the feature decides. A small one is [one single task](Workflow-Pull-Request-Size#4-how-many-tasks-for-a-feature).
+- **Four kinds:** CODE 💻, UI/UX 🎨, ART 🧱, FILES 📁. A task with several kinds is named after the one with the most lines. Their forms: [Issue symbols](Issue-Symbols#in-issue-titles)
+- **Older tasks** can still have Goal, Steps, Files and Needs.
 - **All tasks at a glance:** the list under `## Tasks` of the FEATURE, in working order.
 - **At the same time:** only tasks with different files.
 
@@ -247,10 +252,12 @@ For `TimeSpan` ([#966](https://github.com/TruelyMostWanted/truelymostwanted-godo
 
 #### 3.3.3. One build for several features
 
-A full build takes long and needs the whole computer. So about five features share one.
+Every feature is tested twice: alone, then together with others.
 
-- **First build:** compile and run the unit tests.
-- **Second build**, after review and fixes: all unit tests again, then the [playtests](How-To-Test-And-Check#step-8-editor-playtest).
+- **Alone:** when its last task is done, the feature is built and runs its own tests. Mistakes show up early.
+- **Together:** a full build takes long and needs the whole computer, so eight features share one. It is the final proof.
+- **Only the tests of these features run,** not the whole suite. The whole suite runs in the pipeline on GitHub.
+- **After review and fixes** the common build runs the same tests again, then the [playtests](How-To-Test-And-Check#step-8-editor-playtest).
 - **Features of one theme go together**, for example `TimeSpan`, `DateTime`, `Stopwatch`. The themes: [planned version](Planned-Version-0.4.0#features)
 - **Red?** That feature gets a BUGFIX. The others go on.
 - **Only [locally green](How-To-Test-And-Check#two-kinds-of-green) features reach the main branch.** A release needs CI green.

@@ -318,7 +318,7 @@ Three scripts run for every feature. Nobody has to remember them.
 |---|---|---|---|
 | **Test guard** | Before every task merge and before the feature is merged | An existing test was changed, loosened or deleted: a removed test case, fewer checks, a new skip or early return, a changed number in a check, a limit or a tolerance. New tests are always fine. | The merge stops until the reason stands in the [decision table](Workflow-Questions-and-Decisions) of the feature. A loosened check is a question to the person. |
 | **API against the docs** | In the common build, after doctool. Before the build as far as the class XML shows it. | The built API differs from the approved class page: a name, a type, an argument, a default, a signal, an enum value. | Every difference becomes a question to the person. The AI never decides it, the code follows the page. |
-| **Early unit tests** | After a larger task, or after several small ones | A unit test of the feature fails, long before the common build. | The task goes back to its developer. |
+| **Early unit tests** | After a larger task or several small ones, and always when the last task of a feature is done | A unit test of the feature fails, long before the common build. | The task goes back to its developer. |
 
 - **Early unit tests** run only the test filters of the feature, never the whole suite, no C# glue, no playtest. They use one shared build folder that stays warm, so only the changed files are compiled. When the common build runs, they are skipped and the next run covers them. No merge waits for them.
 - An example of the test guard: a feature changes the height of a picker, and three size checks of another picker change with it. That can be right, but it must be said.

@@ -18,7 +18,7 @@ The words used on all workflow pages.
 |---|---|
 | **Epic** | One big thing, split into at least two features, for example [playing MIDI files](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/930). More in [chapter 3](#3-what-is-an-epic). |
 | **Feature** | Something a user can do afterwards, for example pick a date. |
-| **Task** | One small part of a feature: one issue, one pull request (GitLab: merge request). |
+| **Task** | One part of a feature, or a whole small feature: one issue, one pull request (GitLab: merge request). |
 | **Pull request** | The changes of one task, line by line. |
 | **Agent** | An AI with one job. It knows only what it reads. |
 | **Phase** | One part of the way, with one job. |
