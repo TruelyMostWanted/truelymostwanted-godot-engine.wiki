@@ -404,6 +404,7 @@ All platforms: Windows, Linux, macOS, Android, iOS and Web. A graph is plain dat
 - `start_node_id` is not checked when it is set; `validate()` reports an id that is not a node.
 - Deleting or changing a port of a node does not remove the connections that use it; `validate()` reports them as unknown ports.
 
+- Guide: [Skill trees, quests and recipes](Skill-Trees-Quests-And-Recipes)
 - Next: [Flow Graph Editor](Flow-Graph-Editor)
 
 Issues: #255

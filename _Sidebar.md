@@ -296,7 +296,7 @@
 </details>
 
 <details>
-<summary><b>Flow graphs and dialogues</b> (8)</summary>
+<summary><b>Flow graphs and dialogues</b> (9)</summary>
 
 - [Flow graphs](Flow-Graphs)
 - [Flow graph playback](Flow-Graph-Playback)
@@ -306,6 +306,7 @@
 - [Dialogue graphs](Dialogue-Graphs)
 - [Dialogue speakers](Dialogue-Speakers)
 - [Dialogue and cutscenes](Dialogue-And-Cutscenes)
+- [Skill trees, quests and recipes](Skill-Trees-Quests-And-Recipes)
 
 </details>
 

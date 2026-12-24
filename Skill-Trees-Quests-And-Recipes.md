@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960)
 
 A skill needs other skills, a quest opens after two others, a sword needs iron and iron needs ore. This page shows how to build all of that with a data file and a few short scripts, and how to find the cheapest way on a map without positions. You need no new class of the engine. Copy the scripts and change them as you like.
