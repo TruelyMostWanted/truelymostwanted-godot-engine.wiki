@@ -16,7 +16,7 @@ A 2D area that changes the streams of audio players when bodies walk in or out.
 - [AudioStreamTransition](Class-AudioStreamTransition): the file that says how a change sounds. This node says where and when it starts.
 - `transition_to()` of [AudioStreamPlayer](Class-AudioStreamPlayer#transition_to): the call that runs one change. This node makes that call for you.
 - [AudioStreamInteractive](https://docs.godotengine.org/en/stable/classes/class_audiostreaminteractive.html): one stream that changes its clips on the beat, started by a script.
-- `EnvironmentTransitionArea2D` ([#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)): changes the environment of a place, not its sound. It uses the same trigger.
+- [EnvironmentTransitionArea2D](Class-EnvironmentTransitionArea2D) ([#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)): changes the environment of a place, not its sound. It uses the same trigger.
 
 <!-- toc -->
 **Contents**
@@ -305,4 +305,4 @@ public override void _Ready()
 
 ## Guides
 
-- No guide yet.
+- [Stream transition areas](Stream-Transition-Areas)
