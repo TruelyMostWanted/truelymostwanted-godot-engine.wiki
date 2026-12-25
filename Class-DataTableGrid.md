@@ -35,96 +35,81 @@ A control that shows and edits the cells of a [DataTable](https://docs.godotengi
 &emsp;5.2\. [enum ColumnAction](#enum-columnaction)<br>
 &emsp;5.3\. [enum RowHeaderMode](#enum-rowheadermode)<br>
 &emsp;5.4\. [enum ColumnPermission (bitfield)](#enum-columnpermission-bitfield)<br>
-6\. [Constants](#constants)<br>
-7\. [Theme Properties](#theme-properties)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [clip_contents](#clip_contents)<br>
-&emsp;8.2\. [column_edit](#column_edit)<br>
-&emsp;8.3\. [column_titles_visible](#column_titles_visible)<br>
-&emsp;8.4\. [column_types_visible](#column_types_visible)<br>
-&emsp;8.5\. [commit_edits](#commit_edits)<br>
-&emsp;8.6\. [editable](#editable)<br>
-&emsp;8.7\. [filter_case_sensitive](#filter_case_sensitive)<br>
-&emsp;8.8\. [filter_column](#filter_column)<br>
-&emsp;8.9\. [filter_text](#filter_text)<br>
-&emsp;8.10\. [focus_mode](#focus_mode)<br>
-&emsp;8.11\. [row_limit](#row_limit)<br>
-&emsp;8.12\. [row_header](#row_header)<br>
-&emsp;8.13\. [row_number_offset](#row_number_offset)<br>
-&emsp;8.14\. [row_offset](#row_offset)<br>
-&emsp;8.15\. [select_mode](#select_mode)<br>
-&emsp;8.16\. [sort_column](#sort_column)<br>
-&emsp;8.17\. [sort_order](#sort_order)<br>
-&emsp;8.18\. [sortable](#sortable)<br>
-&emsp;8.19\. [table](#table)<br>
-9\. [Method Descriptions](#method-descriptions)<br>
-&emsp;9.1\. [_create_cell_editor](#_create_cell_editor)<br>
-&emsp;9.2\. [_filter_row](#_filter_row)<br>
-&emsp;9.3\. [_get_cell_background_color](#_get_cell_background_color)<br>
-&emsp;9.4\. [_get_cell_font_color](#_get_cell_font_color)<br>
-&emsp;9.5\. [_get_cell_text](#_get_cell_text)<br>
-&emsp;9.6\. [_get_cell_tooltip](#_get_cell_tooltip)<br>
-&emsp;9.7\. [_get_column_types](#_get_column_types)<br>
-&emsp;9.8\. [_get_drop_value](#_get_drop_value)<br>
-&emsp;9.9\. [_parse_cell_text](#_parse_cell_text)<br>
-&emsp;9.10\. [apply_column_edit](#apply_column_edit)<br>
-&emsp;9.11\. [begin_rename_column](#begin_rename_column)<br>
-&emsp;9.12\. [cancel_cell_edit](#cancel_cell_edit)<br>
-&emsp;9.13\. [deselect_all](#deselect_all)<br>
-&emsp;9.14\. [edit_cell](#edit_cell)<br>
-&emsp;9.15\. [ensure_cell_visible](#ensure_cell_visible)<br>
-&emsp;9.16\. [get_cell_edit_value](#get_cell_edit_value)<br>
-&emsp;9.17\. [get_cell_rect](#get_cell_rect)<br>
-&emsp;9.18\. [get_column_menu](#get_column_menu)<br>
-&emsp;9.19\. [get_column_menu_column](#get_column_menu_column)<br>
-&emsp;9.20\. [get_column_width](#get_column_width)<br>
-&emsp;9.21\. [get_selected_cell](#get_selected_cell)<br>
-&emsp;9.22\. [get_selected_row_count](#get_selected_row_count)<br>
-&emsp;9.23\. [get_selected_rows](#get_selected_rows)<br>
-&emsp;9.24\. [get_shown_row_count](#get_shown_row_count)<br>
-&emsp;9.25\. [get_table_row](#get_table_row)<br>
-&emsp;9.26\. [get_view_row](#get_view_row)<br>
-&emsp;9.27\. [is_column_editable](#is_column_editable)<br>
-&emsp;9.28\. [is_column_expand](#is_column_expand)<br>
-&emsp;9.29\. [is_editing](#is_editing)<br>
-&emsp;9.30\. [is_row_selected](#is_row_selected)<br>
-&emsp;9.31\. [select_cell](#select_cell)<br>
-&emsp;9.32\. [select_row](#select_row)<br>
-&emsp;9.33\. [set_cell_edit_value](#set_cell_edit_value)<br>
-&emsp;9.34\. [set_column_editable](#set_column_editable)<br>
-&emsp;9.35\. [set_column_expand](#set_column_expand)<br>
-&emsp;9.36\. [set_column_width](#set_column_width)<br>
-&emsp;9.37\. [set_filter](#set_filter)<br>
-&emsp;9.38\. [submit_cell_edit](#submit_cell_edit)<br>
-10\. [Example](#example)<br>
-11\. [Guides](#guides)
+6\. [What Applies When](#what-applies-when)<br>
+7\. [Constants](#constants)<br>
+8\. [Theme Properties](#theme-properties)<br>
+9\. [Property Descriptions](#property-descriptions)<br>
+&emsp;9.1\. [clip_contents](#clip_contents)<br>
+&emsp;9.2\. [column_edit](#column_edit)<br>
+&emsp;9.3\. [column_titles_visible](#column_titles_visible)<br>
+&emsp;9.4\. [column_types_visible](#column_types_visible)<br>
+&emsp;9.5\. [commit_edits](#commit_edits)<br>
+&emsp;9.6\. [editable](#editable)<br>
+&emsp;9.7\. [filter_case_sensitive](#filter_case_sensitive)<br>
+&emsp;9.8\. [filter_column](#filter_column)<br>
+&emsp;9.9\. [filter_text](#filter_text)<br>
+&emsp;9.10\. [focus_mode](#focus_mode)<br>
+&emsp;9.11\. [row_limit](#row_limit)<br>
+&emsp;9.12\. [row_header](#row_header)<br>
+&emsp;9.13\. [row_number_offset](#row_number_offset)<br>
+&emsp;9.14\. [row_offset](#row_offset)<br>
+&emsp;9.15\. [select_mode](#select_mode)<br>
+&emsp;9.16\. [sort_column](#sort_column)<br>
+&emsp;9.17\. [sort_order](#sort_order)<br>
+&emsp;9.18\. [sortable](#sortable)<br>
+&emsp;9.19\. [table](#table)<br>
+10\. [Method Descriptions](#method-descriptions)<br>
+&emsp;10.1\. [_create_cell_editor](#_create_cell_editor)<br>
+&emsp;10.2\. [_filter_row](#_filter_row)<br>
+&emsp;10.3\. [_get_cell_background_color](#_get_cell_background_color)<br>
+&emsp;10.4\. [_get_cell_font_color](#_get_cell_font_color)<br>
+&emsp;10.5\. [_get_cell_text](#_get_cell_text)<br>
+&emsp;10.6\. [_get_cell_tooltip](#_get_cell_tooltip)<br>
+&emsp;10.7\. [_get_column_types](#_get_column_types)<br>
+&emsp;10.8\. [_get_drop_value](#_get_drop_value)<br>
+&emsp;10.9\. [_parse_cell_text](#_parse_cell_text)<br>
+&emsp;10.10\. [apply_column_edit](#apply_column_edit)<br>
+&emsp;10.11\. [begin_rename_column](#begin_rename_column)<br>
+&emsp;10.12\. [cancel_cell_edit](#cancel_cell_edit)<br>
+&emsp;10.13\. [deselect_all](#deselect_all)<br>
+&emsp;10.14\. [edit_cell](#edit_cell)<br>
+&emsp;10.15\. [ensure_cell_visible](#ensure_cell_visible)<br>
+&emsp;10.16\. [get_cell_edit_value](#get_cell_edit_value)<br>
+&emsp;10.17\. [get_cell_rect](#get_cell_rect)<br>
+&emsp;10.18\. [get_column_menu](#get_column_menu)<br>
+&emsp;10.19\. [get_column_menu_column](#get_column_menu_column)<br>
+&emsp;10.20\. [get_column_width](#get_column_width)<br>
+&emsp;10.21\. [get_selected_cell](#get_selected_cell)<br>
+&emsp;10.22\. [get_selected_row_count](#get_selected_row_count)<br>
+&emsp;10.23\. [get_selected_rows](#get_selected_rows)<br>
+&emsp;10.24\. [get_shown_row_count](#get_shown_row_count)<br>
+&emsp;10.25\. [get_table_row](#get_table_row)<br>
+&emsp;10.26\. [get_view_row](#get_view_row)<br>
+&emsp;10.27\. [is_column_editable](#is_column_editable)<br>
+&emsp;10.28\. [is_column_expand](#is_column_expand)<br>
+&emsp;10.29\. [is_editing](#is_editing)<br>
+&emsp;10.30\. [is_row_selected](#is_row_selected)<br>
+&emsp;10.31\. [select_cell](#select_cell)<br>
+&emsp;10.32\. [select_row](#select_row)<br>
+&emsp;10.33\. [set_cell_edit_value](#set_cell_edit_value)<br>
+&emsp;10.34\. [set_column_editable](#set_column_editable)<br>
+&emsp;10.35\. [set_column_expand](#set_column_expand)<br>
+&emsp;10.36\. [set_column_width](#set_column_width)<br>
+&emsp;10.37\. [set_filter](#set_filter)<br>
+&emsp;10.38\. [submit_cell_edit](#submit_cell_edit)<br>
+11\. [Example](#example)<br>
+12\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
-`DataTableGrid` draws the cells of its `table`: column titles with the column type and the sort arrow, row numbers, and one line per row. It draws only the visible rows (all rows have the same height), so a table with 100,000 rows scrolls as fast as one with 100. There is no item per cell; the grid reads the cells from the table while drawing and redraws only when the table emits one of its signals.
+`DataTableGrid` draws the cells of its [table](#table): column titles with the column type and the sort arrow, row numbers, and one line per row.
 
-**Sorting:** a click on a column title sorts the view by that column (ascending, descending, unsorted). Sorting changes only the order in which the grid shows the rows; the table keeps its order. Row indices in the methods and signals are always table rows; use `get_view_row()` and `get_table_row()` to convert.
-
-**Selection:** see `select_mode`. The keyboard moves the selected cell with the arrow keys, `Page Up`, `Page Down`, `Home` and `End`; `Shift` extends the selection and `Ctrl + A` selects everything. `Ctrl + C` copies the selected cells as tab-separated text, the format spreadsheets use; `Ctrl + V` pastes such text from the selected cell on and reports it with one `cells_pasted`.
-
-**Editing:** if `editable` is `true`, `Enter`, `F2` or a double click opens an editor over the cell: a [SpinBox](https://docs.godotengine.org/en/stable/classes/class_spinbox.html) for `int` columns and `float` columns with a range hint, an [OptionButton](https://docs.godotengine.org/en/stable/classes/class_optionbutton.html) for columns with an enum hint, a [ColorPickerButton](https://docs.godotengine.org/en/stable/classes/class_colorpickerbutton.html) for [Color](https://docs.godotengine.org/en/stable/classes/class_color.html) columns, a [TextEdit](https://docs.godotengine.org/en/stable/classes/class_textedit.html) with one line per item for [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) columns (and for [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) cells of columns without a type, such as plural forms) and a [LineEdit](https://docs.godotengine.org/en/stable/classes/class_lineedit.html) for every other type. `bool` cells are check boxes that toggle with a click or `Space`. `Enter` or `Tab` applies the value, `Escape` cancels. Override `_create_cell_editor()` for other editors, and `_get_cell_background_color()`, `_get_cell_font_color()` and `_get_cell_tooltip()` to mark single cells, and `_get_cell_text()` with `_parse_cell_text()` for another text format of the values. `Delete` emits `rows_removal_requested` and `Insert` emits `row_add_requested`; the grid does not remove or add rows itself.
-
-**Header editing:** with `column_edit`, the user can rename a column in place (double click on the title or `Shift + F2`), change its type (a click on the type in the title opens a menu; a change that loses cells asks first), and use the column menu (right-click, `Menu` or `Shift + F10`; see `get_column_menu()`) to sort, insert and remove columns. Each edit emits `column_edit_requested`; with `commit_edits` the grid also changes the table.
-
-**Drops:** data dropped on an editable cell is written to it as an edit (see `cell_edited`); `_get_drop_value()` decides what is written.
-
-**Filter:** `filter_text` shows only the rows that match it, see `_filter_row()`.
-
-**Paging:** `row_offset` and `row_limit` cut the view to a page: the view rows from `row_offset` up to, not including, `row_offset + row_limit` of the sorted and filtered order. Sorting and filtering always cover the whole table and a page change copies no rows. The selection stays in table rows across pages. `Ctrl + A` selects every row of the table, not only the shown page (as a spreadsheet does), and `Ctrl + C` copies all of them. `Delete` with selected rows on other pages asks first ("Remove 100,000 rows? 99,000 of them are on other pages."). The page stays inside the shown rows when rows are removed or the filter hides rows. `Ctrl + Page Down` and `Ctrl + Page Up` step one page (`row_limit` rows) and stop at the first and the last page; the arrow keys, `Page Up`, `Page Down`, `Home` and `End` stay on the shown page. `ensure_cell_visible()` shows the page of a row.
-
-**Touch and accessibility:** on a touchscreen, a finger that moves more than `ProjectSettings.gui/common/default_scroll_deadzone` (at least 8 pixels) scrolls the grid and lets it coast; a tap selects the cell and a double tap edits it. Screen readers see a table with column headers and the rows and cells in view.
-
-
-
-**Row header:** `row_header` shows the keys of the table's key column (see `DataTable.key_column`) as the row header, or the row numbers. The default `ROW_HEADER_AUTO` shows the keys when the table has a key column.
-
-The cursor never lands on the key column, it is not drawn among the columns. A key that an earlier row has too is drawn in the warning color with a tooltip. The "Data Table" dock "New Matrix Table..." asks for the key column name and type, the value type, and the row keys and column keys as comma-separated lists (the counts are only used when a list is empty). "Create and Save..." then asks for the file.
+- **Fast:** it draws only the visible rows (all rows have the same height), so a table with 100,000 rows scrolls as fast as one with 100. No item per cell: it reads the cells while drawing and redraws only when the table emits one of its signals.
+- **A view:** sorting ([sortable](#sortable)), the filter ([filter_text](#filter_text)) and paging ([row_limit](#row_limit)) change only what is shown. Row indices in the methods and signals are always table rows.
+- **Selection, keys, copy and paste:** [select_mode](#select_mode).
+- **Editing:** cells with [editable](#editable), titles with [column_edit](#column_edit). Which editor opens: [What Applies When](#what-applies-when).
+- **Row header:** [row_header](#row_header).
 
 ## Properties
 
@@ -286,6 +271,21 @@ Emitted when the selected rows or cells, or the selected cell, changed.
 | 0.3.0 | `COLUMN_PERMISSION_STRUCTURE` | 4 | The user can insert and remove columns with the column menu. |
 | 0.3.0 | `COLUMN_PERMISSION_RESIZE` | 8 | The user can drag the right edge of a title to change the width of the column. |
 
+## What Applies When
+
+The editor a cell opens when [editable](#editable) is `true`, and what a touchscreen and a screen reader get.
+
+| When | What applies or shows |
+|---|---|
+| `int` column, or `float` column with a range hint | A [SpinBox](https://docs.godotengine.org/en/stable/classes/class_spinbox.html). |
+| Column with an enum hint | An [OptionButton](https://docs.godotengine.org/en/stable/classes/class_optionbutton.html). |
+| [Color](https://docs.godotengine.org/en/stable/classes/class_color.html) column | A [ColorPickerButton](https://docs.godotengine.org/en/stable/classes/class_colorpickerbutton.html). |
+| [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) column, and [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) cells of columns without a type, such as plural forms | A [TextEdit](https://docs.godotengine.org/en/stable/classes/class_textedit.html) with one line per item. |
+| `bool` cells | Check boxes that toggle with a click or `Space`. |
+| Every other type | A [LineEdit](https://docs.godotengine.org/en/stable/classes/class_lineedit.html). |
+| On a touchscreen | A finger that moves more than `ProjectSettings.gui/common/default_scroll_deadzone` (at least 8 pixels) scrolls the grid and lets it coast. A tap selects the cell and a double tap edits it. |
+| A screen reader | It sees a table with column headers and the rows and cells in view. |
+
 ## Constants
 
 | Version | Constant | Value | Description |
@@ -332,11 +332,16 @@ Emitted when the selected rows or cells, or the selected cell, changed.
 - `bool is_clipping_contents()`
 
 ### column_edit
-X** = `8`
+`ColumnPermission` **column_edit** = `8`
 - `void set_column_edit(value: ColumnPermission)`
 - `ColumnPermission get_column_edit()`
 
 The header edits the grid offers, a combination of `ColumnPermission` flags. Rename, type and structure edits also need `editable` and an editable column (see `set_column_editable()`).
+
+- **Rename:** the user can rename a column in place (double click on the title or `Shift + F2`).
+- **Type:** a click on the type in the title opens a menu. A change that loses cells asks first.
+- **Column menu:** right-click, `Menu` or `Shift + F10` (see `get_column_menu()`) to sort, insert and remove columns.
+- **Each edit** emits `column_edit_requested`. With `commit_edits` the grid also changes the table.
 
 ### column_titles_visible
 `bool` **column_titles_visible** = `true`
@@ -365,6 +370,12 @@ If `true`, edited and pasted values are written to the table. If `false`, the gr
 - `bool is_editable()`
 
 If `true`, cells can be edited and pasted, and `Delete` and `Insert` emit `rows_removal_requested` and `row_add_requested`.
+
+- **Open an editor:** `Enter`, `F2` or a double click opens an editor over the cell. Which editor: [What Applies When](#what-applies-when).
+- **Apply or cancel:** `Enter` or `Tab` applies the value, `Escape` cancels.
+- **Your own:** override `_create_cell_editor()` for other editors, `_get_cell_background_color()`, `_get_cell_font_color()` and `_get_cell_tooltip()` to mark single cells, and `_get_cell_text()` with `_parse_cell_text()` for another text format of the values.
+- **Rows:** `Delete` emits `rows_removal_requested` and `Insert` emits `row_add_requested`. The grid does not remove or add rows itself.
+- **Drops:** data dropped on an editable cell is written to it as an edit (see `cell_edited`). `_get_drop_value()` decides what is written.
 
 ### filter_case_sensitive
 `bool` **filter_case_sensitive** = `false`
@@ -397,18 +408,30 @@ Shows only the rows that match this text (see `_filter_row()`); an empty text sh
 - `void set_row_limit(value: int)`
 - `int get_row_limit()`
 
-The number of view rows shown from `row_offset` on. `0` shows all rows from the offset. See **Paging** in the description.
+The number of view rows shown from `row_offset` on. `0` shows all rows from the offset.
+
+**Paging.** `row_offset` and `row_limit` cut the view to a page: the view rows from `row_offset` up to, not including, `row_offset + row_limit` of the sorted and filtered order.
+
+- **The whole table:** sorting and filtering always cover the whole table, and a page change copies no rows.
+- **Selection:** it stays in table rows across pages.
+- **`Ctrl + A`** selects every row of the table, not only the shown page (as a spreadsheet does), and `Ctrl + C` copies all of them.
+- **`Delete`** with selected rows on other pages asks first ("Remove 100,000 rows? 99,000 of them are on other pages.").
+- **Rows that go:** the page stays inside the shown rows when rows are removed or the filter hides rows.
+- **Keys:** `Ctrl + Page Down` and `Ctrl + Page Up` step one page (`row_limit` rows) and stop at the first and the last page. The arrow keys, `Page Up`, `Page Down`, `Home` and `End` stay on the shown page.
+- **`ensure_cell_visible()`** shows the page of a row.
 
 ### row_header
 `RowHeaderMode` **row_header** = `0`
 - `void set_row_header(value: RowHeaderMode)`
 - `RowHeaderMode get_row_header()`
 
-The header left of the rows (see `RowHeaderMode`). With `ROW_HEADER_KEY` or `ROW_HEADER_AUTO` on a table with a key column, the keys stay in the pinned gutter while the columns scroll to the right. The corner cell shows the name of the key column: a click sorts by it, a double click renames it. A click on a row header selects the row, `Ctrl` + click adds it to the selection, and a double click edits the key. A duplicate key is drawn in the warning color and kept.
+The header left of the rows (see `RowHeaderMode`). With `ROW_HEADER_KEY` or `ROW_HEADER_AUTO` on a table with a key column, the keys stay in the pinned gutter while the columns scroll to the right. The corner cell shows the name of the key column: a click sorts by it, a double click renames it. A click on a row header selects the row, `Ctrl` + click adds it to the selection, and a double click edits the key. A duplicate key (one that an earlier row has too) is drawn in the warning color with a tooltip and kept. The cursor never lands on the key column, it is not drawn among the columns.
 
 The width of the header is the widest key of the visible page, at most the theme constant `row_header_max_width` (default `200`; longer keys end with an ellipsis and show the full key as tooltip). The width is measured when the page changes.
 
 **Note:** Replaces `row_numbers_visible` (removed). `row_numbers_visible = true` is `ROW_HEADER_NUMBERS`, and `false` is `ROW_HEADER_NONE`.
+
+**Editor:** the "Data Table" dock "New Matrix Table..." asks for the key column name and type, the value type, and the row keys and column keys as comma-separated lists (the counts are only used when a list is empty). "Create and Save..." then asks for the file.
 
 ### row_number_offset
 `int` **row_number_offset** = `0`
@@ -420,7 +443,7 @@ The number added to the row numbers in the row header. A [DataTableContainer](Cl
 - `void set_row_offset(value: int)`
 - `int get_row_offset()`
 
-The first view row shown (a position in the sorted and filtered order, not a table row). Setting it scrolls the grid to the top and emits `row_range_changed`. An offset after the last row shows no rows. With a `DataTableContainer`, set `DataTableContainer.page_size` and `DataTableContainer.page` instead.
+The first view row shown (a position in the sorted and filtered order, not a table row). Setting it scrolls the grid to the top and emits `row_range_changed`. An offset after the last row shows no rows. Paging: see [row_limit](#row_limit). With a `DataTableContainer`, set `DataTableContainer.page_size` and `DataTableContainer.page` instead.
 
 ### select_mode
 `SelectionKind` **select_mode** = `1`
@@ -428,6 +451,10 @@ The first view row shown (a position in the sorted and filtered order, not a tab
 - `SelectionKind get_select_mode()`
 
 How rows and cells are selected.
+
+- **Keyboard:** the arrow keys, `Page Up`, `Page Down`, `Home` and `End` move the selected cell. `Shift` extends the selection and `Ctrl + A` selects everything.
+- **Copy:** `Ctrl + C` copies the selected cells as tab-separated text, the format spreadsheets use.
+- **Paste:** `Ctrl + V` pastes such text from the selected cell on and reports it with one `cells_pasted`.
 
 ### sort_column
 `int` **sort_column** = `-1`
@@ -449,6 +476,8 @@ The order of the sorted view. See `sort_column`.
 - `bool is_sortable()`
 
 If `true`, a left click on a column title sorts the view by that column: ascending, then descending, then unsorted. `column_title_clicked` is emitted either way.
+
+Sorting changes only the order in which the grid shows the rows; the table keeps its order. Row indices in the methods and signals are always table rows; use `get_view_row()` and `get_table_row()` to convert.
 
 ### table
 `DataTable` **table**

@@ -18,21 +18,21 @@ One action on an [AudioMixerServer](Class-AudioMixerServer) channel, stored as d
 3\. [Enumerations](#enumerations)<br>
 &emsp;3.1\. [enum Command](#enum-command)<br>
 &emsp;3.2\. [enum LoopMode](#enum-loopmode)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [channel](#channel)<br>
-&emsp;4.2\. [clip_name](#clip_name)<br>
-&emsp;4.3\. [command](#command)<br>
-&emsp;4.4\. [command_name](#command_name)<br>
-&emsp;4.5\. [fade_curve](#fade_curve)<br>
-&emsp;4.6\. [fade_time](#fade_time)<br>
-&emsp;4.7\. [group](#group)<br>
-&emsp;4.8\. [loop_mode](#loop_mode)<br>
-&emsp;4.9\. [pitch_scale](#pitch_scale)<br>
-&emsp;4.10\. [position](#position)<br>
-&emsp;4.11\. [queue_index](#queue_index)<br>
-&emsp;4.12\. [stream_path](#stream_path)<br>
-&emsp;4.13\. [volume_db](#volume_db)<br>
-5\. [Properties per command](#properties-per-command)<br>
+4\. [What Applies When](#what-applies-when)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [channel](#channel)<br>
+&emsp;5.2\. [clip_name](#clip_name)<br>
+&emsp;5.3\. [command](#command)<br>
+&emsp;5.4\. [command_name](#command_name)<br>
+&emsp;5.5\. [fade_curve](#fade_curve)<br>
+&emsp;5.6\. [fade_time](#fade_time)<br>
+&emsp;5.7\. [group](#group)<br>
+&emsp;5.8\. [loop_mode](#loop_mode)<br>
+&emsp;5.9\. [pitch_scale](#pitch_scale)<br>
+&emsp;5.10\. [position](#position)<br>
+&emsp;5.11\. [queue_index](#queue_index)<br>
+&emsp;5.12\. [stream_path](#stream_path)<br>
+&emsp;5.13\. [volume_db](#volume_db)<br>
 6\. [Example](#example)<br>
 7\. [Guides](#guides)<br>
 8\. [Planned Changes](#planned-changes)<br>
@@ -41,28 +41,13 @@ One action on an [AudioMixerServer](Class-AudioMixerServer) channel, stored as d
 
 ## Description
 
-An `AudioCommand` describes one audio action, such as playing a stream, toggling a soundboard pad, fading in ambience or jumping to a queue entry, as a resource. Run it with [`AudioMixerServer.execute()`](Class-AudioMixerServer#execute), or collect many in an [AudioCommands](Class-AudioCommands) and register them with [`AudioMixerServer.register_commands()`](Class-AudioMixerServer#register_commands), so they run by name ([`AudioMixerServer.execute_named()`](Class-AudioMixerServer#execute_named)) or by group ([`AudioMixerServer.execute_group()`](Class-AudioMixerServer#execute_group)). A sound designer or modder can then change what plays when by editing data instead of scripts.
+An `AudioCommand` describes one audio action as a resource: playing a stream, toggling a soundboard pad, fading in ambience or jumping to a queue entry. A sound designer or modder can then change what plays when by editing data instead of scripts.
 
-All stored properties are flat values (the stream is a path in `stream_path`, not an [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html)), so a command list saves as `.tres`, JSON, INI or CSV with one row per command. In text formats, `command`, `fade_curve` and `loop_mode` are written as names (for example `Toggle`, `Fade In`); numbers are accepted when loading.
-
-Each command uses only the properties it needs; the others are ignored:
-
-- `COMMAND_PLAY`: `stream_path` (empty: the queue entry at the cursor), `position`, `loop_mode`.
-- `COMMAND_STOP`: `fade_time`.
-- `COMMAND_TOGGLE`: stops like `COMMAND_STOP` if the channel is playing (also when paused), otherwise plays like `COMMAND_PLAY`.
-- `COMMAND_ENQUEUE`: `stream_path` (required), `queue_index` (`-1`: at the end).
-- `COMMAND_DEQUEUE`: `queue_index` (`-1`: the last entry).
-- `COMMAND_SET_QUEUE_INDEX`: `queue_index`, `fade_time`, `loop_mode`.
-- `COMMAND_PLAY_NEXT`, `COMMAND_PLAY_PREVIOUS`: `fade_time`, `loop_mode`.
-- `COMMAND_FADE_IN`: `fade_time`, `fade_curve`, `loop_mode`, and optionally `stream_path` (cross-fades to that stream).
-- `COMMAND_FADE_OUT`: `fade_time`, `fade_curve`.
-- `COMMAND_CROSS_FADE`: `stream_path` (required), `fade_time`, `fade_curve`, `loop_mode`.
-- `COMMAND_SET_VOLUME`: `volume_db`, `fade_time`.
-- `COMMAND_SET_PITCH`: `pitch_scale`.
-- `COMMAND_SEEK`: `position`.
-- `COMMAND_PLAY_ONE_SHOT`: `stream_path` (required), `volume_db`, `pitch_scale`.
-- `COMMAND_SWITCH_TO_CLIP`: `clip_name`.
-- `COMMAND_STOP_ALL`: `fade_time`; needs no `channel`.
+- **Run one:** [`AudioMixerServer.execute()`](Class-AudioMixerServer#execute).
+- **Run many:** collect them in an [AudioCommands](Class-AudioCommands) and register them with [`AudioMixerServer.register_commands()`](Class-AudioMixerServer#register_commands). They run by name ([`execute_named()`](Class-AudioMixerServer#execute_named)) or by group ([`execute_group()`](Class-AudioMixerServer#execute_group)).
+- **Flat values:** every stored property is a plain value, see [stream_path](#stream_path). A command list saves as `.tres`, JSON, INI or CSV with one row per command.
+- **Text formats:** [command](#command), [fade_curve](#fade_curve) and [loop_mode](#loop_mode) are written as names (for example `Toggle`, `Fade In`). Numbers are accepted when loading.
+- **Which command uses which property:** [What Applies When](#what-applies-when).
 
 ## Properties
 
@@ -116,6 +101,30 @@ Each command uses only the properties it needs; the others are ignored:
 | 0.1.0 | `LOOP_MODE_CHANNEL` | -1 | Keeps the [`AudioMixerChannel.loop_current_entry`](Class-AudioMixerChannel#loop_current_entry) setting of the channel. |
 | 0.1.0 | `LOOP_MODE_OFF` | 0 | Turns [`AudioMixerChannel.loop_current_entry`](Class-AudioMixerChannel#loop_current_entry) of the channel off. |
 | 0.1.0 | `LOOP_MODE_ON` | 1 | Turns [`AudioMixerChannel.loop_current_entry`](Class-AudioMixerChannel#loop_current_entry) of the channel on, so the current entry repeats. |
+
+## What Applies When
+
+Properties per command: each command uses only these properties; the others are ignored. `channel` is required by every command except `Stop All`. A `fade_time` of `-1.0` uses `AudioMixerChannel.default_fade_time` (`Stop All`: no fade).
+
+| When | What applies or shows |
+|---|---|
+| `Play` | `stream_path` (empty: the queue entry at the cursor), `position`, `loop_mode` |
+| `Stop` | `fade_time` |
+| `Pause`, `Resume`, `Clear` | none besides `channel` |
+| `Toggle` | like `Stop` if the channel is playing (also when paused), otherwise like `Play` |
+| `Enqueue` | `stream_path` (required), `queue_index` (`-1`: at the end) |
+| `Dequeue` | `queue_index` (`-1`: the last entry) |
+| `Set Queue Index` | `queue_index`, `fade_time`, `loop_mode` |
+| `Play Next`, `Play Previous` | `fade_time`, `loop_mode` |
+| `Fade In` | `fade_time`, `fade_curve`, `loop_mode`, optionally `stream_path` (cross-fades to that stream) |
+| `Fade Out` | `fade_time`, `fade_curve` |
+| `Cross Fade` | `stream_path` (required), `fade_time`, `fade_curve`, `loop_mode` |
+| `Set Volume` | `volume_db`, `fade_time` |
+| `Set Pitch` | `pitch_scale` (greater than `0`) |
+| `Seek` | `position` |
+| `Play One Shot` | `stream_path` (required), `volume_db`, `pitch_scale` |
+| `Switch To Clip` | `clip_name` (required) |
+| `Stop All` | `fade_time`; needs no `channel` |
 
 ## Property Descriptions
 
@@ -201,7 +210,7 @@ The queue entry for `COMMAND_SET_QUEUE_INDEX` and `COMMAND_DEQUEUE`, or the inse
 - `void set_stream_path(value: String)`
 - `String get_stream_path()`
 
-The path of the [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) to play, cross-fade to or enqueue. The stream is loaded on the first [`AudioMixerServer.execute()`](Class-AudioMixerServer#execute) (see [`AudioCommands.preload_streams()`](Class-AudioCommands#preload_streams) to load it earlier) and freed when nothing plays it any more.
+The path of the [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) to play, cross-fade to or enqueue. The stream is stored as this path, not as an [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html), so a command list saves as text with one row per command. The stream is loaded on the first [`AudioMixerServer.execute()`](Class-AudioMixerServer#execute) (see [`AudioCommands.preload_streams()`](Class-AudioCommands#preload_streams) to load it earlier) and freed when nothing plays it any more.
 
 ### volume_db
 `float` **volume_db** = `0.0`
@@ -209,30 +218,6 @@ The path of the [AudioStream](https://docs.godotengine.org/en/stable/classes/cla
 - `float get_volume_db()`
 
 The channel volume in dB for `COMMAND_SET_VOLUME`, or the extra volume of a `COMMAND_PLAY_ONE_SHOT`.
-
-## Properties per command
-
-Each command uses only these properties; the others are ignored. `channel` is required by every command except `Stop All`. A `fade_time` of `-1.0` uses `AudioMixerChannel.default_fade_time` (`Stop All`: no fade).
-
-| Command | Properties used |
-|---|---|
-| `Play` | `stream_path` (empty: the queue entry at the cursor), `position`, `loop_mode` |
-| `Stop` | `fade_time` |
-| `Pause`, `Resume`, `Clear` | none besides `channel` |
-| `Toggle` | like `Stop` if the channel is playing (also when paused), otherwise like `Play` |
-| `Enqueue` | `stream_path` (required), `queue_index` (`-1`: at the end) |
-| `Dequeue` | `queue_index` (`-1`: the last entry) |
-| `Set Queue Index` | `queue_index`, `fade_time`, `loop_mode` |
-| `Play Next`, `Play Previous` | `fade_time`, `loop_mode` |
-| `Fade In` | `fade_time`, `fade_curve`, `loop_mode`, optionally `stream_path` |
-| `Fade Out` | `fade_time`, `fade_curve` |
-| `Cross Fade` | `stream_path` (required), `fade_time`, `fade_curve`, `loop_mode` |
-| `Set Volume` | `volume_db`, `fade_time` |
-| `Set Pitch` | `pitch_scale` (greater than `0`) |
-| `Seek` | `position` |
-| `Play One Shot` | `stream_path` (required), `volume_db`, `pitch_scale` |
-| `Switch To Clip` | `clip_name` (required) |
-| `Stop All` | `fade_time` |
 
 ## Example
 

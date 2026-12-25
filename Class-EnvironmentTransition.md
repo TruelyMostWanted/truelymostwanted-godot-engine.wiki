@@ -49,15 +49,10 @@ Says how long and with which curve one `Environment` changes into another.
 
 Take it when the look of the world changes over time: 3 seconds into the city, 8 seconds back to the field. Save it as a file, set it in the inspector of an area, or give it to `transition_to()`.
 
-![The inspector of an EnvironmentTransition: Duration, Curve, Ease](https://raw.githubusercontent.com/wiki/TruelyMostWanted/truelymostwanted-godot-engine/images/Environment-Transition-Areas/inspector-transition-v2.png)
-
-- **In the inspector:** Duration (in seconds), Curve, Ease.
 - **Without one:** a change with no transition takes 1 second and is even. A file is only needed for another time or curve.
-- **The weight:** a number from 0 (the old look) to 1 (the new look). [curve](#curve) and [ease](#ease) bend the time, the values follow the weight. Which value mixes and which one switches: [WorldEnvironment](Class-WorldEnvironment#transition_to).
 - **Shared:** it does not know how far a change is. Many areas can use the same file.
 - **During a change:** the three values are read when the change starts. Later edits count from the next change on.
-
-Use it on the main thread. It works the same on all platforms and in the web export.
+- **Threads and platforms:** main thread only. It works the same on all platforms and in the web export.
 
 ## Properties
 
@@ -69,6 +64,10 @@ Use it on the main thread. It works the same on all platforms and in the web exp
 
 ## Property Descriptions
 
+**In the inspector:** Duration (in seconds), Curve, Ease.
+
+![The inspector of an EnvironmentTransition: Duration, Curve, Ease](https://raw.githubusercontent.com/wiki/TruelyMostWanted/truelymostwanted-godot-engine/images/Environment-Transition-Areas/inspector-transition-v2.png)
+
 ### curve
 `Tween.TransitionType` **curve** = `0`
 - `void set_curve(value: Tween.TransitionType)`
@@ -76,6 +75,7 @@ Use it on the main thread. It works the same on all platforms and in the web exp
 
 How the weight moves from 0 to 1, one of the 12 curves of a `Tween`. The default `Tween.TRANS_LINEAR` is even: half of the time is half of the way.
 
+- **The weight:** a number from 0 (the old look) to 1 (the new look). `curve` and [ease](#ease) bend the time, the values follow the weight. Which value mixes and which one switches: [WorldEnvironment](Class-WorldEnvironment#transition_to).
 - With `Tween.TRANS_QUAD` and `Tween.EASE_IN` the weight is 0.25 at half of the time.
 - `Tween.TRANS_ELASTIC`, `Tween.TRANS_BACK` and `Tween.TRANS_SPRING` leave the range of 0 to 1. The weight is held at 0 and 1, so no value goes past one of the two looks. They look like a change that starts late or stops early.
 

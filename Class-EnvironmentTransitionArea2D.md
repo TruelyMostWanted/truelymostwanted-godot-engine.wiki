@@ -46,11 +46,11 @@ A 2D area that changes the look of the world softly when bodies walk in or out.
 
 ## Description
 
-It works as [EnvironmentTransitionArea3D](Class-EnvironmentTransitionArea3D) does: the same two events, the same trigger, the same cases and the same rules for several places. Every member below has the same name, type and default. This page only says what differs in 2D.
+It works as [EnvironmentTransitionArea3D](Class-EnvironmentTransitionArea3D) does: the same two events, trigger, cases and rules for several places. Every member has the same name, type and default. This page only says what differs in 2D.
 
 - **What is seen:** in 2D an `Environment` only shows with the background mode Canvas, mostly glow and color adjustments. They change softly, for example at a door.
 - **Where the change runs:** in the same `WorldEnvironment`, the one of the world of its viewport. A scene without one gets it added, as in 3D.
-- **Cases, order and warnings:** [Decisions](#decisions), at the end of the page.
+- **Cases, order and warnings:** [Decisions](#decisions).
 - **Engine:** it needs an engine with 2D physics, as `Area2D` does. A build without 3D has no `WorldEnvironment`, and so none of these classes.
 
 ## Properties
