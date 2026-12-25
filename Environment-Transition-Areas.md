@@ -311,10 +311,14 @@ A cutscene needs no area. `transition_to()` of the `WorldEnvironment` starts the
 @onready var world: WorldEnvironment = $WorldEnvironment
 
 func play_gate_cutscene() -> void:
-	world.transition_to(preload("res://looks/city.tres"), preload("res://looks/in_3s.tres"))
+	var city: Environment = preload("res://looks/city.tres")
+	var in_3s: EnvironmentTransition = preload("res://looks/in_3s.tres")
+
+	world.transition_to(city, in_3s)
 	while world.is_transitioning():
 		await get_tree().process_frame
-	open_gate() # Your own function.
+	if world.environment == city: # false: another change took over.
+		open_gate() # Your own function.
 ```
 
 **C#**
@@ -330,14 +334,18 @@ public async Task PlayGateCutscene()
     {
         await ToSignal(source: GetTree(), signal: SceneTree.SignalName.ProcessFrame);
     }
-    OpenGate(); // Your own method.
+    if (world.Environment == city) // false: another change took over.
+    {
+        OpenGate(); // Your own method.
+    }
 }
 ```
 
 The C# method needs `using System.Threading.Tasks;`.
 
 - **Without a transition** the look changes evenly within 1 second: `world.transition_to(city)`.
-- **No signal.** Neither the area nor the `WorldEnvironment` emits one. Ask `is_transitioning()`.
+- **No signal.** Neither the area nor the `WorldEnvironment` emits one. Ask `is_transitioning()` once per frame. The loop is right after a pause too: the value stays `true` while the change stands still.
+- **Test the look after the loop.** If another change took over, for example the player walked out of a place, the loop ends when that one has ended. `environment` says which look has arrived.
 - **`environment` is the target** from the call on. `get_displayed_environment()` gives the look that is shown now, for example a fog density of 0.045 half way. Read it only: a value you write into it is lost in the next frame.
 - **Setting `environment` by hand** during a change ends the change. The new look shows in the same frame. That also holds for the look that is coming.
 - **The same look again** does nothing, as for two areas.
