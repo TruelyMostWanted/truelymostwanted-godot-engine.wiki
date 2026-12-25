@@ -53,6 +53,8 @@ The inspector draws each change. The dashed line is the old stream, the solid li
 
 ![Sketch of the inspector of AudioStreamTransition: crossfade, fade out and in, cut, fade in of 0 seconds, linear curve, two different times](images/Stream-Transitions/inspector-transition.png)
 
+The times in the sketches of this page only show the idea. The files you make below take 2 to 4 seconds per fade.
+
 <!-- chapter 3: screenshot images/Stream-Transitions/inspector.png -->
 
 ## Data model and files
@@ -64,10 +66,11 @@ A transition is a small file. It names no streams, so one file fits all your mus
 
 [resource]
 mode = 2
-fade_in_duration = 2.0
+fade_out_duration = 2.0
+fade_in_duration = 3.0
 ```
 
-`mode = 2` means fade out, then in. `fade_out_duration` is not in the file, because it has its default of 1 second.
+`mode = 2` means fade out, then in. `curve` is not in the file, because it has its default, **Equal Power**.
 
 A list names the songs and their transitions. It keeps only the files of the songs, so it loads no music:
 
@@ -89,11 +92,22 @@ default_transition = ExtResource("2")
 
 ## Use it
 
+The music is not part of the engine: put your own sounds into `res://music`. The [example](#example) has some of them:
+
+| File | Used in step | In the example |
+|---|---|---|
+| `calm.ogg`, `fight.ogg` | 2 to 8 | The same names |
+| `forest.ogg`, `river.ogg` | 6 | The same names |
+| `victory.ogg`, for a won boss fight | 4 and 5 | Not there. It plays `forest.ogg` |
+| `to_fight.tres`, `to_calm.tres` | 1 | The same files |
+| `gentle.tres` | 5 | The same file |
+| `cut.tres` | 5 | Not there. The script makes the cut, as in step 4 |
+
 ### 1. Make the files
 
 1. Right-click the folder `music` in the FileSystem dock and choose **Create New > Resource...**. Pick `AudioStreamTransition` and save it as `to_fight.tres`.
-2. Leave **Mode** at **Crossfade**. Set both times to 0.5 seconds.
-3. Make a second file `to_calm.tres`. Set **Mode** to **Fade Out In** and **Fade In Duration** to 2 seconds. The picture shows 1 second to silence, then 2 seconds to full volume.
+2. Leave **Mode** at **Crossfade**. Set both times to 3 seconds.
+3. Make a second file `to_calm.tres`. Set **Mode** to **Fade Out In**, **Fade Out Duration** to 2 seconds and **Fade In Duration** to 3 seconds. The picture in the inspector shows 2 seconds to silence, then 3 seconds to full volume.
 
 ### 2. Start the fight music
 
@@ -223,7 +237,7 @@ Music.TransitionTo(stream: Fight);
 music->call("transition_to", fight);
 ```
 
-A cut for the moment when the boss falls:
+A cut for the moment when the boss falls. `victory` is a sound of your own, exported like `fight` in step 2:
 
 **GDScript**
 ```gdscript
@@ -257,9 +271,9 @@ void Arena::_on_boss_defeated() {
 Until now, the arena chose the transition itself. With one list, the game knows how every two songs change, and the scripts only say which music comes next.
 
 1. Create a resource `AudioStreamTransitions` and save it as `res://music/transitions.tres`.
-2. Choose a **Default Transition**, for example a slow crossfade `gentle.tres`. It is used for all songs without a rule.
+2. Choose a **Default Transition**, for example a slow crossfade `gentle.tres`: make it as in step 1, with both times at 4 seconds. It is used for all songs without a rule.
 3. Press **Add Rule**. Drop `calm.ogg` on the left side, `fight.ogg` on the right side and `to_fight.tres` below them.
-4. Press **Add Rule** again for the end of a fight. Leave the left side at **Any stream**, and drop `victory.ogg` on the right side and `cut.tres` below.
+4. Make a file `cut.tres` with **Mode** at **Cut**. Press **Add Rule** again for the end of a fight. Leave the left side at **Any stream**, and drop `victory.ogg` on the right side and `cut.tres` below.
 
 ![Sketch of the inspector of AudioStreamTransitions: a list with three rules, a list with marked rules, an empty list](images/Stream-Transitions/inspector-list.png)
 
@@ -516,7 +530,7 @@ The C++ examples above use `call()` and `set()`. godot-cpp knows `AudioStreamTra
 
 ## Example
 
-The arena of this page with calm, fight and boss music, in GDScript and in C#.
+The arena of this page with calm and fight music, in GDScript and in C#. It has no boss music: when the boss falls, it plays `forest.ogg`. Its list has a rule from any stream to `calm.ogg` with `to_calm.tres`, instead of the rule for `victory.ogg`.
 
 <!-- chapter 3: link to the folder stream-transitions in the test project -->
 
