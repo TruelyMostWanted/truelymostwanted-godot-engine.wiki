@@ -42,7 +42,7 @@ An audio command is one action as data: play, next song, fade a speaker down. Th
 
 A sound designer fills a command list in the inspector. It shows only the fields the chosen command uses:
 
-![Sketch of the inspector of a command list: a playlist move, Set Volume, and the list of commands with Restart Track and Finish Track at the end](images/Audio-Commands-On-Players/inspector-commands.png)
+![Sketch of the inspector of a command list: a playlist move, Set Volume, and the list of commands with Restart Track, Finish Track and Use Transition at the end](images/Audio-Commands-On-Players/inspector-commands-v2.png)
 
 <!-- chapter 3: screenshot images/Audio-Commands-On-Players/inspector.png -->
 
@@ -189,7 +189,7 @@ void Jukebox::_on_coin_inserted() {
 
 A car radio: the player `Radio` plays on the bus "Radio". `Outside` (`AudioSpeaker3D`) and `Inside` (`AudioSpeaker`) play that bus. When the door closes, one fades down and the other up. The song goes on.
 
-![Sketch of a car radio: outside, the door closes, the settings menu with buses, and the chain of volumes](images/Audio-Commands-On-Players/car-radio-chain.png)
+![Sketch of a car radio: outside, the door closes, the settings menu with buses, and the chain of volumes](images/Audio-Commands-On-Players/car-radio-chain-v2.png)
 
 The volumes chain as on a PC: the player is the slider of the music app, the bus is the cable, the speaker is the knob of the box. In dB they add up: +6 dB, -3 dB and +2 dB give +5 dB. A settings menu shows the buses, never a speaker.
 
@@ -247,6 +247,8 @@ Engine::get_singleton()->get_singleton("AudioStreamPlayerServer")->call("execute
 ### 6. Change the station with a transition
 
 "Use Transition" changes a player to the stream at **Stream Path**, as the [AudioStreamTransition](Class-AudioStreamTransition) file at **Transition Path** says. Both are files: save the playlist of each station and the transition, see [[Stream-Transitions]].
+
+![Sketch of the inspector of Use Transition: Stream Path and Transition Path, empty and filled, and the file dialog of each field](images/Audio-Commands-On-Players/inspector-use-transition.png)
 
 **GDScript**
 ```gdscript
