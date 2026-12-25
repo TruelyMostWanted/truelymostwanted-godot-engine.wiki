@@ -234,7 +234,7 @@ Engine::get_singleton()->get_singleton("AudioStreamPlayerServer")->call("execute
 
 ### 6. Change the station with a transition
 
-"Use Transition" changes a player to the stream at **Stream Path**, as the [AudioStreamTransition](Class-AudioStreamTransition) file at **Transition Path** says: at once, both together, or one after the other. The inspector shows these two fields for it. Both are files: save the playlist of each station and the transition (see [[Stream-Transitions]]), and choose one station as **Stream** of `Radio`.
+"Use Transition" changes a player to the stream at **Stream Path**, as the [AudioStreamTransition](Class-AudioStreamTransition) file at **Transition Path** says. Both are files: save the playlist of each station and the transition, see [[Stream-Transitions]].
 
 **GDScript**
 ```gdscript
@@ -257,7 +257,7 @@ void Car::_on_rock_pressed() {
 }
 ```
 
-- **The station plays already:** nothing changes, and there is no error. The song goes on where it is; "Cross Fade" would start it again. A station that still fades out gets loud again.
+- **The station plays already:** nothing changes, no error. The song goes on where it is; "Cross Fade" would start it again. A station that still fades out gets loud again.
 - **The radio is silent:** the station starts at once, with the fade in of the transition file.
 - **Transition Path is empty:** the player finds the transition itself, in its lists, else a crossfade of one second.
 - **Many radios:** `AudioStreamPlayerServer.execute()` runs it too, as in step 5. A mixer channel and a speaker have no transition.
