@@ -20,18 +20,19 @@ Values and functions that every script can use without a class name.
 3\. [Methods](#methods)<br>
 4\. [Enumerations](#enumerations)<br>
 &emsp;4.1\. [enum Error](#enum-error)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [error_base](#error_base)<br>
-6\. [Decisions](#decisions)<br>
-&emsp;6.1\. [How do I handle all write errors in one branch?](#how-do-i-handle-all-write-errors-in-one-branch)<br>
-&emsp;6.2\. [Why does `ERR_FILE_NO_PERMISSION` have no general error?](#why-does-err_file_no_permission-have-no-general-error)<br>
-&emsp;6.3\. [What does an extension get that was built for an older engine?](#what-does-an-extension-get-that-was-built-for-an-older-engine)<br>
-&emsp;6.4\. [May I use my own numbers as an Error?](#may-i-use-my-own-numbers-as-an-error)<br>
-&emsp;6.5\. [My script already has an own `ERR_FULL`. What now?](#my-script-already-has-an-own-err_full-what-now)<br>
-&emsp;6.6\. [Does `ERR_FILE_DISK_FULL` belong to `ERR_FULL`?](#does-err_file_disk_full-belong-to-err_full)<br>
-&emsp;6.7\. [Why is there no `SUCCESS` beside `OK`?](#why-is-there-no-success-beside-ok)<br>
-7\. [Example](#example)<br>
-8\. [Guides](#guides)
+5\. [What Applies When](#what-applies-when)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [error_base](#error_base)<br>
+7\. [Decisions](#decisions)<br>
+&emsp;7.1\. [How do I handle all write errors in one branch?](#how-do-i-handle-all-write-errors-in-one-branch)<br>
+&emsp;7.2\. [Why does `ERR_FILE_NO_PERMISSION` have no general error?](#why-does-err_file_no_permission-have-no-general-error)<br>
+&emsp;7.3\. [What does an extension get that was built for an older engine?](#what-does-an-extension-get-that-was-built-for-an-older-engine)<br>
+&emsp;7.4\. [May I use my own numbers as an Error?](#may-i-use-my-own-numbers-as-an-error)<br>
+&emsp;7.5\. [My script already has an own `ERR_FULL`. What now?](#my-script-already-has-an-own-err_full-what-now)<br>
+&emsp;7.6\. [Does `ERR_FILE_DISK_FULL` belong to `ERR_FULL`?](#does-err_file_disk_full-belong-to-err_full)<br>
+&emsp;7.7\. [Why is there no `SUCCESS` beside `OK`?](#why-is-there-no-success-beside-ok)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -43,68 +44,12 @@ Values and functions that every script can use without a class name.
 
 ## Description
 
-`Error` has a word for every usual situation, so your own functions need no own codes. Return the value that fits, in every project:
+`Error` has a word for every usual situation, so your own functions need no own codes. Return the value that fits, in every project: see [Example](#example).
 
-It also names exact causes. "Can't write file" can mean a full disk or a broken one, `ERR_FILE_DISK_FULL` says which. Each new value belongs to a general error, one of Godot's old values.
-
-Functions of the engine return exact causes only if the project setting `application/run/specific_errors` is on. The setting is off in a project that does not have it yet, and on in a project made with this engine. It does not touch what your own functions return. A change counts from the next start. In the editor, `@tool` scripts follow the same setting.
-
-**GDScript**
-```gdscript
-var file := FileAccess.open("user://save.json", FileAccess.WRITE)
-if file == null:
-	match FileAccess.get_open_error():
-		ERR_FILE_NO_PERMISSION:
-			print("The folder is protected.")
-		ERR_FILE_ALREADY_IN_USE:
-			print("Another program holds the file.")
-		var other:
-			print("Saving failed: ", error_string(other))
-```
-
-**C#**
-```csharp
-using FileAccess file = FileAccess.Open(path: "user://save.json", flags: FileAccess.ModeFlags.Write);
-if (file == null)
-{
-    Error error = FileAccess.GetOpenError();
-    GD.Print(error switch
-    {
-        Error.FileNoPermission => "The folder is protected.",
-        Error.FileAlreadyInUse => "Another program holds the file.",
-        _ => $"Saving failed: {error}",
-    });
-}
-```
-
-Which function returns what, with the setting on:
-
-| Function | Cause | Error | Error with the setting off |
-|---|---|---|---|
-| `FileAccess.open()`, read with `get_open_error()` | the path is a folder | `ERR_FILE_IS_DIRECTORY` | `ERR_FILE_CANT_OPEN` |
-| | no permission | `ERR_FILE_NO_PERMISSION` | `ERR_FILE_CANT_OPEN` |
-| | another program holds the file (Windows) | `ERR_FILE_ALREADY_IN_USE` | `ERR_FILE_CANT_OPEN` |
-| `FileAccess.get_error()` after `store_*()` and `flush()` | disk full | `ERR_FILE_DISK_FULL` | `ERR_FILE_CANT_WRITE` |
-| `ResourceSaver.save()`, `save_result()` | each cause above | the same errors | `ERR_CANT_CREATE`, `ERR_FILE_CANT_OPEN` |
-| `ResourceLoader.load_result()` | saved with a newer version | `ERR_TOO_NEW` | the error as before |
-| `PCKPackage`, when it reads a pack | newer pack format | `ERR_TOO_NEW` | `ERR_FILE_UNRECOGNIZED` |
-| `DirAccess.remove()`, `remove_absolute()` | the folder has content | `ERR_DIRECTORY_NOT_EMPTY` | `FAILED` |
-| | nothing there | `ERR_FILE_NOT_FOUND` | `FAILED` |
-| | no permission | `ERR_FILE_NO_PERMISSION` | `FAILED` |
-| `TCPServer.listen()`, `HTTPServer.listen()`, `WebSocketMultiplayerPeer.create_server()` | port taken | `ERR_PORT_IN_USE` | `ERR_ALREADY_IN_USE` |
-| `UDPServer.listen()`, `PacketPeerUDP.bind()` | port taken | `ERR_PORT_IN_USE` | `ERR_UNAVAILABLE` |
-| `ENetMultiplayerPeer.create_server()`, `ENetConnection.create_host_bound()` | port taken | `ERR_PORT_IN_USE` | `ERR_CANT_CREATE` |
-| `HTTPServer.listen()` | this server already listens | `ERR_ALREADY_RUNNING` | `ERR_ALREADY_IN_USE` |
-| `HTTPServerResponse.set_header()`, `add_header()` | the answer was already sent | `ERR_ALREADY_DONE` | `ERR_ALREADY_IN_USE` |
-| `HTTPServerResponse.send()`, `send_text()`, `send_json()`, `send_file()` | the answer was already sent | `ERR_ALREADY_DONE` | `ERR_UNAVAILABLE` |
-| | the connection is gone | `ERR_CLOSED` | `ERR_UNAVAILABLE` |
-| `SQLiteSerializer`, when it writes | the database is read-only | `ERR_READ_ONLY` | `ERR_FILE_CANT_WRITE` |
-| `SaveRequest`, `DataTableContainer.load_finished`, `DataTableView`, `TransitionScreen.load_failed` | canceled | `ERR_CANCELED` | `ERR_SKIP` |
-| `TransitionScreen.load_failed` | loading the scene never started | `ERR_NOT_STARTED` | `ERR_SKIP` |
-
-The general error of a value is not always the error of the last column: `DirAccess.remove()` gave `FAILED` for everything. Code that compares with such an old error needs a new branch, or the setting off.
-
-If the system does not name the cause, the error of the last column comes, also with the setting on. Writing is buffered: a full disk shows after `flush()`. With `ResourceSaver.save()`, a compressed `.res` or `.scn` (`FLAG_COMPRESS`) gives `OK` also on a full disk. On the web a full browser storage is not reported. All of this can be used from every thread.
+- It also names exact causes. "Can't write file" can mean a full disk or a broken one, `ERR_FILE_DISK_FULL` says which.
+- Each new value belongs to a general error, one of Godot's old values: [error_base](#error_base).
+- Functions of the engine return exact causes only if the project setting `application/run/specific_errors` is on: [What Applies When](#what-applies-when).
+- All of this can be used from every thread.
 
 ## Methods
 
@@ -207,6 +152,46 @@ Similar errors side by side, with Godot's old ones:
 | Time and version | `ERR_TIMEOUT` (old): waited too long for an answer<br>`ERR_EXPIRED`: its own time is over<br>`ERR_OUTDATED`: too old<br>`ERR_TOO_NEW`: newer than this game knows<br>`ERR_INCOMPATIBLE`: does not fit, whatever the age |
 
 `error_string()` gives a text for each of them: the name in plain words, for example "Not enough" or "File: Disk full". A number that is no error gives "(invalid error code)", also in the `error_message` of a [ResourceLoadResult](Class-ResourceLoadResult) or [ResourceSaveResult](Class-ResourceSaveResult), where it was "Unknown error" before.
+
+## What Applies When
+
+The project setting `application/run/specific_errors` decides what the functions of the engine return:
+
+- It is off in a project that does not have it yet, and on in a project made with this engine.
+- It does not touch what your own functions return.
+- A change counts from the next start.
+- In the editor, `@tool` scripts follow the same setting.
+
+Which function returns what, with the setting on:
+
+| Function | Cause | Error | Error with the setting off |
+|---|---|---|---|
+| `FileAccess.open()`, read with `get_open_error()` | the path is a folder | `ERR_FILE_IS_DIRECTORY` | `ERR_FILE_CANT_OPEN` |
+| | no permission | `ERR_FILE_NO_PERMISSION` | `ERR_FILE_CANT_OPEN` |
+| | another program holds the file (Windows) | `ERR_FILE_ALREADY_IN_USE` | `ERR_FILE_CANT_OPEN` |
+| `FileAccess.get_error()` after `store_*()` and `flush()` | disk full | `ERR_FILE_DISK_FULL` | `ERR_FILE_CANT_WRITE` |
+| `ResourceSaver.save()`, `save_result()` | each cause above | the same errors | `ERR_CANT_CREATE`, `ERR_FILE_CANT_OPEN` |
+| `ResourceLoader.load_result()` | saved with a newer version | `ERR_TOO_NEW` | the error as before |
+| `PCKPackage`, when it reads a pack | newer pack format | `ERR_TOO_NEW` | `ERR_FILE_UNRECOGNIZED` |
+| `DirAccess.remove()`, `remove_absolute()` | the folder has content | `ERR_DIRECTORY_NOT_EMPTY` | `FAILED` |
+| | nothing there | `ERR_FILE_NOT_FOUND` | `FAILED` |
+| | no permission | `ERR_FILE_NO_PERMISSION` | `FAILED` |
+| `TCPServer.listen()`, `HTTPServer.listen()`, `WebSocketMultiplayerPeer.create_server()` | port taken | `ERR_PORT_IN_USE` | `ERR_ALREADY_IN_USE` |
+| `UDPServer.listen()`, `PacketPeerUDP.bind()` | port taken | `ERR_PORT_IN_USE` | `ERR_UNAVAILABLE` |
+| `ENetMultiplayerPeer.create_server()`, `ENetConnection.create_host_bound()` | port taken | `ERR_PORT_IN_USE` | `ERR_CANT_CREATE` |
+| `HTTPServer.listen()` | this server already listens | `ERR_ALREADY_RUNNING` | `ERR_ALREADY_IN_USE` |
+| `HTTPServerResponse.set_header()`, `add_header()` | the answer was already sent | `ERR_ALREADY_DONE` | `ERR_ALREADY_IN_USE` |
+| `HTTPServerResponse.send()`, `send_text()`, `send_json()`, `send_file()` | the answer was already sent | `ERR_ALREADY_DONE` | `ERR_UNAVAILABLE` |
+| | the connection is gone | `ERR_CLOSED` | `ERR_UNAVAILABLE` |
+| `SQLiteSerializer`, when it writes | the database is read-only | `ERR_READ_ONLY` | `ERR_FILE_CANT_WRITE` |
+| `SaveRequest`, `DataTableContainer.load_finished`, `DataTableView`, `TransitionScreen.load_failed` | canceled | `ERR_CANCELED` | `ERR_SKIP` |
+| `TransitionScreen.load_failed` | loading the scene never started | `ERR_NOT_STARTED` | `ERR_SKIP` |
+
+- The general error of a value is not always the error of the last column: `DirAccess.remove()` gave `FAILED` for everything. Code that compares with such an old error needs a new branch, or the setting off.
+- If the system does not name the cause, the error of the last column comes, also with the setting on.
+- Writing is buffered: a full disk shows after `flush()`.
+- With `ResourceSaver.save()`, a compressed `.res` or `.scn` (`FLAG_COMPRESS`) gives `OK` also on a full disk.
+- On the web a full browser storage is not reported.
 
 ## Method Descriptions
 
@@ -325,6 +310,36 @@ private Error CraftItem()
     _wood -= 3;
     _items.Add(item: "chair");
     return Error.Ok;
+}
+```
+
+The exact cause of a file that cannot be opened:
+
+**GDScript**
+```gdscript
+var file := FileAccess.open("user://save.json", FileAccess.WRITE)
+if file == null:
+	match FileAccess.get_open_error():
+		ERR_FILE_NO_PERMISSION:
+			print("The folder is protected.")
+		ERR_FILE_ALREADY_IN_USE:
+			print("Another program holds the file.")
+		var other:
+			print("Saving failed: ", error_string(other))
+```
+
+**C#**
+```csharp
+using FileAccess file = FileAccess.Open(path: "user://save.json", flags: FileAccess.ModeFlags.Write);
+if (file == null)
+{
+    Error error = FileAccess.GetOpenError();
+    GD.Print(error switch
+    {
+        Error.FileNoPermission => "The folder is protected.",
+        Error.FileAlreadyInUse => "Another program holds the file.",
+        _ => $"Saving failed: {error}",
+    });
 }
 ```
 

@@ -17,70 +17,78 @@ Owns every timer (`Timer` nodes and `TimerInstance`s) and the named clocks they 
 2\. [Methods](#methods)<br>
 3\. [Signals](#signals)<br>
 4\. [Enumerations](#enumerations)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [`add_clock(Clock clock)` -> void](#add_clockclock-clock---void)<br>
-&emsp;6.2\. [`clock_format(StringName name, String format)` -> String](#clock_formatstringname-name-string-format---string)<br>
-&emsp;6.3\. [`clock_get_datetime(StringName name)` -> Dictionary](#clock_get_datetimestringname-name---dictionary)<br>
-&emsp;6.4\. [`clock_get_datetime_at(StringName name, float time)` -> Dictionary](#clock_get_datetime_atstringname-name-float-time---dictionary)<br>
-&emsp;6.5\. [`clock_get_kind(StringName name)` -> int](#clock_get_kindstringname-name---int)<br>
-&emsp;6.6\. [`clock_get_progress(StringName name, int unit)` -> float](#clock_get_progressstringname-name-int-unit---float)<br>
-&emsp;6.7\. [`clock_get_time(StringName name)` -> float](#clock_get_timestringname-name---float)<br>
-&emsp;6.8\. [`clock_get_time_scale(StringName name)` -> float](#clock_get_time_scalestringname-name---float)<br>
-&emsp;6.9\. [`clock_is_paused(StringName name)` -> bool](#clock_is_pausedstringname-name---bool)<br>
-&emsp;6.10\. [`clock_set_paused(StringName name, bool paused)` -> void](#clock_set_pausedstringname-name-bool-paused---void)<br>
-&emsp;6.11\. [`clock_set_time(StringName name, float time_sec)` -> void](#clock_set_timestringname-name-float-time_sec---void)<br>
-&emsp;6.12\. [`clock_set_time_scale(StringName name, float scale)` -> void](#clock_set_time_scalestringname-name-float-scale---void)<br>
-&emsp;6.13\. [`create_timer(TimerInfo info)` -> TimerInstance](#create_timertimerinfo-info---timerinstance)<br>
-&emsp;6.14\. [`format_time(float seconds, String format, bool round_up)` -> String](#format_timefloat-seconds-string-format-bool-round_up---string)<br>
-&emsp;6.15\. [`free_rid(RID timer)` -> void](#free_ridrid-timer---void)<br>
-&emsp;6.16\. [`get_clocks()` -> StringName[]](#get_clocks---stringname)<br>
-&emsp;6.17\. [`get_state()` -> Dictionary](#get_state---dictionary)<br>
-&emsp;6.18\. [`get_timer(StringName name)` -> RID](#get_timerstringname-name---rid)<br>
-&emsp;6.19\. [`get_timer_count()` -> int](#get_timer_count---int)<br>
-&emsp;6.20\. [`get_timers()` -> RID[]](#get_timers---rid)<br>
-&emsp;6.21\. [`has_clock(StringName name)` -> bool](#has_clockstringname-name---bool)<br>
-&emsp;6.22\. [`pause_all_timers()` -> void](#pause_all_timers---void)<br>
-&emsp;6.23\. [`remove_clock(StringName name)` -> void](#remove_clockstringname-name---void)<br>
-&emsp;6.24\. [`resume_all_timers()` -> void](#resume_all_timers---void)<br>
-&emsp;6.25\. [`set_state(Dictionary state)` -> void](#set_statedictionary-state---void)<br>
-&emsp;6.26\. [`stop_all_timers()` -> void](#stop_all_timers---void)<br>
-&emsp;6.27\. [`timer_add_time(RID timer, float time_sec)` -> void](#timer_add_timerid-timer-float-time_sec---void)<br>
-&emsp;6.28\. [`timer_create()` -> RID](#timer_create---rid)<br>
-&emsp;6.29\. [`timer_get_clock(RID timer)` -> StringName](#timer_get_clockrid-timer---stringname)<br>
-&emsp;6.30\. [`timer_get_current_time(RID timer)` -> float](#timer_get_current_timerid-timer---float)<br>
-&emsp;6.31\. [`timer_get_elapsed_time(RID timer)` -> float](#timer_get_elapsed_timerid-timer---float)<br>
-&emsp;6.32\. [`timer_get_name(RID timer)` -> StringName](#timer_get_namerid-timer---stringname)<br>
-&emsp;6.33\. [`timer_get_object(RID timer)` -> Object](#timer_get_objectrid-timer---object)<br>
-&emsp;6.34\. [`timer_get_tick_mode(RID timer)` -> int](#timer_get_tick_moderid-timer---int)<br>
-&emsp;6.35\. [`timer_get_time_left(RID timer)` -> float](#timer_get_time_leftrid-timer---float)<br>
-&emsp;6.36\. [`timer_get_total_time(RID timer)` -> float](#timer_get_total_timerid-timer---float)<br>
-&emsp;6.37\. [`timer_is_loop(RID timer)` -> bool](#timer_is_looprid-timer---bool)<br>
-&emsp;6.38\. [`timer_is_paused(RID timer)` -> bool](#timer_is_pausedrid-timer---bool)<br>
-&emsp;6.39\. [`timer_is_running(RID timer)` -> bool](#timer_is_runningrid-timer---bool)<br>
-&emsp;6.40\. [`timer_is_valid(RID timer)` -> bool](#timer_is_validrid-timer---bool)<br>
-&emsp;6.41\. [`timer_set_alerts(RID timer, PackedFloat64Array alerts)` -> void](#timer_set_alertsrid-timer-packedfloat64array-alerts---void)<br>
-&emsp;6.42\. [`timer_set_callback(RID timer, Callable callback)` -> void](#timer_set_callbackrid-timer-callable-callback---void)<br>
-&emsp;6.43\. [`timer_set_clock(RID timer, StringName clock)` -> void](#timer_set_clockrid-timer-stringname-clock---void)<br>
-&emsp;6.44\. [`timer_set_current_time(RID timer, float time_sec)` -> void](#timer_set_current_timerid-timer-float-time_sec---void)<br>
-&emsp;6.45\. [`timer_set_info(RID timer, TimerInfo info, bool include_clock)` -> void](#timer_set_inforid-timer-timerinfo-info-bool-include_clock---void)<br>
-&emsp;6.46\. [`timer_set_loop(RID timer, bool enable)` -> void](#timer_set_looprid-timer-bool-enable---void)<br>
-&emsp;6.47\. [`timer_set_name(RID timer, StringName name)` -> void](#timer_set_namerid-timer-stringname-name---void)<br>
-&emsp;6.48\. [`timer_set_object(RID timer, Object object)` -> void](#timer_set_objectrid-timer-object-object---void)<br>
-&emsp;6.49\. [`timer_set_paused(RID timer, bool paused)` -> void](#timer_set_pausedrid-timer-bool-paused---void)<br>
-&emsp;6.50\. [`timer_set_suspended(RID timer, bool suspended)` -> void](#timer_set_suspendedrid-timer-bool-suspended---void)<br>
-&emsp;6.51\. [`timer_set_tick_interval(RID timer, float interval_sec)` -> void](#timer_set_tick_intervalrid-timer-float-interval_sec---void)<br>
-&emsp;6.52\. [`timer_set_tick_mode(RID timer, int mode)` -> void](#timer_set_tick_moderid-timer-int-mode---void)<br>
-&emsp;6.53\. [`timer_set_time_scale(RID timer, float scale)` -> void](#timer_set_time_scalerid-timer-float-scale---void)<br>
-&emsp;6.54\. [`timer_set_total_time(RID timer, float time_sec)` -> void](#timer_set_total_timerid-timer-float-time_sec---void)<br>
-&emsp;6.55\. [`timer_start(RID timer)` -> void](#timer_startrid-timer---void)<br>
-&emsp;6.56\. [`timer_stop(RID timer)` -> void](#timer_stoprid-timer---void)<br>
-7\. [Guides](#guides)
+5\. [What Applies When](#what-applies-when)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [`add_clock(Clock clock)` -> void](#add_clockclock-clock---void)<br>
+&emsp;7.2\. [`clock_format(StringName name, String format)` -> String](#clock_formatstringname-name-string-format---string)<br>
+&emsp;7.3\. [`clock_get_datetime(StringName name)` -> Dictionary](#clock_get_datetimestringname-name---dictionary)<br>
+&emsp;7.4\. [`clock_get_datetime_at(StringName name, float time)` -> Dictionary](#clock_get_datetime_atstringname-name-float-time---dictionary)<br>
+&emsp;7.5\. [`clock_get_kind(StringName name)` -> int](#clock_get_kindstringname-name---int)<br>
+&emsp;7.6\. [`clock_get_progress(StringName name, int unit)` -> float](#clock_get_progressstringname-name-int-unit---float)<br>
+&emsp;7.7\. [`clock_get_time(StringName name)` -> float](#clock_get_timestringname-name---float)<br>
+&emsp;7.8\. [`clock_get_time_scale(StringName name)` -> float](#clock_get_time_scalestringname-name---float)<br>
+&emsp;7.9\. [`clock_is_paused(StringName name)` -> bool](#clock_is_pausedstringname-name---bool)<br>
+&emsp;7.10\. [`clock_set_paused(StringName name, bool paused)` -> void](#clock_set_pausedstringname-name-bool-paused---void)<br>
+&emsp;7.11\. [`clock_set_time(StringName name, float time_sec)` -> void](#clock_set_timestringname-name-float-time_sec---void)<br>
+&emsp;7.12\. [`clock_set_time_scale(StringName name, float scale)` -> void](#clock_set_time_scalestringname-name-float-scale---void)<br>
+&emsp;7.13\. [`create_timer(TimerInfo info)` -> TimerInstance](#create_timertimerinfo-info---timerinstance)<br>
+&emsp;7.14\. [`format_time(float seconds, String format, bool round_up)` -> String](#format_timefloat-seconds-string-format-bool-round_up---string)<br>
+&emsp;7.15\. [`free_rid(RID timer)` -> void](#free_ridrid-timer---void)<br>
+&emsp;7.16\. [`get_clocks()` -> StringName[]](#get_clocks---stringname)<br>
+&emsp;7.17\. [`get_state()` -> Dictionary](#get_state---dictionary)<br>
+&emsp;7.18\. [`get_timer(StringName name)` -> RID](#get_timerstringname-name---rid)<br>
+&emsp;7.19\. [`get_timer_count()` -> int](#get_timer_count---int)<br>
+&emsp;7.20\. [`get_timers()` -> RID[]](#get_timers---rid)<br>
+&emsp;7.21\. [`has_clock(StringName name)` -> bool](#has_clockstringname-name---bool)<br>
+&emsp;7.22\. [`pause_all_timers()` -> void](#pause_all_timers---void)<br>
+&emsp;7.23\. [`remove_clock(StringName name)` -> void](#remove_clockstringname-name---void)<br>
+&emsp;7.24\. [`resume_all_timers()` -> void](#resume_all_timers---void)<br>
+&emsp;7.25\. [`set_state(Dictionary state)` -> void](#set_statedictionary-state---void)<br>
+&emsp;7.26\. [`stop_all_timers()` -> void](#stop_all_timers---void)<br>
+&emsp;7.27\. [`timer_add_time(RID timer, float time_sec)` -> void](#timer_add_timerid-timer-float-time_sec---void)<br>
+&emsp;7.28\. [`timer_create()` -> RID](#timer_create---rid)<br>
+&emsp;7.29\. [`timer_get_clock(RID timer)` -> StringName](#timer_get_clockrid-timer---stringname)<br>
+&emsp;7.30\. [`timer_get_current_time(RID timer)` -> float](#timer_get_current_timerid-timer---float)<br>
+&emsp;7.31\. [`timer_get_elapsed_time(RID timer)` -> float](#timer_get_elapsed_timerid-timer---float)<br>
+&emsp;7.32\. [`timer_get_name(RID timer)` -> StringName](#timer_get_namerid-timer---stringname)<br>
+&emsp;7.33\. [`timer_get_object(RID timer)` -> Object](#timer_get_objectrid-timer---object)<br>
+&emsp;7.34\. [`timer_get_tick_mode(RID timer)` -> int](#timer_get_tick_moderid-timer---int)<br>
+&emsp;7.35\. [`timer_get_time_left(RID timer)` -> float](#timer_get_time_leftrid-timer---float)<br>
+&emsp;7.36\. [`timer_get_total_time(RID timer)` -> float](#timer_get_total_timerid-timer---float)<br>
+&emsp;7.37\. [`timer_is_loop(RID timer)` -> bool](#timer_is_looprid-timer---bool)<br>
+&emsp;7.38\. [`timer_is_paused(RID timer)` -> bool](#timer_is_pausedrid-timer---bool)<br>
+&emsp;7.39\. [`timer_is_running(RID timer)` -> bool](#timer_is_runningrid-timer---bool)<br>
+&emsp;7.40\. [`timer_is_valid(RID timer)` -> bool](#timer_is_validrid-timer---bool)<br>
+&emsp;7.41\. [`timer_set_alerts(RID timer, PackedFloat64Array alerts)` -> void](#timer_set_alertsrid-timer-packedfloat64array-alerts---void)<br>
+&emsp;7.42\. [`timer_set_callback(RID timer, Callable callback)` -> void](#timer_set_callbackrid-timer-callable-callback---void)<br>
+&emsp;7.43\. [`timer_set_clock(RID timer, StringName clock)` -> void](#timer_set_clockrid-timer-stringname-clock---void)<br>
+&emsp;7.44\. [`timer_set_current_time(RID timer, float time_sec)` -> void](#timer_set_current_timerid-timer-float-time_sec---void)<br>
+&emsp;7.45\. [`timer_set_info(RID timer, TimerInfo info, bool include_clock)` -> void](#timer_set_inforid-timer-timerinfo-info-bool-include_clock---void)<br>
+&emsp;7.46\. [`timer_set_loop(RID timer, bool enable)` -> void](#timer_set_looprid-timer-bool-enable---void)<br>
+&emsp;7.47\. [`timer_set_name(RID timer, StringName name)` -> void](#timer_set_namerid-timer-stringname-name---void)<br>
+&emsp;7.48\. [`timer_set_object(RID timer, Object object)` -> void](#timer_set_objectrid-timer-object-object---void)<br>
+&emsp;7.49\. [`timer_set_paused(RID timer, bool paused)` -> void](#timer_set_pausedrid-timer-bool-paused---void)<br>
+&emsp;7.50\. [`timer_set_suspended(RID timer, bool suspended)` -> void](#timer_set_suspendedrid-timer-bool-suspended---void)<br>
+&emsp;7.51\. [`timer_set_tick_interval(RID timer, float interval_sec)` -> void](#timer_set_tick_intervalrid-timer-float-interval_sec---void)<br>
+&emsp;7.52\. [`timer_set_tick_mode(RID timer, int mode)` -> void](#timer_set_tick_moderid-timer-int-mode---void)<br>
+&emsp;7.53\. [`timer_set_time_scale(RID timer, float scale)` -> void](#timer_set_time_scalerid-timer-float-scale---void)<br>
+&emsp;7.54\. [`timer_set_total_time(RID timer, float time_sec)` -> void](#timer_set_total_timerid-timer-float-time_sec---void)<br>
+&emsp;7.55\. [`timer_start(RID timer)` -> void](#timer_startrid-timer---void)<br>
+&emsp;7.56\. [`timer_stop(RID timer)` -> void](#timer_stoprid-timer---void)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
-`TimeServer` owns the timers of the project: `TimerInstance`s, and `Timer` nodes while `application/run/timer_nodes_use_time_server` is on (off by default: then `Timer` nodes run on Godot's own code path and are not timers of this server). Each timer is identified by an [RID]. The server is ticked once per process and per physics frame by the [SceneTree] after all `_process` callbacks, so a timer fires at the same point as a [SceneTreeTimer]. A timer started while the [SceneTree] processes nodes does not count that frame's delta, as a `Timer` node in Godot. Timers that end in the same frame fire in the order they were scheduled. `TimeServer` keeps the running game time; `Time` stays the stateless system clock and date converter. Every timer runs on a named clock. The built-in clocks cannot be removed or changed: `game` (process frames, stops while the tree is paused, follows `time_scale`), `physics` (the same in physics frames), `always` and `physics_always` (keep running while the tree is paused), `game_unscaled`, `physics_unscaled`, `always_unscaled` and `physics_always_unscaled` (ignore `time_scale`), and `real` (the system time, see `get_unix_time_from_system`). Your own clocks are added with `add_clock` or with `time/clocks`; see `Clock` for their kinds. All times of a timer (total time, tick interval, alerts) are in seconds of its clock, so a timer of 10800 seconds on a simulation clock that runs 60 times faster ends after 3 in-game hours. The server does not count down every timer each frame. A running timer stores only where it started on its clock. Each clock has one heap of event times (end, next tick, next alert). Per frame and clock the server compares the top of the heap with the clock, so a frame without events costs O(1) per clock regardless of how many timers run, and an event costs O(log N). A timer is either a countdown or a stopwatch (see `TimerTickMode`). The shown time is the time left for a countdown and the elapsed time for a stopwatch. Ticks and alerts are given in shown time. Events reach the owner of a timer through one [Callable] (see `timer_set_callback`), which receives the `TimerEvent` and the shown time. `Timer` and `TimerInstance` turn the events into signals. If the owner set with `timer_set_object` is a [RefCounted], the server keeps it alive while the timer is running. **Note:** The server and its timers must only be changed from the main thread; changes from other threads fail with an error. `Timer` nodes defer such calls to the main thread themselves.  [gdscript] func _ready(): var world = Clock.new() world.name = &"world" world.kind = Clock.CLOCK_KIND_SIMULATION world.time_scale = 60.0 # One real second is one in-game minute. TimeServer.add_clock(world) TimeServer.clock_unit_changed.connect(_on_clock_unit_changed) func _on_clock_unit_changed(clock, unit, value): if clock == &"world" and unit == Clock.CLOCK_UNIT_HOUR: print(TimeServer.clock_format(&"world", "{hh}:{mm}")) func _on_pause_menu_opened(): TimeServer.pause_all_timers() func _on_pause_menu_closed(): TimeServer.resume_all_timers() func start_cooldown(): var info = TimerInfo.new() info.total_time = 90.0 info.alerts = PackedFloat64Array([10.0]) var timer = TimeServer.create_timer(info) timer.start() await timer.timeout print(TimeServer.format_time(90.0)) # Prints "01:30". [/gdscript] [csharp] public override void _Ready() { var world = new Clock(); world.Name = "world"; world.Kind = Clock.ClockKind.Simulation; world.TimeScale = 60.0; // One real second is one in-game minute. TimeServer.AddClock(world); TimeServer.ClockUnitChanged += OnClockUnitChanged; } private void OnClockUnitChanged(StringName clock, Clock.ClockUnit unit, long value) { if (clock == "world" && unit == Clock.ClockUnit.Hour) { GD.Print(TimeServer.ClockFormat("world", "{hh}:{mm}")); } } private void OnPauseMenuOpened() { TimeServer.PauseAllTimers(); } private void OnPauseMenuClosed() { TimeServer.ResumeAllTimers(); } private async void StartCooldown() { var info = new TimerInfo(); info.TotalTime = 90.0; info.Alerts = new double[] { 10.0 }; TimerInstance timer = TimeServer.CreateTimer(info); timer.Start(); await ToSignal(timer, TimerInstance.SignalName.Timeout); GD.Print(TimeServer.FormatTime(90.0)); // Prints "01:30". } [/csharp] 
+`TimeServer` owns and ticks the timers of the project, each identified by an [RID].
+
+- Timers: every `TimerInstance`. A `Timer` node only while `application/run/timer_nodes_use_time_server` is on.
+- Ticked once per process and physics frame, after all `_process` callbacks.
+- Every timer runs on a named clock: a built-in one, or your own, added with `add_clock` or with `time/clocks`.
+- A timer is either a countdown or a stopwatch (see `TimerTickMode`).
+- `TimeServer` keeps the running game time; `Time` stays the stateless system clock and date converter.
 
 ## Methods
 
@@ -162,6 +170,28 @@ Owns every timer (`Timer` nodes and `TimerInstance`s) and the named clocks they 
 - `TIMER_EVENT_TICKED` = 4: A tick interval has passed. The shown time is passed along.
 - `TIMER_EVENT_ALERT_REACHED` = 5: An alert time was reached. The alert time is passed along.
 - `TIMER_EVENT_TIMEOUT` = 6: The timer reached its end. At most one timeout is emitted per timer and frame.
+
+## What Applies When
+
+| When | What applies |
+|---|---|
+| `application/run/timer_nodes_use_time_server` is off (the default) | `Timer` nodes run on Godot's own code path and are not timers of this server. |
+| The server is ticked | Once per process and per physics frame by the [SceneTree] after all `_process` callbacks, so a timer fires at the same point as a [SceneTreeTimer]. |
+| A timer is started while the [SceneTree] processes nodes | It does not count that frame's delta, as a `Timer` node in Godot. |
+| Timers end in the same frame | They fire in the order they were scheduled. |
+| Clock `game` | Process frames, stops while the tree is paused, follows `time_scale`. |
+| Clock `physics` | The same in physics frames. |
+| Clocks `always` and `physics_always` | Keep running while the tree is paused. |
+| Clocks `game_unscaled`, `physics_unscaled`, `always_unscaled` and `physics_always_unscaled` | Ignore `time_scale`. |
+| Clock `real` | The system time, see `get_unix_time_from_system`. |
+| A built-in clock (all of the above) | It cannot be removed or changed. |
+| Your own clock | Added with `add_clock` or with `time/clocks`; see `Clock` for their kinds. |
+| A timer on any clock | All times of a timer (total time, tick interval, alerts) are in seconds of its clock, so a timer of 10800 seconds on a simulation clock that runs 60 times faster ends after 3 in-game hours. |
+| A countdown | The shown time is the time left. Ticks and alerts are given in shown time. |
+| A stopwatch | The shown time is the elapsed time. Ticks and alerts are given in shown time. |
+| A frame without events | It costs O(1) per clock regardless of how many timers run: the server does not count down every timer each frame. A running timer stores only where it started on its clock. Each clock has one heap of event times (end, next tick, next alert). Per frame and clock the server compares the top of the heap with the clock. |
+| An event | It costs O(log N). |
+| A change from another thread | It fails with an error: the server and its timers must only be changed from the main thread. `Timer` nodes defer such calls to the main thread themselves. |
 
 ## Property Descriptions
 
@@ -334,7 +364,7 @@ Sets the alerts of `timer`, in shown time: the time left for a countdown, the el
 
 ### `timer_set_callback(RID timer, Callable callback)` -> void
 
-Sets the callable that receives the events of `timer`. It is called with the event (`TimerEvent`) and the shown time as arguments, only when something happens. Per frame and timer the order is alerts, tick, timeout.
+Sets the callable that receives the events of `timer`. It is called with the event (`TimerEvent`) and the shown time as arguments, only when something happens. Per frame and timer the order is alerts, tick, timeout. Events reach the owner of a timer through this one [Callable]; `Timer` and `TimerInstance` turn the events into signals.
 
 ### `timer_set_clock(RID timer, StringName clock)` -> void
 
@@ -391,6 +421,80 @@ Starts `timer` from the beginning and emits the started event.
 ### `timer_stop(RID timer)` -> void
 
 Stops `timer` and emits the stopped event. This does not emit a timeout.
+
+## Example
+
+**GDScript**
+```gdscript
+func _ready():
+	var world = Clock.new()
+	world.name = &"world"
+	world.kind = Clock.CLOCK_KIND_SIMULATION
+	world.time_scale = 60.0 # One real second is one in-game minute.
+	TimeServer.add_clock(world)
+	TimeServer.clock_unit_changed.connect(_on_clock_unit_changed)
+
+func _on_clock_unit_changed(clock, unit, value):
+	if clock == &"world" and unit == Clock.CLOCK_UNIT_HOUR:
+		print(TimeServer.clock_format(&"world", "{hh}:{mm}"))
+
+func _on_pause_menu_opened():
+	TimeServer.pause_all_timers()
+
+func _on_pause_menu_closed():
+	TimeServer.resume_all_timers()
+
+func start_cooldown():
+	var info = TimerInfo.new()
+	info.total_time = 90.0
+	info.alerts = PackedFloat64Array([10.0])
+	var timer = TimeServer.create_timer(info)
+	timer.start()
+	await timer.timeout
+	print(TimeServer.format_time(90.0)) # Prints "01:30".
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+	var world = new Clock();
+	world.Name = "world";
+	world.Kind = Clock.ClockKind.Simulation;
+	world.TimeScale = 60.0; // One real second is one in-game minute.
+	TimeServer.AddClock(world);
+	TimeServer.ClockUnitChanged += OnClockUnitChanged;
+}
+
+private void OnClockUnitChanged(StringName clock, Clock.ClockUnit unit, long value)
+{
+	if (clock == "world" && unit == Clock.ClockUnit.Hour)
+	{
+		GD.Print(TimeServer.ClockFormat("world", "{hh}:{mm}"));
+	}
+}
+
+private void OnPauseMenuOpened()
+{
+	TimeServer.PauseAllTimers();
+}
+
+private void OnPauseMenuClosed()
+{
+	TimeServer.ResumeAllTimers();
+}
+
+private async void StartCooldown()
+{
+	var info = new TimerInfo();
+	info.TotalTime = 90.0;
+	info.Alerts = new double[] { 10.0 };
+	TimerInstance timer = TimeServer.CreateTimer(info);
+	timer.Start();
+	await ToSignal(timer, TimerInstance.SignalName.Timeout);
+	GD.Print(TimeServer.FormatTime(90.0)); // Prints "01:30".
+}
+```
 
 ## Guides
 

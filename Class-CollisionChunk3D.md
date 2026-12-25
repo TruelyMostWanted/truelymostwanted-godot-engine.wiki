@@ -21,19 +21,20 @@ Joins the boxes of static bodies inside its area into larger boxes, apart for ea
 &emsp;5.1\. [baked](#baked)<br>
 6\. [Enumerations](#enumerations)<br>
 &emsp;6.1\. [SkipReason](#skipreason)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [collider_groups](#collider_groups)<br>
-&emsp;7.2\. [enabled](#enabled)<br>
-&emsp;7.3\. [size](#size)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [bake](#bake)<br>
-&emsp;8.2\. [get_merged_bodies](#get_merged_bodies)<br>
-&emsp;8.3\. [get_shape_count](#get_shape_count)<br>
-&emsp;8.4\. [get_skip_reason](#get_skip_reason)<br>
-&emsp;8.5\. [get_skipped_bodies](#get_skipped_bodies)<br>
-9\. [Decisions](#decisions)<br>
-10\. [Example](#example)<br>
-11\. [Guides](#guides)
+7\. [What Applies When](#what-applies-when)<br>
+8\. [Property Descriptions](#property-descriptions)<br>
+&emsp;8.1\. [collider_groups](#collider_groups)<br>
+&emsp;8.2\. [enabled](#enabled)<br>
+&emsp;8.3\. [size](#size)<br>
+9\. [Method Descriptions](#method-descriptions)<br>
+&emsp;9.1\. [bake](#bake)<br>
+&emsp;9.2\. [get_merged_bodies](#get_merged_bodies)<br>
+&emsp;9.3\. [get_shape_count](#get_shape_count)<br>
+&emsp;9.4\. [get_skip_reason](#get_skip_reason)<br>
+&emsp;9.5\. [get_skipped_bodies](#get_skipped_bodies)<br>
+10\. [Decisions](#decisions)<br>
+11\. [Example](#example)<br>
+12\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -45,30 +46,13 @@ Joins the boxes of static bodies inside its area into larger boxes, apart for ea
 
 ## Description
 
-Put the node next to the walls and set its [size](#size). It looks at every `StaticBody3D` below its parent. A body belongs to the chunk if the center of the box around all its shapes is in the area. It is never cut. An `AnimatableBody3D` is never taken, because it moves. If two areas overlap, the chunk that comes first in the scene tree takes the body.
+Put the node next to the walls and set its [size](#size). It joins the boxes of every `StaticBody3D` below its parent that is in the area.
 
-Only `BoxShape3D` is joined. Two boxes are joined if they form exactly one larger box: they lie side by side, have the same size at the seam and the same rotation. A turn by 90° counts as the same rotation. Gaps up to 1 mm are closed, larger ones stay open. A box inside another one disappears. Other shapes stay single, because merging does not make them faster.
-
-The game plays as before. So a body keeps its own collider if it cannot be merged safely, see [SkipReason](#skipreason). Bodies with other layers, masks, priority, friction, bounce, shape margin, solver bias or `input_ray_pickable` are merged separately.
-
-Walls in a group stay single, because a script may ask for the group at a hit. Write the group into [collider_groups](#collider_groups), and its walls become a collider of their own. A hit on it returns a `StaticBody3D` in that group, so `collider.is_in_group(&"wood")` works the same for merged and single walls. Only groups of the body itself count, not groups of its parent. Groups that start with `_` belong to the engine and do not count.
-
-Merging happens before the first physics step, and nothing is saved in the scene. The single nodes stay in the tree with their meshes, joints and navigation. Their properties do not change, only their shapes rest. In Jolt, resting bodies still count for the project setting `physics/jolt_physics_3d/limits/max_bodies`.
-
-A body that changes, is freed, or moves against the parent of the chunk leaves the chunk. Then the chunk is built again once, before the next physics step. Bodies that are added later keep their own collider until [bake](#bake) is called. The colliders follow the parent of the chunk, so a whole level can move.
-
-In the editor, the 3D view shows the merged boxes with a color per group, and the inspector shows the numbers and the reasons. If nothing is merged, the Scene dock warns: "No wall is merged. Move the area over static bodies with box shapes that are below the parent of this node." A second warning says: "Collider Groups has an empty, double or reserved name. It is ignored."
-
-For walls without a group, a hit returns the chunk as the collider. An `Area3D` reports it too. A collision exception or a ray that leaves out a single wall does not work on a merged one. Layer and mask of the hit body come from `PhysicsServer3D`, as with `GridMap`.
-
-For a listed group, a hit returns a hidden child of the chunk:
-
-- It has the layer, mask, priority and physics material of its walls. If they differ inside a group, there is one child per kind, all in the group.
-- `get_tree().get_nodes_in_group()` returns it too. Its parent is the chunk.
-- It exists only in the running game. It is not saved, not duplicated, and `get_children()` leaves it out.
-- If a script frees it, its walls get their own colliders back before the next physics step.
-
-It works the same in Godot Physics and in Jolt, on all platforms and on the web. Use it from the main thread only.
+- Only `BoxShape3D` is joined, and only if two boxes form exactly one larger box.
+- The game plays as before. So a body keeps its own collider if it cannot be merged safely, see [SkipReason](#skipreason).
+- Walls in a group stay single, unless the group is in [collider_groups](#collider_groups).
+- Merging happens before the first physics step, and nothing is saved in the scene.
+- It works the same in Godot Physics and in Jolt, on all platforms and on the web. Use it from the main thread only.
 
 ## Properties
 
@@ -112,6 +96,32 @@ Emitted after the chunk was built: at the start, after [bake](#bake), and after 
 | 0.4.0 | `SKIP_REASON_NO_GAIN` | 9 | No box of the body can be joined with another one. |
 | 0.4.0 | `SKIP_REASON_GROUP` | 10 | The body is in a group that is not in [collider_groups](#collider_groups), or in two that are. |
 
+## What Applies When
+
+| When | What applies |
+|---|---|
+| A `StaticBody3D` below the parent of the chunk | The chunk looks at every one. A body belongs to the chunk if the center of the box around all its shapes is in the area. It is never cut. |
+| An `AnimatableBody3D` | It is never taken, because it moves. |
+| Two areas overlap | The chunk that comes first in the scene tree takes the body. |
+| Two boxes lie side by side, with the same size at the seam and the same rotation | They are joined: they form exactly one larger box. A turn by 90° counts as the same rotation. |
+| A gap between two boxes | Gaps up to 1 mm are closed, larger ones stay open. |
+| A box inside another one | It disappears. |
+| A shape that is not a `BoxShape3D` | It stays single, because merging does not make them faster. |
+| Bodies with other layers, masks, priority, friction, bounce, shape margin, solver bias or `input_ray_pickable` | They are merged separately. |
+| A wall in a group that is not in [collider_groups](#collider_groups) | It stays single, because a script may ask for the group at a hit. |
+| A wall in a group of [collider_groups](#collider_groups) | The walls of the group become a collider of their own. |
+| After merging | The single nodes stay in the tree with their meshes, joints and navigation. Their properties do not change, only their shapes rest. |
+| Jolt | Resting bodies still count for the project setting `physics/jolt_physics_3d/limits/max_bodies`. |
+| A body changes, is freed, or moves against the parent of the chunk | It leaves the chunk. Then the chunk is built again once, before the next physics step. |
+| A body is added later | It keeps its own collider until [bake](#bake) is called. |
+| The parent of the chunk moves | The colliders follow it, so a whole level can move. |
+| In the editor | The 3D view shows the merged boxes with a color per group, and the inspector shows the numbers and the reasons. |
+| In the editor, nothing is merged | The Scene dock warns: "No wall is merged. Move the area over static bodies with box shapes that are below the parent of this node." |
+| A hit on a wall without a group | It returns the chunk as the collider. An `Area3D` reports it too. A collision exception or a ray that leaves out a single wall does not work on a merged one. Layer and mask of the hit body come from `PhysicsServer3D`, as with `GridMap`. |
+| A hit on a wall of a listed group | It returns a hidden child of the chunk: a `StaticBody3D` in that group, so `collider.is_in_group(&"wood")` works the same for merged and single walls. |
+| The hidden child of a listed group | It has the layer, mask, priority and physics material of its walls. If they differ inside a group, there is one child per kind, all in the group. `get_tree().get_nodes_in_group()` returns it too. Its parent is the chunk. It exists only in the running game. It is not saved, not duplicated, and `get_children()` leaves it out. |
+| A script frees the hidden child | Its walls get their own colliders back before the next physics step. |
+
 ## Property Descriptions
 
 ### collider_groups
@@ -119,7 +129,9 @@ Emitted after the chunk was built: at the start, after [bake](#bake), and after 
 
 The groups whose walls are merged, each into a collider of its own. The order does not matter. If the list is empty, every wall in a group stays single. A wall in two listed groups, or in a listed and another one, stays single too. The inspector suggests the global groups of the project.
 
-Assign a new list to change it in the game. `append()` on the returned one changes nothing. It takes effect with the next [bake](#bake). On invalid input: an empty name, a double one, or one that starts with `_` is ignored, the others work. A group without walls is no error.
+Write the group into the list, and its walls become a collider of their own. Only groups of the body itself count, not groups of its parent. Groups that start with `_` belong to the engine and do not count.
+
+Assign a new list to change it in the game. `append()` on the returned one changes nothing. It takes effect with the next [bake](#bake). On invalid input: an empty name, a double one, or one that starts with `_` is ignored, the others work. A group without walls is no error. In the editor, the Scene dock warns: "Collider Groups has an empty, double or reserved name. It is ignored."
 
 ### enabled
 `bool` **enabled**

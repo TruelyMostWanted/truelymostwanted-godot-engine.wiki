@@ -19,68 +19,54 @@ Base class of catalogs that store localized strings per key and locale.
 4\. [Signals](#signals)<br>
 &emsp;4.1\. [locale_loaded(locale: `String`)](#locale_loadedlocale-string)<br>
 5\. [Enumerations](#enumerations)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [channel](#channel)<br>
-&emsp;6.2\. [key_count](#key_count)<br>
-&emsp;6.3\. [locales](#locales)<br>
-&emsp;6.4\. [note_columns](#note_columns)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_key](#add_key)<br>
-&emsp;7.2\. [add_locale](#add_locale)<br>
-&emsp;7.3\. [clear](#clear)<br>
-&emsp;7.4\. [find_key](#find_key)<br>
-&emsp;7.5\. [get_entry](#get_entry)<br>
-&emsp;7.6\. [get_file_extensions](#get_file_extensions)<br>
-&emsp;7.7\. [get_key](#get_key)<br>
-&emsp;7.8\. [get_key_context](#get_key_context)<br>
-&emsp;7.9\. [get_missing_rows](#get_missing_rows)<br>
-&emsp;7.10\. [get_note](#get_note)<br>
-&emsp;7.11\. [get_translated_count](#get_translated_count)<br>
-&emsp;7.12\. [has_key](#has_key)<br>
-&emsp;7.13\. [has_locale](#has_locale)<br>
-&emsp;7.14\. [is_locale_loaded](#is_locale_loaded)<br>
-&emsp;7.15\. [load_from_file](#load_from_file)<br>
-&emsp;7.16\. [load_from_text](#load_from_text)<br>
-&emsp;7.17\. [load_locale](#load_locale)<br>
-&emsp;7.18\. [move_key](#move_key)<br>
-&emsp;7.19\. [remove_key](#remove_key)<br>
-&emsp;7.20\. [remove_locale](#remove_locale)<br>
-&emsp;7.21\. [rename_key](#rename_key)<br>
-&emsp;7.22\. [save_to_file](#save_to_file)<br>
-&emsp;7.23\. [set_entry](#set_entry)<br>
-&emsp;7.24\. [set_from_data_table](#set_from_data_table)<br>
-&emsp;7.25\. [set_note](#set_note)<br>
-&emsp;7.26\. [to_data_table](#to_data_table)<br>
-&emsp;7.27\. [to_text](#to_text)<br>
-&emsp;7.28\. [unload_locale](#unload_locale)<br>
-&emsp;7.29\. [validate](#validate)<br>
-8\. [Example](#example)<br>
-9\. [Guides](#guides)
+6\. [What Applies When](#what-applies-when)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [channel](#channel)<br>
+&emsp;7.2\. [key_count](#key_count)<br>
+&emsp;7.3\. [locales](#locales)<br>
+&emsp;7.4\. [note_columns](#note_columns)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [add_key](#add_key)<br>
+&emsp;8.2\. [add_locale](#add_locale)<br>
+&emsp;8.3\. [clear](#clear)<br>
+&emsp;8.4\. [find_key](#find_key)<br>
+&emsp;8.5\. [get_entry](#get_entry)<br>
+&emsp;8.6\. [get_file_extensions](#get_file_extensions)<br>
+&emsp;8.7\. [get_key](#get_key)<br>
+&emsp;8.8\. [get_key_context](#get_key_context)<br>
+&emsp;8.9\. [get_missing_rows](#get_missing_rows)<br>
+&emsp;8.10\. [get_note](#get_note)<br>
+&emsp;8.11\. [get_translated_count](#get_translated_count)<br>
+&emsp;8.12\. [has_key](#has_key)<br>
+&emsp;8.13\. [has_locale](#has_locale)<br>
+&emsp;8.14\. [is_locale_loaded](#is_locale_loaded)<br>
+&emsp;8.15\. [load_from_file](#load_from_file)<br>
+&emsp;8.16\. [load_from_text](#load_from_text)<br>
+&emsp;8.17\. [load_locale](#load_locale)<br>
+&emsp;8.18\. [move_key](#move_key)<br>
+&emsp;8.19\. [remove_key](#remove_key)<br>
+&emsp;8.20\. [remove_locale](#remove_locale)<br>
+&emsp;8.21\. [rename_key](#rename_key)<br>
+&emsp;8.22\. [save_to_file](#save_to_file)<br>
+&emsp;8.23\. [set_entry](#set_entry)<br>
+&emsp;8.24\. [set_from_data_table](#set_from_data_table)<br>
+&emsp;8.25\. [set_note](#set_note)<br>
+&emsp;8.26\. [to_data_table](#to_data_table)<br>
+&emsp;8.27\. [to_text](#to_text)<br>
+&emsp;8.28\. [unload_locale](#unload_locale)<br>
+&emsp;8.29\. [validate](#validate)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
-A `LocalizationCatalog` is a table: one row per key (a key and an optional context) and one column per locale. [TextLocalizationCatalog](Class-TextLocalizationCatalog) stores texts, [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog) stores localized resource paths. Rows are addressed by key and context, or by their row number (see `find_key()`).
+A `LocalizationCatalog` is a table: one row per key (a key and an optional context) and one column per locale. Rows are addressed by key and context, or by their row number (see `find_key()`).
 
-The data is stored compactly: every locale is one column of UTF-8 text with one 4-byte offset per row, so a message costs its text plus 4 bytes (instead of an interned [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) per message like in [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html)).
-
-**Files:** `load_from_file()` and `save_to_file()` choose the format by the file extension. The binary `.lcat` format stores one block per locale: a catalog loaded from it (also with `load()`) reads only the keys and the locale table; the text of a locale is read when it is first used, or with `load_locale()`. This keeps unused locales out of memory and works from the PCK and `user://` on every platform, including the Web.
-
-**Text formats** (`load_from_text()`, `to_text()`, `LocalizationCatalog.TextFormat`):
-
-- CSV: the layout of Godot's CSV translation importer. Column 0 holds the keys, every other column a locale. A `?context` column holds the context, a `?plural` column the plural key (text catalogs) and starts plural rows, a `?type` column holds the expected type (resource catalogs). Columns starting with `_` are translator notes (the importer ignores them), a row starting with `?pluralrule` holds the plural rule per locale. Translations are unescaped with `String.c_unescape()`, keys are not. The delimiter (`,`, `;` or tab) is the one found most often in the header row. Empty cells and empty locale columns are missing translations, not errors.
-- JSON, YAML, TOML, INI: one entry per key, `key: {locale: text}`; plural forms are an array. Fields starting with `_` are not locales: `_context`, `_key` (the key, when the entry name differs from it, as for `"BACK@menu"`), `_plural` (text catalogs) or `_type` (resource catalogs); other fields starting with `_` are translator notes. The entry `?catalog` holds `locales` (their order), `plural_rules` and `channel`. In INI, every key is a `[section]`.
-- XML: `<catalog locales="en,de"><message key="HELLO" context="menu"><text locale="de">Hallo</text></message></catalog>`, one `<text>` per plural form, `<plural_rule locale="de">` elements for the plural rules, `<note name="notes">` elements in a message for translator notes.
-
-**Translator notes:** columns or fields such as `_notes` or `_max_length` hold notes per key for translators and tools (see `get_note()`). They are kept by every text format and in `.tres`, but never written to `.lcat`, and a catalog loaded through [ResourceLoader](Class-ResourceLoader) outside the editor (as the localization servers do) skips them, so they cost no memory in a game. `load_from_file()` and `load_from_text()` always keep them.
-
-Saved as `.tres` or `.res`, a catalog stores all locales in one block (no loading per locale).
-
-**Editor:** a catalog opened in the inspector is edited in the Data Tables dock (one row per key, one column per locale and note column, the plural forms of a key in one cell, one per line, undo/redo); the inspector lists the missing keys per locale. In the FileSystem dock, "Use as Text Localization Catalog" / "Use as Resource Localization Catalog" adds data files to `ProjectSettings.internationalization/localization/catalog_manifests` and opens them; Project > Tools > "Convert Project Translations to Catalogs..." moves the translations and translation remaps of the Localization tab to catalogs. On export, text catalogs of the manifests are converted to `.lcat` (see `ProjectSettings.internationalization/localization/export/convert_text_to_binary`).
-
-**Note:** `.csv` files in a project are imported by the CSV translation importer. To read them at runtime with `load_from_file()`, set their import mode to "Keep File (exported as is)", or convert them to `.lcat`.
-
-**Note:** Reading the same catalog from several threads is safe (loading a locale is guarded by a lock); changing it while other threads read it is not.
+- [TextLocalizationCatalog](Class-TextLocalizationCatalog) stores texts, [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog) stores localized resource paths.
+- The data is stored compactly: every locale is one column of UTF-8 text with one 4-byte offset per row, so a message costs its text plus 4 bytes (instead of an interned [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) per message like in [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html)).
+- **Files:** `load_from_file()` and `save_to_file()` choose the format by the file extension.
+- The layout of each format, translator notes, the editor and threads: [What Applies When](#what-applies-when).
 
 ## Properties
 
@@ -140,6 +126,24 @@ Emitted on the main thread after the texts of `locale` were read from the `.lcat
   - `TEXT_FORMAT_XML = 3`: a `<catalog>` element with `<message>` elements.
   - `TEXT_FORMAT_TOML = 4`: one entry per key.
   - `TEXT_FORMAT_YAML = 5`: one entry per key.
+
+## What Applies When
+
+| When | What applies |
+|---|---|
+| The binary `.lcat` format | It stores one block per locale: a catalog loaded from it (also with `load()`) reads only the keys and the locale table; the text of a locale is read when it is first used, or with `load_locale()`. This keeps unused locales out of memory and works from the PCK and `user://` on every platform, including the Web. |
+| Saved as `.tres` or `.res` | A catalog stores all locales in one block (no loading per locale). |
+| `TEXT_FORMAT_CSV` (`load_from_text()`, `to_text()`, `LocalizationCatalog.TextFormat`) | The layout of Godot's CSV translation importer. Column 0 holds the keys, every other column a locale. A `?context` column holds the context, a `?plural` column the plural key (text catalogs) and starts plural rows, a `?type` column holds the expected type (resource catalogs). Columns starting with `_` are translator notes (the importer ignores them), a row starting with `?pluralrule` holds the plural rule per locale. Translations are unescaped with `String.c_unescape()`, keys are not. The delimiter (`,`, `;` or tab) is the one found most often in the header row. Empty cells and empty locale columns are missing translations, not errors. |
+| `TEXT_FORMAT_JSON`, `TEXT_FORMAT_YAML`, `TEXT_FORMAT_TOML`, `TEXT_FORMAT_INI` | One entry per key, `key: {locale: text}`; plural forms are an array. Fields starting with `_` are not locales: `_context`, `_key` (the key, when the entry name differs from it, as for `"BACK@menu"`), `_plural` (text catalogs) or `_type` (resource catalogs); other fields starting with `_` are translator notes. The entry `?catalog` holds `locales` (their order), `plural_rules` and `channel`. In INI, every key is a `[section]`. |
+| `TEXT_FORMAT_XML` | `<catalog locales="en,de"><message key="HELLO" context="menu"><text locale="de">Hallo</text></message></catalog>`, one `<text>` per plural form, `<plural_rule locale="de">` elements for the plural rules, `<note name="notes">` elements in a message for translator notes. |
+| Translator notes: columns or fields such as `_notes` or `_max_length` | They hold notes per key for translators and tools (see `get_note()`). They are kept by every text format and in `.tres`, but never written to `.lcat`. |
+| A catalog is loaded through [ResourceLoader](Class-ResourceLoader) outside the editor (as the localization servers do) | It skips the translator notes, so they cost no memory in a game. `load_from_file()` and `load_from_text()` always keep them. |
+| Editor: a catalog is opened in the inspector | It is edited in the Data Tables dock (one row per key, one column per locale and note column, the plural forms of a key in one cell, one per line, undo/redo); the inspector lists the missing keys per locale. |
+| Editor: "Use as Text Localization Catalog" / "Use as Resource Localization Catalog" in the FileSystem dock | It adds data files to `ProjectSettings.internationalization/localization/catalog_manifests` and opens them. |
+| Editor: Project > Tools > "Convert Project Translations to Catalogs..." | It moves the translations and translation remaps of the Localization tab to catalogs. |
+| On export | Text catalogs of the manifests are converted to `.lcat` (see `ProjectSettings.internationalization/localization/export/convert_text_to_binary`). |
+| A `.csv` file in a project | It is imported by the CSV translation importer. To read it at runtime with `load_from_file()`, set its import mode to "Keep File (exported as is)", or convert it to `.lcat`. |
+| Several threads | Reading the same catalog from several threads is safe (loading a locale is guarded by a lock); changing it while other threads read it is not. |
 
 ## Property Descriptions
 
@@ -258,7 +262,7 @@ Replaces the content of this catalog with the file at `path`. The extension sele
 ### load_from_text
 `Error` **load_from_text**(text: `String`, format: `LocalizationCatalog.TextFormat`)
 
-Replaces the content of this catalog with `text` in the text format `format`. See the class description for the layout of each format. CSV text uses the delimiter found in its header row; a catalog CSV always has a header row. The other text options are the Project Settings `filesystem/resources/text_formats/*`.
+Replaces the content of this catalog with `text` in the text format `format`. See [What Applies When](#what-applies-when) for the layout of each format. CSV text uses the delimiter found in its header row; a catalog CSV always has a header row. The other text options are the Project Settings `filesystem/resources/text_formats/*`.
 
 ### load_locale
 `Error` **load_locale**(locale: `String`)
