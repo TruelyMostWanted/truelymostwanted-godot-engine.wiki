@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **LAST UPDATED IN:** -<br>
-> **STATUS:** 🟢 Released<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURES:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
 
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
@@ -109,6 +109,10 @@ The same volume as a factor: 1 is unchanged, 0.5 is about half of the level. It 
 
 Runs "Set Volume" on this speaker. `AudioCommand.channel` is not read. A negative `fade_time` sets the value at once. A new move starts where the old one stands. The move runs in the process step of the speaker, so it waits in a pause unless `process_mode` says otherwise. The mix ramps the gain from the start to the end of each block, so nothing clicks; this ramp is new for every `volume_db` change of a speaker.
 
+The value moves evenly in dB, as on a channel and a player: from 0 to -12 dB in 1 s it stands at -3 dB after 0.25 s. Silence counts as -80 dB while it moves. `AudioCommand.fade_curve` is not read.
+
+Two speakers that swap dip half way. One goes from 0 to -80 dB, the other from -80 to 0 dB: both stand at -40 dB half way, so the song is nearly gone for a moment. Ends that lie closer together make the dip small: between 0 and -12 dB both stand at -6 dB. The numbers: [#1593](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1593), "Speakers", Limits.
+
 The heard volume adds up in dB: the player, then the bus, then the speaker. A player at +6 dB, a bus at -3 dB and a speaker at +2 dB give +5 dB, before distance.
 
 On invalid input, nothing changes:
@@ -130,6 +134,8 @@ Leaving the tree ends a move; the value stays where it stands. Threads: main thr
 `Error` **execute_commands**(commands: `AudioCommands`)
 
 Runs all commands in order. If one fails, the others still run. Returns `OK` or the first error. `null` gives an error and `ERR_INVALID_PARAMETER`.
+
+Nothing waits: every command runs inside this call, one right after the other, also when the one before started a move. So a list holds what happens at one moment: of two moves only the last one runs.
 
 ## Decisions
 
