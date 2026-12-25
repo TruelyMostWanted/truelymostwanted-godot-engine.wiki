@@ -82,7 +82,7 @@ print(world.get_displayed_environment().fog_density) # 0.045: half of the way.
 
 `bool` **is_transitioning**() const
 
-Returns `true` from a [transition_to](#transition_to) that started a change until that change has ended. It stays `true` while the game is paused during a change. After a change with a duration of 0 seconds it is `false` at once.
+Returns `true` from a [transition_to](#transition_to) that started a change until that change has ended. It stays `true` while the game is paused during a change. After a change with a duration of 0 seconds it is `false` at once, and [transition_finished](#transition_finishedenvironment-environment) still comes one frame later. Both hold together: a script that asks first does not wait, a script that only waits gets its signal.
 
 - **Wait for the end:** wait for [transition_finished](#transition_finishedenvironment-environment), not in a loop. The example stands there.
 - **Ask it once before the wait:** `false` right after `transition_to()` means that no change runs: the look was shown already, the change was a cut, or the call was refused. There is nothing to wait for.
@@ -232,14 +232,15 @@ Emitted once when a change has ended. `environment` is the look that is shown th
 | Case | The signal |
 |---|---|
 | A change started by [transition_to](#transition_to) has arrived | Once, with the look that arrived, in the frame the node shows `environment` itself again. |
-| A change with a duration of 0 seconds | Once, one frame after the call. The look shows in the frame of the call already. |
-| `environment` is set by hand during a change | Once, with the environment that was set. So a script that waits is never stuck. |
+| A change with a duration of 0 seconds | Once, one frame after the call. The look shows in the frame of the call already, and [is_transitioning](#is_transitioning) is `false` by then. |
+| `environment` is set by hand during a change | Once, with the environment that was set. So a script that waits is not stuck. |
 | Another change takes over a running one | Nothing for the change that was taken over. Once, at the end of the last one. |
 | Several calls of `transition_to()` in one frame | Once, for the last one. |
 | `transition_to()` with the look that is shown or coming | Nothing for this call. A change that runs still emits at its end. |
 | `transition_to()` with `null` as `environment` | Nothing for this call, only its error line. A change that runs still emits at its end. |
 | `environment` is set by hand while no change runs | Nothing. |
 | The game is paused during a change | Nothing while the change stands still. Once at its end, after the pause. |
+| The node is freed during a change | Nothing: a freed node sends no signal. A script that waits for it never goes on. |
 
 - **Ask before the wait:** if the look is shown already, `transition_to()` starts nothing and no signal comes. So ask [is_transitioning](#is_transitioning) once, as below.
 - **Test the look after the wait:** after another change took over, or after `environment` was set by hand, the signal brings that look, not the one the script asked for.
