@@ -1,7 +1,7 @@
 # Planned: Version 0.4.0
 
 *Planned for*<br>
-*Last updated on 2026-12-25*
+*Last updated on 2026-12-26*
 
 ![Banner of Truely 0.4.0](images/Whats-New/planned/banner-0.4.0.png)
 
@@ -318,7 +318,7 @@ In the editor `res://credits.txt` opens, in the exported game the text is empty 
 
 #### Improve the Create Table window for SQLite
 
-**State:** 🔵 Frozen · **Guide:** [Create SQLite tables](Create-SQLite-Tables) · **Issue:** [#1616](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1616)
+**State:** 🔵 Frozen · **ClassRef:** · **Guide:** [Create SQLite tables](Create-SQLite-Tables) · **Issue:** [#1616](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1616) · **PR:** [!2929](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2929)
 
 <a href="Create-SQLite-Tables"><img src="images/Create-Table/list-from-class.png" alt="Sketch of the New Table window: columns from a class, a trash button per column, and the tabs Column List and Advanced" width="100%"></a>
 
@@ -858,3 +858,4 @@ Without the editor, nobody refreshes the list of `class_name` classes. A `--head
 ## Later ideas
 
 - Nodes `AudioPlayer` and `VideoPlayer`: an idea for 0.4.1 or 0.5.0. Nothing is planned.
+OK
