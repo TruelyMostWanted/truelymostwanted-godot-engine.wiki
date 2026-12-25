@@ -41,7 +41,7 @@ An area that changes the look of the world softly when bodies walk in or out.
 
 ## Responsibility
 
-- **Does:** counts the bodies inside and starts the change of On Enter or of On Exit.
+- **Does:** counts the character bodies and rigid bodies inside and starts the change of On Enter or of On Exit.
 - **Does not:** mix the values or the sky (that is `transition_to()` of [WorldEnvironment](Class-WorldEnvironment#transition_to)), say how long it takes (that is [EnvironmentTransition](Class-EnvironmentTransition)), remember the look that was before, or change the look by the position inside.
 - **Used by:** level scenes, set in the inspector with no script, and the user's scripts.
 - **Data model:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011#issuecomment-8052976906), CONCEPT, section Data.
@@ -73,8 +73,9 @@ Lay one area over a whole place, such as a city, and give it a collision shape. 
 
 **When an event starts.** The trigger is the one of [AudioStreamTransitionArea3D](Class-AudioStreamTransitionArea3D#description).
 
-- The area counts the bodies inside: `body_entered` adds one, `body_exited` takes one off. Collision layer and mask say which bodies count, as for every `Area3D`. Other areas never count.
+- The area counts the bodies inside: `body_entered` adds one, `body_exited` takes one off. Only a `CharacterBody3D` and a `RigidBody3D` count, and every class built on them, such as `VehicleBody3D`. A `StaticBody3D`, an `AnimatableBody3D`, a `GridMap`, a CSG shape with collision, a `PhysicalBone3D`, a `SoftBody3D` and other areas never count. Collision layer and mask choose among the bodies that count.
 - Once at the end of a frame, it compares the count with [required_bodies](#required_bodies). Reached, and not entered yet: On Enter starts. No longer reached, and entered: On Exit starts.
+- Areas with an event in the same frame run in one order: first every On Exit, from the bottom of the scene tree to the top, then every On Enter, from the top to the bottom. The last one decides the look. 2D and 3D areas share this order.
 - A body that is set in and out again within one frame starts nothing. A body that is inside for exactly one frame starts On Enter, and On Exit one frame later.
 - Several collision shapes in one area are one place. Walking or jumping from one shape into the next starts nothing.
 - A teleport counts as walking in or out.
@@ -85,6 +86,9 @@ Lay one area over a whole place, such as a city, and give it a collision shape. 
 | Case | What starts |
 |---|---|
 | The scene starts with a body inside | On Enter, with its transition. |
+| The scene starts with a body inside two areas, one inside the other | On Enter of both in one frame, the upper area first: the look of the lower one comes. |
+| A body is set from an inner place into another place in one step | On Exit of the inner area, On Exit of the outer one, then On Enter of the new place: its look comes. |
+| A static body, an animatable body or a grid map lies inside | Nothing: it is not counted. |
 | A body inside is freed | It counts as walking out. |
 | The area or its level is removed with a body inside | Nothing. A running change goes on to its end, and the look stays. |
 | The area enters the tree again, also below another parent | It starts at zero: a body inside starts On Enter again. |
@@ -100,8 +104,8 @@ Lay one area over a whole place, such as a city, and give it a collision shape. 
 
 - **One area, one place:** the area covers the place, not its gate.
 - **Places side by side:** each area only has On Enter. Leave a gap between them that is wider than a body. Without the gap, who turns around in the overlap never left the first area, and no new enter starts.
-- **A place inside a place:** the inner area names the look of the outer place in On Exit. The outer area is never left, so it starts nothing meanwhile.
-- **Two areas that overlap:** the event that came last decides. There is no priority number.
+- **A place inside a place:** the inner area names the look of the outer place in On Exit. The outer area is never left, so it starts nothing meanwhile. The inner area stands below the outer one in the scene tree: a later sibling, or a child.
+- **Two areas that overlap:** the event that came last decides. There is no priority number. In one frame the order above decides.
 
 **If something is missing.** In the editor, the node shows a warning sign with one line per problem.
 
@@ -166,7 +170,7 @@ How long the way out takes, and with which curve. On invalid input: `null` means
 
 How many bodies must be inside. On Enter starts when the count reaches it, On Exit when the count falls below it again. With 1, a second body starts nothing. With 2, a co-op gate waits for both players, a third body starts nothing, and On Exit starts when only one is left.
 
-Setting it checks at once, not at the end of the frame: from 2 to 1 with one body inside starts On Enter, from 1 to 2 starts On Exit. While the area is outside the scene tree, cannot process or still waits its two physics frames, the new value counts at its next check.
+Setting it checks at once and for this area alone, not at the end of the frame: from 2 to 1 with one body inside starts On Enter, from 1 to 2 starts On Exit. While the area is outside the scene tree, cannot process or still waits its two physics frames, the new value counts at its next check.
 
 On invalid input: a value below 1 is stored as 1, with no error.
 
@@ -191,7 +195,7 @@ $TavernArea.exit_environment = preload("res://looks/city.tres") # The look outsi
 
 ### Which area decides when two overlap?
 
-The one whose event came last. A priority number would need a rule for every pair of places.
+The one whose event came last. A priority number would need a rule for every pair of places. Events of one frame run exits first, from the bottom of the scene tree, then enters from the top. So an inner place stands below its outer place.
 
 ### Is there a signal when a change starts?
 

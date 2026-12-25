@@ -36,7 +36,7 @@ A 2D area that changes the look of the world softly when bodies walk in or out.
 
 ## Responsibility
 
-- **Does:** counts the 2D bodies inside and starts the change of On Enter or of On Exit.
+- **Does:** counts the 2D character bodies and rigid bodies inside and starts the change of On Enter or of On Exit.
 - **Does not:** mix the values (that is `transition_to()` of [WorldEnvironment](Class-WorldEnvironment#transition_to)), say how long it takes (that is [EnvironmentTransition](Class-EnvironmentTransition)), remember the look that was before, or change the look by the position inside.
 - **Used by:** level scenes, set in the inspector with no script, and the user's scripts.
 - **Data model:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011#issuecomment-8052976906), CONCEPT, section Data.
@@ -45,8 +45,9 @@ A 2D area that changes the look of the world softly when bodies walk in or out.
 
 It works as [EnvironmentTransitionArea3D](Class-EnvironmentTransitionArea3D#description) does: the same two events, the same trigger, the same cases and the same rules for several places. Every member below has the same name, type and default. This page only says what differs in 2D.
 
-- **Base class:** an `Area2D`, so 2D bodies count, chosen by collision layer and mask.
+- **Base class:** an `Area2D`. Only a `CharacterBody2D` and a `RigidBody2D` count, and every class built on them, such as `PhysicalBone2D`, chosen by collision layer and mask. A `StaticBody2D`, an `AnimatableBody2D`, a `TileMapLayer` and other areas never count.
 - **Where the change runs:** in the same `WorldEnvironment`, the one of the world of its viewport. A scene without one gets it added, as in 3D.
+- **One order with 3D:** 2D and 3D areas with an event in the same frame run in the one order of [the 3D node](Class-EnvironmentTransitionArea3D#description).
 - **What is seen:** in 2D an `Environment` only shows with the background mode Canvas, mostly glow and color adjustments. They change softly, for example at a door.
 - **Engine:** it needs an engine with 2D physics, as `Area2D` does. A build without 3D has no `WorldEnvironment`, and so none of these classes.
 

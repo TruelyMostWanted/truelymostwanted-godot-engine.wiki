@@ -96,6 +96,7 @@ Changes the look softly from what is shown now to `environment`. [EnvironmentTra
 - **The start:** the look that is shown at the call. If the node has no environment, that is the fallback environment of the world (the project setting `rendering/environment/defaults/default_environment`), else an empty `Environment`.
 - **The same look again:** if `environment` is shown or coming already, nothing happens. A running change goes on and ends at its time. Looks are compared as resources: a duplicate counts as another look.
 - **During another change:** the new change starts at the values of that moment, with no jump. Only one change runs at a time.
+- **Several calls in one frame:** only the last one is seen. Each starts at the same look, so no value and no sky jumps.
 - **A duration of 0 seconds:** the new look shows in the same frame, with no error.
 - **The transition file:** duration, curve and ease are read at the call. Later edits count from the next call on.
 - **Paused:** the change stands still while the node cannot process, and goes on from the same values afterwards.

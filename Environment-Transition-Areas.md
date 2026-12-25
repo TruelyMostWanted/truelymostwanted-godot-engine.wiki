@@ -51,7 +51,7 @@ The area is an `Area3D` with two events, in a 2D game an `Area2D`. What differs 
 
 1. Select `City`, press **Add Child Node** and search for **EnvironmentTransitionArea3D**. Name it `CityArea`.
 2. Give it a shape over the whole city, not only over its gate. Add a **CollisionPolygon3D** below it and click the outline point by point. A **CollisionShape3D** with one box is the simplest.
-3. Under **Collision > Mask** choose the layer of your player character. Then an enemy or a crate does not change the look. Only bodies count, other areas never do.
+3. Under **Collision > Mask** choose the layer of your player character. Then an enemy or a crate does not change the look. Only a `CharacterBody3D` and a `RigidBody3D` count. Floors and houses built as static bodies, grid maps and other areas never do.
 
 ![Sketch of the 3D view: the area is a volume over the whole city, the body walks in on the road](images/Environment-Transition-Areas/view-3d.png)
 
@@ -185,7 +185,7 @@ gateArea.RequiredBodies = 2; // The look changes when both players are inside.
 
 ## Several places
 
-An area knows no neighbour. Every event is one change of the look, and the event that came last wins. That also holds for two areas that overlap: there is no priority.
+An area knows no neighbour. Every event is one change of the look, and the event that came last wins. That also holds for two areas that overlap: there is no priority. When several events come in the same frame, they run in a fixed order: first every **On Exit**, from the bottom of the Scene dock to the top, then every **On Enter**, from the top to the bottom.
 
 ### Places side by side
 
@@ -202,13 +202,17 @@ The legend in the picture names its numbers. It is drawn in 2D, in 3D it is the 
 
 ### A place inside a place
 
-A tavern stands in the city. `TavernArea` lies inside `CityArea` and names both ways: **On Enter** names `tavern.tres`, **On Exit** names `city.tres`, the look outside the tavern.
+A tavern stands in the city. `TavernArea` lies inside `CityArea` and names both ways: **On Enter** names `tavern.tres`, **On Exit** names `city.tres`, the look outside the tavern. In the Scene dock, `TavernArea` stands below `CityArea`.
 
-![Sketch of a tavern area inside the city area and the Inspector of both: On Exit of the tavern names city.tres](images/Environment-Transition-Areas/place-inside-a-place.png)
+![Sketch of the Scene dock with TavernArea below CityArea, a tavern area inside the city area, and the Inspector of both: On Exit of the tavern names city.tres](images/Environment-Transition-Areas/place-inside-a-place-v2.png)
 
-<!-- phase 2: screenshot images/Environment-Transition-Areas/place-inside-a-place.png -->
+<!-- phase 2: screenshot images/Environment-Transition-Areas/place-inside-a-place-v2.png -->
+
+The legend in the picture names its numbers. It is drawn in 2D, in 3D it is the same.
 
 Walking into the tavern starts only the tavern. The body is still inside the city, so the city starts nothing.
+
+With `TavernArea` below `CityArea`, loading a save inside the tavern shows the tavern, and a teleport out of it shows the place you land in.
 
 ### The same look in two places
 
@@ -218,7 +222,7 @@ It must be the same file. A duplicate of it counts as another look and starts a 
 
 ## In 2D
 
-In a 2D game take **EnvironmentTransitionArea2D**. It has the same fields, the same trigger and the same rules for several places, and it changes the look in the same `WorldEnvironment`.
+In a 2D game take **EnvironmentTransitionArea2D**. It has the same fields, the same trigger and the same rules for several places, and it changes the look in the same `WorldEnvironment`. Here a `CharacterBody2D` and a `RigidBody2D` count. A `TileMapLayer` never does.
 
 ![Sketch of the 2D view: the area lies over the whole city, the body crosses its edge, and the Environment has the background mode Canvas](images/Environment-Transition-Areas/view-2d.png)
 
@@ -315,8 +319,8 @@ The C# method needs `using System.Threading.Tasks;`.
 
 Walking in and out is the common case. These are the others a level meets:
 
-- **The game starts inside**, for example at a save point in the city: it counts as walking in. **On Enter** starts with its transition, not as a cut.
-- **A teleport** counts as walking in or out.
+- **The game starts inside**, for example at a save point in the city: it counts as walking in. **On Enter** starts with its transition, not as a cut. Inside two places at once, the lower area in the Scene dock wins.
+- **A teleport** counts as walking in or out. Out of a place inside a place, every **On Exit** runs before the **On Enter** of the new place.
 - **The pause menu** starts nothing. A change that runs stands still and goes on from the same look afterwards.
 - **A level that is switched off** (**Process > Mode** set to **Disabled**) and on again behaves like a pause.
 - **A body that leaves or is freed during the pause** starts **On Exit** once, after the game goes on.
@@ -345,9 +349,10 @@ A warning sign in the Scene dock says what an area lacks, one line per problem:
 | "The shape of "Walls" is a ConcavePolygonShape2D. It is hollow: ..." | Only its edges are found. Take a **CollisionPolygon2D** or a rectangle. |
 | ""Outline" is a CollisionPolygon2D in the build mode Segments. It is hollow: ..." | Set **Build Mode** of the polygon to **Solids**. |
 | The look changes back in the middle of the place | A hollow shape: the body counts as outside there. See the three lines above. |
-| Nothing changes when you walk in | **Collision > Mask** of the area does not hold the layer of the body, or **Required Bodies** is above 1. Or the camera has its own Environment: it shows no change. |
+| Nothing changes when you walk in | **Collision > Mask** of the area does not hold the layer of the body, or **Required Bodies** is above 1. Or the player is neither a character body nor a rigid body: an animatable body does not count. Or the camera has its own Environment: it shows no change. |
 | The city look stays after you walk out | **On Exit** has no Environment. Choose `field.tres` there, or let the next place name its look. |
 | The look stays the same after you turn around between two places | The two areas touch or overlap. Leave a gap that is wider than the body. |
+| The city look shows after you load a save inside the tavern | `TavernArea` stands above `CityArea` in the Scene dock. Move it below. |
 | The sky jumps once | A third sky came while two others were fading. Only the sky and its light jump. |
 | A cloud of fog appears or vanishes at once | A `FogVolume`. No change fades it: it shows as long as volumetric fog is on. |
 | One frame takes longer when a change starts or ends | A sky is shown for the first time, or two skies have another **Radiance Size**. See [The sky](#the-sky). |
