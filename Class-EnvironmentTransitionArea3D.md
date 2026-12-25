@@ -44,7 +44,7 @@ An area that changes the look of the world softly when bodies walk in or out.
 - **Does:** counts the character bodies and rigid bodies inside and starts the change of On Enter or of On Exit.
 - **Does not:** mix the values or the sky (that is `transition_to()` of [WorldEnvironment](Class-WorldEnvironment#transition_to)), say how long it takes (that is [EnvironmentTransition](Class-EnvironmentTransition)), remember the look that was before, or change the look by the position inside.
 - **Used by:** level scenes, set in the inspector with no script, and the user's scripts.
-- **Data model:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011#issuecomment-8052976906), CONCEPT, section Data.
+- **Data model:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011#issuecomment-8069057069), `EnvironmentTransitionAreaInternal`
 
 ## Description
 

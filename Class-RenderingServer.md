@@ -13,17 +13,12 @@ Draws everything that is visible, with or without nodes. This page lists only wh
 <!-- toc -->
 **Contents**
 
-1\. [Open Names](#open-names)<br>
-2\. [Decisions](#decisions)<br>
-&emsp;2.1\. [Why does a forgotten end not draw here?](#why-does-a-forgotten-end-not-draw-here)<br>
-3\. [Guides](#guides)<br>
-4\. [Planned Changes](#planned-changes)<br>
-&emsp;4.1\. [Version 0.4.0](#version-040)
+1\. [Decisions](#decisions)<br>
+&emsp;1.1\. [Why does a forgotten end not draw here?](#why-does-a-forgotten-end-not-draw-here)<br>
+2\. [Guides](#guides)<br>
+3\. [Planned Changes](#planned-changes)<br>
+&emsp;3.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
-
-## Open Names
-
-- `sky_set_blend(sky, material, weight)`: the proposal of [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011), short and beside `sky_set_material()`. Alternative: `sky_set_blend_material(sky, material, weight)`, which says what is set, as `sky_set_material()` does.
 
 ## Decisions
 
@@ -88,7 +83,6 @@ Shows the sky `sky` as a mix of two sky materials: its own, set with `sky_set_ma
 - **Skies that move:** both materials get the same `TIME`, the position and the sun lights. Clouds keep moving in both.
 - **Half and quarter resolution:** sky shaders with such passes mix too, in Forward+ and Mobile. Compatibility has no such passes.
 - **Renderers:** Forward+, Mobile and Compatibility, also on the web.
-- **The name:** it is a proposal, see [Open Names](#open-names).
 
 On invalid input: a `weight` outside of `0.0` to `1.0` is held at the nearer end. If `sky` is not a sky: prints an error, nothing happens.
 
@@ -174,7 +168,7 @@ public partial class Stars : Node2D
 - **Does:** draws one sky as a mix of two sky materials, in the background and in its light.
 - **Does not:** move the weight over time, or mix the other values of a look (that is `transition_to()` of [WorldEnvironment](Class-WorldEnvironment#transition_to)).
 - **Used by:** `WorldEnvironment`, on the working sky it owns. My script, when I hold a sky `RID` myself.
-- **Data model:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011#issuecomment-8052976906), CONCEPT, section Data.
+- **Data model:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011#issuecomment-8069057069), `SkyBlend`
 
 ##### Description
 In a game, use [`WorldEnvironment.transition_to()`](Class-WorldEnvironment#transition_to): it mixes the skies of two looks and never touches the `Sky` of the user. The call here is for a sky that I create myself.
@@ -216,3 +210,7 @@ public override void _ExitTree()
 ###### Why does the mix sit on a sky, and not on an environment?
 
 A sky of the user is never mixed: its light would flicker on the way back, and other viewports that show it would see the mix. So the mix needs a sky of its own, and the call belongs to the sky.
+
+###### Why is it called sky_set_blend?
+
+It is short and stands beside `sky_set_material()` in every list. Not taken: `sky_set_blend_material()`, which says what is set, as `sky_set_material()` does.

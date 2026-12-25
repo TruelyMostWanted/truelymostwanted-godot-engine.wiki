@@ -43,7 +43,7 @@ Says how long and with which curve one `Environment` changes into another.
 - **Does:** holds the duration, the curve and the ease of one change of the look.
 - **Does not:** know the two looks, or run the change (that is `transition_to()` of [WorldEnvironment](Class-WorldEnvironment#transition_to)). It does not start it on enter or exit either (that is [EnvironmentTransitionArea3D](Class-EnvironmentTransitionArea3D) and [EnvironmentTransitionArea2D](Class-EnvironmentTransitionArea2D)).
 - **Used by:** the two areas, `WorldEnvironment.transition_to()`, the user's script.
-- **Data model:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011#issuecomment-8052976906), `EnvironmentTransition`
+- **Data model:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011#issuecomment-8069057069), `EnvironmentTransition`
 
 ## Description
 

@@ -109,6 +109,7 @@ Changes the look softly from what is shown now to `environment`. [EnvironmentTra
 - **Several calls in one frame:** only the last one is seen. Each starts at the same look, so no value and no sky jumps.
 - **A duration of 0 seconds:** the new look shows in the same frame, with no error. The signal comes one frame later.
 - **The transition file:** duration, curve and ease are read at the call. Later edits count from the next call on.
+- **The file of the new look is edited during a change:** the change follows it in the next frame, and the end shows the file with no jump.
 - **Paused:** the change stands still while the node cannot process, and goes on from the same values afterwards.
 - **`environment` is set by hand during a change:** the change ends and emits [transition_finished](#transition_finishedenvironment-environment) inside that line. The new environment shows in the same frame, and no value of the old target comes later. The look that is coming too: set by hand, it ends its own change and shows in the same frame. Only `transition_to()` with that look does nothing.
 - **The caller is freed:** the change goes on to its end. It belongs to this node, not to the area or the script that started it.
@@ -122,7 +123,7 @@ On invalid input: `null` as `environment`, or a node outside the scene tree, giv
 | Value of the `Environment` | During the change |
 |---|---|
 | `float`, `Color`, and the whole number `ssr_max_steps` | Mixes evenly by the weight. |
-| A list, an on/off value, a texture: tonemapper, fog mode, background mode, reflections, color correction | Switches once, at half of the time. It is always one of the two. |
+| A list, an on/off value, a texture: tonemapper, fog mode, background mode, reflections, color correction | Switches once, at half of the time. It is always one of the two. Of the time, not of the weight: with the curve Quad and the ease In, a change of 3 s switches at 1.5 s, at weight 0.25. |
 | On/off of an effect with a strength: fog, volumetric fog, glow, SSAO, SSIL | Stays on while its strength moves to or from 0, see the strengths below. An effect that comes is on at once with strength 0. One that goes is off at the end. |
 | On/off of SDFGI, and of glow in the blend mode Replace | Switches once, at half of the time. Neither has a strength that equals off, see below. |
 | Adjustments | As an effect: brightness, contrast and saturation move to or from their neutral value 1.0. |
@@ -130,7 +131,7 @@ On invalid input: `null` as `environment`, or a node outside the scene tree, giv
 | SDFGI: cascades, cell size, Y scale, occlusion | Switch once, at half of the time. A mix would rebuild SDFGI in every frame. |
 | Sky rotation | Turns the short way: from 350 to 10 degrees it is 0 at half of the time, and 20 degrees in all. |
 | Sky | Fades, see below. |
-| The two numbers that name something: `background_camera_feed_id`, `background_canvas_max_layer` | Switch once, at half of the time. Still open with the person, see [the decisions of #3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011#issuecomment-8052976276). |
+| The two numbers that name something: `background_camera_feed_id`, `background_canvas_max_layer` | Switch once, at half of the time: 50 % the old number, 50 % the new one. From camera feed 1 to 3 it is 1, then 3, never 2. |
 
 **The strength of each effect.** These values move to or from 0 while an effect comes or goes.
 
@@ -156,6 +157,7 @@ On invalid input: `null` as `environment`, or a node outside the scene tree, giv
 
 - **Two skies:** the old sky and the new one are mixed by the weight, in the background and in the light that comes from the sky. So the light on the houses follows. In Forward+, Mobile, Compatibility and on the web.
 - **A plain color to a sky:** the background modes Color and Clear Color fade as a sky of one color. The first frame differs by at most 2 of 255 per channel from the frame before.
+- **Color and Clear Color in the two looks:** no sky is used. The background color mixes evenly between the two.
 - **Canvas, Keep, Camera Feed:** the background switches at half of the time.
 - **The same `Sky` in both looks:** nothing is mixed, and the change costs as one with no sky.
 - **A third sky during a change:** the old pair jumps once to its nearer sky, its light too. Then one pair fades, and at the end only the new sky is left. All other values never jump. In and out at one place has no jump.
@@ -290,7 +292,7 @@ The whole cutscene: [Environment transition areas](Environment-Transition-Areas#
 - **Does:** runs one soft change from the look that is shown to another `Environment`, and says when it has ended.
 - **Does not:** say how long it takes (that is [EnvironmentTransition](Class-EnvironmentTransition)), or start it when a body walks in (that is [EnvironmentTransitionArea3D](Class-EnvironmentTransitionArea3D) and [EnvironmentTransitionArea2D](Class-EnvironmentTransitionArea2D)).
 - **Used by:** the two areas, and the user's script, for example a cutscene.
-- **Data model:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011#issuecomment-8052976906), CONCEPT, section Data.
+- **Data model:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011#issuecomment-8069057069), `EnvironmentBlend`
 
 ##### Changed members
 
