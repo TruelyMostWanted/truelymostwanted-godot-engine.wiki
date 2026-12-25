@@ -52,15 +52,14 @@ An area that changes the look of the world softly when bodies walk in or out.
 
 ## Description
 
-Lay one area over a whole place, such as a city, and give it a collision shape. Fog, light and sky then change softly over time when bodies walk in or out, also while the player stands still. No script is needed.
+Lay one area with a collision shape over a place, such as a city. Fog, light and sky change softly when bodies walk in or out, also while the player stands still. No script is needed.
 
-- **Two events:** **On Enter** names the look that comes when bodies walk in ([enter_environment](#enter_environment)), **On Exit** the one that comes when they walk out ([exit_environment](#exit_environment)). How many bodies: [required_bodies](#required_bodies).
-- **An event:** an environment and a transition. With no environment it does nothing, with no error.
-- **The change:** the area calls the `WorldEnvironment` of its world. What mixes, what switches and how the sky fades stands in [transition_to](Class-WorldEnvironment#transition_to).
-- **Nothing is remembered:** On Exit names what comes then. There is no "back to what was before".
-- **Edge cases and warnings:** at the end of the page, under [Decisions](#decisions).
+- **Two events:** **On Enter** ([enter_environment](#enter_environment)) names the look that comes when bodies walk in, **On Exit** ([exit_environment](#exit_environment)) when they walk out. How many: [required_bodies](#required_bodies).
+- **The change:** the area calls [transition_to](Class-WorldEnvironment#transition_to) of its world's `WorldEnvironment`. What mixes, what switches and how the sky fades stands there.
+- **Nothing is remembered:** On Exit names what comes, never "what was before".
+- **Edge cases and warnings:** under [Decisions](#decisions).
 
-It works on all platforms and in the web export. It needs an engine with 3D physics, as `Area3D` does. Use it from the main thread.
+All platforms and the web export. It needs 3D physics, as `Area3D` does. Main thread only.
 
 ## Properties
 
@@ -96,7 +95,7 @@ On invalid input: `null` means that On Enter does nothing, with no error.
 
 - **In the inspector:** On Enter and On Exit are always open and have no arrow. The group Trigger with Required Bodies stands last and is closed. All four fields of a new node are empty.
 
-![The inspector of the area: On Enter, On Exit, Trigger](https://raw.githubusercontent.com/wiki/TruelyMostWanted/truelymostwanted-godot-engine/images/Environment-Transition-Areas/inspector-filled-v2.png)
+![The Scene dock and the inspector of the area: On Enter, On Exit and the group Trigger, opened here, with the data type of every field](https://raw.githubusercontent.com/wiki/TruelyMostWanted/truelymostwanted-godot-engine/images/Environment-Transition-Areas/inspector-filled-v3.png)
 
 ### enter_transition
 `EnvironmentTransition` **enter_transition** = `null`

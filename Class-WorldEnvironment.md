@@ -158,7 +158,7 @@ On invalid input: `null` as `environment`, or a node outside the scene tree, giv
 
 - **Two skies:** the old sky and the new one are mixed by the weight, in the background and in the light that comes from the sky. So the light on the houses follows. In Forward+, Mobile, Compatibility and on the web.
 - **A plain color to a sky:** the background modes Color and Clear Color fade as a sky of one color. The first frame differs by at most 2 of 255 per channel from the frame before.
-- **Color and Clear Color in the two looks:** no sky is used. The background color mixes evenly between the two. The color of Clear Color is the default clear color of the `RenderingServer`: the project setting `rendering/environment/defaults/default_clear_color`, or what `RenderingServer.set_default_clear_color()` set.
+- **Color and Clear Color in the two looks:** no sky is used. The background color mixes evenly between the two. The color of Clear Color is the default clear color of the `RenderingServer`: the project setting `rendering/environment/defaults/default_clear_color`, or what `RenderingServer.set_default_clear_color()` set. It is read in every frame of a change. It is no value of a look, so no copy holds it: a script that sets it during a change is followed, whichever of the two looks uses Clear Color.
 - **Canvas, Keep, Camera Feed:** the background switches at half of the time.
 - **The same `Sky` in both looks:** nothing is mixed, and the change costs as one with no sky.
 - **A third sky during a change:** the old pair jumps once to its nearer sky, its light too. Then one pair fades, and at the end only the new sky is left. All other values never jump. In and out at one place has no jump.
