@@ -19,8 +19,9 @@ An audio command is one action as data: play, next song, fade a speaker down. Th
 &emsp;4.3\. [3. Move the playlist](#3-move-the-playlist)<br>
 &emsp;4.4\. [4. Fade a speaker](#4-fade-a-speaker)<br>
 &emsp;4.5\. [5. Reach all radios at once](#5-reach-all-radios-at-once)<br>
-&emsp;4.6\. [When something goes wrong](#when-something-goes-wrong)<br>
-&emsp;4.7\. [C++ (GDExtension)](#c-gdextension)<br>
+&emsp;4.6\. [6. Change the station with a transition](#6-change-the-station-with-a-transition)<br>
+&emsp;4.7\. [When something goes wrong](#when-something-goes-wrong)<br>
+&emsp;4.8\. [C++ (GDExtension)](#c-gdextension)<br>
 5\. [Example](#example)<br>
 6\. [Further](#further)<br>
 7\. [Measurements](#measurements)
@@ -33,6 +34,7 @@ An audio command is one action as data: play, next song, fade a speaker down. Th
 | A jukebox or radio whose actions a modder can edit | `execute()` on the player, as on this page |
 | The same action on all radios of a level | `AudioStreamPlayerServer.execute()`, step 5 |
 | A speaker that gets quieter or louder over time | `execute()` on the speaker, step 4 |
+| A radio that changes its station as a transition file says | "Use Transition", step 6 |
 | A queue, one-shots or soundboard pads over all scenes | `AudioMixerServer`, see [[Audio-Commands]] |
 | A song changes on a button, without data | The playlist calls, see [[Audio-Playlist-Navigation]] |
 
@@ -71,11 +73,17 @@ command = 14
 volume_db = 0.0
 fade_time = 0.5
 
+[sub_resource type="AudioCommand" id="AudioCommand_s"]
+command_name = &"station_rock"
+command = 22
+stream_path = "res://audio/station_rock.tres"
+transition_path = "res://audio/station_change.tres"
+
 [resource]
-commands = Array[AudioCommand]([SubResource("AudioCommand_n"), SubResource("AudioCommand_r"), SubResource("AudioCommand_d"), SubResource("AudioCommand_u")])
+commands = Array[AudioCommand]([SubResource("AudioCommand_n"), SubResource("AudioCommand_r"), SubResource("AudioCommand_d"), SubResource("AudioCommand_u"), SubResource("AudioCommand_s")])
 ```
 
-In CSV the command is written by its name, such as `restart_track`. Lists of 0.3 load as before.
+In CSV the command is written by its name, such as `restart_track` or `use_transition`. `transition_path` is one more column in CSV and one more key in JSON and INI. Lists of 0.3 load as before, also without it.
 
 ## Use it
 
@@ -224,6 +232,36 @@ next->set("channel", StringName("Radio*"));
 Engine::get_singleton()->get_singleton("AudioStreamPlayerServer")->call("execute", next);
 ```
 
+### 6. Change the station with a transition
+
+"Use Transition" changes a player to the stream at **Stream Path**, as the [AudioStreamTransition](Class-AudioStreamTransition) file at **Transition Path** says: at once, both together, or one after the other. The inspector shows these two fields for it. Both are files: save the playlist of each station and the transition (see [[Stream-Transitions]]), and choose one station as **Stream** of `Radio`.
+
+**GDScript**
+```gdscript
+func _on_rock_pressed() -> void:
+	$Radio.execute(commands.find_command(&"station_rock"))
+```
+
+**C#**
+```csharp
+public void OnRockPressed()
+{
+    GetNode<AudioStreamPlayer3D>(path: "Radio").Execute(command: Commands.FindCommand(name: "station_rock"));
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+void Car::_on_rock_pressed() {
+	get_node<Node>("Radio")->call("execute", commands->call("find_command", StringName("station_rock")));
+}
+```
+
+- **The station plays already:** nothing changes, and there is no error. The song goes on where it is; "Cross Fade" would start it again. A station that still fades out gets loud again.
+- **The radio is silent:** the station starts at once, with the fade in of the transition file.
+- **Transition Path is empty:** the player finds the transition itself, in its lists, else a crossfade of one second.
+- **Many radios:** `AudioStreamPlayerServer.execute()` runs it too, as in step 5. A mixer channel and a speaker have no transition.
+
 ### When something goes wrong
 
 ![Sketch of the script editor with execute, two speakers, and three errors in the debugger](images/Audio-Commands-On-Players/script-and-errors.png)
@@ -235,6 +273,9 @@ Engine::get_singleton()->get_singleton("AudioStreamPlayerServer")->call("execute
 | "'Play' does not work on a speaker. Play the player of the bus 'Radio'." | A speaker is the box, the player starts the song. |
 | "'Stop All' works on AudioStreamPlayerServer." | A single player has no "all". |
 | Nothing changes, `ERR_UNCONFIGURED` | The node is not in the scene tree yet. |
+| "Use Transition" changes nothing, `ERR_INVALID_PARAMETER` | **Stream Path** is empty. The command needs it. |
+| "Use Transition" changes nothing, `ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED` | The file at **Stream Path** or **Transition Path** is missing or of the wrong kind. The old song goes on. |
+| "Use Transition" gives an error on a mixer channel or a speaker | Neither has a transition. Run it on a player or with `AudioStreamPlayerServer`. |
 | A field is missing in the inspector | The chosen command uses it nowhere. The value stays in the file. |
 | **Fade Time** has no effect on a player | A playlist move uses the change of the playlist; a channel reads it. |
 
@@ -255,7 +296,7 @@ A jukebox with a playlist and a car radio with two speakers, in GDScript and in 
 - Works on Windows, Linux, macOS, Android, iOS and the web, also without threads. A speaker move only sets a number, so it costs no mixing.
 - There is no way from a player straight to a speaker: the bus is the cable. Two players on one bus are heard in all its speakers.
 - Films have their own commands: see [[Video-Commands]].
-- Related: [[Audio-Commands]], [[Audio-Playlist-Navigation]], [[Audio-Speakers]], [[Controlling-All-Audio-Players]]
+- Related: [[Audio-Commands]], [[Audio-Playlist-Navigation]], [[Audio-Speakers]], [[Controlling-All-Audio-Players]], [[Stream-Transitions]]
 - Issue: [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 ## Measurements
