@@ -47,7 +47,7 @@ To make one, right-click a folder in the FileSystem dock, choose **Create New > 
 > Your files are never changed. While the look changes, the game shows a private copy, and at the end your file again.
 
 > [!TIP]
-> A scene without a `WorldEnvironment` works too: the area adds one. The change then starts at the look the scene showed, the default environment of the project (`rendering/environment/defaults/default_environment`), with no jump.
+> A scene without a `WorldEnvironment` works too: the area adds one. The change then starts at the look the scene showed, the default environment of the project (`rendering/environment/defaults/default_environment`), with no jump. The added one stays when the area or its level is removed, and goes with the scene.
 
 ## The area
 
@@ -147,6 +147,7 @@ The legend in the picture names its numbers.
 - **An effect that goes off gets weaker first.** If the city has no fog, the fog stays on while its density falls to 0, and goes off at the end. An effect that comes is on at once with a strength of 0. This holds for fog, volumetric fog, glow, SSAO and SSIL. Adjustments move to their neutral values, and a glow map stays as long as it has a strength.
 - **SDFGI and glow in the blend mode Replace switch once**, at half of the time. Neither has a strength that means off. SDFGI is rebuilt once: its cascades, cell size, Y scale and occlusion switch at the same moment.
 - **A `FogVolume` does not fade.** It has its own density, so it appears or vanishes at once when volumetric fog goes on or off.
+- **A look that a script edits during a change**, for example a time of day: the look that comes is followed, from the next frame. The look that goes stands still: an edit of its file moves nothing until that look is the target again, for example when the player turns around, or is set by hand. Only an edit of its sky material shows at once.
 
 > [!NOTE]
 > An effect that the player switched off for the whole game stays off during and after a change, see [[Render-Effect-Settings]]. A renderer that lacks an effect ignores its values, with no error.
@@ -157,6 +158,7 @@ The sky fades too, in Forward+, Mobile, Compatibility and in the web export.
 
 - **Two skies** are mixed in the background and in the light that comes from the sky. So the light on the houses follows.
 - **A plain background color** fades to a sky like a sky of one color.
+- **The backgrounds Color and Clear Color in the two looks** use no sky: the color mixes evenly. **Clear Color** shows the default clear color of the project. A script that sets it during a change, with `RenderingServer.set_default_clear_color()`, is followed.
 - **A sky that moves** keeps moving: the clouds drift on and the sun stays, in both skies. Sky shaders that draw at half or quarter resolution fade as well.
 - **Skies that are turned** turn together, the short way: from 350 to 10 degrees that is 20 degrees.
 - **The same sky file in both looks** is not mixed. Such a change costs as one with no sky.
@@ -506,9 +508,11 @@ Walking in and out is the common case. These are the others a level meets:
 
 - **The game starts inside**, for example at a save point in the city: it counts as walking in. **On Enter** starts with its transition, not as a cut. For a cut see [After a load or a teleport](#after-a-load-or-a-teleport). Inside two places at once, the lower area in the Scene dock wins.
 - **A teleport** counts as walking in or out. Out of a place inside a place, every **On Exit** runs before the **On Enter** of the new place.
+- **A body that is set in and out again within one frame** starts nothing. One that is inside for exactly one frame starts **On Enter**, and **On Exit** one frame later.
 - **The pause menu** starts nothing. A change that runs stands still and goes on from the same look afterwards.
 - **A level that is switched off** (**Process > Mode** set to **Disabled**) and on again behaves like a pause.
 - **A body that leaves or is freed during the pause** starts **On Exit** once, after the game goes on.
+- **After a pause, or when a level is switched on again,** the area waits two physics frames and then checks once.
 - **A body that is freed inside** counts as walking out.
 - **The area or its level is removed** with the player inside: no **On Exit** starts. A change that runs goes on to its end, and the look stays.
 - **The area comes into the tree again**, also below another parent: a body inside starts **On Enter** again.
@@ -516,7 +520,7 @@ Walking in and out is the common case. These are the others a level meets:
 - **The scene changes** during a change: the new scene shows its own look from its first frame.
 - **In the editor** nothing changes the look, also with a body inside the area.
 
-All cases stand in the table of [[Class-EnvironmentTransitionArea3D]].
+All cases stand in the [table of the class page](Class-EnvironmentTransitionArea3D#what-starts-in-which-case).
 
 ## When something goes wrong
 
@@ -530,7 +534,7 @@ A warning sign in the Scene dock says what an area lacks, one line per problem:
 |---|---|
 | "On Enter and On Exit have no Environment, so this area changes nothing. Set an Environment in one of them." | A new node. Choose an Environment in **On Enter** or **On Exit**. One is enough, and a transition is never required. |
 | "On Enter: the Environment has the background mode Sky. In 2D an Environment only shows with the mode Canvas." | 2D only. Set **Background > Mode** of that file to **Canvas**. The line names the event and the mode. |
-| "The shape of "Walls" is a ConcavePolygonShape3D. It is hollow: ..." | A body in the middle is not found. Take a **CollisionPolygon3D** or a box. |
+| "The shape of "Walls" is a ConcavePolygonShape3D. It is hollow: ..." | A body is found only at the surface: with Jolt from both sides, with Godot Physics only from outside. In the middle it is never found. Take a **CollisionPolygon3D** or a box. |
 | "The shape of "Walls" is a ConcavePolygonShape2D. It is hollow: ..." | Only its edges are found. Take a **CollisionPolygon2D** or a rectangle. |
 | ""Outline" is a CollisionPolygon2D in the build mode Segments. It is hollow: ..." | Set **Build Mode** of the polygon to **Solids**. |
 | The look changes back in the middle of the place | A hollow shape: the body counts as outside there. See the three lines above. |
