@@ -32,22 +32,14 @@ An area that changes the streams of audio players when bodies walk in or out.
 &emsp;6.2\. [exit_change_count](#exit_change_count)<br>
 &emsp;6.3\. [required_bodies](#required_bodies)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [get_enter_change_action](#get_enter_change_action)<br>
-&emsp;7.2\. [get_enter_change_players](#get_enter_change_players)<br>
-&emsp;7.3\. [get_enter_change_stream](#get_enter_change_stream)<br>
-&emsp;7.4\. [get_enter_change_transition](#get_enter_change_transition)<br>
-&emsp;7.5\. [get_exit_change_action](#get_exit_change_action)<br>
-&emsp;7.6\. [get_exit_change_players](#get_exit_change_players)<br>
-&emsp;7.7\. [get_exit_change_stream](#get_exit_change_stream)<br>
-&emsp;7.8\. [get_exit_change_transition](#get_exit_change_transition)<br>
-&emsp;7.9\. [has_enter_change](#has_enter_change)<br>
-&emsp;7.10\. [has_exit_change](#has_exit_change)<br>
-&emsp;7.11\. [remove_enter_change](#remove_enter_change)<br>
-&emsp;7.12\. [remove_exit_change](#remove_exit_change)<br>
-&emsp;7.13\. [set_enter_change](#set_enter_change)<br>
-&emsp;7.14\. [set_enter_fade_out](#set_enter_fade_out)<br>
-&emsp;7.15\. [set_exit_change](#set_exit_change)<br>
-&emsp;7.16\. [set_exit_fade_out](#set_exit_fade_out)<br>
+&emsp;7.1\. [get_enter_change_stream](#get_enter_change_stream)<br>
+&emsp;7.2\. [get_exit_change_stream](#get_exit_change_stream)<br>
+&emsp;7.3\. [remove_enter_change](#remove_enter_change)<br>
+&emsp;7.4\. [remove_exit_change](#remove_exit_change)<br>
+&emsp;7.5\. [set_enter_change](#set_enter_change)<br>
+&emsp;7.6\. [set_enter_fade_out](#set_enter_fade_out)<br>
+&emsp;7.7\. [set_exit_change](#set_exit_change)<br>
+&emsp;7.8\. [set_exit_fade_out](#set_exit_fade_out)<br>
 8\. [Decisions](#decisions)<br>
 &emsp;8.1\. [Why do scripts name the player and not a row number?](#why-do-scripts-name-the-player-and-not-a-row-number)<br>
 &emsp;8.2\. [Does the area remember what played before?](#does-the-area-remember-what-played-before)<br>
@@ -71,7 +63,7 @@ Lay one area over a whole place, such as a city, and give it a collision shape. 
 
 | Field | Property | Type | Default |
 |---|---|---|---|
-| Player | `enter_changes/<n>/player` | `NodePath` from the area to an `AudioStreamPlayer`, `AudioStreamPlayer2D` or `AudioStreamPlayer3D` | empty |
+| Player | `enter_changes/<n>/player` | `NodePath` from the area to an `AudioStreamPlayer`, `AudioStreamPlayer2D` or `AudioStreamPlayer3D`, or the path of an autoload, such as `/root/GameMusic`, and below it | empty |
 | Action | `enter_changes/<n>/action` | [Action](#enum-action) | `ACTION_CHANGE_STREAM` in On Enter, `ACTION_FADE_OUT` in On Exit |
 | Stream | `enter_changes/<n>/stream` | `AudioStream`, a file or one built into the scene | `null` |
 | Transition | `enter_changes/<n>/transition` | [AudioStreamTransition](Class-AudioStreamTransition) | `null` |
@@ -79,8 +71,9 @@ Lay one area over a whole place, such as a city, and give it a collision shape. 
 - **On Exit:** the same fields as `exit_changes/<n>/...`.
 - **Fade Out:** the row hides Stream. A stream that was set stays saved and is not used.
 - **By script:** name the player, never a row number, see [set_enter_change](#set_enter_change). The four properties are the saved form.
-- **In C#:** the fields of a row are no properties. The methods are the whole API.
+- **In C#:** the fields of a row are no properties. The methods are the whole API. A field with no method is read with `Get("enter_changes/0/player")`.
 - **On invalid input:** an `action` that is no value of [Action](#enum-action) gives an error and changes nothing.
+- **A player outside the level:** make it an autoload and type its path, `/root/GameMusic`, with Edit in the menu of the field. The editor accepts the path of an autoload.
 
 **What a change does.** The area calls the player once and holds no fade itself.
 
@@ -91,14 +84,15 @@ Lay one area over a whole place, such as a city, and give it a collision shape. 
 
 - **The rest is the player's:** a silent player starts the stream with its fade in. The same stream goes on and does not start again. A stream that fades out gets loud again. See [transition_to](Class-AudioStreamPlayer#transition_to).
 - **Fade Out on a silent player:** nothing happens, and there is no error.
-- **Nothing is remembered:** every event is a new call, and the last call to a player wins. That holds for two areas that overlap and change the same player too.
+- **Nothing is remembered:** every event is a new call, and the last call to a player wins. That holds for two areas that overlap and change the same player too. In one frame the order below decides.
 - **Read at the event:** a change that is set while bodies are inside counts from the next event on.
 
 **When an event starts.**
 
-- The area counts the bodies inside: `body_entered` adds one, `body_exited` takes one off. Collision layer and mask say which bodies count, as for every `Area3D`. Other areas never count.
+- The area counts the bodies inside. Only a `CharacterBody3D` and a `RigidBody3D` count, and classes that extend them, such as `VehicleBody3D`. Collision layer and mask choose among them. A `StaticBody3D`, an `AnimatableBody3D`, a `GridMap`, a `PhysicalBone3D` and other areas never count.
 - Once at the end of a frame, it compares the count with [required_bodies](#required_bodies). Reached, and not entered yet: On Enter starts. No longer reached, and entered: On Exit starts.
 - All changes of the event start in that frame, in the order of the rows.
+- Several areas that start in the same frame are decided together: first every On Exit, from the lowest area in the scene tree to the highest, then every On Enter, from the highest to the lowest. So an area inside another one stands below it in the tree. 2D and 3D areas are decided together.
 - A body that leaves and comes back within one frame starts nothing.
 - Several collision shapes in one area are one place. Going from one shape into the next starts nothing.
 - The check runs only while the area is inside the scene tree and can process, see `process_mode`.
@@ -116,6 +110,10 @@ Lay one area over a whole place, such as a city, and give it a collision shape. 
 | A body leaves or is freed while the area is switched off | On Exit, once, after it is on again. |
 | `monitoring` is set to `false` with a body inside | On Exit, once. Set to `true` again with the body still inside: On Enter, once. |
 | The scene is open in the editor | Nothing, ever. |
+| A floor, houses or a grid map inside the area | Nothing. They never count. |
+| A character built as an `AnimatableBody3D` walks in | Nothing. Build it as a `CharacterBody3D`. |
+| The game is loaded with a body inside two areas, one inside the other | On Enter of both, the outer one first: the inner one wins on a player both change. |
+| A teleport out of two areas into a third | On Exit of both, then On Enter of the third: its change wins. |
 
 **If something is missing.** In the game, a change is skipped with one error that names the area, and the other changes still start, if:
 
@@ -127,11 +125,12 @@ In the editor, the node shows a warning sign with one line per problem:
 | Problem | The line names |
 |---|---|
 | On Enter and On Exit have no rows | that the area changes nothing |
-| A row has no player: none is set, the node was deleted, or it is no audio player | the event and the row, counted from 1 |
+| A row has no player: none is set, the node was deleted, it is no audio player, or the path starts with `/root/` and names no autoload | the event and the row, counted from 1 |
 | A row with Change Stream has no stream | the event and the row, counted from 1 |
 | A shape of the area is a `ConcavePolygonShape3D` | the node of the shape |
 
-- **Hollow shapes:** a `ConcavePolygonShape3D` finds a body only at its surface, not in the middle. So the place would count as empty while somebody stands in it.
+- **No warning for an autoload:** a path to an autoload or below it. Whether that node is an audio player shows in the game.
+- **Hollow shapes:** a `ConcavePolygonShape3D` finds a body only while it touches the surface: with Jolt from both sides, with Godot Physics only from outside. In the middle it is never found. So the place would count as empty while somebody stands in it.
 - **No warning:** boxes, `CollisionPolygon3D` and all other solid shapes. A `HeightMapShape3D` gives none either.
 - **The texts:** word for word in [#3014](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3014), block "Every text, as the user reads it".
 
@@ -151,16 +150,8 @@ It works on all platforms and in the web export. It needs an engine with 3D phys
 
 | Version | Return | Signature |
 |---|---|---|
-| 0.4.0 | `Action` | [get_enter_change_action](#get_enter_change_action)(player: `NodePath`) const |
-| 0.4.0 | `Array[NodePath]` | [get_enter_change_players](#get_enter_change_players)() const |
 | 0.4.0 | `AudioStream` | [get_enter_change_stream](#get_enter_change_stream)(player: `NodePath`) const |
-| 0.4.0 | `AudioStreamTransition` | [get_enter_change_transition](#get_enter_change_transition)(player: `NodePath`) const |
-| 0.4.0 | `Action` | [get_exit_change_action](#get_exit_change_action)(player: `NodePath`) const |
-| 0.4.0 | `Array[NodePath]` | [get_exit_change_players](#get_exit_change_players)() const |
 | 0.4.0 | `AudioStream` | [get_exit_change_stream](#get_exit_change_stream)(player: `NodePath`) const |
-| 0.4.0 | `AudioStreamTransition` | [get_exit_change_transition](#get_exit_change_transition)(player: `NodePath`) const |
-| 0.4.0 | `bool` | [has_enter_change](#has_enter_change)(player: `NodePath`) const |
-| 0.4.0 | `bool` | [has_exit_change](#has_exit_change)(player: `NodePath`) const |
 | 0.4.0 | `void` | [remove_enter_change](#remove_enter_change)(player: `NodePath`) |
 | 0.4.0 | `void` | [remove_exit_change](#remove_exit_change)(player: `NodePath`) |
 | 0.4.0 | `void` | [set_enter_change](#set_enter_change)(player: `NodePath`, stream: `AudioStream`, transition: `AudioStreamTransition` = null) |
@@ -218,87 +209,23 @@ $GateArea.required_bodies = 2 # The music changes when both players are inside.
 
 ## Method Descriptions
 
-### get_enter_change_action
-
-`Action` **get_enter_change_action**(player: `NodePath`) const
-
-Returns the action of the change that On Enter has for `player`.
-
-On invalid input: if On Enter has no change of that player, it gives an error and returns `ACTION_CHANGE_STREAM`. Ask [has_enter_change](#has_enter_change) first.
-
-### get_enter_change_players
-
-`Array[NodePath]` **get_enter_change_players**() const
-
-Returns the players of the changes of On Enter, in the order of the rows. A row without a player is left out. The array is a copy.
-
-On invalid input: it takes no value. While On Enter has no change with a player, the array is empty.
-
 ### get_enter_change_stream
 
 `AudioStream` **get_enter_change_stream**(player: `NodePath`) const
 
 Returns the stream of the change that On Enter has for `player`. It is `null` after [set_enter_fade_out](#set_enter_fade_out).
 
-On invalid input: if On Enter has no change of that player, it gives an error and returns `null`.
+On invalid input: if On Enter has no change of that player, it returns `null`. There is no error.
 
 ```gdscript
 print(city_area.get_enter_change_stream(^"../Music") == city) # true
 ```
-
-### get_enter_change_transition
-
-`AudioStreamTransition` **get_enter_change_transition**(player: `NodePath`) const
-
-Returns the transition of the change that On Enter has for `player`, or `null` if it has none.
-
-On invalid input: if On Enter has no change of that player, it gives an error and returns `null`.
-
-### get_exit_change_action
-
-`Action` **get_exit_change_action**(player: `NodePath`) const
-
-As [get_enter_change_action](#get_enter_change_action), for On Exit.
-
-On invalid input: the same as there. It returns `ACTION_CHANGE_STREAM` too.
-
-### get_exit_change_players
-
-`Array[NodePath]` **get_exit_change_players**() const
-
-As [get_enter_change_players](#get_enter_change_players), for On Exit.
-
-On invalid input: the same as there.
 
 ### get_exit_change_stream
 
 `AudioStream` **get_exit_change_stream**(player: `NodePath`) const
 
 As [get_enter_change_stream](#get_enter_change_stream), for On Exit.
-
-On invalid input: the same as there.
-
-### get_exit_change_transition
-
-`AudioStreamTransition` **get_exit_change_transition**(player: `NodePath`) const
-
-As [get_enter_change_transition](#get_enter_change_transition), for On Exit.
-
-On invalid input: the same as there.
-
-### has_enter_change
-
-`bool` **has_enter_change**(player: `NodePath`) const
-
-Returns `true` if On Enter has a change of `player`.
-
-On invalid input: an empty path returns `false`. There is never an error.
-
-### has_exit_change
-
-`bool` **has_exit_change**(player: `NodePath`) const
-
-As [has_enter_change](#has_enter_change), for On Exit.
 
 On invalid input: the same as there.
 
@@ -413,7 +340,7 @@ func _ready() -> void:
 	city_area.set_exit_fade_out(^"../Music", _fade(5.0))
 	city_area.set_exit_change(^"../Rain", rain, _fade(8.0))
 
-	print(city_area.has_enter_change(^"../Rain")) # true
+	print(city_area.get_enter_change_stream(^"../Music") == city) # true
 
 func _fade(seconds: float) -> AudioStreamTransition:
 	var transition := AudioStreamTransition.new()
@@ -435,8 +362,7 @@ public override void _Ready()
     cityArea.SetExitFadeOut(player: "../Music", transition: Fade(seconds: 5.0f));
     cityArea.SetExitChange(player: "../Rain", stream: rain, transition: Fade(seconds: 8.0f));
 
-    bool changesStream = cityArea.GetEnterChangeAction(player: "../Music")
-        == AudioStreamTransitionArea3D.Action.ChangeStream; // true
+    GD.Print(cityArea.GetEnterChangeStream(player: "../Music") == city); // True
 }
 
 private static AudioStreamTransition Fade(float seconds)

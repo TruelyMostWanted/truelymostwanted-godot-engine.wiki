@@ -32,22 +32,14 @@ A 2D area that changes the streams of audio players when bodies walk in or out.
 &emsp;6.2\. [exit_change_count](#exit_change_count)<br>
 &emsp;6.3\. [required_bodies](#required_bodies)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [get_enter_change_action](#get_enter_change_action)<br>
-&emsp;7.2\. [get_enter_change_players](#get_enter_change_players)<br>
-&emsp;7.3\. [get_enter_change_stream](#get_enter_change_stream)<br>
-&emsp;7.4\. [get_enter_change_transition](#get_enter_change_transition)<br>
-&emsp;7.5\. [get_exit_change_action](#get_exit_change_action)<br>
-&emsp;7.6\. [get_exit_change_players](#get_exit_change_players)<br>
-&emsp;7.7\. [get_exit_change_stream](#get_exit_change_stream)<br>
-&emsp;7.8\. [get_exit_change_transition](#get_exit_change_transition)<br>
-&emsp;7.9\. [has_enter_change](#has_enter_change)<br>
-&emsp;7.10\. [has_exit_change](#has_exit_change)<br>
-&emsp;7.11\. [remove_enter_change](#remove_enter_change)<br>
-&emsp;7.12\. [remove_exit_change](#remove_exit_change)<br>
-&emsp;7.13\. [set_enter_change](#set_enter_change)<br>
-&emsp;7.14\. [set_enter_fade_out](#set_enter_fade_out)<br>
-&emsp;7.15\. [set_exit_change](#set_exit_change)<br>
-&emsp;7.16\. [set_exit_fade_out](#set_exit_fade_out)<br>
+&emsp;7.1\. [get_enter_change_stream](#get_enter_change_stream)<br>
+&emsp;7.2\. [get_exit_change_stream](#get_exit_change_stream)<br>
+&emsp;7.3\. [remove_enter_change](#remove_enter_change)<br>
+&emsp;7.4\. [remove_exit_change](#remove_exit_change)<br>
+&emsp;7.5\. [set_enter_change](#set_enter_change)<br>
+&emsp;7.6\. [set_enter_fade_out](#set_enter_fade_out)<br>
+&emsp;7.7\. [set_exit_change](#set_exit_change)<br>
+&emsp;7.8\. [set_exit_fade_out](#set_exit_fade_out)<br>
 8\. [Example](#example)<br>
 9\. [Guides](#guides)
 <!-- /toc -->
@@ -63,7 +55,7 @@ A 2D area that changes the streams of audio players when bodies walk in or out.
 
 It works as [AudioStreamTransitionArea3D](Class-AudioStreamTransitionArea3D#description) does: the same rows, the same actions, the same trigger and the same cases. Every member below has the same name, type and default. This page only says what differs in 2D.
 
-- **Base class:** an `Area2D`, so 2D bodies count, chosen by collision layer and mask.
+- **Base class:** an `Area2D`, so a `CharacterBody2D` and a `RigidBody2D` count, chosen by collision layer and mask. A `StaticBody2D`, an `AnimatableBody2D` and a `TileMapLayer` never count. The bones of a 2D ragdoll (`PhysicalBone2D`) count.
 - **Players:** a change may name an `AudioStreamPlayer`, `AudioStreamPlayer2D` or `AudioStreamPlayer3D`, as in 3D.
 - **Engine:** it needs an engine with 2D physics, as `Area2D` does.
 
@@ -89,16 +81,8 @@ Two kinds of hollow shapes give a warning line in the editor. Both find a body o
 
 | Version | Return | Signature |
 |---|---|---|
-| 0.4.0 | `Action` | [get_enter_change_action](#get_enter_change_action)(player: `NodePath`) const |
-| 0.4.0 | `Array[NodePath]` | [get_enter_change_players](#get_enter_change_players)() const |
 | 0.4.0 | `AudioStream` | [get_enter_change_stream](#get_enter_change_stream)(player: `NodePath`) const |
-| 0.4.0 | `AudioStreamTransition` | [get_enter_change_transition](#get_enter_change_transition)(player: `NodePath`) const |
-| 0.4.0 | `Action` | [get_exit_change_action](#get_exit_change_action)(player: `NodePath`) const |
-| 0.4.0 | `Array[NodePath]` | [get_exit_change_players](#get_exit_change_players)() const |
 | 0.4.0 | `AudioStream` | [get_exit_change_stream](#get_exit_change_stream)(player: `NodePath`) const |
-| 0.4.0 | `AudioStreamTransition` | [get_exit_change_transition](#get_exit_change_transition)(player: `NodePath`) const |
-| 0.4.0 | `bool` | [has_enter_change](#has_enter_change)(player: `NodePath`) const |
-| 0.4.0 | `bool` | [has_exit_change](#has_exit_change)(player: `NodePath`) const |
 | 0.4.0 | `void` | [remove_enter_change](#remove_enter_change)(player: `NodePath`) |
 | 0.4.0 | `void` | [remove_exit_change](#remove_exit_change)(player: `NodePath`) |
 | 0.4.0 | `void` | [set_enter_change](#set_enter_change)(player: `NodePath`, stream: `AudioStream`, transition: `AudioStreamTransition` = null) |
@@ -150,22 +134,6 @@ On invalid input: the same as there.
 
 ## Method Descriptions
 
-### get_enter_change_action
-
-`Action` **get_enter_change_action**(player: `NodePath`) const
-
-As [get_enter_change_action](Class-AudioStreamTransitionArea3D#get_enter_change_action) of the 3D node.
-
-On invalid input: the same as there.
-
-### get_enter_change_players
-
-`Array[NodePath]` **get_enter_change_players**() const
-
-As [get_enter_change_players](Class-AudioStreamTransitionArea3D#get_enter_change_players) of the 3D node.
-
-On invalid input: the same as there.
-
 ### get_enter_change_stream
 
 `AudioStream` **get_enter_change_stream**(player: `NodePath`) const
@@ -174,59 +142,11 @@ As [get_enter_change_stream](Class-AudioStreamTransitionArea3D#get_enter_change_
 
 On invalid input: the same as there.
 
-### get_enter_change_transition
-
-`AudioStreamTransition` **get_enter_change_transition**(player: `NodePath`) const
-
-As [get_enter_change_transition](Class-AudioStreamTransitionArea3D#get_enter_change_transition) of the 3D node.
-
-On invalid input: the same as there.
-
-### get_exit_change_action
-
-`Action` **get_exit_change_action**(player: `NodePath`) const
-
-As [get_exit_change_action](Class-AudioStreamTransitionArea3D#get_exit_change_action) of the 3D node.
-
-On invalid input: the same as there.
-
-### get_exit_change_players
-
-`Array[NodePath]` **get_exit_change_players**() const
-
-As [get_exit_change_players](Class-AudioStreamTransitionArea3D#get_exit_change_players) of the 3D node.
-
-On invalid input: the same as there.
-
 ### get_exit_change_stream
 
 `AudioStream` **get_exit_change_stream**(player: `NodePath`) const
 
 As [get_exit_change_stream](Class-AudioStreamTransitionArea3D#get_exit_change_stream) of the 3D node.
-
-On invalid input: the same as there.
-
-### get_exit_change_transition
-
-`AudioStreamTransition` **get_exit_change_transition**(player: `NodePath`) const
-
-As [get_exit_change_transition](Class-AudioStreamTransitionArea3D#get_exit_change_transition) of the 3D node.
-
-On invalid input: the same as there.
-
-### has_enter_change
-
-`bool` **has_enter_change**(player: `NodePath`) const
-
-As [has_enter_change](Class-AudioStreamTransitionArea3D#has_enter_change) of the 3D node.
-
-On invalid input: the same as there.
-
-### has_exit_change
-
-`bool` **has_exit_change**(player: `NodePath`) const
-
-As [has_exit_change](Class-AudioStreamTransitionArea3D#has_exit_change) of the 3D node.
 
 On invalid input: the same as there.
 
