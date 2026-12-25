@@ -28,6 +28,7 @@ Your player walks from a dark, foggy field into a city: the fog gets thin, the l
 &emsp;10.1\. [Without an area](#without-an-area)<br>
 &emsp;10.2\. [After a load or a teleport](#after-a-load-or-a-teleport)<br>
 &emsp;10.3\. [A second look for a place](#a-second-look-for-a-place)<br>
+&emsp;10.4\. [One change after another](#one-change-after-another)<br>
 11\. [When it starts, and when not](#when-it-starts-and-when-not)<br>
 12\. [When something goes wrong](#when-something-goes-wrong)<br>
 13\. [Further](#further)
@@ -318,9 +319,10 @@ func play_gate_cutscene() -> void:
 	var in_3s: EnvironmentTransition = preload("res://looks/in_3s.tres")
 
 	world.transition_to(city, in_3s)
+	var shown: Environment = world.environment
 	if world.is_transitioning(): # false: nothing to wait for.
-		await world.transition_finished
-	if world.environment == city: # false: another look is shown.
+		shown = await world.transition_finished
+	if shown == city: # false: another look arrived.
 		open_gate() # Your own function.
 ```
 
@@ -333,11 +335,13 @@ public async Task PlayGateCutscene()
     var in3s = GD.Load<EnvironmentTransition>(path: "res://looks/in_3s.tres");
 
     world.TransitionTo(environment: city, transition: in3s);
+    Godot.Environment shown = world.Environment;
     if (world.IsTransitioning()) // false: nothing to wait for.
     {
-        await ToSignal(source: world, signal: WorldEnvironment.SignalName.TransitionFinished);
+        Variant[] values = await ToSignal(source: world, signal: WorldEnvironment.SignalName.TransitionFinished);
+        shown = values[0].As<Godot.Environment>(); // The look the signal brings.
     }
-    if (world.Environment == city) // false: another look is shown.
+    if (shown == city) // false: another look arrived.
     {
         OpenGate(); // Your own method.
     }
@@ -349,10 +353,10 @@ The C# method needs `using System.Threading.Tasks;`.
 - **Without a transition** the look changes evenly within 1 second: `world.transition_to(city)`.
 - **One signal, at the end.** `transition_finished(environment)` of the `WorldEnvironment` comes when a change has arrived, with the look that is shown then. After a cut of 0 seconds it comes one frame later. Nothing is sent when a change starts, and the area emits no signal.
 - **Ask `is_transitioning()` before the wait.** The same look again starts nothing and sends nothing, as for two areas. A script that waits then waits for the next change.
-- **Test the look after the wait.** If another change took over, for example the player walked out of a place, the old change sends nothing. The signal comes once, at the end of the last change. `environment` says which look has arrived, and the signal carries it too.
+- **Test the look the signal brings.** If another change took over, for example the player walked out of a place, the old change sends nothing. The signal comes once, at the end of the last change, with the look that has arrived. Test that look, not `environment`: a function that heard the signal before yours may have started the next change, see [One change after another](#one-change-after-another).
 - **The wait is right after a pause too.** The change stands still in a pause, and the signal comes when it has arrived. A timer of 3 seconds is wrong then.
 - **`environment` is the target** from the call on. `get_displayed_environment()` gives the look that is shown now, for example a fog density of 0.045 half way. Read it only: a value you write into it is lost in the next frame.
-- **Setting `environment` by hand** during a change ends the change. The new look shows in the same frame, and the signal comes, so a waiting script goes on. That also holds for the look that is coming.
+- **Setting `environment` by hand** during a change ends the change. The new look shows in the same frame, and the signal comes inside that line, so a waiting script goes on. That also holds for the look that is coming.
 
 ### After a load or a teleport
 
@@ -435,6 +439,67 @@ public void StartNight()
 > [!WARNING]
 > A house that is not in the group still names the day look: it is day again when you walk out of it. The same holds for a house that comes into the tree after the call, for example a part of the level that loads later: call the `set_group()` line again then.
 
+### One change after another
+
+Dusk comes first, then the night. A function that hears `transition_finished` may start the next change:
+
+**GDScript**
+```gdscript
+@onready var world: WorldEnvironment = $WorldEnvironment
+
+var city_dusk: Environment = preload("res://looks/city_dusk.tres")
+var city_night: Environment = preload("res://looks/city_night.tres")
+var out_8s: EnvironmentTransition = preload("res://looks/out_8s.tres")
+
+func _ready() -> void:
+	world.transition_finished.connect(_on_transition_finished)
+
+func start_dusk() -> void:
+	world.transition_to(city_dusk, out_8s)
+
+func _on_transition_finished(shown: Environment) -> void:
+	if shown == city_dusk: # Dusk has arrived.
+		world.transition_to(city_night, out_8s)
+```
+
+**C#**
+```csharp
+private WorldEnvironment _world;
+private Godot.Environment _cityDusk;
+private Godot.Environment _cityNight;
+private EnvironmentTransition _out8s;
+
+public override void _Ready()
+{
+    _world = GetNode<WorldEnvironment>(path: "WorldEnvironment");
+    _cityDusk = GD.Load<Godot.Environment>(path: "res://looks/city_dusk.tres");
+    _cityNight = GD.Load<Godot.Environment>(path: "res://looks/city_night.tres");
+    _out8s = GD.Load<EnvironmentTransition>(path: "res://looks/out_8s.tres");
+    _world.TransitionFinished += OnTransitionFinished;
+}
+
+public void StartDusk()
+{
+    _world.TransitionTo(environment: _cityDusk, transition: _out8s);
+}
+
+private void OnTransitionFinished(Godot.Environment shown)
+{
+    if (shown == _cityDusk) // Dusk has arrived.
+    {
+        _world.TransitionTo(environment: _cityNight, transition: _out8s);
+    }
+}
+```
+
+- **The night starts at the dusk look**, which has just arrived. Its own signal comes 8 seconds later, never inside your function.
+- **Test the look first.** The signal comes for every change of this `WorldEnvironment`, also for one an area started.
+- **Several functions hear it:** they are called in the order they were connected, each with the same look. After the first one started the night, `environment` is the night already. So test the look the signal brings.
+- **Setting `environment` by hand** in that function sends nothing: no change runs then.
+
+> [!WARNING]
+> Never start a change and set `environment` by hand in the same function that hears the signal. The signal comes again inside it, without end.
+
 ## When it starts, and when not
 
 Walking in and out is the common case. These are the others a level meets:
@@ -482,6 +547,7 @@ A warning sign in the Scene dock says what an area lacks, one line per problem:
 | Houses keep the light of the old sky | Baked light and reflection probes that update once keep the old sky, as at every sky switch in Godot. Probes that update always follow. |
 | The change seems to start late or to stop early | The curve is **Elastic**, **Back** or **Spring**. |
 | A script that waits for `transition_finished` does not go on | No change started: the look was shown already, or `transition_to()` gave an error line. Then no signal comes. Ask `is_transitioning()` before the wait, see [Without an area](#without-an-area). |
+| The game hangs when a change ends, or GDScript says "Stack overflow" | A function that hears `transition_finished` starts a change and sets `environment` by hand right after. The signal comes again inside it, without end. Do one of the two, see [One change after another](#one-change-after-another). |
 | An error line after `transition_to()` | No environment was given, or the `WorldEnvironment` is not in the scene tree. Nothing changes, and a change that runs goes on. |
 | An error line after you set `duration` | A time below 0 is refused and the value stays. Take 0 for a cut. |
 
