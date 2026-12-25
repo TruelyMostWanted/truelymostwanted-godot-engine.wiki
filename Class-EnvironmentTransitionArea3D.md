@@ -35,6 +35,10 @@ An area that changes the look of the world softly when bodies walk in or out.
 &emsp;5.2\. [Does the area remember the look that was before?](#does-the-area-remember-the-look-that-was-before)<br>
 &emsp;5.3\. [Which area decides when two overlap?](#which-area-decides-when-two-overlap)<br>
 &emsp;5.4\. [Is there a signal when a change starts?](#is-there-a-signal-when-a-change-starts)<br>
+&emsp;5.5\. [What starts in which case?](#what-starts-in-which-case)<br>
+&emsp;5.6\. [Where does the change run?](#where-does-the-change-run)<br>
+&emsp;5.7\. [How are several places laid out?](#how-are-several-places-laid-out)<br>
+&emsp;5.8\. [Which warnings does the editor show?](#which-warnings-does-the-editor-show)<br>
 6\. [Example](#example)<br>
 7\. [Guides](#guides)
 <!-- /toc -->
@@ -48,79 +52,13 @@ An area that changes the look of the world softly when bodies walk in or out.
 
 ## Description
 
-Lay one area over a whole place, such as a city, and give it a collision shape. **On Enter** names the look that comes when bodies walk in, **On Exit** the one that comes when they walk out. Fog, light and sky then change softly over time, also while the player stands still. No script is needed.
+Lay one area over a whole place, such as a city, and give it a collision shape. Fog, light and sky then change softly over time when bodies walk in or out, also while the player stands still. No script is needed.
 
-![The inspector of the area: On Enter, On Exit, Trigger](https://raw.githubusercontent.com/wiki/TruelyMostWanted/truelymostwanted-godot-engine/images/Environment-Transition-Areas/inspector-filled-v2.png)
-
-**An event.** Each of the two has an environment and a transition.
-
-| Environment | Transition | What the event does |
-|---|---|---|
-| set | set | Calls [transition_to](Class-WorldEnvironment#transition_to)(environment, transition) |
-| set | `null` | The same call: the look changes evenly within 1 second |
-| `null` | set or `null` | Nothing, with no error. The look stays as it is |
-
-- **In the inspector:** On Enter and On Exit are always open and have no arrow. The group Trigger with Required Bodies stands last and is closed. All four fields of a new node are empty.
-- **Read at the event:** a field that is set while bodies are inside counts from the next event on.
+- **Two events:** **On Enter** names the look that comes when bodies walk in ([enter_environment](#enter_environment)), **On Exit** the one that comes when they walk out ([exit_environment](#exit_environment)). How many bodies: [required_bodies](#required_bodies).
+- **An event:** an environment and a transition. With no environment it does nothing, with no error.
+- **The change:** the area calls the `WorldEnvironment` of its world. What mixes, what switches and how the sky fades stands in [transition_to](Class-WorldEnvironment#transition_to).
 - **Nothing is remembered:** On Exit names what comes then. There is no "back to what was before".
-- **No signal of its own:** the area emits nothing. The `WorldEnvironment` emits [transition_finished](Class-WorldEnvironment#transition_finishedenvironment-environment) when a change has ended, and [is_transitioning](Class-WorldEnvironment#is_transitioning) tells if one runs.
-
-**Where the change runs.** The area calls the `WorldEnvironment` of its world. What mixes, what switches and how the sky fades stands in [transition_to](Class-WorldEnvironment#transition_to).
-
-- **No environment in the scene:** if the world has no `WorldEnvironment` with an `Environment`, the area adds one to the current scene, as an internal node. It starts at the look that was shown: the fallback environment of the world (the project setting `rendering/environment/defaults/default_environment`), else an empty `Environment`. It stays when the area or its level is removed, and goes with the scene.
-- **The same look again:** an event that names the look that is shown or coming changes nothing. A running change is not started again.
-- **One look for all:** the look changes for every camera of the world, also in split screen. A camera with its own `Environment` shows no change.
-
-**When an event starts.** The trigger is the one of [AudioStreamTransitionArea3D](Class-AudioStreamTransitionArea3D#description).
-
-- The area counts the bodies inside: `body_entered` adds one, `body_exited` takes one off. Only a `CharacterBody3D` and a `RigidBody3D` count, and every class built on them, such as `VehicleBody3D`. A `StaticBody3D`, an `AnimatableBody3D`, a `GridMap`, a CSG shape with collision, a `PhysicalBone3D`, a `SoftBody3D` and other areas never count. Collision layer and mask choose among the bodies that count.
-- Once at the end of a frame, it compares the count with [required_bodies](#required_bodies). Reached, and not entered yet: On Enter starts. No longer reached, and entered: On Exit starts.
-- Areas with an event in the same frame run in one order: first every On Exit, from the bottom of the scene tree to the top, then every On Enter, from the top to the bottom. The last one decides the look. 2D and 3D areas share this order.
-- A body that is set in and out again within one frame starts nothing. A body that is inside for exactly one frame starts On Enter, and On Exit one frame later.
-- Several collision shapes in one area are one place. Walking or jumping from one shape into the next starts nothing.
-- A teleport counts as walking in or out.
-- The check runs only while the area is inside the scene tree and can process, see `process_mode`.
-- When the area can process again, it waits two physics frames and then checks once.
-- An area that no body walks into or out of runs no code per frame.
-
-| Case | What starts |
-|---|---|
-| The scene starts with a body inside | On Enter, with its transition. |
-| The scene starts with a body inside two areas, one inside the other | On Enter of both in one frame, the upper area first: the look of the lower one comes. |
-| A body is set from an inner place into another place in one step | On Exit of the inner area, On Exit of the outer one, then On Enter of the new place: its look comes. |
-| A static body, an animatable body or a grid map lies inside | Nothing: it is not counted. |
-| A body inside is freed | It counts as walking out. |
-| The area or its level is removed with a body inside | Nothing. A running change goes on to its end, and the look stays. |
-| The area enters the tree again, also below another parent | It starts at zero: a body inside starts On Enter again. |
-| The game pauses and goes on, the body stays | Nothing. A running change stands still during the pause. |
-| A body is moved out or freed during the pause | On Exit, once, after the game goes on. |
-| The area or a node above it is switched off (`process_mode` Disabled) and on again, the body stays | Nothing. |
-| A body leaves or is freed while the area is switched off | On Exit, once, after it is on again. |
-| `monitoring` is set to `false` with a body inside | On Exit, once. Set to `true` again with the body still inside: On Enter, once. If the body left meanwhile: nothing more. |
-| The scene changes during a change | Nothing. The new scene shows its own look from its first frame. |
-| The scene is open in the editor | Nothing, ever. |
-
-**Several places.**
-
-- **One area, one place:** the area covers the place, not its gate.
-- **Places side by side:** each area only has On Enter. Leave a gap between them that is wider than a body. Without the gap, who turns around in the overlap never left the first area, and no new enter starts.
-- **Open land around a place:** On Exit names the look of that land. Only On Enter fits where every way out leads into a neighbour. The walk out, back and across a gap: [Open land and a neighbour](Environment-Transition-Areas#open-land-and-a-neighbour).
-- **A place inside a place:** the inner area names the look of the outer place in On Exit. The outer area is never left, so it starts nothing meanwhile. The inner area stands below the outer one in the scene tree: a later sibling, or a child.
-- **Two areas that overlap:** the event that came last decides. There is no priority number. In one frame the order above decides.
-
-**If something is missing.** In the editor, the node shows a warning sign with one line per problem.
-
-![The warnings of the area in the editor](https://raw.githubusercontent.com/wiki/TruelyMostWanted/truelymostwanted-godot-engine/images/Environment-Transition-Areas/warnings-v2.png)
-
-| Problem | The line |
-|---|---|
-| On Enter and On Exit have no environment | "On Enter and On Exit have no Environment, so this area changes nothing. Set an Environment in one of them." |
-| A shape of the area is a `ConcavePolygonShape3D` | "The shape of "Walls" is a ConcavePolygonShape3D. It is hollow: only its surface is found, not a body in the middle. Use a CollisionPolygon3D or a BoxShape3D instead." It names the node of the shape. |
-
-- **One event set:** no warning, with or without a transition.
-- **Hollow shapes:** a `ConcavePolygonShape3D` finds a body only while it touches the surface: with Jolt from both sides, with Godot Physics only from outside. In the middle it is never found. So the place would count as empty while somebody stands in it.
-- **No warning:** boxes, `CollisionPolygon3D` and all other solid shapes.
-- **The texts:** they are the ones of the MOCKUP [#3015](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3015), block "The warning texts, word for word".
+- **Edge cases and warnings:** at the end of the page, under [Decisions](#decisions).
 
 It works on all platforms and in the web export. It needs an engine with 3D physics, as `Area3D` does. Use it from the main thread.
 
@@ -141,7 +79,24 @@ It works on all platforms and in the web export. It needs an engine with 3D phys
 - `void set_enter_environment(value: Environment)`
 - `Environment get_enter_environment()`
 
-The look that comes when On Enter starts. The file is never changed. On invalid input: `null` means that On Enter does nothing, with no error.
+The look that comes when On Enter starts. The file is never changed.
+
+- **Read at the event:** a field that is set while bodies are inside counts from the next event on.
+- **The same look again:** an event that names the look that is shown or coming changes nothing. A running change is not started again.
+
+On invalid input: `null` means that On Enter does nothing, with no error.
+
+**What an event does.** Each of the two events has an environment and a transition.
+
+| Environment | Transition | What the event does |
+|---|---|---|
+| set | set | Calls [transition_to](Class-WorldEnvironment#transition_to)(environment, transition) |
+| set | `null` | The same call: the look changes evenly within 1 second |
+| `null` | set or `null` | Nothing, with no error. The look stays as it is |
+
+- **In the inspector:** On Enter and On Exit are always open and have no arrow. The group Trigger with Required Bodies stands last and is closed. All four fields of a new node are empty.
+
+![The inspector of the area: On Enter, On Exit, Trigger](https://raw.githubusercontent.com/wiki/TruelyMostWanted/truelymostwanted-godot-engine/images/Environment-Transition-Areas/inspector-filled-v2.png)
 
 ### enter_transition
 `EnvironmentTransition` **enter_transition** = `null`
@@ -155,7 +110,9 @@ How long the way in takes, and with which curve, see [EnvironmentTransition](Cla
 - `void set_exit_environment(value: Environment)`
 - `Environment get_exit_environment()`
 
-The look that comes when On Exit starts. The file is never changed. On invalid input: `null` means that On Exit does nothing, with no error: the look of On Enter stays outside.
+The look that comes when On Exit starts. The file is never changed. What an event does, and when its fields are read: [enter_environment](#enter_environment).
+
+On invalid input: `null` means that On Exit does nothing, with no error: the look of On Enter stays outside.
 
 ### exit_transition
 `EnvironmentTransition` **exit_transition** = `null`
@@ -169,9 +126,17 @@ How long the way out takes, and with which curve. On invalid input: `null` means
 - `void set_required_bodies(value: int)`
 - `int get_required_bodies()`
 
-How many bodies must be inside. On Enter starts when the count reaches it, On Exit when the count falls below it again. With 1, a second body starts nothing. With 2, a co-op gate waits for both players, a third body starts nothing, and On Exit starts when only one is left.
+How many bodies must be inside. On Enter starts when the count reaches it, On Exit when the count falls below it again.
 
-Setting it checks at once and for this area alone, not at the end of the frame: from 2 to 1 with one body inside starts On Enter, from 1 to 2 starts On Exit. While the area is outside the scene tree, cannot process or still waits its two physics frames, the new value counts at its next check.
+- **With 1:** a second body starts nothing.
+- **With 2:** a co-op gate waits for both players, a third body starts nothing, and On Exit starts when only one is left.
+- **The count:** `body_entered` adds one, `body_exited` takes one off.
+- **Bodies that count:** only a `CharacterBody3D` and a `RigidBody3D`, and every class built on them, such as `VehicleBody3D`. Collision layer and mask choose among the bodies that count.
+- **Never count:** a `StaticBody3D`, an `AnimatableBody3D`, a `GridMap`, a CSG shape with collision, a `PhysicalBone3D`, a `SoftBody3D` and other areas.
+- **Compared once, at the end of a frame:** reached, and not entered yet: On Enter starts. No longer reached, and entered: On Exit starts.
+- **Set by script:** it checks at once and for this area alone, not at the end of the frame: from 2 to 1 with one body inside starts On Enter, from 1 to 2 starts On Exit. While the area is outside the scene tree, cannot process or still waits its two physics frames, the new value counts at its next check.
+- **The same trigger:** as [required_bodies](Class-AudioStreamTransitionArea3D#required_bodies) of [AudioStreamTransitionArea3D](Class-AudioStreamTransitionArea3D).
+- **Every other case:** [What starts in which case?](#what-starts-in-which-case)
 
 On invalid input: a value below 1 is stored as 1, with no error.
 
@@ -196,11 +161,78 @@ $TavernArea.exit_environment = preload("res://looks/city.tres") # The look outsi
 
 ### Which area decides when two overlap?
 
-The one whose event came last. A priority number would need a rule for every pair of places. Events of one frame run exits first, from the bottom of the scene tree, then enters from the top. So an inner place stands below its outer place.
+The one whose event came last. There is no priority number: it would need a rule for every pair of places.
+
+Areas with an event in the same frame run in one order:
+
+1. Every On Exit, from the bottom of the scene tree to the top.
+2. Every On Enter, from the top to the bottom.
+
+The last one decides the look. So an inner place stands below its outer place. 2D and 3D areas share this order. It is the one of [AudioStreamTransitionArea3D](Class-AudioStreamTransitionArea3D#which-area-wins-in-one-frame).
 
 ### Is there a signal when a change starts?
 
 No, and the area has no signal of its own. The change belongs to the `WorldEnvironment`: it emits [transition_finished](Class-WorldEnvironment#transition_finishedenvironment-environment) at the end, and [is_transitioning](Class-WorldEnvironment#is_transitioning) tells if one runs.
+
+### What starts in which case?
+
+The trigger is the one of [AudioStreamTransitionArea3D](Class-AudioStreamTransitionArea3D#what-starts-in-which-case). Here a look starts, not a stream.
+
+- The check runs only while the area is inside the scene tree and can process, see `process_mode`.
+- When the area can process again, it waits two physics frames and then checks once.
+- An area that no body walks into or out of runs no code per frame.
+
+| Case | What starts |
+|---|---|
+| The scene starts with a body inside | On Enter, with its transition. |
+| The scene starts with a body inside two areas, one inside the other | On Enter of both in one frame, the upper area first: the look of the lower one comes. |
+| A body is set from an inner place into another place in one step | On Exit of the inner area, On Exit of the outer one, then On Enter of the new place: its look comes. |
+| A static body, an animatable body or a grid map lies inside | Nothing: it is not counted. |
+| A body inside is freed | It counts as walking out. |
+| The area or its level is removed with a body inside | Nothing. A running change goes on to its end, and the look stays. |
+| The area enters the tree again, also below another parent | It starts at zero: a body inside starts On Enter again. |
+| The game pauses and goes on, the body stays | Nothing. A running change stands still during the pause. |
+| A body is moved out or freed during the pause | On Exit, once, after the game goes on. |
+| The area or a node above it is switched off (`process_mode` Disabled) and on again, the body stays | Nothing. |
+| A body leaves or is freed while the area is switched off | On Exit, once, after it is on again. |
+| `monitoring` is set to `false` with a body inside | On Exit, once. Set to `true` again with the body still inside: On Enter, once. If the body left meanwhile: nothing more. |
+| The scene changes during a change | Nothing. The new scene shows its own look from its first frame. |
+| The scene is open in the editor | Nothing, ever. |
+| A body is set in and out again within one frame | Nothing. |
+| A body is inside for exactly one frame | On Enter, and On Exit one frame later. |
+| A body walks or jumps from one collision shape of the area into the next | Nothing. Several collision shapes in one area are one place. |
+| A teleport | It counts as walking in or out. |
+
+### Where does the change run?
+
+In the `WorldEnvironment` of the world of the area.
+
+- **No environment in the scene:** if the world has no `WorldEnvironment` with an `Environment`, the area adds one to the current scene, as an internal node. It starts at the look that was shown: the fallback environment of the world (the project setting `rendering/environment/defaults/default_environment`), else an empty `Environment`. It stays when the area or its level is removed, and goes with the scene.
+- **One look for all:** the look changes for every camera of the world, also in split screen. A camera with its own `Environment` shows no change.
+
+### How are several places laid out?
+
+- **One area, one place:** the area covers the place, not its gate.
+- **Places side by side:** each area only has On Enter. Leave a gap between them that is wider than a body. Without the gap, who turns around in the overlap never left the first area, and no new enter starts.
+- **Open land around a place:** On Exit names the look of that land. Only On Enter fits where every way out leads into a neighbour. The walk out, back and across a gap: [Open land and a neighbour](Environment-Transition-Areas#open-land-and-a-neighbour).
+- **A place inside a place:** the inner area names the look of the outer place in On Exit. The outer area is never left, so it starts nothing meanwhile. The inner area stands below the outer one in the scene tree: a later sibling, or a child.
+- **Two areas that overlap:** the event that came last decides, see [Which area decides when two overlap?](#which-area-decides-when-two-overlap)
+
+### Which warnings does the editor show?
+
+In the editor, the node shows a warning sign with one line per problem.
+
+![The warnings of the area in the editor](https://raw.githubusercontent.com/wiki/TruelyMostWanted/truelymostwanted-godot-engine/images/Environment-Transition-Areas/warnings-v2.png)
+
+| Problem | The line |
+|---|---|
+| On Enter and On Exit have no environment | "On Enter and On Exit have no Environment, so this area changes nothing. Set an Environment in one of them." |
+| A shape of the area is a `ConcavePolygonShape3D` | "The shape of "Walls" is a ConcavePolygonShape3D. It is hollow: only its surface is found, not a body in the middle. Use a CollisionPolygon3D or a BoxShape3D instead." It names the node of the shape. |
+
+- **One event set:** no warning, with or without a transition.
+- **Hollow shapes:** a `ConcavePolygonShape3D` finds a body only while it touches the surface: with Jolt from both sides, with Godot Physics only from outside. In the middle it is never found. So the place would count as empty while somebody stands in it.
+- **No warning:** boxes, `CollisionPolygon3D` and all other solid shapes.
+- **The texts:** they are the ones of the MOCKUP [#3015](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3015), block "The warning texts, word for word".
 
 ## Example
 

@@ -30,8 +30,11 @@ A 2D area that changes the look of the world softly when bodies walk in or out.
 &emsp;4.3\. [exit_environment](#exit_environment)<br>
 &emsp;4.4\. [exit_transition](#exit_transition)<br>
 &emsp;4.5\. [required_bodies](#required_bodies)<br>
-5\. [Example](#example)<br>
-6\. [Guides](#guides)
+5\. [Decisions](#decisions)<br>
+&emsp;5.1\. [Which area decides when a 2D and a 3D area start in one frame?](#which-area-decides-when-a-2d-and-a-3d-area-start-in-one-frame)<br>
+&emsp;5.2\. [Which warnings does the editor show in 2D?](#which-warnings-does-the-editor-show-in-2d)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -43,24 +46,12 @@ A 2D area that changes the look of the world softly when bodies walk in or out.
 
 ## Description
 
-It works as [EnvironmentTransitionArea3D](Class-EnvironmentTransitionArea3D#description) does: the same two events, the same trigger, the same cases and the same rules for several places. Every member below has the same name, type and default. This page only says what differs in 2D.
+It works as [EnvironmentTransitionArea3D](Class-EnvironmentTransitionArea3D) does: the same two events, the same trigger, the same cases and the same rules for several places. Every member below has the same name, type and default. This page only says what differs in 2D.
 
-- **Base class:** an `Area2D`. Only a `CharacterBody2D` and a `RigidBody2D` count, and every class built on them, such as `PhysicalBone2D`, chosen by collision layer and mask. A `StaticBody2D`, an `AnimatableBody2D`, a `TileMapLayer` and other areas never count.
-- **Where the change runs:** in the same `WorldEnvironment`, the one of the world of its viewport. A scene without one gets it added, as in 3D.
-- **One order with 3D:** 2D and 3D areas with an event in the same frame run in the one order of [the 3D node](Class-EnvironmentTransitionArea3D#description).
 - **What is seen:** in 2D an `Environment` only shows with the background mode Canvas, mostly glow and color adjustments. They change softly, for example at a door.
+- **Where the change runs:** in the same `WorldEnvironment`, the one of the world of its viewport. A scene without one gets it added, as in 3D.
+- **Cases, order and warnings:** [Decisions](#decisions), at the end of the page.
 - **Engine:** it needs an engine with 2D physics, as `Area2D` does. A build without 3D has no `WorldEnvironment`, and so none of these classes.
-
-Three problems of its own give a warning line in the editor. The line for two empty events is the one of [the 3D node](Class-EnvironmentTransitionArea3D#description).
-
-| Problem | The line |
-|---|---|
-| The environment of an event has another background mode than Canvas | "On Enter: the Environment has the background mode Sky. In 2D an Environment only shows with the mode Canvas." It names the event and the mode, one line per event. |
-| A shape of the area is a `ConcavePolygonShape2D` | "The shape of "Walls" is a ConcavePolygonShape2D. It is hollow: only its edges are found, not a body in the middle. Use a CollisionPolygon2D in the build mode Solids or a RectangleShape2D instead." It names the node of the shape. |
-| A `CollisionPolygon2D` of the area has the build mode Segments | ""Outline" is a CollisionPolygon2D in the build mode Segments. It is hollow: only its edges are found, not a body in the middle. Set Build Mode to Solids." It names the polygon. |
-
-- **No warning:** rectangles, circles and a `CollisionPolygon2D` in the build mode Solids.
-- **The texts:** they are the ones of the MOCKUP [#3015](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3015), block "The warning texts, word for word".
 
 ## Properties
 
@@ -115,9 +106,33 @@ On invalid input: the same as there.
 - `void set_required_bodies(value: int)`
 - `int get_required_bodies()`
 
-As [required_bodies](Class-EnvironmentTransitionArea3D#required_bodies) of the 3D node.
+As [required_bodies](Class-EnvironmentTransitionArea3D#required_bodies) of the 3D node, with the bodies of 2D:
+
+- **Bodies that count:** only a `CharacterBody2D` and a `RigidBody2D`, and every class built on them, such as `PhysicalBone2D`, chosen by collision layer and mask.
+- **Never count:** a `StaticBody2D`, an `AnimatableBody2D`, a `TileMapLayer` and other areas.
 
 On invalid input: the same as there.
+
+## Decisions
+
+Every question of [the 3D node](Class-EnvironmentTransitionArea3D#decisions) holds here too. Two points belong to 2D.
+
+### Which area decides when a 2D and a 3D area start in one frame?
+
+2D and 3D areas with an event in the same frame run in the one order of [the 3D node](Class-EnvironmentTransitionArea3D#which-area-decides-when-two-overlap).
+
+### Which warnings does the editor show in 2D?
+
+Three problems of its own give a warning line in the editor. The line for two empty events is the one of [the 3D node](Class-EnvironmentTransitionArea3D#which-warnings-does-the-editor-show).
+
+| Problem | The line |
+|---|---|
+| The environment of an event has another background mode than Canvas | "On Enter: the Environment has the background mode Sky. In 2D an Environment only shows with the mode Canvas." It names the event and the mode, one line per event. |
+| A shape of the area is a `ConcavePolygonShape2D` | "The shape of "Walls" is a ConcavePolygonShape2D. It is hollow: only its edges are found, not a body in the middle. Use a CollisionPolygon2D in the build mode Solids or a RectangleShape2D instead." It names the node of the shape. |
+| A `CollisionPolygon2D` of the area has the build mode Segments | ""Outline" is a CollisionPolygon2D in the build mode Segments. It is hollow: only its edges are found, not a body in the middle. Set Build Mode to Solids." It names the polygon. |
+
+- **No warning:** rectangles, circles and a `CollisionPolygon2D` in the build mode Solids.
+- **The texts:** they are the ones of the MOCKUP [#3015](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3015), block "The warning texts, word for word".
 
 ## Example
 
