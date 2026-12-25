@@ -134,13 +134,10 @@ The tags at the right name the type of each field. The editor shows none.
 ### What the actions do
 
 - **Change Stream:** the player changes to **Stream**.
-  - A silent player starts it with its fade in.
-  - A player that plays this stream already goes on and does not start again.
 - **Fade Out:** the player gets silent and stops.
-  - Of its transition only **Fade Out Duration** and **Curve** count. The mode **Cut** means at once.
-  - Without a transition it takes 1 second.
-  - A player that plays nothing gives no error.
 - **Run Command:** the player runs an audio command, see [Run Command](#run-command).
+
+A silent player, the same stream, no transition: [enum Action](Class-AudioStreamTransitionArea3D#enum-action).
 
 > [!TIP]
 > One area changes any number of players, and the three kinds of players may be mixed: music without a position, a fountain in 2D, a bell tower in 3D.
@@ -180,9 +177,7 @@ var gateArea = GetNode<AudioStreamTransitionArea3D>(path: "GateArea");
 gateArea.RequiredBodies = 2; // The music changes when both players are inside.
 ```
 
-> [!NOTE]
-> - **Setting it checks at once.** From 2 to 1 with one body inside starts **On Enter**, from 1 to 2 starts **On Exit**.
-> - **Below 1:** the value is stored as 1.
+Changed while bodies are inside, or set below 1: [required_bodies](Class-AudioStreamTransitionArea3D#required_bodies).
 
 ## Several places
 
@@ -190,9 +185,7 @@ An area knows no neighbour.
 
 - **The last event wins.** Every event is one call to its players.
 - **No priority.** That also holds for two areas that overlap and change the same player.
-- **Events of the same frame** have a fixed order:
-  1. Every **On Exit**, from the lowest area in the Scene dock to the highest.
-  2. Every **On Enter**, from the highest to the lowest.
+- **Events of the same frame** have a fixed order: [Which area wins in one frame?](Class-AudioStreamTransitionArea3D#which-area-wins-in-one-frame)
 
 ### Places side by side
 
@@ -304,7 +297,7 @@ Walk in: the crowd moves to -6 dB in 2 seconds, while the music comes and the ra
 - **Every event runs it**, also a game that starts inside the place.
 - **A command always runs.** A stream that plays already goes on, a command runs again: **Play Next** moves one track on each time, on a player with a playlist.
 - **Nothing is remembered.** The crowd stays at -6 dB after you walk out. For the way back, give **On Exit** a **Run Command** row for `Crowd` with its own **Set Volume**.
-- **Changing the action keeps the fields.** A row set from **Change Stream** to **Run Command** keeps its stream and transition saved. It runs only the command.
+- **What a changed action keeps:** [The fields of a change](Class-AudioStreamTransitionArea3D#enter_change_count).
 
 ### Which commands fit
 
@@ -425,8 +418,7 @@ Why each line comes: [Which warnings does the editor show?](Class-AudioStreamTra
 | What you see or hear | Why |
 |---|---|
 | The music stops in the middle of the place | A hollow shape: the body counts as outside there. See the last three lines of [In the editor](#in-the-editor). |
-| An error names the area, and one player does not change | A row has no player, no stream or no command, for example because the player was freed. That row is skipped, the others still start. |
-| An error names a player and its command, not the area | The player refused the command of a **Run Command** row: **Play Next** with no playlist, or a **Fade Out** command on a silent player. The other rows still start. |
+| An error names the area, or a player and its command | A row was skipped, or its player refused the command: [What if a change is incomplete?](Class-AudioStreamTransitionArea3D#what-if-a-change-is-incomplete) |
 | Nothing changes when you walk in | **Collision > Mask** of the area does not hold the layer of the body, **Required Bodies** is above 1, or the body is no `CharacterBody` or `RigidBody`. |
 | The music stays the same after you turn around between two places | The two areas touch or overlap. Leave a gap that is wider than the body. |
 | The city music plays in the tavern after loading | `TavernArea` stands above `CityArea` in the Scene dock. Move it below. |
