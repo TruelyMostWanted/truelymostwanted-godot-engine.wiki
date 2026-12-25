@@ -26,7 +26,7 @@ Sets the look of a whole world: sky, fog, light and effects. This page lists onl
 
 ## Guides
 
-- No guide yet.
+- [Environment transition areas](Environment-Transition-Areas)
 
 ## Planned Changes
 
@@ -112,7 +112,8 @@ On invalid input: `null` as `environment`, or a node outside the scene tree, giv
 |---|---|
 | `float`, `Color`, and the whole number `ssr_max_steps` | Mixes evenly by the weight. |
 | A list, an on/off value, a texture: tonemapper, fog mode, background mode, reflections, color correction | Switches once, at half of the time. It is always one of the two. |
-| On/off of an effect with a strength: fog, volumetric fog, glow, SSAO, SSIL, SDFGI | Stays on while the strength moves to or from 0. An effect that comes is on at once with strength 0. One that goes is off at the end. |
+| On/off of an effect with a strength: fog, volumetric fog, glow, SSAO, SSIL | Stays on while its strength moves to or from 0, see the strengths below. An effect that comes is on at once with strength 0. One that goes is off at the end. |
+| On/off of SDFGI, and of glow in the blend mode Replace | Switches once, at half of the time. Neither has a strength that equals off, see below. |
 | Adjustments | As an effect: brightness, contrast and saturation move to or from their neutral value 1.0. |
 | Glow map | One that comes is set at the start, while `glow_map_strength` rises from 0. One that goes stays until its strength is 0. One map to another: switches at half of the time. |
 | SDFGI: cascades, cell size, Y scale, occlusion | Switch once, at half of the time. A mix would rebuild SDFGI in every frame. |
@@ -120,6 +121,21 @@ On invalid input: `null` as `environment`, or a node outside the scene tree, giv
 | Sky | Fades, see below. |
 | The two numbers that name something: `background_camera_feed_id`, `background_canvas_max_layer` | Switch once, at half of the time. Still open with the person, see [the decisions of #3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011#issuecomment-8052976276). |
 
+**The strength of each effect.** These values move to or from 0 while an effect comes or goes.
+
+| Effect | Its strength |
+|---|---|
+| Fog | `fog_density`, `fog_height_density` and `fog_sky_affect`: all three. Height fog and the fog on the sky do not follow the density. |
+| Volumetric fog | `volumetric_fog_density` |
+| Glow | `glow_intensity` and `glow_mix`: both. The blend mode Mix reads `glow_mix`, the others `glow_intensity`. |
+| SSAO | `ssao_intensity` |
+| SSIL | `ssil_intensity` |
+
+- **On in one look only:** every other value of the effect is the one of that look, from the first frame to the last, for example the fog mode, the fog color and the blend mode of glow. Mixed with the look that has it off, a fog would change its mode at half strength.
+- **Which values:** the properties with the prefix of the effect: `fog_`, `volumetric_fog_`, `glow_`, `ssao_`, `ssil_`, `adjustment_`.
+- **On in both looks:** every value changes by its kind, as in the table above.
+- **SDFGI:** `sdfgi_energy` 0 is not off. SDFGI replaces the ambient light of the scene, so at 0 the shadows would be black. On in both looks, `sdfgi_energy` mixes evenly.
+- **Glow in the blend mode Replace:** at strength 0 the screen would be black. The mode is the one of the look that has glow on.
 - **An effect switched off for the whole game:** it stays off during and after a change, see [RenderEffectSettingsServer](Class-RenderEffectSettingsServer).
 - **A renderer without an effect:** the value is set and changes nothing, with no error. Web and Compatibility too.
 
@@ -135,6 +151,7 @@ On invalid input: `null` as `environment`, or a node outside the scene tree, giv
 - **The sky of the user:** it keeps its material and its values. The mix sits on a working sky that this node owns, so another world that shows the same `Sky` sees no mix.
 - **Rotation, energy and field of view of the sky:** they are single values of the look. Both skies turn together.
 - **A sky that moves:** clouds keep moving and the sun stays, in both skies.
+- **Skies drawn at half or quarter resolution:** two such sky shaders fade as softly, in the background and in the light of the sky: no black or doubled sky. In Forward+ and Mobile; Compatibility has no such passes.
 - **Radiance size:** the working sky takes the size of the sky that comes. A size is a list value and is never mixed.
 
 **What it costs.** The targets are estimates until the build has measured them: REQUIREMENTS [#3013](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3013), section Playtesting.
@@ -152,6 +169,7 @@ On invalid input: `null` as `environment`, or a node outside the scene tree, giv
 **Limits.**
 
 - Reflection probes that update once, and baked light, keep the old sky, as at every sky switch in Godot. Probes that update always follow the change.
+- A `FogVolume` has its own density: it pops when volumetric fog comes or goes.
 - A camera with its own `Environment` shows no change. Split screen: one look for all.
 - `camera_attributes` and `compositor` are not changed.
 - A running change is never saved with the scene.

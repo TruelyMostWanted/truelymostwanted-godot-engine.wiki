@@ -160,4 +160,4 @@ public void AddDoorArea()
 
 ## Guides
 
-- No guide yet.
+- [Environment transition areas](Environment-Transition-Areas)

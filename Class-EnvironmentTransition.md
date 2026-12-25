@@ -153,4 +153,4 @@ public void EnterCave()
 
 ## Guides
 
-- No guide yet.
+- [Environment transition areas](Environment-Transition-Areas)

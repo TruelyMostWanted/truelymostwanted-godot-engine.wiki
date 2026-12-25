@@ -113,7 +113,7 @@ Lay one area over a whole place, such as a city, and give it a collision shape. 
 | A shape of the area is a `ConcavePolygonShape3D` | "The shape of "Walls" is a ConcavePolygonShape3D. It is hollow: only its surface is found, not a body in the middle. Use a CollisionPolygon3D or a BoxShape3D instead." It names the node of the shape. |
 
 - **One event set:** no warning, with or without a transition.
-- **Hollow shapes:** a `ConcavePolygonShape3D` does not find a body in the middle. So the place would count as empty while somebody stands in it.
+- **Hollow shapes:** a `ConcavePolygonShape3D` finds a body only while it touches the surface: with Jolt from both sides, with Godot Physics only from outside. In the middle it is never found. So the place would count as empty while somebody stands in it.
 - **No warning:** boxes, `CollisionPolygon3D` and all other solid shapes.
 - **The texts:** they are the ones of the MOCKUP [#3015](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3015), block "The warning texts, word for word".
 
@@ -243,4 +243,4 @@ public void AddCityArea()
 
 ## Guides
 
-- No guide yet.
+- [Environment transition areas](Environment-Transition-Areas)

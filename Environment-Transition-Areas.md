@@ -140,8 +140,9 @@ The legend in the picture names its numbers.
 
 - **Numbers and colors mix.** After 1.5 of the 3 seconds the fog density is 0.045 and the light energy 0.6.
 - **Lists and on/off values switch once**, at half of the time: the tonemapper, the fog mode, reflections, the color correction. They are always one of the two.
-- **An effect that goes off gets weaker first.** If the city has no fog, the fog stays on while its density falls to 0, and goes off at the end. An effect that comes is on at once with a strength of 0. This holds for fog, volumetric fog, glow, SSAO, SSIL and SDFGI. Adjustments move to their neutral values, and a glow map stays as long as it has a strength.
-- **SDFGI is rebuilt once.** Its cascades, cell size, Y scale and occlusion switch at half of the time.
+- **An effect that goes off gets weaker first.** If the city has no fog, the fog stays on while its density falls to 0, and goes off at the end. An effect that comes is on at once with a strength of 0. This holds for fog, volumetric fog, glow, SSAO and SSIL. Adjustments move to their neutral values, and a glow map stays as long as it has a strength.
+- **SDFGI and glow in the blend mode Replace switch once**, at half of the time. Neither has a strength that means off. SDFGI is rebuilt once: its cascades, cell size, Y scale and occlusion switch at the same moment.
+- **A `FogVolume` does not fade.** It has its own density, so it appears or vanishes at once when volumetric fog goes on or off.
 
 > [!NOTE]
 > An effect that the player switched off for the whole game stays off during and after a change, see [[Render-Effect-Settings]]. A renderer that lacks an effect ignores its values, with no error.
@@ -348,6 +349,7 @@ A warning sign in the Scene dock says what an area lacks, one line per problem:
 | The city look stays after you walk out | **On Exit** has no Environment. Choose `field.tres` there, or let the next place name its look. |
 | The look stays the same after you turn around between two places | The two areas touch or overlap. Leave a gap that is wider than the body. |
 | The sky jumps once | A third sky came while two others were fading. Only the sky and its light jump. |
+| A cloud of fog appears or vanishes at once | A `FogVolume`. No change fades it: it shows as long as volumetric fog is on. |
 | One frame takes longer when a change starts or ends | A sky is shown for the first time, or two skies have another **Radiance Size**. See [The sky](#the-sky). |
 | Houses keep the light of the old sky | Baked light and reflection probes that update once keep the old sky, as at every sky switch in Godot. Probes that update always follow. |
 | The change seems to start late or to stop early | The curve is **Elastic**, **Back** or **Spring**. |

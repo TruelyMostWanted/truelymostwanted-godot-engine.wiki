@@ -34,7 +34,7 @@ The server does not know when I am done. A node knows it, because `_draw()` ends
 
 ## Guides
 
-- No guide yet.
+- [Environment transition areas](Environment-Transition-Areas)
 
 ## Planned Changes
 
