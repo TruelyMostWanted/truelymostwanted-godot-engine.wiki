@@ -606,3 +606,5 @@ Features: [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-eng
 > **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 `execute()` runs the two new values of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers) on a channel: "Restart Track" plays the current queue entry from its start, "Finish Track" goes to the next entry as at the end of the current one, with `loop_mode` and `fade_time` as for "Play Next". No new member.
+
+- **Use Transition:** the third new value is an error on a channel. `execute()` changes nothing, returns `ERR_UNAVAILABLE` and prints `'Use Transition' works on a player and on AudioStreamPlayerServer, not on a channel.` It runs with [`execute()`](Class-AudioStreamPlayer#execute) of a player and with [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute).
