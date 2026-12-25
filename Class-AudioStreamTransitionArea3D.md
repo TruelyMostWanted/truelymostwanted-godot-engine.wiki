@@ -174,7 +174,7 @@ It works on all platforms and in the web export. It needs an engine with 3D phys
 
 What a change does to its player. The numbers are saved in scenes and never change. A later action gets the next number.
 
-In C#: `AudioStreamTransitionArea3D.Action`.
+In C#: `AudioStreamTransitionArea3D.Action`. A C# script that extends this node writes `System.Action` for the delegate of .NET: the word `Action` alone means this enum there.
 
 | Version | Constant | Value | Description |
 |---|---|---|---|

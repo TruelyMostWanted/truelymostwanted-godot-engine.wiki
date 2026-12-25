@@ -112,7 +112,7 @@ Two kinds of hollow shapes give a warning line in the editor. Both find a body o
 
 The same values as [Action](Class-AudioStreamTransitionArea3D#enum-action) of the 3D node.
 
-In C#: `AudioStreamTransitionArea2D.Action`.
+In C#: `AudioStreamTransitionArea2D.Action`. A C# script that extends this node writes `System.Action` for the delegate of .NET: the word `Action` alone means this enum there.
 
 | Version | Constant | Value | Description |
 |---|---|---|---|
