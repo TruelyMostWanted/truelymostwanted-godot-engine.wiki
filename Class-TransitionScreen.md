@@ -25,56 +25,41 @@ Root of a scene that covers the screen while the next scene loads, then changes 
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum State](#enum-state)<br>
 &emsp;5.2\. [enum Template](#enum-template)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [animation_player](#animation_player)<br>
-&emsp;6.2\. [auto_finish](#auto_finish)<br>
-&emsp;6.3\. [fade_in_duration](#fade_in_duration)<br>
-&emsp;6.4\. [fade_out_duration](#fade_out_duration)<br>
-&emsp;6.5\. [free_current_scene_before_loading](#free_current_scene_before_loading)<br>
-&emsp;6.6\. [intro_animation](#intro_animation)<br>
-&emsp;6.7\. [layer](#layer)<br>
-&emsp;6.8\. [min_duration](#min_duration)<br>
-&emsp;6.9\. [next_scene](#next_scene)<br>
-&emsp;6.10\. [outro_animation](#outro_animation)<br>
-&emsp;6.11\. [preload_assets](#preload_assets)<br>
-&emsp;6.12\. [process_mode](#process_mode)<br>
-&emsp;6.13\. [skippable](#skippable)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [_update_fade](#_update_fade)<br>
-&emsp;7.2\. [create_template](#create_template)<br>
-&emsp;7.3\. [finish](#finish)<br>
-&emsp;7.4\. [get_fade](#get_fade)<br>
-&emsp;7.5\. [get_load_error](#get_load_error)<br>
-&emsp;7.6\. [get_load_progress](#get_load_progress)<br>
-&emsp;7.7\. [get_state](#get_state)<br>
-8\. [Guides](#guides)
+6\. [What Applies When](#what-applies-when)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [animation_player](#animation_player)<br>
+&emsp;7.2\. [auto_finish](#auto_finish)<br>
+&emsp;7.3\. [fade_in_duration](#fade_in_duration)<br>
+&emsp;7.4\. [fade_out_duration](#fade_out_duration)<br>
+&emsp;7.5\. [free_current_scene_before_loading](#free_current_scene_before_loading)<br>
+&emsp;7.6\. [intro_animation](#intro_animation)<br>
+&emsp;7.7\. [layer](#layer)<br>
+&emsp;7.8\. [min_duration](#min_duration)<br>
+&emsp;7.9\. [next_scene](#next_scene)<br>
+&emsp;7.10\. [outro_animation](#outro_animation)<br>
+&emsp;7.11\. [preload_assets](#preload_assets)<br>
+&emsp;7.12\. [process_mode](#process_mode)<br>
+&emsp;7.13\. [skippable](#skippable)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [_update_fade](#_update_fade)<br>
+&emsp;8.2\. [create_template](#create_template)<br>
+&emsp;8.3\. [finish](#finish)<br>
+&emsp;8.4\. [get_fade](#get_fade)<br>
+&emsp;8.5\. [get_load_error](#get_load_error)<br>
+&emsp;8.6\. [get_load_progress](#get_load_progress)<br>
+&emsp;8.7\. [get_state](#get_state)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
-A transition screen is the root node of a scene you design like any other (a [ColorRect](https://docs.godotengine.org/en/stable/classes/class_colorrect.html) background, a logo, a [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html)). Added to the [SceneTree](Class-SceneTree), it runs one transition and frees itself:
+A transition screen is the root node of a scene you design like any other (a [ColorRect](https://docs.godotengine.org/en/stable/classes/class_colorrect.html) background, a logo, a [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html)). Added to the [SceneTree](Class-SceneTree), it runs one transition and frees itself.
 
-1. On its first frame it emits `started` and starts its [LoadRequest](Class-LoadRequest) (see `get_load_progress()`): the step `scene` loads `next_scene` in the background and builds it in slices, the step `assets` loads `preload_assets` into the [ResourceDatabase](Class-ResourceDatabase).
-
-2. It fades in over the current scene for `fade_in_duration` seconds.
-
-3. While fully visible it waits until every step of the request is done, then emits `loaded` (or `load_failed`, then it fades out without changing the scene). It waits at least `min_duration` seconds (or until `finish()` is called, or a key, mouse button, touch or joypad button is pressed if `skippable` is `true`).
-
-4. It changes the scene to the built scene with [`SceneTree.change_scene_to_node()`](https://docs.godotengine.org/en/latest/classes/class_scenetree.html#class-scenetree-method-change-scene-to-node) while it is fully visible, so the old scene is never seen again.
-
-5. It fades out over the new scene for `fade_out_duration` seconds, emits `finished` and frees itself.
-
-The easiest way to start a transition is [`SceneTree.change_scene_with_transition()`](Class-SceneTree#change_scene_with_transition). A transition screen can also be the current scene (opened with [`SceneTree.change_scene_to_file()`](https://docs.godotengine.org/en/latest/classes/class_scenetree.html#class-scenetree-method-change-scene-to-file), or the boot splash): it detaches itself from [`SceneTree.current_scene`](https://docs.godotengine.org/en/latest/classes/class_scenetree.html#class-scenetree-property-current-scene) before the change and stays for the fade-out. A screen added inside the current scene moves itself to the tree root before it starts, so it is not removed with the old scene. With an empty `next_scene` it only fades in, waits and fades out, as an overlay.
-
-Only one transition runs at a time: [`SceneTree.change_scene_with_transition()`](Class-SceneTree#change_scene_with_transition) returns `ERR_BUSY` while one runs, and a second screen added to the tree prints an error and frees itself without doing anything. From the start of the fade-in until the scene has changed, the screen marks every input event as handled in [`Node._input()`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-private-method-input), so the covered scene (and the screen's own [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)s) receive no input; skip inputs still work.
-
-The fade modulates the whole layer (all children together, their own `CanvasItem.modulate` stays untouched). Override `_update_fade()` for code-driven animations, or set `animation_player`, `intro_animation` and `outro_animation` to play an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) animation instead of the fade (each of the two phases separately; the built-in fade stays the default). In the editor the screen is shown fully visible and does nothing. It runs while the tree is paused ([`Node.process_mode`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-property-process-mode) is `Node.PROCESS_MODE_ALWAYS`). Durations are in scaled time: with an [`Engine.time_scale`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-property-time-scale) of `0.0` the transition does not advance.
-
-To show the progress, add a [LoadRequestObserver](Class-LoadRequestObserver) with `source` set to `SOURCE_RUNNING_TRANSITION` under a [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html) or [Label](https://docs.godotengine.org/en/stable/classes/class_label.html) of the screen; it needs no code. See [LoadingScreen](Class-LoadingScreen) for tips, and [SplashScreen](Class-SplashScreen) for the boot splash.
-
-**Note:** Without threads (the default Web export) the files load on the main thread, one per frame. The screen therefore starts loading only on the frame after it became fully visible; the bar then moves per file, and a single big file is one frame in which the screen does not move. For a boot splash this means the splash is drawn first, then the main scene loads, then `min_duration` runs.
-
-**Note:** A [CanvasModulate](https://docs.godotengine.org/en/stable/classes/class_canvasmodulate.html) inside the screen replaces the fade, as both set the modulate of the layer's canvas.
+- **Steps:** it fades in over the current scene, loads, changes the scene and fades out, see [What Applies When](#what-applies-when).
+- **Start:** the easiest way is [`SceneTree.change_scene_with_transition()`](Class-SceneTree#change_scene_with_transition). Only one transition runs at a time.
+- **Fade:** override `_update_fade()` for code-driven animations, or set `animation_player`, `intro_animation` and `outro_animation` to play an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) animation instead of the fade.
+- **Progress:** add a [LoadRequestObserver](Class-LoadRequestObserver), see `get_load_progress()`.
+- **See also:** [LoadingScreen](Class-LoadingScreen) for tips, and [SplashScreen](Class-SplashScreen) for the boot splash.
 
 ## Properties
 
@@ -149,6 +134,26 @@ Emitted on the first frame of the screen in the tree, when loading starts and th
 | 0.3.0 | `TEMPLATE_LOADING` | 1 | A loading screen: [LoadingScreen](Class-LoadingScreen) root with the logo, tips, a progress bar and a count label, each with a [LoadRequestObserver](Class-LoadRequestObserver). |
 | 0.3.0 | `TEMPLATE_MAX` | 2 | Represents the size of the `Template` enum. |
 
+## What Applies When
+
+| When | What applies or shows |
+|---|---|
+| Step 1: the first frame of the screen | It emits `started` and starts its [LoadRequest](Class-LoadRequest) (see `get_load_progress()`): the step `scene` loads `next_scene` in the background and builds it in slices, the step `assets` loads `preload_assets` into the [ResourceDatabase](Class-ResourceDatabase). |
+| Step 2: the fade-in | It fades in over the current scene for `fade_in_duration` seconds. |
+| Step 3: fully visible | It waits until every step of the request is done, then emits `loaded` (or `load_failed`, then it fades out without changing the scene). It waits at least `min_duration` seconds (or until `finish()` is called, or a key, mouse button, touch or joypad button is pressed if `skippable` is `true`). |
+| Step 4: the scene change | It changes the scene to the built scene with [`SceneTree.change_scene_to_node()`](https://docs.godotengine.org/en/latest/classes/class_scenetree.html#class-scenetree-method-change-scene-to-node) while it is fully visible, so the old scene is never seen again. |
+| Step 5: the fade-out | It fades out over the new scene for `fade_out_duration` seconds, emits `finished` and frees itself. |
+| The screen is the current scene (opened with [`SceneTree.change_scene_to_file()`](https://docs.godotengine.org/en/latest/classes/class_scenetree.html#class-scenetree-method-change-scene-to-file), or the boot splash) | It detaches itself from [`SceneTree.current_scene`](https://docs.godotengine.org/en/latest/classes/class_scenetree.html#class-scenetree-property-current-scene) before the change and stays for the fade-out. |
+| The screen is added inside the current scene | It moves itself to the tree root before it starts, so it is not removed with the old scene. |
+| `next_scene` is empty | It only fades in, waits and fades out, as an overlay. |
+| A transition already runs | [`SceneTree.change_scene_with_transition()`](Class-SceneTree#change_scene_with_transition) returns `ERR_BUSY`, and a second screen added to the tree prints an error and frees itself without doing anything. |
+| From the start of the fade-in until the scene has changed | The screen marks every input event as handled in [`Node._input()`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-private-method-input), so the covered scene (and the screen's own [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)s) receive no input; skip inputs still work. |
+| In the editor | The screen is shown fully visible and does nothing. |
+| The tree is paused | The screen runs ([`Node.process_mode`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-property-process-mode) is `Node.PROCESS_MODE_ALWAYS`). |
+| [`Engine.time_scale`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-property-time-scale) is `0.0` | The transition does not advance: durations are in scaled time. |
+| Without threads (the default Web export) | The files load on the main thread, one per frame. The screen therefore starts loading only on the frame after it became fully visible; the bar then moves per file, and a single big file is one frame in which the screen does not move. For a boot splash this means the splash is drawn first, then the main scene loads, then `min_duration` runs. |
+| A [CanvasModulate](https://docs.godotengine.org/en/stable/classes/class_canvasmodulate.html) is inside the screen | It replaces the fade, as both set the modulate of the layer's canvas. |
+
 ## Property Descriptions
 
 ### animation_player
@@ -156,7 +161,7 @@ Emitted on the first frame of the screen in the tree, when loading starts and th
 - `void set_animation_player(value: NodePath)`
 - `NodePath get_animation_player()`
 
-Path to the [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) that plays `intro_animation` and `outro_animation`, relative to the screen (usually a child of it). An animation that cannot report its end runs as the built-in fade instead (a warning is printed): an animation without length, a looping one, a player with speed `0`, a player that does not process (paused or disabled) or one in manual callback mode. A phase ends when the player emits `AnimationMixer.animation_finished`; if that never comes, it ends one second after the animation length.
+Path to the [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) that plays `intro_animation` and `outro_animation`, relative to the screen (usually a child of it). The animation replaces the fade for each of the two phases separately; the built-in fade stays the default. An animation that cannot report its end runs as the built-in fade instead (a warning is printed): an animation without length, a looping one, a player with speed `0`, a player that does not process (paused or disabled) or one in manual callback mode. A phase ends when the player emits `AnimationMixer.animation_finished`; if that never comes, it ends one second after the animation length.
 
 ### auto_finish
 `bool` **auto_finish** = `true`
@@ -243,7 +248,7 @@ If `true`, a pressed key, mouse button (not the wheel), touch or joypad button e
 ### _update_fade
 `void` **_update_fade**(fade: `float`) virtual
 
-Called every frame while the screen fades in (`fade` rises from `0.0` to `1.0` over `fade_in_duration`) and fades out (back to `0.0` over `fade_out_duration`). Override it to animate the screen yourself (slide in, shader dissolve); the default fade of the layer is not applied then.
+Called every frame while the screen fades in (`fade` rises from `0.0` to `1.0` over `fade_in_duration`) and fades out (back to `0.0` over `fade_out_duration`). Override it to animate the screen yourself (slide in, shader dissolve); the default fade of the layer is not applied then. That fade modulates the whole layer (all children together, their own `CanvasItem.modulate` stays untouched).
 
 **GDScript**
 ```gdscript
@@ -307,7 +312,7 @@ A script on the screen can add its own steps before the transition starts, for e
 
 Failure rule: only a failed or canceled step `scene` fails the transition (`load_failed`, the scene stays, the request is `LoadRequest.STATE_FAILED`). A failed asset file or custom step does not; the screen waits until no step runs any more (each one finished or failed), then the scene changes. The screen reacts to `LoadRequest.changed` of the request and does not poll it. A request that a script canceled is not started again; without a built scene the transition then fails. If the screen is freed early, it cancels the request (`LoadRequest.STATE_CANCELED`) and frees a built scene it never showed.
 
-To show the progress, use a [LoadRequestObserver](Class-LoadRequestObserver) with `SOURCE_RUNNING_TRANSITION`, or connect to `LoadRequest.changed`.
+To show the progress, add a [LoadRequestObserver](Class-LoadRequestObserver) with `source` set to `SOURCE_RUNNING_TRANSITION` under a [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html) or [Label](https://docs.godotengine.org/en/stable/classes/class_label.html) of the screen (it needs no code), or connect to `LoadRequest.changed`.
 
 **GDScript**
 ```gdscript

@@ -20,44 +20,41 @@ Settings server for the player's events of the [InputMap](Class-InputMap) action
 &emsp;4.1\. [action_events_changed(action: `StringName`)](#action_events_changedaction-stringname)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum SaveMode](#enum-savemode)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [save_mode](#save_mode)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_event](#add_event)<br>
-&emsp;7.2\. [clear_event](#clear_event)<br>
-&emsp;7.3\. [events_to_text](#events_to_text)<br>
-&emsp;7.4\. [find_conflicts](#find_conflicts)<br>
-&emsp;7.5\. [get_action_deadzone](#get_action_deadzone)<br>
-&emsp;7.6\. [get_action_names](#get_action_names)<br>
-&emsp;7.7\. [get_event](#get_event)<br>
-&emsp;7.8\. [get_event_label](#get_event_label)<br>
-&emsp;7.9\. [get_events](#get_events)<br>
-&emsp;7.10\. [get_input_action](#get_input_action)<br>
-&emsp;7.11\. [get_slot_count](#get_slot_count)<br>
-&emsp;7.12\. [has_action](#has_action)<br>
-&emsp;7.13\. [rebind](#rebind)<br>
-&emsp;7.14\. [remove_event](#remove_event)<br>
-&emsp;7.15\. [reset_action](#reset_action)<br>
-&emsp;7.16\. [reset_all](#reset_all)<br>
-&emsp;7.17\. [set_action_deadzone](#set_action_deadzone)<br>
-&emsp;7.18\. [text_to_events](#text_to_events)<br>
-8\. [Example](#example)<br>
-9\. [Guides](#guides)
+6\. [What Applies When](#what-applies-when)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [save_mode](#save_mode)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [add_event](#add_event)<br>
+&emsp;8.2\. [clear_event](#clear_event)<br>
+&emsp;8.3\. [events_to_text](#events_to_text)<br>
+&emsp;8.4\. [find_conflicts](#find_conflicts)<br>
+&emsp;8.5\. [get_action_deadzone](#get_action_deadzone)<br>
+&emsp;8.6\. [get_action_names](#get_action_names)<br>
+&emsp;8.7\. [get_event](#get_event)<br>
+&emsp;8.8\. [get_event_label](#get_event_label)<br>
+&emsp;8.9\. [get_events](#get_events)<br>
+&emsp;8.10\. [get_input_action](#get_input_action)<br>
+&emsp;8.11\. [get_slot_count](#get_slot_count)<br>
+&emsp;8.12\. [has_action](#has_action)<br>
+&emsp;8.13\. [rebind](#rebind)<br>
+&emsp;8.14\. [remove_event](#remove_event)<br>
+&emsp;8.15\. [reset_action](#reset_action)<br>
+&emsp;8.16\. [reset_all](#reset_all)<br>
+&emsp;8.17\. [set_action_deadzone](#set_action_deadzone)<br>
+&emsp;8.18\. [text_to_events](#text_to_events)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
-`InputMapSettingsServer` is the settings domain `"input_map"`: it stores the keys, mouse buttons and joypad inputs the player bound to the actions of the project, loads them when the game starts and applies them to [InputMap](Class-InputMap) (in `SettingsServer.APPLY_PHASE_SERVERS`, before the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) exists). Sensitivity, inversion, vibration and the global deadzone are a separate domain, see [InputSettingsServer](Class-InputSettingsServer).
+`InputMapSettingsServer` is the settings domain `"input_map"`: it stores the keys, mouse buttons and joypad inputs the player bound to the actions of the project, loads them when the game starts and applies them to [InputMap](Class-InputMap).
 
-An event slot is addressed by action, device (`InputAction.InputDevice`: keyboard, mouse or gamepad) and slot. Slot `n` of a device is the `n`-th event of that device in the action. A rebinding menu with the columns "Keyboard 1", "Keyboard 2" and "Gamepad" waits for the next input of the player and calls `rebind()` with the slot of the column; the device follows from the event. `clear_event()` removes the event of a slot, and the later slots of that device move up. `find_conflicts()` tells which other actions use the event already, so the game can swap, clear or refuse. `get_event_label()` gives the text for the buttons of the menu.
-
-The settings resource is an [InputActions](Class-InputActions) with one [InputAction](Class-InputAction) per action; the key of a record is [`InputAction.action`](Class-InputAction#action). The defaults are the [InputMap](Class-InputMap) of the project settings when the game starts, so `reset_action()` and `reset_all()` give back the bindings of the project. `save_mode` decides which actions are managed: only the custom actions of the project by default, or the built-in `ui_*` actions too (see `InputMap.INPUT_ACTION_LAYER_CUSTOM`).
-
-When the file is loaded, the saved actions replace the bindings of their action. Actions added to the project since the file was saved keep their project bindings; saved actions that the project no longer has are skipped with a warning. Applying replaces the key, mouse button and joypad events of each action; other event types (touch, MIDI, ...) stay. An action that the player cleared is saved with its remaining events, so the project binding does not come back.
-
-The file is `user://settings/input_map.ini` by default and stores every action as a record and every event as a record with named fields, not as [InputEvent](https://docs.godotengine.org/en/stable/classes/class_inputevent.html) sub-resources: [`InputMapSettingsAction.deadzone`](Class-InputMapSettingsAction#deadzone) and [`InputMapSettingsAction.input_events`](Class-InputMapSettingsAction#input_events) per action; [`InputMapSettingsEvent.device`](Class-InputMapSettingsEvent#device) (`Keyboard`, `Mouse`, `Gamepad`), [`InputMapSettingsEvent.input`](Class-InputMapSettingsEvent#input) (`W`, `Space`, `Left`, `WheelUp`, `A`, `LeftStickLeft`, `RightTrigger`, ...; a gamepad axis has its direction in the name), [`InputMapSettingsEvent.modifiers`](Class-InputMapSettingsEvent#modifiers) (`Ctrl+Shift`), [`InputMapSettingsEvent.key_mode`](Class-InputMapSettingsEvent#key_mode) (`Physical`, `Label` or `Printed`, keyboard only) and [`InputMapSettingsEvent.device_id`](Class-InputMapSettingsEvent#device_id) (`Any` or a joypad number) per event. JSON, YAML, TOML and XML nest the events in their action; INI writes a section per action and per event; CSV has one row per event with the columns `action`, `index`, `device`, `input`, `modifiers`, `key_mode`, `device_id` and `deadzone` (an action without events is one row with an empty `input`). The events of the settings are always in a canonical form (one key code, all devices or one joypad), so an action read back from the file equals the action that was saved. Files of version 2 (one text cell `bindings` per action, such as `Key:Ctrl+S; JoypadButton:A`) and of version 1 are still read; version 1 files in XML, TOML and YAML give their actions the project bindings until the next save.
-
-All methods below change the pending settings: in `SettingsServer.APPLY_MODE_IMMEDIATE` a change reaches [InputMap](Class-InputMap) at once and is saved at the end of the frame; in `SettingsServer.APPLY_MODE_MANUAL` it waits for [`SettingsServer.apply()`](Class-SettingsServer#apply).
+- **Not here:** sensitivity, inversion, vibration and the global deadzone are a separate domain, see [InputSettingsServer](Class-InputSettingsServer).
+- **Slots:** an event slot is addressed by action, device (`InputAction.InputDevice`: keyboard, mouse or gamepad) and slot.
+- **Resource:** the settings resource is an [InputActions](Class-InputActions) with one [InputAction](Class-InputAction) per action; the key of a record is [`InputAction.action`](Class-InputAction#action).
+- **Defaults:** the [InputMap](Class-InputMap) of the project settings when the game starts.
+- **File:** `user://settings/input_map.ini` by default. Loading, applying and the formats: [What Applies When](#what-applies-when).
 
 ## Properties
 
@@ -105,6 +102,26 @@ It is emitted after the change is applied ([`SettingsServer._value_applied()`](C
 | 0.1.0 | `SAVE_MODE_CUSTOM_ONLY` | 0 | Only the custom actions of the project are managed and stored; the built-in `ui_*` actions are left out. |
 | 0.1.0 | `SAVE_MODE_ALL` | 1 | All actions are managed and stored, including the built-in `ui_*` actions, so players can rebind the keys of the GUI. |
 
+## What Applies When
+
+| When | What applies or shows |
+|---|---|
+| The game starts | The saved bindings are loaded and applied to [InputMap](Class-InputMap) in `SettingsServer.APPLY_PHASE_SERVERS`, before the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) exists. |
+| The file is loaded | The saved actions replace the bindings of their action. |
+| An action was added to the project since the file was saved | It keeps its project bindings. |
+| A saved action that the project no longer has | It is skipped with a warning. |
+| The settings are applied | The key, mouse button and joypad events of each action are replaced; other event types (touch, MIDI, ...) stay. |
+| The player cleared an action | It is saved with its remaining events, so the project binding does not come back. |
+| `SettingsServer.APPLY_MODE_IMMEDIATE` | All methods of this class change the pending settings. A change reaches [InputMap](Class-InputMap) at once and is saved at the end of the frame. |
+| `SettingsServer.APPLY_MODE_MANUAL` | All methods of this class change the pending settings. A change waits for [`SettingsServer.apply()`](Class-SettingsServer#apply). |
+| The file is written, in every format | Every action is stored as a record and every event as a record with named fields, not as [InputEvent](https://docs.godotengine.org/en/stable/classes/class_inputevent.html) sub-resources: [`InputMapSettingsAction.deadzone`](Class-InputMapSettingsAction#deadzone) and [`InputMapSettingsAction.input_events`](Class-InputMapSettingsAction#input_events) per action; [`InputMapSettingsEvent.device`](Class-InputMapSettingsEvent#device) (`Keyboard`, `Mouse`, `Gamepad`), [`InputMapSettingsEvent.input`](Class-InputMapSettingsEvent#input) (`W`, `Space`, `Left`, `WheelUp`, `A`, `LeftStickLeft`, `RightTrigger`, ...; a gamepad axis has its direction in the name), [`InputMapSettingsEvent.modifiers`](Class-InputMapSettingsEvent#modifiers) (`Ctrl+Shift`), [`InputMapSettingsEvent.key_mode`](Class-InputMapSettingsEvent#key_mode) (`Physical`, `Label` or `Printed`, keyboard only) and [`InputMapSettingsEvent.device_id`](Class-InputMapSettingsEvent#device_id) (`Any` or a joypad number) per event. |
+| The format is JSON, YAML, TOML or XML | The events are nested in their action. |
+| The format is INI | A section per action and per event. |
+| The format is CSV | One row per event with the columns `action`, `index`, `device`, `input`, `modifiers`, `key_mode`, `device_id` and `deadzone` (an action without events is one row with an empty `input`). |
+| An action is read back from the file | It equals the action that was saved: the events of the settings are always in a canonical form (one key code, all devices or one joypad). |
+| The file has version 2 (one text cell `bindings` per action, such as `Key:Ctrl+S; JoypadButton:A`) | It is still read. |
+| The file has version 1 | It is still read. Version 1 files in XML, TOML and YAML give their actions the project bindings until the next save. |
+
 ## Property Descriptions
 
 ### save_mode
@@ -112,7 +129,7 @@ It is emitted after the change is applied ([`SettingsServer._value_applied()`](C
 - `void set_save_mode(value: SaveMode)`
 - `SaveMode get_save_mode()`
 
-Which actions this server manages and stores. The default is the project setting `ProjectSettings.settings/input_map/save_mode`, read when the server is created.
+Which actions this server manages and stores: only the custom actions of the project by default, or the built-in `ui_*` actions too (see `InputMap.INPUT_ACTION_LAYER_CUSTOM`). The default is the project setting `ProjectSettings.settings/input_map/save_mode`, read when the server is created.
 
 ## Method Descriptions
 
@@ -136,7 +153,7 @@ Returns the text form of `events`, separated by `"; "`, for example `"Keyboard:C
 ### find_conflicts
 `PackedStringArray` **find_conflicts**(event: `InputEvent`, ignore_action: `StringName` = `&""`) const
 
-Returns the actions (except `ignore_action`) that already have a binding for `event` in the pending settings. A pressed key matches a binding by keycode, physical keycode or key label. Bindings for a fixed device id only conflict with events of that device or of all devices (`-1`).
+Returns the actions (except `ignore_action`) that already have a binding for `event` in the pending settings. A pressed key matches a binding by keycode, physical keycode or key label. Bindings for a fixed device id only conflict with events of that device or of all devices (`-1`). So the game can swap, clear or refuse.
 
 ### get_action_deadzone
 `float` **get_action_deadzone**(action: `StringName`) const
@@ -151,12 +168,12 @@ Returns the actions this server manages, in the order of the project settings.
 ### get_event
 `InputEvent` **get_event**(action: `StringName`, device: `InputAction.InputDevice`, slot: `int` = `0`) const
 
-Returns the event in the slot `slot` of `device` of `action`, or `null` if the slot is empty.
+Returns the event in the slot `slot` of `device` of `action`, or `null` if the slot is empty. Slot `n` of a device is the `n`-th event of that device in the action.
 
 ### get_event_label
 `String` **get_event_label**(event: `InputEvent`) const
 
-Returns a short English text of `event` for the UI, for example `"Ctrl+S"`, `"Left Mouse Button"`, `"Joypad A"` or `"Left Stick Right"`. A physical key shows the key of the current keyboard layout on Windows, Linux and macOS (see `DisplayServer.keyboard_get_label_from_physical()`); on the other platforms it shows the US key. Translate the text with `Object.tr()` if needed.
+Returns a short English text of `event` for the UI, such as the buttons of a rebinding menu, for example `"Ctrl+S"`, `"Left Mouse Button"`, `"Joypad A"` or `"Left Stick Right"`. A physical key shows the key of the current keyboard layout on Windows, Linux and macOS (see `DisplayServer.keyboard_get_label_from_physical()`); on the other platforms it shows the US key. Translate the text with `Object.tr()` if needed.
 
 ### get_events
 `InputEvent[]` **get_events**(action: `StringName`) const
@@ -182,6 +199,8 @@ Returns `true` if this server manages `action`.
 `Error` **rebind**(action: `StringName`, event: `InputEvent`, slot: `int` = `0`)
 
 Binds `event` to the slot `slot` of `action`; the device follows from the event (see [`InputAction.get_event_device()`](Class-InputAction#get_event_device)). If the slot is in use, its event is replaced; if `slot` is behind the last one of the device, the event is added at the end. A pressed key is stored by its physical keycode, and the binding reacts to all devices, because the id of a joypad changes when it is reconnected. Other actions that use the same event keep it; check `find_conflicts()` first.
+
+A rebinding menu with the columns "Keyboard 1", "Keyboard 2" and "Gamepad" waits for the next input of the player and calls `rebind()` with the slot of the column.
 
 Returns `ERR_DOES_NOT_EXIST` if this server does not manage `action`, and `ERR_INVALID_PARAMETER` for event types that can't be bound or a negative slot.
 
@@ -306,4 +325,3 @@ public override void _Input(InputEvent @event)
 ## Guides
 
 - [Input Map Settings](Input-Map-Settings)
-

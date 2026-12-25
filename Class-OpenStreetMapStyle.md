@@ -17,14 +17,15 @@ The look of a map: one background and a list of rules.
 2\. [Description](#description)<br>
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [background_color](#background_color)<br>
-&emsp;5.2\. [rules](#rules)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [create_default](#create_default)<br>
-7\. [Decisions](#decisions)<br>
-8\. [Example](#example)<br>
-9\. [Guides](#guides)
+5\. [What Applies When](#what-applies-when)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [background_color](#background_color)<br>
+&emsp;6.2\. [rules](#rules)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [create_default](#create_default)<br>
+8\. [Decisions](#decisions)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -42,11 +43,46 @@ An [OpenStreetMap2D](Class-OpenStreetMap2D) without a style uses a built-in look
 - **One feature, one rule:** if several rules fit, the last one counts. So a general rule stands first, and an exception after it.
 - **No rule:** a feature without a rule is not drawn.
 - **Shared:** several maps can use one style. A change is seen at once, also while the game runs.
-- **Only one map, only a color:** use [set_color_override](Class-OpenStreetMap2D#set_color_override) at the node. The style stays as it is.
+- **Threads and platforms:** change it from the main thread only. It works the same on all platforms and on the web.
 
-A style that changes with day and night is two styles. Your game swaps them, see [the guide](City-Maps#8-change-the-colors-at-night).
+## Properties
 
-Change it from the main thread only. It works the same on all platforms and on the web.
+| Version | Type | Name |
+|---|---|---|
+| 0.4.0 | `Color` | [background_color](#background_color) = `Color(0.94, 0.93, 0.89, 1)` |
+| 0.4.0 | `Array[OpenStreetMapStyleRule]` | [rules](#rules) = `[]` |
+
+## Methods
+
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `OpenStreetMapStyle` | [create_default](#create_default)() static |
+
+## What Applies When
+
+| When | What applies or shows |
+|---|---|
+| Only one map needs another color | Use [set_color_override](Class-OpenStreetMap2D#set_color_override) at the node. The style stays as it is. |
+| The look changes with day and night | That is two styles. Your game swaps them, see [the guide](City-Maps#8-change-the-colors-at-night). |
+
+## Property Descriptions
+
+### background_color
+`Color` **background_color** = `Color(0.94, 0.93, 0.89, 1)`
+
+Fills the bounds of the map below everything else. Take a color without alpha to see what lies behind the map. Every color is allowed.
+
+### rules
+`Array[OpenStreetMapStyleRule]` **rules** = `[]`
+
+The rules, from bottom to top. With an empty list, only the background is drawn. On invalid input: an empty entry is skipped.
+
+## Method Descriptions
+
+### create_default
+`OpenStreetMapStyle` **create_default**() static
+
+A new style with the rules of the built-in look. The button "Create Style" does the same. On invalid input: there is none, the call takes nothing.
 
 The built-in look has these 18 rules, from bottom to top. The colors can still get better in the playtest, the order and widths stay.
 
@@ -72,38 +108,6 @@ The built-in look has these 18 rules, from bottom to top. The colors can still g
 | Buildings | `building` | all | `#c9b7a6` |  | `#93806f`, 0.8 | 0 |
 
 The first column names the [ColorCategory](Class-OpenStreetMap2D#enum-colorcategory) of these tags, also in a style of your own. A node can change the color of such a category without changing the style.
-
-## Properties
-
-| Version | Type | Name |
-|---|---|---|
-| 0.4.0 | `Color` | [background_color](#background_color) = `Color(0.94, 0.93, 0.89, 1)` |
-| 0.4.0 | `Array[OpenStreetMapStyleRule]` | [rules](#rules) = `[]` |
-
-## Methods
-
-| Version | Return | Signature |
-|---|---|---|
-| 0.4.0 | `OpenStreetMapStyle` | [create_default](#create_default)() static |
-
-## Property Descriptions
-
-### background_color
-`Color` **background_color** = `Color(0.94, 0.93, 0.89, 1)`
-
-Fills the bounds of the map below everything else. Take a color without alpha to see what lies behind the map. Every color is allowed.
-
-### rules
-`Array[OpenStreetMapStyleRule]` **rules** = `[]`
-
-The rules, from bottom to top. With an empty list, only the background is drawn. On invalid input: an empty entry is skipped.
-
-## Method Descriptions
-
-### create_default
-`OpenStreetMapStyle` **create_default**() static
-
-A new style with the rules of the built-in look. The button "Create Style" does the same. On invalid input: there is none, the call takes nothing.
 
 ## Decisions
 

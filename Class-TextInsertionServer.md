@@ -20,92 +20,36 @@ Fills `{name}` placeholders in texts from call arguments, providers, values and 
 &emsp;3.2\. [values_changed()](#values_changed)<br>
 4\. [Enumerations](#enumerations)<br>
 &emsp;4.1\. [enum Escape](#enum-escape)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [add_values](#add_values)<br>
-&emsp;5.2\. [get_value](#get_value)<br>
-&emsp;5.3\. [has_modifier](#has_modifier)<br>
-&emsp;5.4\. [has_provider](#has_provider)<br>
-&emsp;5.5\. [has_value](#has_value)<br>
-&emsp;5.6\. [insert](#insert)<br>
-&emsp;5.7\. [insert_template](#insert_template)<br>
-&emsp;5.8\. [notify_changed](#notify_changed)<br>
-&emsp;5.9\. [parse](#parse)<br>
-&emsp;5.10\. [register_modifier](#register_modifier)<br>
-&emsp;5.11\. [register_provider](#register_provider)<br>
-&emsp;5.12\. [remove_value](#remove_value)<br>
-&emsp;5.13\. [remove_values](#remove_values)<br>
-&emsp;5.14\. [set_value](#set_value)<br>
-&emsp;5.15\. [unregister_modifier](#unregister_modifier)<br>
-&emsp;5.16\. [unregister_provider](#unregister_provider)<br>
-6\. [Guides](#guides)
+5\. [What Applies When](#what-applies-when)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_values](#add_values)<br>
+&emsp;6.2\. [get_value](#get_value)<br>
+&emsp;6.3\. [has_modifier](#has_modifier)<br>
+&emsp;6.4\. [has_provider](#has_provider)<br>
+&emsp;6.5\. [has_value](#has_value)<br>
+&emsp;6.6\. [insert](#insert)<br>
+&emsp;6.7\. [insert_template](#insert_template)<br>
+&emsp;6.8\. [notify_changed](#notify_changed)<br>
+&emsp;6.9\. [parse](#parse)<br>
+&emsp;6.10\. [register_modifier](#register_modifier)<br>
+&emsp;6.11\. [register_provider](#register_provider)<br>
+&emsp;6.12\. [remove_value](#remove_value)<br>
+&emsp;6.13\. [remove_values](#remove_values)<br>
+&emsp;6.14\. [set_value](#set_value)<br>
+&emsp;6.15\. [unregister_modifier](#unregister_modifier)<br>
+&emsp;6.16\. [unregister_provider](#unregister_provider)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
-`TextInsertionServer` replaces placeholders such as `{player}` or `{gold:number}` in any text, for example in translated texts, dialogue lines and UI labels. A value for a placeholder comes from the first of these sources that has it:
+`TextInsertionServer` replaces placeholders such as `{player}` or `{gold:number}` in any text, for example in translated texts, dialogue lines and UI labels.
 
-1. The `args` dictionary of the call (`String` or `StringName` keys).
-2. A provider registered with `register_provider()`: a `Callable` that is called on every insertion and reads the current state of the game.
-3. A value set with `set_value()`.
-4. The [TextInsertionValues](Class-TextInsertionValues) resources added with `add_values()`, the higher `TextInsertionValues.priority` first. With equal priority, the resource added later wins. The resources listed in `ProjectSettings.internationalization/text_insertion/default_values` are added on the first use of the server.
-
-**Syntax:** `{name}` inserts a value. `{name:modifier}` passes the value through a modifier, and modifiers can be chained from left to right: `{item:t:upper}`. `{{` and `}}` insert a literal brace. A brace that does not form a placeholder stays as written. If no source has a value, the placeholder stays in the text as written and a warning is printed once per name in debug builds (see `ProjectSettings.internationalization/text_insertion/warn_missing_values`).
-
-**Built-in modifiers:**
-- `t`: translates the value as a key with `TranslationServer.translate()`.
-- `upper`, `lower`: upper and lower case.
-- `capitalize`: like `String.capitalize()`.
-- `number`: groups the digits of a number by thousands with the separators of the current locale (`1,234,567.5` in English, `1.234.567,5` in German) and uses native digits where `TranslationServer.format_number()` knows them. Text that is not a plain decimal number stays as it is.
-- `f`: inserts placeholders in the value itself, with the same arguments. Values are never expanded without `f`, and `f` stops after 4 levels.
-
-Own modifiers are added with `register_modifier()`.
-
-**GDScript**
-```gdscript
-# A provider: called on every insertion, so the text always shows the current gold.
-TextInsertionServer.register_provider(&"gold", func(): return inventory.gold)
-TextInsertionServer.set_value(&"player", "Mara")
-
-var line = TextInsertionServer.insert("Welcome back, {player}! You have {gold:number} gold.")
-var item = TextInsertionServer.insert("You found {item:t}.", { "item": "ITEM_SWORD" })
-
-# Parse once, insert often.
-var greeting = TextInsertionServer.parse("Hello {player}, the {npc} greets you.")
-label.text = TextInsertionServer.insert_template(greeting, { "npc": "smith" })
-```
-
-**C#**
-```csharp
-// A provider: called on every insertion, so the text always shows the current gold.
-TextInsertionServer.RegisterProvider("gold", Callable.From(() => Inventory.Gold));
-TextInsertionServer.SetValue("player", "Mara");
-
-string line = TextInsertionServer.Insert("Welcome back, {player}! You have {gold:number} gold.");
-string item = TextInsertionServer.Insert("You found {item:t}.", new Godot.Collections.Dictionary { { "item", "ITEM_SWORD" } });
-
-// Parse once, insert often.
-TextInsertionTemplate greeting = TextInsertionServer.Parse("Hello {player}, the {npc} greets you.");
-label.Text = TextInsertionServer.InsertTemplate(greeting, new Godot.Collections.Dictionary { { "npc", "smith" } });
-```
-
-**C++ (GDExtension)**
-```cpp
-TextInsertionServer *texts = TextInsertionServer::get_singleton();
-texts->register_provider("gold", callable_mp(inventory, &Inventory::get_gold));
-texts->set_value("player", "Mara");
-
-String line = texts->insert("Welcome back, {player}! You have {gold:number} gold.");
-Dictionary args;
-args["item"] = "ITEM_SWORD";
-String item = texts->insert("You found {item:t}.", args);
-
-Ref<TextInsertionTemplate> greeting = texts->parse("Hello {player}, the {npc} greets you.");
-```
-
-**Note:** The methods are thread-safe. Providers read the state of the game and are only called on the main thread; an insertion on another thread skips them and uses the other sources. Signals are always emitted on the main thread.
-
-**Note:** `insert()` parses a text once and keeps up to 256 parsed texts in a cache. For texts that are inserted very often, keep the [TextInsertionTemplate](Class-TextInsertionTemplate) from `parse()` and use `insert_template()`.
-
+- **Sources:** a value comes from the first source that has it: the `args` of the call, a provider, a value set with `set_value()`, then the [TextInsertionValues](Class-TextInsertionValues) resources.
+- **Syntax and modifiers:** see [What Applies When](#what-applies-when). Own modifiers are added with `register_modifier()`.
+- **Threads:** the methods are thread-safe. Signals are always emitted on the main thread.
+- **Speed:** for texts that are inserted very often, keep the [TextInsertionTemplate](Class-TextInsertionTemplate) from `parse()` and use `insert_template()`.
 
 ## Methods
 
@@ -151,6 +95,24 @@ Emitted when any number of values may have changed: a [TextInsertionValues](Clas
 | 0.2.0 | `ESCAPE_BBCODE` | 2 | Escapes the opening brackets of the inserted values for `RichTextLabel`, so that BBCode tags in values (for example in a player name) are shown as text. The text around the placeholders is not escaped. |
 
 
+## What Applies When
+
+| When | What applies or shows |
+|---|---|
+| A placeholder needs a value | It comes from the first of these sources that has it:<br>1. The `args` dictionary of the call (`String` or `StringName` keys).<br>2. A provider registered with `register_provider()`: a `Callable` that is called on every insertion and reads the current state of the game.<br>3. A value set with `set_value()`.<br>4. The [TextInsertionValues](Class-TextInsertionValues) resources added with `add_values()`, the higher `TextInsertionValues.priority` first. With equal priority, the resource added later wins. |
+| No source has a value | The placeholder stays in the text as written and a warning is printed once per name in debug builds (see `ProjectSettings.internationalization/text_insertion/warn_missing_values`). |
+| The server is used for the first time | The resources listed in `ProjectSettings.internationalization/text_insertion/default_values` are added. |
+| An insertion runs on another thread | Providers read the state of the game and are only called on the main thread; the insertion skips them and uses the other sources. |
+| `{name}` | Inserts a value. |
+| `{name:modifier}` | Passes the value through a modifier. Modifiers can be chained from left to right: `{item:t:upper}`. |
+| `{{` and `}}` | Insert a literal brace. |
+| A brace does not form a placeholder | It stays as written. |
+| Built-in modifier `t` | Translates the value as a key with `TranslationServer.translate()`. |
+| Built-in modifiers `upper`, `lower` | Upper and lower case. |
+| Built-in modifier `capitalize` | Like `String.capitalize()`. |
+| Built-in modifier `number` | Groups the digits of a number by thousands with the separators of the current locale (`1,234,567.5` in English, `1.234.567,5` in German) and uses native digits where `TranslationServer.format_number()` knows them. Text that is not a plain decimal number stays as it is. |
+| Built-in modifier `f` | Inserts placeholders in the value itself, with the same arguments. Values are never expanded without `f`, and `f` stops after 4 levels. |
+
 ## Method Descriptions
 
 ### add_values
@@ -183,7 +145,7 @@ Returns `true` if a value is set with `set_value()` for `name`. Providers and re
 
 Returns `text` with its placeholders replaced. `args` has the values with the highest priority. `escape` decides if the inserted values are escaped for `RichTextLabel`, see `Escape`.
 
-A text without braces is returned unchanged without parsing. Other texts are parsed once and kept in a cache of 256 parsed texts.
+A text without braces is returned unchanged without parsing. Other texts are parsed once and kept in a cache of up to 256 parsed texts.
 
 ### insert_template
 `String` **insert_template**(template: `TextInsertionTemplate`, args: `Dictionary` = {}, escape: `Escape` = 0)
@@ -240,9 +202,52 @@ Removes the custom modifier `name` and emits `values_changed`.
 Removes the provider for `name` and emits `values_changed`.
 
 
+## Example
+
+**GDScript**
+```gdscript
+# A provider: called on every insertion, so the text always shows the current gold.
+TextInsertionServer.register_provider(&"gold", func(): return inventory.gold)
+TextInsertionServer.set_value(&"player", "Mara")
+
+var line = TextInsertionServer.insert("Welcome back, {player}! You have {gold:number} gold.")
+var item = TextInsertionServer.insert("You found {item:t}.", { "item": "ITEM_SWORD" })
+
+# Parse once, insert often.
+var greeting = TextInsertionServer.parse("Hello {player}, the {npc} greets you.")
+label.text = TextInsertionServer.insert_template(greeting, { "npc": "smith" })
+```
+
+**C#**
+```csharp
+// A provider: called on every insertion, so the text always shows the current gold.
+TextInsertionServer.RegisterProvider("gold", Callable.From(() => Inventory.Gold));
+TextInsertionServer.SetValue("player", "Mara");
+
+string line = TextInsertionServer.Insert("Welcome back, {player}! You have {gold:number} gold.");
+string item = TextInsertionServer.Insert("You found {item:t}.", new Godot.Collections.Dictionary { { "item", "ITEM_SWORD" } });
+
+// Parse once, insert often.
+TextInsertionTemplate greeting = TextInsertionServer.Parse("Hello {player}, the {npc} greets you.");
+label.Text = TextInsertionServer.InsertTemplate(greeting, new Godot.Collections.Dictionary { { "npc", "smith" } });
+```
+
+**C++ (GDExtension)**
+```cpp
+TextInsertionServer *texts = TextInsertionServer::get_singleton();
+texts->register_provider("gold", callable_mp(inventory, &Inventory::get_gold));
+texts->set_value("player", "Mara");
+
+String line = texts->insert("Welcome back, {player}! You have {gold:number} gold.");
+Dictionary args;
+args["item"] = "ITEM_SWORD";
+String item = texts->insert("You found {item:t}.", args);
+
+Ref<TextInsertionTemplate> greeting = texts->parse("Hello {player}, the {npc} greets you.");
+```
+
 ## Guides
 
 - [Guide: Text Insertion](Text-Insertion)
 - [Localization](Localization)
 - [Localized Text](Localized-Text)
-

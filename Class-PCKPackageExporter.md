@@ -15,60 +15,33 @@ Builds a [PCKPackage](Class-PCKPackage) description into a pack through the expo
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method Descriptions](#method-descriptions)<br>
-&emsp;3.1\. [export_description](#export_description)<br>
-&emsp;3.2\. [export_description_with_preset](#export_description_with_preset)<br>
-&emsp;3.3\. [export_target_to_res_path](#export_target_to_res_path)<br>
-&emsp;3.4\. [find_preset](#find_preset)<br>
-&emsp;3.5\. [get_export_target_paths](#get_export_target_paths)<br>
-&emsp;3.6\. [get_preset_names](#get_preset_names)<br>
-&emsp;3.7\. [is_building](#is_building)<br>
-&emsp;3.8\. [is_export_target](#is_export_target)<br>
-&emsp;3.9\. [is_exporting](#is_exporting)<br>
-&emsp;3.10\. [matches_encryption_filters](#matches_encryption_filters)<br>
-&emsp;3.11\. [plan_description](#plan_description)<br>
-&emsp;3.12\. [should_encrypt](#should_encrypt)<br>
-4\. [Example](#example)<br>
-5\. [Guides](#guides)
+3\. [What Applies When](#what-applies-when)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [export_description](#export_description)<br>
+&emsp;4.2\. [export_description_with_preset](#export_description_with_preset)<br>
+&emsp;4.3\. [export_target_to_res_path](#export_target_to_res_path)<br>
+&emsp;4.4\. [find_preset](#find_preset)<br>
+&emsp;4.5\. [get_export_target_paths](#get_export_target_paths)<br>
+&emsp;4.6\. [get_preset_names](#get_preset_names)<br>
+&emsp;4.7\. [is_building](#is_building)<br>
+&emsp;4.8\. [is_export_target](#is_export_target)<br>
+&emsp;4.9\. [is_exporting](#is_exporting)<br>
+&emsp;4.10\. [matches_encryption_filters](#matches_encryption_filters)<br>
+&emsp;4.11\. [plan_description](#plan_description)<br>
+&emsp;4.12\. [should_encrypt](#should_encrypt)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
-[`PCKPackageServer.build()`](Class-PCKPackageServer#build) copies the bytes of every source as it is. A description that lists `res://art/a.png` then produces a pack with the PNG source, but without the `.import` file and the imported texture, so `load("res://art/a.png")` fails in an exported game. `PCKPackageExporter` builds the same description with the export pipeline of an export preset instead:
+`PCKPackageExporter` builds a [PCKPackage](Class-PCKPackage) description with the export pipeline of an export preset. [`PCKPackageServer.build()`](Class-PCKPackageServer#build) copies the bytes of every source as it is instead.
 
-- An entry whose source is a `res://` file is packed in exported form for the preset's platform: its `.import` file and imported artifacts (for example `.ctex` textures in the formats of the platform), `.remap` files, scenes and resources converted to binary, and tokenized scripts. The preset's export plugins, script export mode, exclude filter and options (such as the shader baker) apply. The target path of such an entry must equal its source path, because the export keeps `res://` paths; a renamed entry is refused.
-- By default, the files these resources depend on are packed too, like in the "Export selected resources" mode. Files that belong to the main pack are never written: `project.binary`, the UID and global class caches, the GDExtension list, autoloads, icons, and the files that export plugins add for the whole project.
-- Entries with data in memory, with a source outside `res://` (`user://` or an absolute path) and entries read from [`PCKPackage.base_pack`](Class-PCKPackage#base_pack) are copied as they are. They win over an exported file with the same path. Removal entries are written as removals.
-- `.import`, `.remap` and `.uid` entries with a `res://` source are not needed: the export writes them for their source file. Listed without their source, they are refused.
-- Files are encrypted with the preset's encryption settings and key (see `should_encrypt()`), and entries with their own `encrypt` flag are encrypted too. Without a key in the preset, the key compiled into the engine is used. The directory is encrypted if the preset or [`PCKPackage.encrypted_directory`](Class-PCKPackage#encrypted_directory) asks for it.
-
-The pack is written only if every entry could be built. Errors are printed and returned as an `Error` value.
-
-**C++ (GDExtension)**
-```cpp
-Ref<PCKPackage> description;
-description.instantiate();
-description->add_file("scenes/level_2.tscn", "res://scenes/level_2.tscn");
-description->add_file("readme.txt", "user://dlc_readme.txt");
-Ref<PCKBuildPlan> plan = PCKPackageExporter::plan_description(description);
-UtilityFunctions::print(plan->get_export_sources(), plan->get_raw_files(), plan->get_errors());
-Error err = PCKPackageExporter::export_description(description, "Windows Desktop", "user://dlc.pck");
-if (err != OK) {
-	UtilityFunctions::push_error("Build failed: ", UtilityFunctions::error_string(err));
-}
-```
-
-The same build is available in the editor under **Project > Tools > Build Pack from Description...** and on the command line:
-
-```text
-godot --headless --path <project> --export-pack-description "Windows Desktop" res://packs/dlc.tres builds/dlc.pck
-```
-
-The command waits for the first scan and import of the project, builds the pack in release mode and quits with exit code `0`, or `1` if the build failed. A relative pack path is relative to the project folder.
-
-The editor also registers an export plugin for packs. It keeps every file that is the export target of a preset out of new exports (for example `res://build/game.pck`, and the `.pck` next to an executable target), and warns when a preset encrypts a `.pck` file inside the main pack: such a pack is decrypted whole every time one of its files is opened. The export preset option `pck_packages/excluded_descriptions` lists descriptions whose `res://` sources are left out of the preset's normal exports, so content shipped as a separate pack is not in the main pack too.
-
-**Note:** This class is only available in editor builds and runs on the main thread. It cannot be instantiated: all methods are static.
+- **Entries:** [What Applies When](#what-applies-when) says how each kind of entry is packed and encrypted.
+- **Result:** the pack is written only if every entry could be built. Errors are printed and returned as an `Error` value.
+- **Editor and command line:** both run the same build, see [export_description](#export_description).
+- **Export plugin:** the editor also registers an export plugin for packs, see the same table.
+- **Note:** This class is only available in editor builds and runs on the main thread. It cannot be instantiated: all methods are static.
 
 ## Methods
 
@@ -87,6 +60,23 @@ The editor also registers an export plugin for packs. It keeps every file that i
 | 0.1.0 | `PCKBuildPlan` | [plan_description](#plan_description)(description: `PCKPackage`) static |
 | 0.1.0 | `bool` | [should_encrypt](#should_encrypt)(preset: `EditorExportPreset`, path: `String`) static |
 
+## What Applies When
+
+| When | What applies or shows |
+|---|---|
+| A description is built with [`PCKPackageServer.build()`](Class-PCKPackageServer#build) | The bytes of every source are copied as they are. A description that lists `res://art/a.png` then produces a pack with the PNG source, but without the `.import` file and the imported texture, so `load("res://art/a.png")` fails in an exported game. |
+| An entry whose source is a `res://` file | It is packed in exported form for the preset's platform: its `.import` file and imported artifacts (for example `.ctex` textures in the formats of the platform), `.remap` files, scenes and resources converted to binary, and tokenized scripts. The preset's export plugins, script export mode, exclude filter and options (such as the shader baker) apply. The target path of such an entry must equal its source path, because the export keeps `res://` paths; a renamed entry is refused. |
+| A file these resources depend on | By default it is packed too, like in the "Export selected resources" mode. |
+| A file that belongs to the main pack | It is never written: `project.binary`, the UID and global class caches, the GDExtension list, autoloads, icons, and the files that export plugins add for the whole project. |
+| An entry with data in memory, with a source outside `res://` (`user://` or an absolute path), or read from [`PCKPackage.base_pack`](Class-PCKPackage#base_pack) | It is copied as it is. It wins over an exported file with the same path. |
+| A removal entry | It is written as a removal. |
+| A `.import`, `.remap` or `.uid` entry with a `res://` source | It is not needed: the export writes it for its source file. Listed without its source, it is refused. |
+| A file the preset encrypts (see `should_encrypt()`), or an entry with its own `encrypt` flag | It is encrypted with the preset's encryption settings and key. Without a key in the preset, the key compiled into the engine is used. |
+| The preset or [`PCKPackage.encrypted_directory`](Class-PCKPackage#encrypted_directory) asks for it | The directory is encrypted. |
+| A file is the export target of a preset (for example `res://build/game.pck`, and the `.pck` next to an executable target) | The export plugin for packs, which the editor registers, keeps it out of new exports. |
+| A preset encrypts a `.pck` file inside the main pack | The export plugin for packs warns: such a pack is decrypted whole every time one of its files is opened. |
+| A description is listed in the export preset option `pck_packages/excluded_descriptions` | Its `res://` sources are left out of the preset's normal exports, so content shipped as a separate pack is not in the main pack too. |
+
 ## Method Descriptions
 
 ### export_description
@@ -95,6 +85,14 @@ The editor also registers an export plugin for packs. It keeps every file that i
 Builds `description` into a pack at `destination_path`, with the export pipeline of the export preset named `preset_name` (see `get_preset_names()`). `debug` exports like a debug export. If `include_dependencies` is `false`, only the listed `res://` files (with their own `.import`, `.remap` and imported files) are packed, not the files they depend on; use it when the main game already ships them.
 
 Returns `ERR_DOES_NOT_EXIST` if there is no such preset. See `export_description_with_preset()` for the other errors.
+
+The same build is available in the editor under **Project > Tools > Build Pack from Description...** and on the command line:
+
+```text
+godot --headless --path <project> --export-pack-description "Windows Desktop" res://packs/dlc.tres builds/dlc.pck
+```
+
+The command waits for the first scan and import of the project, builds the pack in release mode and quits with exit code `0`, or `1` if the build failed. A relative pack path is relative to the project folder.
 
 ### export_description_with_preset
 `Error` **export_description_with_preset**(description: `PCKPackage`, preset: `EditorExportPreset`, destination_path: `String`, debug: `bool` = `false`, include_dependencies: `bool` = `true`) static
@@ -204,6 +202,20 @@ public partial class BuildDlc : EditorScript
 			GD.PushError($"Build failed: {err}");
 		}
 	}
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<PCKPackage> description;
+description.instantiate();
+description->add_file("scenes/level_2.tscn", "res://scenes/level_2.tscn");
+description->add_file("readme.txt", "user://dlc_readme.txt");
+Ref<PCKBuildPlan> plan = PCKPackageExporter::plan_description(description);
+UtilityFunctions::print(plan->get_export_sources(), plan->get_raw_files(), plan->get_errors());
+Error err = PCKPackageExporter::export_description(description, "Windows Desktop", "user://dlc.pck");
+if (err != OK) {
+	UtilityFunctions::push_error("Build failed: ", UtilityFunctions::error_string(err));
 }
 ```
 

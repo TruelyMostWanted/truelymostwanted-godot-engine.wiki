@@ -19,42 +19,26 @@ Built-in export plugin that ships the streaming assets folder with an export.
 &emsp;3.1\. [enum Mode](#enum-mode)<br>
 &emsp;3.2\. [enum Fallback](#enum-fallback)<br>
 &emsp;3.3\. [enum Placement](#enum-placement)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [collect_files](#collect_files)<br>
-&emsp;4.2\. [expand_template](#expand_template)<br>
-&emsp;4.3\. [is_file_excluded](#is_file_excluded)<br>
-&emsp;4.4\. [is_path_in_folder](#is_path_in_folder)<br>
-&emsp;4.5\. [is_valid_target_folder](#is_valid_target_folder)<br>
-&emsp;4.6\. [resolve_placement](#resolve_placement)<br>
-5\. [Example](#example)<br>
-6\. [Guides](#guides)
+4\. [What Applies When](#what-applies-when)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [collect_files](#collect_files)<br>
+&emsp;5.2\. [expand_template](#expand_template)<br>
+&emsp;5.3\. [is_file_excluded](#is_file_excluded)<br>
+&emsp;5.4\. [is_path_in_folder](#is_path_in_folder)<br>
+&emsp;5.5\. [is_valid_target_folder](#is_valid_target_folder)<br>
+&emsp;5.6\. [resolve_placement](#resolve_placement)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
+The editor registers one instance of this export plugin. It is active when the project setting `filesystem/streaming_assets/enabled` is `true`, and handles the folder set in `filesystem/streaming_assets/source_folder` (default `"res://streaming_assets"`).
 
-The editor registers one instance of this export plugin. It is active when the project setting `filesystem/streaming_assets/enabled` is `true`, and handles the folder set in `filesystem/streaming_assets/source_folder` (default `"res://streaming_assets"`):
-
-- Every file below the folder is skipped by the regular export, together with its `.import` remap and its imported artifacts. In mode `raw`, the files are never converted.
-- **External** (Windows and Linux/BSD, mode `raw`): after the export, the folder is copied unchanged to `filesystem/streaming_assets/target_folder` (default `"{exe_name}_Data/StreamingAssets"`), relative to the folder of the exported executable or, for "Export PCK/ZIP only", of the `.pck`. A previous copy is removed first. `{exe_name}` is replaced by the base name of the export file.
-- **Pack** (Windows and Linux/BSD, mode `pack`): after the export, the folder is built through the export pipeline of the preset into a second pack, `filesystem/streaming_assets/pack_file` (default `"{exe_name}.streaming.pck"`), next to the main pack or the executable, with [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder). Imported resources, `.remap` files and converted scenes are packed like in the main pack, and the preset's encryption settings apply. [StreamingAssetsServer](Class-StreamingAssetsServer) mounts the pack at startup, so the files load with their `res://` and `uid://` paths. A previous pack is removed first. The export log lists the size of the pack.
-- **Bundle** (macOS, iOS and visionOS, mode `raw`, also for `.zip`, `.dmg` and `.pkg` exports): every file is registered with `EditorExportPlugin.add_bundle_resource()`, so the exporter copies the folder to `filesystem/streaming_assets/target_folder` inside the bundle resources (`Contents/Resources` on macOS, the bundle root on iOS and visionOS) before the app is signed. `{exe_name}` is the name of the app bundle: the base name of the export file for `.app` exports and on iOS and visionOS, and the application name (`ProjectSettings.application/config/name`) for the other macOS formats.
-- **Embed** (Android, Web, Windows and Linux/BSD `.zip` exports, and any other platform, with `filesystem/streaming_assets/fallback` set to `embed`): the files are added unchanged to the main pack at their `res://` paths.
-- **None** (the same platforms, with the fallback set to `none`): the files are not shipped.
-
-Files and folders whose name starts with `.` (such as `.gdignore`), `*.import` and `*.uid` files, and symbolic links to folders are never shipped.
-
-The settings are read per export preset, so feature tag overrides such as `filesystem/streaming_assets/fallback.web` apply. When a setting does not exist, its default is used. In mode `pack`, macOS, iOS and visionOS exports, `.zip` exports, Android and Web use the fallback, because the streaming pack is built after the export and can't be added to an app bundle or archive any more.
-
-A pack built from a [PCKPackage](Class-PCKPackage) description with [PCKPackageExporter](Class-PCKPackageExporter) (see [`PCKPackageExporter.is_building()`](Class-PCKPackageExporter#is_building)) holds the files of the description only: the folder is neither embedded into it nor copied next to it, and the state of a running export is kept.
-
-The export log lists the number of files and their total size, and the chosen placement. The static helpers below expose the rules the plugin uses, for example to check a project before exporting it:
-
-
-
-**C++ (GDExtension)**
-
-**Note:** This class is only available in editor builds. It cannot be instantiated from scripts.
+- The regular export skips every file below the folder, together with its `.import` remap and its imported artifacts.
+- Where the files go depends on the platform, the mode and the fallback: [What Applies When](#what-applies-when).
+- The static methods expose the rules the plugin uses, for example to check a project before exporting it.
+- **Note:** This class is only available in editor builds. It cannot be instantiated from scripts.
 
 ## Methods
 
@@ -95,6 +79,23 @@ The export log lists the number of files and their total size, and the chosen pl
 | 0.1.0 | `PLACEMENT_BUNDLE` | 3 | The files are copied into the resources of the app bundle (macOS, iOS, visionOS) before it is signed. |
 | 0.1.0 | `PLACEMENT_PACK` | 4 | The folder is built into the streaming pack next to the main pack after the export was written (see [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder)). |
 
+## What Applies When
+
+
+| When | What applies or shows |
+|---|---|
+| **External:** Windows and Linux/BSD, mode `raw` | After the export, the folder is copied unchanged to `filesystem/streaming_assets/target_folder` (default `"{exe_name}_Data/StreamingAssets"`), relative to the folder of the exported executable or, for "Export PCK/ZIP only", of the `.pck`. A previous copy is removed first. `{exe_name}` is replaced by the base name of the export file. |
+| **Pack:** Windows and Linux/BSD, mode `pack` | After the export, the folder is built through the export pipeline of the preset into a second pack, `filesystem/streaming_assets/pack_file` (default `"{exe_name}.streaming.pck"`), next to the main pack or the executable, with [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder). Imported resources, `.remap` files and converted scenes are packed like in the main pack, and the preset's encryption settings apply. [StreamingAssetsServer](Class-StreamingAssetsServer) mounts the pack at startup, so the files load with their `res://` and `uid://` paths. A previous pack is removed first. The export log lists the size of the pack. |
+| **Bundle:** macOS, iOS and visionOS, mode `raw`, also for `.zip`, `.dmg` and `.pkg` exports | Every file is registered with `EditorExportPlugin.add_bundle_resource()`, so the exporter copies the folder to `filesystem/streaming_assets/target_folder` inside the bundle resources (`Contents/Resources` on macOS, the bundle root on iOS and visionOS) before the app is signed. `{exe_name}` is the name of the app bundle: the base name of the export file for `.app` exports and on iOS and visionOS, and the application name (`ProjectSettings.application/config/name`) for the other macOS formats. |
+| **Embed:** Android, Web, Windows and Linux/BSD `.zip` exports, and any other platform, with `filesystem/streaming_assets/fallback` set to `embed` | The files are added unchanged to the main pack at their `res://` paths. |
+| **None:** the same platforms, with the fallback set to `none` | The files are not shipped. |
+| Mode `pack` on macOS, iOS and visionOS, in `.zip` exports, on Android and Web | The fallback is used, because the streaming pack is built after the export and can't be added to an app bundle or archive any more. |
+| Mode `raw` | The files are never converted. |
+| A setting has a feature tag override, such as `filesystem/streaming_assets/fallback.web` | It applies: the settings are read per export preset. |
+| A setting does not exist | Its default is used. |
+| A pack is built from a [PCKPackage](Class-PCKPackage) description with [PCKPackageExporter](Class-PCKPackageExporter) (see [`PCKPackageExporter.is_building()`](Class-PCKPackageExporter#is_building)) | The pack holds the files of the description only: the folder is neither embedded into it nor copied next to it, and the state of a running export is kept. |
+| Every export with the plugin active | The export log lists the number of files and their total size, and the chosen placement. |
+
 ## Method Descriptions
 
 
@@ -111,7 +112,7 @@ Expands the placeholders in `template` with [`StreamingAssetsServer.expand_templ
 ### is_file_excluded
 `bool` **is_file_excluded**(name: `String`) static
 
-Returns `true` if a file or folder with the name `name` is never shipped: empty names, names that start with `.`, and names that end with `.import` or `.uid`.
+Returns `true` if a file or folder with the name `name` is never shipped: empty names, names that start with `.` (such as `.gdignore`), and names that end with `.import` or `.uid`.
 
 ### is_path_in_folder
 `bool` **is_path_in_folder**(path: `String`, folder: `String`) static

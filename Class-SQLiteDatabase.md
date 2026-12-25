@@ -17,90 +17,42 @@ A connection to an SQLite database file.
 2\. [Methods](#methods)<br>
 3\. [Enumerations](#enumerations)<br>
 &emsp;3.1\. [enum OpenMode](#enum-openmode)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [begin_transaction](#begin_transaction)<br>
-&emsp;4.2\. [close](#close)<br>
-&emsp;4.3\. [commit](#commit)<br>
-&emsp;4.4\. [execute](#execute)<br>
-&emsp;4.5\. [get_changes](#get_changes)<br>
-&emsp;4.6\. [get_column_count](#get_column_count)<br>
-&emsp;4.7\. [get_column_names](#get_column_names)<br>
-&emsp;4.8\. [get_columns](#get_columns)<br>
-&emsp;4.9\. [get_database_path](#get_database_path)<br>
-&emsp;4.10\. [get_last_error](#get_last_error)<br>
-&emsp;4.11\. [get_last_error_message](#get_last_error_message)<br>
-&emsp;4.12\. [get_last_insert_rowid](#get_last_insert_rowid)<br>
-&emsp;4.13\. [get_open_mode](#get_open_mode)<br>
-&emsp;4.14\. [get_row_count](#get_row_count)<br>
-&emsp;4.15\. [get_table_names](#get_table_names)<br>
-&emsp;4.16\. [has_table](#has_table)<br>
-&emsp;4.17\. [is_in_transaction](#is_in_transaction)<br>
-&emsp;4.18\. [is_open](#is_open)<br>
-&emsp;4.19\. [open](#open)<br>
-&emsp;4.20\. [prepare](#prepare)<br>
-&emsp;4.21\. [query](#query)<br>
-&emsp;4.22\. [rollback](#rollback)<br>
-5\. [Example](#example)<br>
-6\. [Guides](#guides)
+4\. [What Applies When](#what-applies-when)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [begin_transaction](#begin_transaction)<br>
+&emsp;5.2\. [close](#close)<br>
+&emsp;5.3\. [commit](#commit)<br>
+&emsp;5.4\. [execute](#execute)<br>
+&emsp;5.5\. [get_changes](#get_changes)<br>
+&emsp;5.6\. [get_column_count](#get_column_count)<br>
+&emsp;5.7\. [get_column_names](#get_column_names)<br>
+&emsp;5.8\. [get_columns](#get_columns)<br>
+&emsp;5.9\. [get_database_path](#get_database_path)<br>
+&emsp;5.10\. [get_last_error](#get_last_error)<br>
+&emsp;5.11\. [get_last_error_message](#get_last_error_message)<br>
+&emsp;5.12\. [get_last_insert_rowid](#get_last_insert_rowid)<br>
+&emsp;5.13\. [get_open_mode](#get_open_mode)<br>
+&emsp;5.14\. [get_row_count](#get_row_count)<br>
+&emsp;5.15\. [get_table_names](#get_table_names)<br>
+&emsp;5.16\. [has_table](#has_table)<br>
+&emsp;5.17\. [is_in_transaction](#is_in_transaction)<br>
+&emsp;5.18\. [is_open](#is_open)<br>
+&emsp;5.19\. [open](#open)<br>
+&emsp;5.20\. [prepare](#prepare)<br>
+&emsp;5.21\. [query](#query)<br>
+&emsp;5.22\. [rollback](#rollback)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
-`SQLiteDatabase` opens an SQLite 3 database file and runs SQL on it. All file access goes through [FileAccess](https://docs.godotengine.org/en/stable/classes/class_fileaccess.html), so databases work in `user://` (also on the Web, where `user://` is stored in IndexedDB), in absolute paths, and read-only in `res://` and exported PCK files.
+`SQLiteDatabase` opens an SQLite 3 database file and runs SQL on it. It is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html): `.db`, `.sqlite`, `.sqlite3` and `.db3` files load with `load()`.
 
-
-Parameters are passed as an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) for positional placeholders (`?`, `?1`) or as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) for named placeholders (`:name`, `@name`, `$name`; the keys are written without the prefix). Values map to SQLite types as follows: `null` to NULL, `bool` and `int` to INTEGER, `float` to REAL, [String](https://docs.godotengine.org/en/stable/classes/class_string.html) and [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) to TEXT, [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html) to BLOB. Other types are rejected with `ERR_INVALID_PARAMETER`. Results come back as `int`, `float`, [String](https://docs.godotengine.org/en/stable/classes/class_string.html), [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html) or `null`.
-
-Methods return an `Error`; `get_last_error_message()` gives the details of the last failure. SQL errors are not printed to the output.
-
-The build includes FTS5 full-text search, the JSON functions and the math functions. Write-ahead logging (WAL) and loadable extensions are not available. Locks are not used: open each database file through one `SQLiteDatabase` at a time, and use one `SQLiteDatabase` from one thread at a time.
-
-`SQLiteDatabase` is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html): files ending in `.db`, `.sqlite`, `.sqlite3` or `.db3` can be loaded with `load()` or assigned to an exported property. Loading only creates the object; `open()` without a path then opens the loaded file. In the editor, selecting such a file shows its tables in the Inspector; the **Edit** button next to a table opens a window to edit, insert and delete its rows. The files are exported as they are.
-
-**GDScript**
-```gdscript
-var db: SQLiteDatabase = load("res://data/items.db")
-db.open() # Read-only, like every file in res://.
-for table in db.get_table_names():
-	print(table, ": ", db.get_row_count(table), " rows")
-```
-
-**C#**
-```csharp
-var db = GD.Load<SQLiteDatabase>("res://data/items.db");
-db.Open(); // Read-only, like every file in res://.
-foreach (string table in db.GetTableNames())
-{
-    GD.Print(table, ": ", db.GetRowCount(table), " rows");
-}
-foreach (SQLiteColumn column in db.GetColumns("items"))
-{
-    GD.Print(column.Name, " ", column.DeclaredType, " key: ", column.PrimaryKeyIndex);
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SQLiteDatabase> db = ResourceLoader::get_singleton()->load("res://data/items.db");
-db->open(); // Read-only, like every file in res://.
-PackedStringArray tables = db->get_table_names();
-for (const String &table : tables) {
-	UtilityFunctions::print(table, ": ", db->get_row_count(table), " rows");
-}
-TypedArray<SQLiteColumn> columns = db->get_columns("items");
-for (int i = 0; i < columns.size(); i++) {
-	Ref<SQLiteColumn> column = columns[i];
-	UtilityFunctions::print(column->get_name(), " ", column->get_declared_type(), " key: ", column->get_primary_key_index());
-}
-```
-
-The schema methods (`get_table_names()`, `has_table()`, `get_columns()`, `get_column_names()`, `get_column_count()`, `get_row_count()`) take plain table names (no schema prefix) and never paste them into SQL unquoted. For an unknown table they return an empty result or `-1` and set `get_last_error()` to `ERR_DOES_NOT_EXIST`.
-
-**Note:** `load()` returns the same object for the same file while it is in use. For a second, separate connection, create one with `SQLiteDatabase.new()` and open the path explicitly.
-
-**Note:** Databases in `res://` are read-only for scripts, also in the editor (the Inspector's table editor can still change them). To modify a database shipped with the project, copy it to `user://` first, for example with [`DirAccess.copy_absolute()`](https://docs.godotengine.org/en/latest/classes/class_diraccess.html#class-diraccess-method-copy-absolute).
-
-**Note:** On the Web, the rollback journal is kept in memory and the database file is written to IndexedDB on every commit.
+- **Files:** all file access goes through [FileAccess](https://docs.godotengine.org/en/stable/classes/class_fileaccess.html), so databases work in `user://`, in absolute paths, and read-only in `res://` and exported PCK files. See [What Applies When](#what-applies-when).
+- **Errors:** methods return an `Error`; `get_last_error_message()` gives the details of the last failure.
+- **Build:** FTS5 full-text search, the JSON functions and the math functions are included. Write-ahead logging (WAL) and loadable extensions are not available.
+- **No locks:** open each database file through one `SQLiteDatabase` at a time, and use one `SQLiteDatabase` from one thread at a time.
 
 ## Methods
 
@@ -141,6 +93,18 @@ The schema methods (`get_table_names()`, `has_table()`, `get_columns()`, `get_co
 
 C#: `SQLiteDatabase.OpenMode`, for example `SQLiteDatabase.OpenMode.Create`.
 
+## What Applies When
+
+| When | What applies or shows |
+|---|---|
+| A file ends in `.db`, `.sqlite`, `.sqlite3` or `.db3` | It can be loaded with `load()` or assigned to an exported property. Loading only creates the object; `open()` without a path then opens the loaded file. The files are exported as they are. |
+| The same file is loaded again with `load()` | `load()` returns the same object for the same file while it is in use. For a second, separate connection, create one with `SQLiteDatabase.new()` and open the path explicitly. |
+| Such a file is selected in the editor | Its tables are shown in the Inspector; the **Edit** button next to a table opens a window to edit, insert and delete its rows. |
+| The database is in `res://` | It is read-only for scripts, also in the editor (the Inspector's table editor can still change it). To modify a database shipped with the project, copy it to `user://` first, for example with [`DirAccess.copy_absolute()`](https://docs.godotengine.org/en/latest/classes/class_diraccess.html#class-diraccess-method-copy-absolute). |
+| The game runs on the Web | `user://` is stored in IndexedDB. The rollback journal is kept in memory and the database file is written to IndexedDB on every commit. |
+| A schema method (`get_table_names()`, `has_table()`, `get_columns()`, `get_column_names()`, `get_column_count()`, `get_row_count()`) gets a table name | It takes a plain table name (no schema prefix) and never pastes it into SQL unquoted. |
+| A schema method gets an unknown table | It returns an empty result or `-1` and sets `get_last_error()` to `ERR_DOES_NOT_EXIST`. |
+
 ## Method Descriptions
 
 ### begin_transaction
@@ -162,6 +126,8 @@ Commits the current transaction (`COMMIT`). Returns `ERR_QUERY_FAILED` if no tra
 `Error` **execute**(sql: `String`, params: `Variant` = `null`)
 
 Runs `sql`, which may contain several statements separated by `;`. Result rows are discarded; use `query()` to read them. `params` is an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) (positional placeholders) or a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) (named placeholders) and is bound to every statement that has placeholders; their number must match.
+
+Positional placeholders are `?` and `?1`, named ones `:name`, `@name` and `$name`; the keys of the dictionary are written without the prefix. Values map to SQLite types as follows: `null` to NULL, `bool` and `int` to INTEGER, `float` to REAL, [String](https://docs.godotengine.org/en/stable/classes/class_string.html) and [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) to TEXT, [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html) to BLOB. Other types are rejected with `ERR_INVALID_PARAMETER`.
 
 Returns `OK` on success, `ERR_UNCONFIGURED` if the database is not open, `ERR_INVALID_PARAMETER` for missing or unsupported parameters, `ERR_FILE_NO_PERMISSION` when writing to a read-only database, and `ERR_QUERY_FAILED` for other SQL errors (see `get_last_error_message()`).
 
@@ -204,7 +170,7 @@ Returns the result of the last operation on this database or on one of its state
 ### get_last_error_message
 `String` **get_last_error_message**() const
 
-Returns the message of the last failed operation, for example `near "SELEC": syntax error`. Empty if the last operation succeeded.
+Returns the message of the last failed operation, for example `near "SELEC": syntax error`. Empty if the last operation succeeded. SQL errors are not printed to the output.
 
 ### get_last_insert_rowid
 `int` **get_last_insert_rowid**() const
@@ -252,6 +218,45 @@ If `path` is empty, opens the file this resource was loaded from (see `Resource.
 
 Returns `ERR_FILE_NOT_FOUND` if the file does not exist and `mode` is not `OPEN_MODE_CREATE`, `ERR_FILE_NO_PERMISSION` for a writable mode on a `res://` path, `ERR_FILE_CORRUPT` if the file is not an SQLite database, and `ERR_FILE_CANT_OPEN` if the file can't be opened.
 
+A database file loaded with `load()`:
+
+**GDScript**
+```gdscript
+var db: SQLiteDatabase = load("res://data/items.db")
+db.open() # Read-only, like every file in res://.
+for table in db.get_table_names():
+	print(table, ": ", db.get_row_count(table), " rows")
+```
+
+**C#**
+```csharp
+var db = GD.Load<SQLiteDatabase>("res://data/items.db");
+db.Open(); // Read-only, like every file in res://.
+foreach (string table in db.GetTableNames())
+{
+    GD.Print(table, ": ", db.GetRowCount(table), " rows");
+}
+foreach (SQLiteColumn column in db.GetColumns("items"))
+{
+    GD.Print(column.Name, " ", column.DeclaredType, " key: ", column.PrimaryKeyIndex);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<SQLiteDatabase> db = ResourceLoader::get_singleton()->load("res://data/items.db");
+db->open(); // Read-only, like every file in res://.
+PackedStringArray tables = db->get_table_names();
+for (const String &table : tables) {
+	UtilityFunctions::print(table, ": ", db->get_row_count(table), " rows");
+}
+TypedArray<SQLiteColumn> columns = db->get_columns("items");
+for (int i = 0; i < columns.size(); i++) {
+	Ref<SQLiteColumn> column = columns[i];
+	UtilityFunctions::print(column->get_name(), " ", column->get_declared_type(), " key: ", column->get_primary_key_index());
+}
+```
+
 ### prepare
 `SQLiteStatement` **prepare**(sql: `String`)
 
@@ -261,6 +266,8 @@ Compiles the first statement of `sql` into an [SQLiteStatement](Class-SQLiteStat
 `Dictionary[]` **query**(sql: `String`, params: `Variant` = `null`)
 
 Runs `sql` like `execute()` and returns its result rows. Each row is a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) that maps column names to values. If `sql` contains several statements, the rows of all of them are returned. Returns an empty array on failure; check `get_last_error()` to tell a failure from an empty result.
+
+Results come back as `int`, `float`, [String](https://docs.godotengine.org/en/stable/classes/class_string.html), [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html) or `null`.
 
 ### rollback
 `Error` **rollback**()
