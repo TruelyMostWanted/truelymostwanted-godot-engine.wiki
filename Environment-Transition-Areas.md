@@ -20,8 +20,9 @@ Your player walks from a dark, foggy field into a city: the fog gets thin, the l
 7\. [Required Bodies](#required-bodies)<br>
 8\. [Several places](#several-places)<br>
 &emsp;8.1\. [Places side by side](#places-side-by-side)<br>
-&emsp;8.2\. [A place inside a place](#a-place-inside-a-place)<br>
-&emsp;8.3\. [The same look in two places](#the-same-look-in-two-places)<br>
+&emsp;8.2\. [Open land and a neighbour](#open-land-and-a-neighbour)<br>
+&emsp;8.3\. [A place inside a place](#a-place-inside-a-place)<br>
+&emsp;8.4\. [The same look in two places](#the-same-look-in-two-places)<br>
 9\. [In 2D](#in-2d)<br>
 10\. [In a script](#in-a-script)<br>
 &emsp;10.1\. [Without an area](#without-an-area)<br>
@@ -191,6 +192,8 @@ An area knows no neighbour. Every event is one change of the look, and the event
 
 A forest lies beside the city. Each place gets its own area, and the look stands in **On Enter** only: `ForestArea` names `forest.tres`, `CityArea` names `city.tres`. **On Exit** stays empty, so the last look stays between the places. Leave a gap between the two areas that is wider than the body.
 
+This fits where every way out of a place leads into its neighbour, for example over a bridge. A place with open land around it also needs **On Exit**, see [Open land and a neighbour](#open-land-and-a-neighbour).
+
 ![Sketch of a forest area and a city area with a gap between them, the Inspector of both, and the wrong setup with an overlap](images/Environment-Transition-Areas/places-side-by-side.png)
 
 <!-- phase 2: screenshot images/Environment-Transition-Areas/places-side-by-side.png -->
@@ -199,6 +202,29 @@ The legend in the picture names its numbers. It is drawn in 2D, in 3D it is the 
 
 > [!WARNING]
 > Areas that touch or overlap are a wrong setup. Who turns around in the overlap never left the forest. So the forest starts no new **On Enter**, and the city look stays.
+
+### Open land and a neighbour
+
+The city of this page has the field on three sides and the forest on the fourth, 2 m away. Then both events are filled:
+
+- `CityArea`: **On Enter** names `city.tres` with `in_3s.tres`, **On Exit** names `field.tres` with `out_8s.tres`.
+- `ForestArea`: **On Enter** names `forest.tres`, **On Exit** names `field.tres` with `out_8s.tres`.
+
+**On Exit** names the look of the open land. It stays empty only where there is none.
+
+The walk:
+
+1. **Out to the field:** the field look comes over 8 seconds.
+2. **Turn around** after 2 seconds: the city comes back from the look of that moment. Nothing jumps, the sky included.
+3. **Across the gap to the forest:** **On Exit** of the city starts the way to the field. Half a second later the body reaches the forest, and its **On Enter** wins. Fog and light go on from their value to the forest.
+
+In step 3 the forest is a third sky during a change, see [The sky](#the-sky). The sky has gone 6 % of the way to the field by then, 0.5 of 8 seconds. It steps back to the city sky once, then fades to the forest. The way back from the forest to the city is the same.
+
+> [!NOTE]
+> The step grows with the time in the gap. It is largest after 4 seconds: half of the way between the two skies. Then it gets smaller, and after the 8 seconds no change runs and nothing jumps. The half second is a body 0.5 m wide at 3 m/s. These numbers are computed, not measured.
+
+> [!TIP]
+> Keep the gap narrow, and let the way out start slowly: with **Quad** and **In**, `out_8s.tres` has gone 0.4 % of the way after half a second.
 
 ### A place inside a place
 
@@ -350,10 +376,10 @@ A warning sign in the Scene dock says what an area lacks, one line per problem:
 | ""Outline" is a CollisionPolygon2D in the build mode Segments. It is hollow: ..." | Set **Build Mode** of the polygon to **Solids**. |
 | The look changes back in the middle of the place | A hollow shape: the body counts as outside there. See the three lines above. |
 | Nothing changes when you walk in | **Collision > Mask** of the area does not hold the layer of the body, or **Required Bodies** is above 1. Or the player is neither a character body nor a rigid body: an animatable body does not count. Or the camera has its own Environment: it shows no change. |
-| The city look stays after you walk out | **On Exit** has no Environment. Choose `field.tres` there, or let the next place name its look. |
+| The city look stays after you walk out | **On Exit** has no Environment. Choose `field.tres` there. Leave it empty only where every way out leads into a neighbour. |
 | The look stays the same after you turn around between two places | The two areas touch or overlap. Leave a gap that is wider than the body. |
 | The city look shows after you load a save inside the tavern | `TavernArea` stands above `CityArea` in the Scene dock. Move it below. |
-| The sky jumps once | A third sky came while two others were fading. Only the sky and its light jump. |
+| The sky jumps once | A third sky came while two others were fading, for example on the way from the city to the forest. Only the sky and its light jump. See [Open land and a neighbour](#open-land-and-a-neighbour). |
 | A cloud of fog appears or vanishes at once | A `FogVolume`. No change fades it: it shows as long as volumetric fog is on. |
 | One frame takes longer when a change starts or ends | A sky is shown for the first time, or two skies have another **Radiance Size**. See [The sky](#the-sky). |
 | Houses keep the light of the old sky | Baked light and reflection probes that update once keep the old sky, as at every sky switch in Godot. Probes that update always follow. |
