@@ -1,5 +1,8 @@
 # Planned: Version 0.4.0
 
+*Planned for*<br>
+*Last updated on 2026-12-25*
+
 ![Banner of Truely 0.4.0](images/Whats-New/planned/banner-0.4.0.png)
 
 *What is planned for 0.4.0. Nothing of it can be downloaded yet. The pictures are sketches.*
@@ -50,7 +53,8 @@ After [Version 0.3.3](Whats-New-0.3.3)
 &emsp;3.13\. [GUI](#gui-1)<br>
 &emsp;3.14\. [Editor](#editor-1)<br>
 &emsp;3.15\. [Parameters](#parameters-1)<br>
-&emsp;3.16\. [Tests](#tests-1)
+&emsp;3.16\. [Tests](#tests-1)<br>
+4\. [Later ideas](#later-ideas)
 <!-- /toc -->
 
 ## Tracker
@@ -850,3 +854,7 @@ Mark a function as a test: `@test` in GDScript, `[Test("Test Name")]` in C#. It 
 **State:** 🔵 Frozen · **Guide:** [Command-Line Runs](Command-Line-Runs) · **Issue:** [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950)
 
 Without the editor, nobody refreshes the list of `class_name` classes. A `--headless --script` run then reports misleading errors, and `--check-only` can miss a real one. Fix: every start without the editor reads the class names from all scripts first. An import is not needed for that.
+
+## Later ideas
+
+- Nodes `AudioPlayer` and `VideoPlayer`: an idea for 0.4.1 or 0.5.0. Nothing is planned.
