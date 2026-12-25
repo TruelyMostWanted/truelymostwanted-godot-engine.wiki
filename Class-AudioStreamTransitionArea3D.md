@@ -89,7 +89,7 @@ Lay one area over a whole place, such as a city, and give it a collision shape. 
 
 **When an event starts.**
 
-- The area counts the bodies inside. Only a `CharacterBody3D` and a `RigidBody3D` count, and classes that extend them, such as `VehicleBody3D`. Collision layer and mask choose among them. A `StaticBody3D`, an `AnimatableBody3D`, a `GridMap`, a `PhysicalBone3D` and other areas never count.
+- The area counts the bodies inside. Only a `CharacterBody3D` and a `RigidBody3D` count, and classes that extend them, such as `VehicleBody3D`. Collision layer and mask choose among them. A `StaticBody3D`, an `AnimatableBody3D`, a `GridMap`, a `PhysicalBone3D`, a CSG shape with collision, a `SoftBody3D` and other areas never count.
 - Once at the end of a frame, it compares the count with [required_bodies](#required_bodies). Reached, and not entered yet: On Enter starts. No longer reached, and entered: On Exit starts.
 - All changes of the event start in that frame, in the order of the rows.
 - Several areas that start in the same frame are decided together: first every On Exit, from the lowest area in the scene tree to the highest, then every On Enter, from the highest to the lowest. So an area inside another one stands below it in the tree. 2D and 3D areas are decided together.
@@ -251,7 +251,7 @@ On invalid input: the same as there.
 
 Says that On Enter changes `player` to `stream`, the way `transition` says. The action of the change is `ACTION_CHANGE_STREAM`. With `null` as `transition`, see the table in [Description](#description).
 
-- **The player:** the path from the area to the player, as the inspector saves it. The node may be missing while you call this, for example because the area is not in the tree yet.
+- **The player:** the path from the area to the player, or an absolute path such as `/root/GameMusic`. The node may be missing while you call this, for example because the area is not in the tree yet.
 - **Once per event:** if On Enter has a change of that player, it is replaced and keeps its row. Else the change is added as the last row.
 - **The same player:** two paths mean the same player only if they are written the same. `^"../Music"` and `^"../../City/Music"` count as two.
 

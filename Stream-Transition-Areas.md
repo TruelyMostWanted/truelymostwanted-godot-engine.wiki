@@ -116,7 +116,7 @@ Walk out: the music fades for 5 seconds, and the rain comes back over 8.
 - **Turning around is safe.** Walk back in 2 seconds into the fade out: the city music gets loud again from the volume it has, and it does not start again. In and out ten times in a second still leaves one stream per player, and the last event counts.
 
 > [!NOTE]
-> The rows are saved with the scene, and the paths to the players start at the area. Place the city scene twice in a level, and each copy changes its own players.
+> The rows are saved with the scene. The path to a player of the scene starts at the area: place the city scene twice in a level, and each copy changes its own players. The typed path of an autoload, such as `/root/GameMusic`, starts at the root: every copy changes that one player, see [Music that outlives the level](#music-that-outlives-the-level).
 
 ## Required Bodies
 
