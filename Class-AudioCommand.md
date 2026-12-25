@@ -290,6 +290,12 @@ AudioMixerServer::get_singleton()->execute(forest);
 
 Features: [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) (Frozen), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen). When a feature is released, its rows and texts move into the sections above.
 
+#### Properties
+
+| Version | Type | Name |
+|---|---|---|
+| 0.4.0 | `String` | [transition_path](#transition_path) = `""` |
+
 #### Enumerations
 
 ##### enum Command
@@ -298,6 +304,27 @@ Features: [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engi
 |---|---|---|---|
 | 0.4.0 | `COMMAND_RESTART_TRACK` | 20 | Plays the current track again from its start. On a channel: the current queue entry. |
 | 0.4.0 | `COMMAND_FINISH_TRACK` | 21 | Ends the current track; what comes then is as at its end. On a channel: the next queue entry, as at its end. |
+| 0.4.0 | `COMMAND_USE_TRANSITION` | 22 | Changes a player to `stream_path` with the [AudioStreamTransition](Class-AudioStreamTransition) at `transition_path`. See [`transition_to()`](Class-AudioStreamPlayer#transition_to). |
+
+#### Property Descriptions
+
+##### transition_path
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
+
+`String` **transition_path** = `""`
+- `void set_transition_path(value: String)`
+- `String get_transition_path()`
+
+The path of an [AudioStreamTransition](Class-AudioStreamTransition) file for "Use Transition". No other command reads it.
+
+- **Empty:** the player finds the transition itself, as [`transition_to()`](Class-AudioStreamPlayer#transition_to) with `null`: its lists, else a crossfade of one second.
+- **Loaded:** when the command runs.
+
+On invalid input: a file that is missing or is no `AudioStreamTransition` gives an error (`ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED`, as a bad `stream_path`). Nothing changes, and the stream that plays goes on.
 
 #### Feature #927
 
@@ -333,9 +360,9 @@ A negative `fade_time` acts at once. `loop_mode` is not used, because the stream
 > **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
-Two new values, and the three players and three speakers run commands too. Saved files keep their numbers.
+Three new values and one new property, and the three players and three speakers run commands too. Saved files keep their numbers.
 
-Constants: `COMMAND_RESTART_TRACK` and `COMMAND_FINISH_TRACK` in [enum Command](#enum-command).
+Constants: `COMMAND_RESTART_TRACK`, `COMMAND_FINISH_TRACK` and `COMMAND_USE_TRANSITION` in [enum Command](#enum-command). Property: [transition_path](#transition_path).
 
 Where each command works. "Error" names the right place in its message, and nothing changes:
 
@@ -344,12 +371,15 @@ Where each command works. "Error" names the right place in its message, and noth
 | Play, Stop, Pause, Resume, Toggle, Fade In, Fade Out, Cross Fade, Set Pitch, Seek, Switch To Clip | yes | yes | yes | error |
 | Set Volume | yes | yes | yes | yes |
 | Play Next, Play Previous, Set Queue Index, Restart Track, Finish Track | queue | playlist | playlist | error |
+| Use Transition | error | yes | yes | error |
 | Enqueue, Dequeue, Clear, Play One Shot | yes | error | error | error |
 | Stop All | all channels | error | all players | error |
 
 - **Playlist:** on a player with an [AudioStreamPlaylist](Class-AudioStreamPlaylist), the moves of [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) with one track; `queue_index` is the track number. Without a playlist: error.
+- **Use Transition:** calls [`transition_to()`](Class-AudioStreamPlayer#transition_to) of the player with the stream at `stream_path` (required) and the transition at [transition_path](#transition_path). Unlike "Cross Fade", a stream that already plays goes on and does not start again. A channel and a speaker have no `transition_to()`.
 - **Inspector:** shows the fields the chosen command uses at any place; a player's playlist ignores `fade_time` and `loop_mode` (its own `loop` and `loop_track` decide), a channel reads them. Hidden values stay in the file.
-- **Fields of the new values:** "Restart Track": none on a player; `loop_mode` on a channel. "Finish Track": none on a player; `fade_time`, `loop_mode` on a channel. The tooltip of each command says where it works.
+- **Fields of the new values:** "Restart Track": none on a player; `loop_mode` on a channel. "Finish Track": none on a player; `fade_time`, `loop_mode` on a channel. "Use Transition": `stream_path`, `transition_path`. The tooltip of each command says where it works.
+- **Text files:** JSON and INI get the key `transition_path`, CSV one column more. A file without it loads as before. The command is written `use_transition`; `Use Transition` and `22` are read too.
 - **`channel`:** read by the two servers, not by a node.
 - **After #927:** its table above gives an error for "Play Next", "Play Previous" and "Set Queue Index" on a player. With this feature, a player with a playlist moves it instead.
-- **Old engines:** a `.tres` with 20 or 21 loads there, but `execute()` refuses it.
+- **Old engines:** a `.tres` with 20, 21 or 22 loads there, but `execute()` refuses it.
