@@ -122,9 +122,9 @@ Drag `in_1s.tres` into **Transition** of the `Music` row. Then let the rain go:
 2. Set **Action** to **Fade Out**. The row hides **Stream**: a fade out needs none.
 3. Drag `out_2s.tres` into **Transition**.
 
-![Sketch of the Scene dock and the Inspector of CityArea: On Enter and On Exit with two rows each, below them the group Trigger](images/Stream-Transition-Areas/inspector-filled-v2.png)
+![Sketch of the Scene dock and the Inspector of CityArea: On Enter and On Exit with two rows each, below them the group Trigger](images/Stream-Transition-Areas/inspector-filled-v3.png)
 
-<!-- phase 2: screenshot images/Stream-Transition-Areas/inspector-filled-v2.png -->
+<!-- phase 2: screenshot images/Stream-Transition-Areas/inspector-filled-v3.png -->
 
 The tags at the right name the type of each field. The editor shows none.
 
