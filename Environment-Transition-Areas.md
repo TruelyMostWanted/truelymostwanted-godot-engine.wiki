@@ -26,6 +26,7 @@ Your player walks from a dark, foggy field into a city: the fog gets thin, the l
 9\. [In 2D](#in-2d)<br>
 10\. [In a script](#in-a-script)<br>
 &emsp;10.1\. [Without an area](#without-an-area)<br>
+&emsp;10.2\. [After a load or a teleport](#after-a-load-or-a-teleport)<br>
 11\. [When it starts, and when not](#when-it-starts-and-when-not)<br>
 12\. [When something goes wrong](#when-something-goes-wrong)<br>
 13\. [Further](#further)
@@ -338,14 +339,44 @@ The C# method needs `using System.Threading.Tasks;`.
 - **Without a transition** the look changes evenly within 1 second: `world.transition_to(city)`.
 - **No signal.** Neither the area nor the `WorldEnvironment` emits one. Ask `is_transitioning()`.
 - **`environment` is the target** from the call on. `get_displayed_environment()` gives the look that is shown now, for example a fog density of 0.045 half way. Read it only: a value you write into it is lost in the next frame.
-- **Setting `environment` by hand** during a change ends the change. The new look shows in the same frame.
+- **Setting `environment` by hand** during a change ends the change. The new look shows in the same frame. That also holds for the look that is coming.
 - **The same look again** does nothing, as for two areas.
+
+### After a load or a teleport
+
+A save is loaded in the city, or a teleport ends in it, behind a black screen. Both count as walking in. So the fog of the field would still fade when the picture is back. The script that moves the player sets the look in the same step:
+
+**GDScript**
+```gdscript
+@onready var world: WorldEnvironment = $WorldEnvironment
+
+func teleport_into_city(player: CharacterBody3D, spot: Vector3) -> void:
+	player.global_position = spot
+	world.environment = preload("res://looks/city.tres") # The city shows in this frame.
+```
+
+**C#**
+```csharp
+public void TeleportIntoCity(CharacterBody3D player, Vector3 spot)
+{
+    var world = GetNode<WorldEnvironment>(path: "WorldEnvironment");
+
+    player.GlobalPosition = spot;
+    world.Environment = GD.Load<Godot.Environment>(path: "res://looks/city.tres"); // The city shows in this frame.
+}
+```
+
+- **Nothing fades.** The **On Enter** that follows names the look that is shown already, so it changes nothing.
+- **On foot nothing changes.** Walking in still takes its 3 seconds.
+- **Out of a place** it is the same: set the look of the place you land in, for example `field.tres`.
+- **The line may come late**, when the way in runs already: it ends the change, and the city shows in that frame.
+- **A level that always starts in the city** needs no script. Choose `city.tres` in its `WorldEnvironment` in the editor.
 
 ## When it starts, and when not
 
 Walking in and out is the common case. These are the others a level meets:
 
-- **The game starts inside**, for example at a save point in the city: it counts as walking in. **On Enter** starts with its transition, not as a cut. Inside two places at once, the lower area in the Scene dock wins.
+- **The game starts inside**, for example at a save point in the city: it counts as walking in. **On Enter** starts with its transition, not as a cut. For a cut see [After a load or a teleport](#after-a-load-or-a-teleport). Inside two places at once, the lower area in the Scene dock wins.
 - **A teleport** counts as walking in or out. Out of a place inside a place, every **On Exit** runs before the **On Enter** of the new place.
 - **The pause menu** starts nothing. A change that runs stands still and goes on from the same look afterwards.
 - **A level that is switched off** (**Process > Mode** set to **Disabled**) and on again behaves like a pause.
@@ -378,6 +409,7 @@ A warning sign in the Scene dock says what an area lacks, one line per problem:
 | Nothing changes when you walk in | **Collision > Mask** of the area does not hold the layer of the body, or **Required Bodies** is above 1. Or the player is neither a character body nor a rigid body: an animatable body does not count. Or the camera has its own Environment: it shows no change. |
 | The city look stays after you walk out | **On Exit** has no Environment. Choose `field.tres` there. Leave it empty only where every way out leads into a neighbour. |
 | The look stays the same after you turn around between two places | The two areas touch or overlap. Leave a gap that is wider than the body. |
+| The old look still fades after a load or a teleport | Both count as walking in. Set the look in the script that moves the player, see [After a load or a teleport](#after-a-load-or-a-teleport). |
 | The city look shows after you load a save inside the tavern | `TavernArea` stands above `CityArea` in the Scene dock. Move it below. |
 | The sky jumps once | A third sky came while two others were fading, for example on the way from the city to the forest. Only the sky and its light jump. See [Open land and a neighbour](#open-land-and-a-neighbour). |
 | A cloud of fog appears or vanishes at once | A `FogVolume`. No change fades it: it shows as long as volumetric fog is on. |
