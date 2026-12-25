@@ -110,6 +110,7 @@ Changes the look softly from what is shown now to `environment`. [EnvironmentTra
 - **A duration of 0 seconds:** the new look shows in the same frame, with no error. The signal comes one frame later.
 - **The transition file:** duration, curve and ease are read at the call. Later edits count from the next call on.
 - **The file of the new look is edited during a change:** the change follows it in the next frame, and the end shows the file with no jump.
+- **The file of the old look is edited during a change:** nothing moves. The change starts from a copy of its values, taken at the call. The edit shows the next time that look is the target or is set by hand. Its sky material is not copied: an edit of that material shows at once.
 - **Paused:** the change stands still while the node cannot process, and goes on from the same values afterwards.
 - **`environment` is set by hand during a change:** the change ends and emits [transition_finished](#transition_finishedenvironment-environment) inside that line. The new environment shows in the same frame, and no value of the old target comes later. The look that is coming too: set by hand, it ends its own change and shows in the same frame. Only `transition_to()` with that look does nothing.
 - **The caller is freed:** the change goes on to its end. It belongs to this node, not to the area or the script that started it.
@@ -122,7 +123,7 @@ On invalid input: `null` as `environment`, or a node outside the scene tree, giv
 
 | Value of the `Environment` | During the change |
 |---|---|
-| `float`, `Color`, and the whole number `ssr_max_steps` | Mixes evenly by the weight. |
+| `float`, `Color`, and the whole number `ssr_max_steps` | Mixes evenly by the weight. `ssr_max_steps` is rounded to the nearest whole number: 32 and 64 are 48 at half of the weight. |
 | A list, an on/off value, a texture: tonemapper, fog mode, background mode, reflections, color correction | Switches once, at half of the time. It is always one of the two. Of the time, not of the weight: with the curve Quad and the ease In, a change of 3 s switches at 1.5 s, at weight 0.25. |
 | On/off of an effect with a strength: fog, volumetric fog, glow, SSAO, SSIL | Stays on while its strength moves to or from 0, see the strengths below. An effect that comes is on at once with strength 0. One that goes is off at the end. |
 | On/off of SDFGI, and of glow in the blend mode Replace | Switches once, at half of the time. Neither has a strength that equals off, see below. |
@@ -157,7 +158,7 @@ On invalid input: `null` as `environment`, or a node outside the scene tree, giv
 
 - **Two skies:** the old sky and the new one are mixed by the weight, in the background and in the light that comes from the sky. So the light on the houses follows. In Forward+, Mobile, Compatibility and on the web.
 - **A plain color to a sky:** the background modes Color and Clear Color fade as a sky of one color. The first frame differs by at most 2 of 255 per channel from the frame before.
-- **Color and Clear Color in the two looks:** no sky is used. The background color mixes evenly between the two.
+- **Color and Clear Color in the two looks:** no sky is used. The background color mixes evenly between the two. The color of Clear Color is the default clear color of the `RenderingServer`: the project setting `rendering/environment/defaults/default_clear_color`, or what `RenderingServer.set_default_clear_color()` set.
 - **Canvas, Keep, Camera Feed:** the background switches at half of the time.
 - **The same `Sky` in both looks:** nothing is mixed, and the change costs as one with no sky.
 - **A third sky during a change:** the old pair jumps once to its nearer sky, its light too. Then one pair fades, and at the end only the new sky is left. All other values never jump. In and out at one place has no jump.
