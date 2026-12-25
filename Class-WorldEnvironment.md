@@ -42,6 +42,12 @@ Features: [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-eng
 | 0.4.0 | `bool` | [is_transitioning](#is_transitioning)() const |
 | 0.4.0 | `void` | [transition_to](#transition_to)(environment: `Environment`, transition: `EnvironmentTransition` = null) |
 
+#### Signals
+
+| Version | Signal |
+|---|---|
+| 0.4.0 | [transition_finished](#transition_finishedenvironment-environment)(environment: `Environment`) |
+
 #### Method Descriptions
 
 ##### get_displayed_environment
@@ -78,22 +84,11 @@ print(world.get_displayed_environment().fog_density) # 0.045: half of the way.
 
 Returns `true` from a [transition_to](#transition_to) that started a change until that change has ended. It stays `true` while the game is paused during a change. After a change with a duration of 0 seconds it is `false` at once.
 
-- **Wait for the end:** ask it once per frame, as below. The loop reads one `bool` per frame, about 180 times in 3 seconds at 60 frames per second, and nothing else.
-- **After a pause:** the loop is right, the value stays `true` while the change stands still. A timer of 3 seconds is wrong then.
-- **After another change took over:** the loop ends when that one has ended. Test `environment` to see which look has arrived.
-- **No signal for the end:** see [the decision](#why-are-there-no-signals-for-the-start-and-the-end).
+- **Wait for the end:** wait for [transition_finished](#transition_finishedenvironment-environment), not in a loop. The example stands there.
+- **Ask it once before the wait:** `false` right after `transition_to()` means that no change runs: the look was shown already, the change was a cut, or the call was refused. There is nothing to wait for.
+- **Why ask:** a call that starts nothing emits no signal. A script that waits anyway waits for the next change.
 
 On invalid input: nothing can be wrong, it has no parameter.
-
-```gdscript
-world.transition_to(city, in_3s)
-while world.is_transitioning():
-	await get_tree().process_frame
-if world.environment == city: # false: another change took over.
-	open_gate() # Your own function.
-```
-
-The whole cutscene, in C# too: [Environment transition areas](Environment-Transition-Areas#without-an-area).
 
 ##### transition_to
 
@@ -112,13 +107,13 @@ Changes the look softly from what is shown now to `environment`. [EnvironmentTra
 - **The same look again:** if `environment` is shown or coming already, nothing happens. A running change goes on and ends at its time. Looks are compared as resources: a duplicate counts as another look.
 - **During another change:** the new change starts at the values of that moment, with no jump. Only one change runs at a time.
 - **Several calls in one frame:** only the last one is seen. Each starts at the same look, so no value and no sky jumps.
-- **A duration of 0 seconds:** the new look shows in the same frame, with no error.
+- **A duration of 0 seconds:** the new look shows in the same frame, with no error. The signal comes one frame later.
 - **The transition file:** duration, curve and ease are read at the call. Later edits count from the next call on.
 - **Paused:** the change stands still while the node cannot process, and goes on from the same values afterwards.
-- **`environment` is set by hand during a change:** the change ends. The new environment shows in the same frame, and no value of the old target comes later. The look that is coming too: set by hand, it ends its own change and shows in the same frame. Only `transition_to()` with that look does nothing.
+- **`environment` is set by hand during a change:** the change ends and emits [transition_finished](#transition_finishedenvironment-environment). The new environment shows in the same frame, and no value of the old target comes later. The look that is coming too: set by hand, it ends its own change and shows in the same frame. Only `transition_to()` with that look does nothing.
 - **The caller is freed:** the change goes on to its end. It belongs to this node, not to the area or the script that started it.
 - **The scene changes:** the new scene has its own node and shows its own look from its first frame.
-- **Signals:** none. To wait for the end, see the example of [is_transitioning](#is_transitioning).
+- **Signals:** [transition_finished](#transition_finishedenvironment-environment), once, when the change has ended. None at the start, and none for a call that starts nothing.
 
 On invalid input: `null` as `environment`, or a node outside the scene tree, gives one error line. Nothing changes, and a running change goes on.
 
@@ -223,6 +218,57 @@ public void EndStorm()
 }
 ```
 
+#### Signal Descriptions
+
+##### transition_finished(environment: `Environment`)
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
+
+Emitted once when a change has ended. `environment` is the look that is shown then. Nothing is emitted when a change starts.
+
+| Case | The signal |
+|---|---|
+| A change started by [transition_to](#transition_to) has arrived | Once, with the look that arrived, in the frame the node shows `environment` itself again. |
+| A change with a duration of 0 seconds | Once, one frame after the call. The look shows in the frame of the call already. |
+| `environment` is set by hand during a change | Once, with the environment that was set. So a script that waits is never stuck. |
+| Another change takes over a running one | Nothing for the change that was taken over. Once, at the end of the last one. |
+| Several calls of `transition_to()` in one frame | Once, for the last one. |
+| `transition_to()` with the look that is shown or coming | Nothing for this call. A change that runs still emits at its end. |
+| `transition_to()` with `null` as `environment` | Nothing for this call, only its error line. A change that runs still emits at its end. |
+| `environment` is set by hand while no change runs | Nothing. |
+| The game is paused during a change | Nothing while the change stands still. Once at its end, after the pause. |
+
+- **Ask before the wait:** if the look is shown already, `transition_to()` starts nothing and no signal comes. So ask [is_transitioning](#is_transitioning) once, as below.
+- **Test the look after the wait:** after another change took over, or after `environment` was set by hand, the signal brings that look, not the one the script asked for.
+- **No timer:** a timer of 3 seconds is wrong after a pause or after another change took over. The signal comes at the right time in both.
+
+**GDScript**
+```gdscript
+world.transition_to(city, in_3s)
+if world.is_transitioning(): # false: nothing to wait for.
+	await world.transition_finished
+if world.environment == city: # false: another look is shown.
+	open_gate() # Your own function.
+```
+
+**C#**
+```csharp
+world.TransitionTo(environment: city, transition: in3s);
+if (world.IsTransitioning()) // false: nothing to wait for.
+{
+    await ToSignal(source: world, signal: WorldEnvironment.SignalName.TransitionFinished);
+}
+if (world.Environment == city) // false: another look is shown.
+{
+    OpenGate(); // Your own method.
+}
+```
+
+The whole cutscene: [Environment transition areas](Environment-Transition-Areas#without-an-area).
+
 #### Feature #3011
 
 > [!IMPORTANT]
@@ -231,7 +277,7 @@ public void EndStorm()
 > **FEATURE:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
 
 ##### Responsibility
-- **Does:** runs one soft change from the look that is shown to another `Environment`.
+- **Does:** runs one soft change from the look that is shown to another `Environment`, and says when it has ended.
 - **Does not:** say how long it takes (that is [EnvironmentTransition](Class-EnvironmentTransition)), or start it when a body walks in (that is [EnvironmentTransitionArea3D](Class-EnvironmentTransitionArea3D) and [EnvironmentTransitionArea2D](Class-EnvironmentTransitionArea2D)).
 - **Used by:** the two areas, and the user's script, for example a cutscene.
 - **Data model:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011#issuecomment-8052976906), CONCEPT, section Data.
@@ -240,7 +286,7 @@ public void EndStorm()
 
 | Member | Before | After |
 |---|---|---|
-| `environment` | The look that is shown. | The same, and the target during a change. Setting it during a change ends the change, also with the look that is coming. |
+| `environment` | The look that is shown. | The same, and the target during a change. Setting it during a change ends the change, also with the look that is coming, and emits [transition_finished](#transition_finishedenvironment-environment). |
 
 ##### Decisions
 
@@ -262,6 +308,8 @@ print(world.environment == city) # true
 print(world.is_transitioning()) # true
 ```
 
-###### Why are there no signals for the start and the end?
+###### Why is there a signal for the end, and none for the start?
 
-The requirements leave them out for 0.4.0: [#3013](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3013), section Not required. The price is a loop: a script that waits for the end asks [is_transitioning](#is_transitioning) once per frame. The audio players emit `fade_finished` for the same wait, see [AudioStreamPlayer](Class-AudioStreamPlayer#fade_finished); this node has no twin of it. A signal can come later without a change of this call.
+A cutscene waits for the end: the gate opens when the city look has arrived. One signal does that in one line, and it is right after a pause, where a timer is wrong. The audio players emit `fade_finished` for the same wait, see [AudioStreamPlayer](Class-AudioStreamPlayer#fade_finished).
+
+No scene of the plan needs the start: who starts a change knows it. The price is one more member that stays for good. And the script still tests which look has arrived, see [transition_finished](#transition_finishedenvironment-environment).

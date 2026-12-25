@@ -63,7 +63,7 @@ Lay one area over a whole place, such as a city, and give it a collision shape. 
 - **In the inspector:** On Enter and On Exit are always open and have no arrow. The group Trigger with Required Bodies stands last and is closed. All four fields of a new node are empty.
 - **Read at the event:** a field that is set while bodies are inside counts from the next event on.
 - **Nothing is remembered:** On Exit names what comes then. There is no "back to what was before".
-- **No signal:** the area emits nothing of its own. [is_transitioning](Class-WorldEnvironment#is_transitioning) tells if a change runs.
+- **No signal of its own:** the area emits nothing. The `WorldEnvironment` emits [transition_finished](Class-WorldEnvironment#transition_finishedenvironment-environment) when a change has ended, and [is_transitioning](Class-WorldEnvironment#is_transitioning) tells if one runs.
 
 **Where the change runs.** The area calls the `WorldEnvironment` of its world. What mixes, what switches and how the sky fades stands in [transition_to](Class-WorldEnvironment#transition_to).
 
@@ -104,6 +104,7 @@ Lay one area over a whole place, such as a city, and give it a collision shape. 
 
 - **One area, one place:** the area covers the place, not its gate.
 - **Places side by side:** each area only has On Enter. Leave a gap between them that is wider than a body. Without the gap, who turns around in the overlap never left the first area, and no new enter starts.
+- **Open land around a place:** On Exit names the look of that land. Only On Enter fits where every way out leads into a neighbour. The walk out, back and across a gap: [Open land and a neighbour](Environment-Transition-Areas#open-land-and-a-neighbour).
 - **A place inside a place:** the inner area names the look of the outer place in On Exit. The outer area is never left, so it starts nothing meanwhile. The inner area stands below the outer one in the scene tree: a later sibling, or a child.
 - **Two areas that overlap:** the event that came last decides. There is no priority number. In one frame the order above decides.
 
@@ -199,7 +200,7 @@ The one whose event came last. A priority number would need a rule for every pai
 
 ### Is there a signal when a change starts?
 
-No. The change belongs to the `WorldEnvironment`: ask [is_transitioning](Class-WorldEnvironment#is_transitioning).
+No, and the area has no signal of its own. The change belongs to the `WorldEnvironment`: it emits [transition_finished](Class-WorldEnvironment#transition_finishedenvironment-environment) at the end, and [is_transitioning](Class-WorldEnvironment#is_transitioning) tells if one runs.
 
 ## Example
 
