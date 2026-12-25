@@ -15,6 +15,7 @@ A 2D area that changes the streams of audio players when bodies walk in or out.
 - [Area2D](https://docs.godotengine.org/en/stable/classes/class_area2d.html) with `audio_bus_override`: sends the sound of the 2D players inside to another bus. It never changes a stream.
 - [AudioStreamTransition](Class-AudioStreamTransition): the file that says how a change sounds. This node says where and when it starts.
 - `transition_to()` of [AudioStreamPlayer](Class-AudioStreamPlayer#transition_to): the call that runs one change. This node makes that call for you.
+- [AudioCommand](Class-AudioCommand) and `execute()` of [AudioStreamPlayer](Class-AudioStreamPlayer#execute): one stored audio order, such as a new volume, and the call that runs it on a player. A change with `ACTION_RUN_COMMAND` makes that call for you.
 - [AudioStreamInteractive](https://docs.godotengine.org/en/stable/classes/class_audiostreaminteractive.html): one stream that changes its clips on the beat, started by a script.
 - [EnvironmentTransitionArea2D](Class-EnvironmentTransitionArea2D) ([#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)): changes the environment of a place, not its sound. It uses the same trigger.
 
@@ -37,9 +38,11 @@ A 2D area that changes the streams of audio players when bodies walk in or out.
 &emsp;7.3\. [remove_enter_change](#remove_enter_change)<br>
 &emsp;7.4\. [remove_exit_change](#remove_exit_change)<br>
 &emsp;7.5\. [set_enter_change](#set_enter_change)<br>
-&emsp;7.6\. [set_enter_fade_out](#set_enter_fade_out)<br>
-&emsp;7.7\. [set_exit_change](#set_exit_change)<br>
-&emsp;7.8\. [set_exit_fade_out](#set_exit_fade_out)<br>
+&emsp;7.6\. [set_enter_command](#set_enter_command)<br>
+&emsp;7.7\. [set_enter_fade_out](#set_enter_fade_out)<br>
+&emsp;7.8\. [set_exit_change](#set_exit_change)<br>
+&emsp;7.9\. [set_exit_command](#set_exit_command)<br>
+&emsp;7.10\. [set_exit_fade_out](#set_exit_fade_out)<br>
 8\. [Example](#example)<br>
 9\. [Guides](#guides)
 <!-- /toc -->
@@ -49,7 +52,7 @@ A 2D area that changes the streams of audio players when bodies walk in or out.
 - **Does:** starts the changes of a 2D place on its audio players when enough bodies are inside, and others when they are no longer inside.
 - **Does not:** the same as [AudioStreamTransitionArea3D](Class-AudioStreamTransitionArea3D#responsibility). For a 3D place, take that node.
 - **Used by:** 2D level scenes, set in the inspector with no script, and the user's scripts.
-- **Data model:** [#3010](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3010#issuecomment-8052976871), CONCEPT, section Data.
+- **Data model:** [#3010](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3010#issuecomment-8069071411), comment DATAMODEL.
 
 ## Description
 
@@ -86,8 +89,10 @@ Two kinds of hollow shapes give a warning line in the editor. Both find a body o
 | 0.4.0 | `void` | [remove_enter_change](#remove_enter_change)(player: `NodePath`) |
 | 0.4.0 | `void` | [remove_exit_change](#remove_exit_change)(player: `NodePath`) |
 | 0.4.0 | `void` | [set_enter_change](#set_enter_change)(player: `NodePath`, stream: `AudioStream`, transition: `AudioStreamTransition` = null) |
+| 0.4.0 | `void` | [set_enter_command](#set_enter_command)(player: `NodePath`, command: `AudioCommand`) |
 | 0.4.0 | `void` | [set_enter_fade_out](#set_enter_fade_out)(player: `NodePath`, transition: `AudioStreamTransition` = null) |
 | 0.4.0 | `void` | [set_exit_change](#set_exit_change)(player: `NodePath`, stream: `AudioStream`, transition: `AudioStreamTransition` = null) |
+| 0.4.0 | `void` | [set_exit_command](#set_exit_command)(player: `NodePath`, command: `AudioCommand`) |
 | 0.4.0 | `void` | [set_exit_fade_out](#set_exit_fade_out)(player: `NodePath`, transition: `AudioStreamTransition` = null) |
 
 ## Enumerations
@@ -102,6 +107,7 @@ In C#: `AudioStreamTransitionArea2D.Action`. A C# script that extends this node 
 |---|---|---|---|
 | 0.4.0 | `ACTION_CHANGE_STREAM` | 0 | The player changes to the stream of the change. |
 | 0.4.0 | `ACTION_FADE_OUT` | 1 | The player gets silent and stops. |
+| 0.4.0 | `ACTION_RUN_COMMAND` | 2 | The player runs the audio command of the change. |
 
 ## Property Descriptions
 
@@ -174,6 +180,14 @@ As [set_enter_change](Class-AudioStreamTransitionArea3D#set_enter_change) of the
 
 On invalid input: the same as there.
 
+### set_enter_command
+
+`void` **set_enter_command**(player: `NodePath`, command: `AudioCommand`)
+
+As [set_enter_command](Class-AudioStreamTransitionArea3D#set_enter_command) of the 3D node.
+
+On invalid input: the same as there.
+
 ### set_enter_fade_out
 
 `void` **set_enter_fade_out**(player: `NodePath`, transition: `AudioStreamTransition` = null)
@@ -187,6 +201,14 @@ On invalid input: the same as there.
 `void` **set_exit_change**(player: `NodePath`, stream: `AudioStream`, transition: `AudioStreamTransition` = null)
 
 As [set_exit_change](Class-AudioStreamTransitionArea3D#set_exit_change) of the 3D node.
+
+On invalid input: the same as there.
+
+### set_exit_command
+
+`void` **set_exit_command**(player: `NodePath`, command: `AudioCommand`)
+
+As [set_exit_command](Class-AudioStreamTransitionArea3D#set_exit_command) of the 3D node.
 
 On invalid input: the same as there.
 
