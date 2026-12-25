@@ -27,6 +27,7 @@ Your player walks from a dark, foggy field into a city: the fog gets thin, the l
 10\. [In a script](#in-a-script)<br>
 &emsp;10.1\. [Without an area](#without-an-area)<br>
 &emsp;10.2\. [After a load or a teleport](#after-a-load-or-a-teleport)<br>
+&emsp;10.3\. [A second look for a place](#a-second-look-for-a-place)<br>
 11\. [When it starts, and when not](#when-it-starts-and-when-not)<br>
 12\. [When something goes wrong](#when-something-goes-wrong)<br>
 13\. [Further](#further)
@@ -239,6 +240,8 @@ The legend in the picture names its numbers. It is drawn in 2D, in 3D it is the 
 
 Walking into the tavern starts only the tavern. The body is still inside the city, so the city starts nothing.
 
+An empty **On Exit** does nothing here too: the tavern look would stay in the city. So a place inside a place always names the look around it. If the city gets a second look, for example at night, see [A second look for a place](#a-second-look-for-a-place).
+
 With `TavernArea` below `CityArea`, loading a save inside the tavern shows the tavern, and a teleport out of it shows the place you land in.
 
 ### The same look in two places
@@ -315,9 +318,9 @@ func play_gate_cutscene() -> void:
 	var in_3s: EnvironmentTransition = preload("res://looks/in_3s.tres")
 
 	world.transition_to(city, in_3s)
-	while world.is_transitioning():
-		await get_tree().process_frame
-	if world.environment == city: # false: another change took over.
+	if world.is_transitioning(): # false: nothing to wait for.
+		await world.transition_finished
+	if world.environment == city: # false: another look is shown.
 		open_gate() # Your own function.
 ```
 
@@ -330,11 +333,11 @@ public async Task PlayGateCutscene()
     var in3s = GD.Load<EnvironmentTransition>(path: "res://looks/in_3s.tres");
 
     world.TransitionTo(environment: city, transition: in3s);
-    while (world.IsTransitioning())
+    if (world.IsTransitioning()) // false: nothing to wait for.
     {
-        await ToSignal(source: GetTree(), signal: SceneTree.SignalName.ProcessFrame);
+        await ToSignal(source: world, signal: WorldEnvironment.SignalName.TransitionFinished);
     }
-    if (world.Environment == city) // false: another change took over.
+    if (world.Environment == city) // false: another look is shown.
     {
         OpenGate(); // Your own method.
     }
@@ -344,11 +347,12 @@ public async Task PlayGateCutscene()
 The C# method needs `using System.Threading.Tasks;`.
 
 - **Without a transition** the look changes evenly within 1 second: `world.transition_to(city)`.
-- **No signal.** Neither the area nor the `WorldEnvironment` emits one. Ask `is_transitioning()` once per frame. The loop is right after a pause too: the value stays `true` while the change stands still.
-- **Test the look after the loop.** If another change took over, for example the player walked out of a place, the loop ends when that one has ended. `environment` says which look has arrived.
+- **One signal, at the end.** `transition_finished(environment)` of the `WorldEnvironment` comes when a change has arrived, with the look that is shown then. After a cut of 0 seconds it comes one frame later. Nothing is sent when a change starts, and the area emits no signal.
+- **Ask `is_transitioning()` before the wait.** The same look again starts nothing and sends nothing, as for two areas. A script that waits then waits for the next change.
+- **Test the look after the wait.** If another change took over, for example the player walked out of a place, the old change sends nothing. The signal comes once, at the end of the last change. `environment` says which look has arrived, and the signal carries it too.
+- **The wait is right after a pause too.** The change stands still in a pause, and the signal comes when it has arrived. A timer of 3 seconds is wrong then.
 - **`environment` is the target** from the call on. `get_displayed_environment()` gives the look that is shown now, for example a fog density of 0.045 half way. Read it only: a value you write into it is lost in the next frame.
-- **Setting `environment` by hand** during a change ends the change. The new look shows in the same frame. That also holds for the look that is coming.
-- **The same look again** does nothing, as for two areas.
+- **Setting `environment` by hand** during a change ends the change. The new look shows in the same frame, and the signal comes, so a waiting script goes on. That also holds for the look that is coming.
 
 ### After a load or a teleport
 
@@ -379,6 +383,57 @@ public void TeleportIntoCity(CharacterBody3D player, Vector3 spot)
 - **Out of a place** it is the same: set the look of the place you land in, for example `field.tres`.
 - **The line may come late**, when the way in runs already: it ends the change, and the city shows in that frame.
 - **A level that always starts in the city** needs no script. Choose `city.tres` in its `WorldEnvironment` in the editor.
+
+### A second look for a place
+
+The city has 12 houses, each a place inside it like the tavern. At night the city shows `city_night.tres`. Every house names the look of the city in **On Exit**, so that look stands in 13 fields: **On Enter** of the city and **On Exit** of 12 houses. A script changes them together. When night falls is up to your script: the feature has no time of day.
+
+1. Build the house once, as a saved scene. Its `HouseArea` names `house.tres` in **On Enter** and `city.tres` in **On Exit**. So the day look is chosen once, not 12 times.
+2. Select `HouseArea`, open the **Node** dock and add the group `house_areas` under **Groups**.
+3. At nightfall, call `start_night()`:
+
+**GDScript**
+```gdscript
+@onready var world: WorldEnvironment = $WorldEnvironment
+@onready var city_area: EnvironmentTransitionArea3D = $CityArea
+
+func start_night() -> void:
+	var city: Environment = preload("res://looks/city.tres")
+	var city_night: Environment = preload("res://looks/city_night.tres")
+
+	get_tree().set_group("house_areas", "exit_environment", city_night) # All 12 houses.
+	city_area.enter_environment = city_night
+	if world.environment == city: # The day look is shown or coming.
+		world.transition_to(city_night, preload("res://looks/out_8s.tres"))
+```
+
+**C#**
+```csharp
+public void StartNight()
+{
+    var world = GetNode<WorldEnvironment>(path: "WorldEnvironment");
+    var cityArea = GetNode<EnvironmentTransitionArea3D>(path: "CityArea");
+    var city = GD.Load<Godot.Environment>(path: "res://looks/city.tres");
+    var cityNight = GD.Load<Godot.Environment>(path: "res://looks/city_night.tres");
+    var out8s = GD.Load<EnvironmentTransition>(path: "res://looks/out_8s.tres");
+
+    GetTree().SetGroup(group: "house_areas", property: "exit_environment", value: cityNight); // All 12 houses.
+    cityArea.EnterEnvironment = cityNight;
+    if (world.Environment == city) // The day look is shown or coming.
+    {
+        world.TransitionTo(environment: cityNight, transition: out8s);
+    }
+}
+```
+
+- **In the city:** the night comes over 8 seconds.
+- **In a house:** nothing changes inside. Walking out shows the night.
+- **In the field:** nothing changes. Walking into the city shows the night.
+- **Setting a field starts nothing.** Only `transition_to()` changes the look that is shown now.
+- **In the morning** call the same lines with the two looks swapped.
+
+> [!WARNING]
+> A house that is not in the group still names the day look: it is day again when you walk out of it. The same holds for a house that comes into the tree after the call, for example a part of the level that loads later: call the `set_group()` line again then.
 
 ## When it starts, and when not
 
@@ -416,6 +471,8 @@ A warning sign in the Scene dock says what an area lacks, one line per problem:
 | The look changes back in the middle of the place | A hollow shape: the body counts as outside there. See the three lines above. |
 | Nothing changes when you walk in | **Collision > Mask** of the area does not hold the layer of the body, or **Required Bodies** is above 1. Or the player is neither a character body nor a rigid body: an animatable body does not count. Or the camera has its own Environment: it shows no change. |
 | The city look stays after you walk out | **On Exit** has no Environment. Choose `field.tres` there. Leave it empty only where every way out leads into a neighbour. |
+| The tavern look stays in the city after you walk out | **On Exit** of the tavern has no Environment. Inside another place an empty **On Exit** does nothing too. Choose `city.tres` there. |
+| It is day again after you walk out of a house at night | **On Exit** of that house still names the day look. See [A second look for a place](#a-second-look-for-a-place). |
 | The look stays the same after you turn around between two places | The two areas touch or overlap. Leave a gap that is wider than the body. |
 | The old look still fades after a load or a teleport | Both count as walking in. Set the look in the script that moves the player, see [After a load or a teleport](#after-a-load-or-a-teleport). |
 | The city look shows after you load a save inside the tavern | `TavernArea` stands above `CityArea` in the Scene dock. Move it below. |
@@ -424,13 +481,14 @@ A warning sign in the Scene dock says what an area lacks, one line per problem:
 | One frame takes longer when a change starts or ends | A sky is shown for the first time, or two skies have another **Radiance Size**. See [The sky](#the-sky). |
 | Houses keep the light of the old sky | Baked light and reflection probes that update once keep the old sky, as at every sky switch in Godot. Probes that update always follow. |
 | The change seems to start late or to stop early | The curve is **Elastic**, **Back** or **Spring**. |
+| A script that waits for `transition_finished` does not go on | No change started: the look was shown already, or `transition_to()` gave an error line. Then no signal comes. Ask `is_transitioning()` before the wait, see [Without an area](#without-an-area). |
 | An error line after `transition_to()` | No environment was given, or the `WorldEnvironment` is not in the scene tree. Nothing changes, and a change that runs goes on. |
 | An error line after you set `duration` | A time below 0 is refused and the value stays. Take 0 for a cut. |
 
 ## Further
 
 - Platforms: works on Windows, Linux, macOS, Android, iOS and in the web export. It starts no thread and reads no file. The 3D node needs an engine with 3D physics, the 2D node one with 2D physics.
-- Limits: one look for all cameras, also in split screen. No priority between areas, no change that starts only once, no signal. The look does not depend on the position inside the area.
+- Limits: one look for all cameras, also in split screen. No priority between areas, no change that starts only once. One signal, at the end of a change: none at its start, none from an area. The look does not depend on the position inside the area.
 - Not changed: camera attributes and the compositor of the `WorldEnvironment`. A running change is never saved with the scene.
 - Cost: an area that nobody walks into or out of runs no code per frame. What a running change costs is measured with the build, for each renderer and the web. The targets stand in [#3013](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3013).
 - Not in this feature: particles, weather, a time of day, a preview of the change in the editor.
