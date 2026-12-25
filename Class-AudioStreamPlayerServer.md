@@ -312,6 +312,7 @@ public void EndCutscene()
 ## Guides
 
 - [Controlling all audio players](Controlling-All-Audio-Players)
+- [Audio commands on players](Audio-Commands-On-Players)
 
 ## Planned Changes
 

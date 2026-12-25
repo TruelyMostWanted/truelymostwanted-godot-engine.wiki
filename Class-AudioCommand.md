@@ -268,6 +268,7 @@ AudioMixerServer::get_singleton()->execute(forest);
 
 - [Guide: Audio-Commands](Audio-Commands)
 - [Controlling All Audio Players](Controlling-All-Audio-Players)
+- [Audio commands on players](Audio-Commands-On-Players)
 
 ## Planned Changes
 

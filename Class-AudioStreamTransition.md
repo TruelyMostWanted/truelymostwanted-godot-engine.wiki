@@ -155,3 +155,4 @@ public void StartFight()
 ## Guides
 
 - [Stream transitions](Stream-Transitions)
+- [Audio commands on players](Audio-Commands-On-Players)

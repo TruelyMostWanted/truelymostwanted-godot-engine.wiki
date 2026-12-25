@@ -292,6 +292,7 @@ public void AddBox(Vector3 place)
 ## Guides
 
 - [Audio speakers](Audio-Speakers)
+- [Audio commands on players](Audio-Commands-On-Players)
 
 ## Planned Changes
 

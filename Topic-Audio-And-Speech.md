@@ -75,5 +75,6 @@ Play music, sounds, voices and subtitles. Choose a guide below.
 - [Add AudioSpectrumTexture for live spectrum and waveform textures](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928)
 - [Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953)
 - [Add AudioStreamTransitionArea2D and 3D that change the music of a place](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3010) · Guide: [Stream transition areas](Stream-Transition-Areas)
+- [Run audio commands on a player or a speaker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) · Guide: [Audio commands on players](Audio-Commands-On-Players)
 
 [Home](Home) · Previous topic: [Data Formats](Topic-Data-Formats) · Next topic: [Settings and Input](Topic-Settings-And-Input)

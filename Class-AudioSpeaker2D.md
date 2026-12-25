@@ -222,6 +222,7 @@ public void AddLoudspeaker(Vector2 place)
 ## Guides
 
 - [Audio speakers](Audio-Speakers)
+- [Audio commands on players](Audio-Commands-On-Players)
 
 ## Planned Changes
 

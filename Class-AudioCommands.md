@@ -131,3 +131,4 @@ drums,pad_2,Toggle,res://sounds/drums.ogg
 ## Guides
 
 - [Guide: Audio-Commands](Audio-Commands)
+- [Audio commands on players](Audio-Commands-On-Players)

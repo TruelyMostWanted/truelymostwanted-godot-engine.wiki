@@ -485,6 +485,7 @@ music->fade_in(2.0f);
 
 ## Guides
 
+- [Audio commands on players](Audio-Commands-On-Players)
 - [Guide: 362-feature-audio-player-fades-playlist](Audio-Player-Fades-And-Playlists)
 - [Subtitle Player](Subtitle-Player)
 

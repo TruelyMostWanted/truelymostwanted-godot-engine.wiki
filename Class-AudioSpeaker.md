@@ -174,6 +174,7 @@ public void EnterCar()
 ## Guides
 
 - [Audio speakers](Audio-Speakers)
+- [Audio commands on players](Audio-Commands-On-Players)
 
 ## Planned Changes
 
