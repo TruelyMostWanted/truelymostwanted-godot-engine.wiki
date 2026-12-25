@@ -115,7 +115,7 @@ Changes the look softly from what is shown now to `environment`. [EnvironmentTra
 - **A duration of 0 seconds:** the new look shows in the same frame, with no error.
 - **The transition file:** duration, curve and ease are read at the call. Later edits count from the next call on.
 - **Paused:** the change stands still while the node cannot process, and goes on from the same values afterwards.
-- **`environment` is set by hand during a change:** the change ends. The new environment shows in the same frame, and no value of the old target comes later.
+- **`environment` is set by hand during a change:** the change ends. The new environment shows in the same frame, and no value of the old target comes later. The look that is coming too: set by hand, it ends its own change and shows in the same frame. Only `transition_to()` with that look does nothing.
 - **The caller is freed:** the change goes on to its end. It belongs to this node, not to the area or the script that started it.
 - **The scene changes:** the new scene has its own node and shows its own look from its first frame.
 - **Signals:** none. To wait for the end, see the example of [is_transitioning](#is_transitioning).
@@ -240,7 +240,7 @@ public void EndStorm()
 
 | Member | Before | After |
 |---|---|---|
-| `environment` | The look that is shown. | The same, and the target during a change. Setting it during a change ends the change. |
+| `environment` | The look that is shown. | The same, and the target during a change. Setting it during a change ends the change, also with the look that is coming. |
 
 ##### Decisions
 
