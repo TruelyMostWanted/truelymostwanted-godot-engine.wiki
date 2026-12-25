@@ -37,9 +37,7 @@ Says which transition is used from one stream to another.
 A rule is one row in the list of your game: from calm to fight with this transition. If one side is empty, it fits any stream.
 
 - **Files, not streams:** the rule keeps the files of the streams and never loads them. So a list can name all the music of a game and stays small, also on the web.
-- **Moved files:** the inspector saves a `uid://`. The rule still fits after you move the file in the FileSystem dock. A `res://` path from a script does not move along.
-- **Streams without a file:** a stream made in a script fits only an empty side.
-- **Streams with streams inside:** a randomizer, an interactive or a synchronized stream counts as its own file. For a playlist, see [`find_rule()`](Class-AudioStreamTransitions#find_rule).
+- **Which file fits:** moved files, streams without a file and streams with streams inside: see [from_path](#from_path).
 - **Skipped rules:** a rule with two empty sides or without a transition is never used. The inspector marks it.
 
 Use it on the main thread. It works the same on all platforms.
@@ -59,14 +57,22 @@ Use it on the main thread. It works the same on all platforms.
 - `void set_from_path(value: String)`
 - `String get_from_path()`
 
-File of the old stream, as `uid://` or `res://`. Empty means any stream. On invalid input: a file that does not exist is kept, and the rule fits nothing. The inspector marks it.
+File of the old stream, as `uid://` or `res://`. Empty means any stream.
+
+- **Moved files:** the inspector saves a `uid://`. The rule still fits after you move the file in the FileSystem dock. A `res://` path from a script does not move along.
+- **Streams without a file:** a stream made in a script fits only an empty side.
+- **Streams with streams inside:** a randomizer, an interactive or a synchronized stream counts as its own file. For a playlist, see [`find_rule()`](Class-AudioStreamTransitions#find_rule).
+
+On invalid input: a file that does not exist is kept, and the rule fits nothing. The inspector marks it.
 
 ### to_path
 `String` **to_path** = `""`
 - `void set_to_path(value: String)`
 - `String get_to_path()`
 
-File of the new stream, as `uid://` or `res://`. Empty means any stream. On invalid input: the same as `from_path`.
+File of the new stream, as `uid://` or `res://`. Empty means any stream. Which file fits: as [from_path](#from_path).
+
+On invalid input: the same as `from_path`.
 
 ### transition
 `AudioStreamTransition` **transition** = `null`

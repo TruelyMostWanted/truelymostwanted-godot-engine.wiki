@@ -37,15 +37,15 @@ Describes how an audio player changes from one stream to the next.
 
 ## Description
 
-Use it if music or ambience changes with the game, such as calm music that turns into fight music. Save it as a file, set it in the inspector, and give it to `transition_to()` or to a rule of an [AudioStreamTransitions](Class-AudioStreamTransitions). For one crossfade with a fixed time, `crossfade_to()` of the player is enough.
+Use it if music or ambience changes with the game, such as calm music that turns into fight music. Save it as a file, set it in the inspector, and give it to `transition_to()` or to a rule of an [AudioStreamTransitions](Class-AudioStreamTransitions).
 
-- **In the inspector:** a picture above the values shows the volume of both streams over time. Values that the mode does not use are hidden. They stay saved.
+- **One crossfade with a fixed time:** `crossfade_to()` of the player is enough.
+- **In the inspector:** a picture above the values shows the volume of both streams over time.
 - **Shared:** it does not know how far a change is. Many players can use the same file at the same time.
 - **During a change:** the player reads the values when the change starts. Later edits count from the next change on.
-- **In a playlist:** the fade out ends exactly with the old track. A crossfade therefore starts the next track early. Each fade takes at most half of the shorter track.
-- **Loudness:** two different pieces stay equally loud in the middle of a crossfade with equal power, if both times are the same.
+- **Playlists, loudness, the web:** see [fade_out_duration](#fade_out_duration) and [curve](#curve).
 
-Use it on the main thread. It works the same on all platforms. On the web, sounds played as samples get one volume step per frame, so times below 0.05 seconds can sound stepped.
+Use it on the main thread. It works the same on all platforms.
 
 ## Properties
 
@@ -76,28 +76,44 @@ In C#: `AudioStreamTransition.ModeEnum`, because the property has the same name.
 - `void set_curve(value: AudioMixerServer.FadeCurve)`
 - `AudioMixerServer.FadeCurve get_curve()`
 
-How the volume moves between silent and full, for both fades. `FADE_CURVE_EQUAL_POWER` fits two different pieces. Take `FADE_CURVE_LINEAR` for two versions of the same piece, because they would get louder in the middle. Not used by `MODE_CUT`. On invalid input: an unknown number gives an error and changes nothing.
+How the volume moves between silent and full, for both fades. Not used by `MODE_CUT`.
+
+- **Two different pieces:** `FADE_CURVE_EQUAL_POWER` fits. With it they stay equally loud in the middle of a crossfade, if both times are the same.
+- **Two versions of the same piece:** take `FADE_CURVE_LINEAR`, because they would get louder in the middle.
+
+On invalid input: an unknown number gives an error and changes nothing.
 
 ### fade_in_duration
 `float` **fade_in_duration** = `1.0`
 - `void set_fade_in_duration(value: float)`
 - `float get_fade_in_duration()`
 
-Seconds until the new stream is at full volume. With 0 it starts at full volume, so a drum hit at the beginning is not swallowed. Not used by `MODE_CUT`. On invalid input: a negative time or `NAN` gives an error and changes nothing.
+Seconds until the new stream is at full volume. With 0 it starts at full volume, so a drum hit at the beginning is not swallowed. Not used by `MODE_CUT`.
+
+- **In a playlist, on the web:** as [fade_out_duration](#fade_out_duration).
+
+On invalid input: a negative time or `NAN` gives an error and changes nothing.
 
 ### fade_out_duration
 `float` **fade_out_duration** = `1.0`
 - `void set_fade_out_duration(value: float)`
 - `float get_fade_out_duration()`
 
-Seconds until the old stream is silent. With 0 it stops at once. Not used by `MODE_CUT`. On invalid input: a negative time or `NAN` gives an error and changes nothing.
+Seconds until the old stream is silent. With 0 it stops at once. Not used by `MODE_CUT`.
+
+- **In a playlist:** the fade out ends exactly with the old track. A crossfade therefore starts the next track early. Each fade takes at most half of the shorter track.
+- **On the web:** sounds played as samples get one volume step per frame, so times below 0.05 seconds can sound stepped.
+
+On invalid input: a negative time or `NAN` gives an error and changes nothing.
 
 ### mode
 `Mode` **mode** = `1`
 - `void set_mode(value: Mode)`
 - `Mode get_mode()`
 
-What happens to the two streams. On invalid input: an unknown number gives an error and changes nothing.
+What happens to the two streams. The inspector hides the values that the mode does not use. They stay saved.
+
+On invalid input: an unknown number gives an error and changes nothing.
 
 ## Decisions
 
