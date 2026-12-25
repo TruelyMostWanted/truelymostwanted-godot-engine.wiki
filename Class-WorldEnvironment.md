@@ -168,7 +168,7 @@ On invalid input: `null` as `environment`, or a node outside the scene tree, giv
 - **Skies drawn at half or quarter resolution:** two such sky shaders fade as softly, in the background and in the light of the sky: no black or doubled sky. In Forward+ and Mobile; Compatibility has no such passes.
 - **Radiance size:** the working sky takes the size of the sky that comes. A size is a list value and is never mixed.
 
-**What it costs.** The targets are estimates until the build has measured them: REQUIREMENTS [#3013](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3013), section Playtesting.
+**What it costs.** The targets are estimates until the build has measured them: REQUIREMENTS [#3013](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3013), section Playtests (UI/UX and In-Game Experience).
 
 | Case | Longer frames |
 |---|---|
