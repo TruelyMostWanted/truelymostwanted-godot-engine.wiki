@@ -179,7 +179,7 @@
 </details>
 
 <details>
-<summary><b>Audio</b> (8)</summary>
+<summary><b>Audio</b> (10)</summary>
 
 - [Audio mixer](Audio-Mixer)
 - [Audio commands](Audio-Commands)
@@ -190,6 +190,7 @@
 - [Audio speakers](Audio-Speakers)
 - [Action Boards](Action-Boards)
 - [Soundboards](Soundboards)
+- [Stream transition areas](Stream-Transition-Areas)
 
 </details>
 

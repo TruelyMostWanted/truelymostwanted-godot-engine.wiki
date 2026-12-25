@@ -9,7 +9,7 @@ Play music, sounds, voices and subtitles. Choose a guide below.
 
 1\. [Audio](#audio)<br>
 2\. [Speech and subtitles](#speech-and-subtitles)<br>
-3\. [Coming in 0.4.0](#coming-in-040)<br>
+3\. [Coming in 0.4.0](#coming-in-040)
 <!-- /toc -->
 
 ## Audio
@@ -74,5 +74,6 @@ Play music, sounds, voices and subtitles. Choose a guide below.
 - [Add AudioStreamTransition for changes between streams](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 - [Add AudioSpectrumTexture for live spectrum and waveform textures](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928)
 - [Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953)
+- [Add AudioStreamTransitionArea2D and 3D that change the music of a place](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3010) · Guide: [Stream transition areas](Stream-Transition-Areas)
 
 [Home](Home) · Previous topic: [Data Formats](Topic-Data-Formats) · Next topic: [Settings and Input](Topic-Settings-And-Input)
