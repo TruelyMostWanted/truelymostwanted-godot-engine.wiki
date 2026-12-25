@@ -413,7 +413,7 @@ Four buttons as on a music player, `[<] [<<] [>>] [>]`: start the song again, th
 
 **Needs:** [Add an `AudioStreamPlayerServer` to manage all players](#add-an-audiostreamplayerserver-to-manage-all-players), [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers), [Add next, previous and any track to audio playlists](#add-next-previous-and-any-track-to-audio-playlists)
 
-<a href="Audio-Commands-On-Players"><img src="images/Audio-Commands-On-Players/car-radio-chain.png" alt="Sketch of a car radio: outside, the door closes, the settings menu with buses, and the chain of volumes" width="100%"></a>
+<a href="Audio-Commands-On-Players"><img src="images/Audio-Commands-On-Players/car-radio-chain-v2.png" alt="Sketch of a car radio: outside, the door closes, the settings menu with buses, and the chain of volumes" width="100%"></a>
 
 An [`AudioCommand`](Class-AudioCommand) runs right on an audio player or a speaker with `execute()`. "Next", "Previous", "Set Queue Index" and the new "Restart Track" and "Finish Track" move the playlist of a player ([#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)). A speaker fades its volume by command; player, bus and speaker volumes add up like a music app, a cable and the knob of a box. The inspector shows only the fields a command uses. Films have their own commands, see [Video Commands](Video-Commands).
 
