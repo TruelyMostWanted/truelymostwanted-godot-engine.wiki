@@ -312,11 +312,12 @@
 </details>
 
 <details>
-<summary><b>Game flow</b> (7)</summary>
+<summary><b>Game flow</b> (8)</summary>
 
 - [Time](Time)
 - [Scene Transitions](Scene-Transitions)
 - [Tween Transitions](Tween-Transitions)
+- [Environment transition areas](Environment-Transition-Areas)
 - [Commands](Commands)
 - [Statistics](Statistics)
 - [Achievements](Achievements)

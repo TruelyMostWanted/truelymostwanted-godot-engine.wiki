@@ -9,7 +9,7 @@ Tell stories, change scenes and count what happens. Choose a guide below.
 
 1\. [Flow graphs and dialogues](#flow-graphs-and-dialogues)<br>
 2\. [Game flow](#game-flow)<br>
-3\. [Coming in 0.4.0](#coming-in-040)<br>
+3\. [Coming in 0.4.0](#coming-in-040)
 <!-- /toc -->
 
 ## Flow graphs and dialogues
@@ -82,5 +82,6 @@ Tell stories, change scenes and count what happens. Choose a guide below.
 - [Support transition screens from tweens](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963)
 - [Add a CallablePad that calls functions](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955)
 - [Add an EventPad that sends events](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1239)
+- [Add EnvironmentTransition and the areas that change the environment](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011) · Guide: [Environment transition areas](Environment-Transition-Areas)
 
 [Home](Home) · Previous topic: [User Interface](Topic-User-Interface) · Next topic: [Performance and Editor](Topic-Performance-And-Editor)
