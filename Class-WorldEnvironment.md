@@ -78,7 +78,22 @@ print(world.get_displayed_environment().fog_density) # 0.045: half of the way.
 
 Returns `true` from a [transition_to](#transition_to) that started a change until that change has ended. It stays `true` while the game is paused during a change. After a change with a duration of 0 seconds it is `false` at once.
 
+- **Wait for the end:** ask it once per frame, as below. The loop reads one `bool` per frame, about 180 times in 3 seconds at 60 frames per second, and nothing else.
+- **After a pause:** the loop is right, the value stays `true` while the change stands still. A timer of 3 seconds is wrong then.
+- **After another change took over:** the loop ends when that one has ended. Test `environment` to see which look has arrived.
+- **No signal for the end:** see [the decision](#why-are-there-no-signals-for-the-start-and-the-end).
+
 On invalid input: nothing can be wrong, it has no parameter.
+
+```gdscript
+world.transition_to(city, in_3s)
+while world.is_transitioning():
+	await get_tree().process_frame
+if world.environment == city: # false: another change took over.
+	open_gate() # Your own function.
+```
+
+The whole cutscene, in C# too: [Environment transition areas](Environment-Transition-Areas#without-an-area).
 
 ##### transition_to
 
@@ -103,7 +118,7 @@ Changes the look softly from what is shown now to `environment`. [EnvironmentTra
 - **`environment` is set by hand during a change:** the change ends. The new environment shows in the same frame, and no value of the old target comes later.
 - **The caller is freed:** the change goes on to its end. It belongs to this node, not to the area or the script that started it.
 - **The scene changes:** the new scene has its own node and shows its own look from its first frame.
-- **Signals:** none. Ask [is_transitioning](#is_transitioning).
+- **Signals:** none. To wait for the end, see the example of [is_transitioning](#is_transitioning).
 
 On invalid input: `null` as `environment`, or a node outside the scene tree, gives one error line. Nothing changes, and a running change goes on.
 
@@ -249,4 +264,4 @@ print(world.is_transitioning()) # true
 
 ###### Why are there no signals for the start and the end?
 
-No requirement needs one. [is_transitioning](#is_transitioning) answers the question, and a signal can come later without a change of this call.
+The requirements leave them out for 0.4.0: [#3013](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3013), section Not required. The price is a loop: a script that waits for the end asks [is_transitioning](#is_transitioning) once per frame. The audio players emit `fade_finished` for the same wait, see [AudioStreamPlayer](Class-AudioStreamPlayer#fade_finished); this node has no twin of it. A signal can come later without a change of this call.
