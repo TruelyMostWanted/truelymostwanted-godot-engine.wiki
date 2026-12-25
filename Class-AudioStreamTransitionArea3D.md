@@ -47,6 +47,10 @@ An area that changes the streams of audio players when bodies walk in or out.
 &emsp;8.1\. [Why do scripts name the player and not a row number?](#why-do-scripts-name-the-player-and-not-a-row-number)<br>
 &emsp;8.2\. [Does the area remember what played before?](#does-the-area-remember-what-played-before)<br>
 &emsp;8.3\. [Is there a signal when a change starts?](#is-there-a-signal-when-a-change-starts)<br>
+&emsp;8.4\. [What starts in which case?](#what-starts-in-which-case)<br>
+&emsp;8.5\. [Which area wins in one frame?](#which-area-wins-in-one-frame)<br>
+&emsp;8.6\. [What if a change is incomplete?](#what-if-a-change-is-incomplete)<br>
+&emsp;8.7\. [Which warnings does the editor show?](#which-warnings-does-the-editor-show)<br>
 9\. [Example](#example)<br>
 10\. [Guides](#guides)
 <!-- /toc -->
@@ -60,93 +64,13 @@ An area that changes the streams of audio players when bodies walk in or out.
 
 ## Description
 
-Lay one area over a whole place, such as a city, and give it a collision shape. It holds two lists of changes: **On Enter** starts when bodies walk in, **On Exit** when they walk out. A change names one audio player and what happens to it. So one area changes the music and the rain of a place at once, each with its own transition, and needs no script.
+Lay one area over a whole place, such as a city, and give it a collision shape. It changes the music and the rain of the place at once, each with its own transition, and needs no script.
 
-**A change.** The inspector shows each change as a row, with the button "Add Player". The rows are saved with the node in the scene. `<n>` is the number of the row, counted from 0.
-
-| Field | Property | Type | Default |
-|---|---|---|---|
-| Player | `enter_changes/<n>/player` | `NodePath` from the area to an `AudioStreamPlayer`, `AudioStreamPlayer2D` or `AudioStreamPlayer3D`, or the path of an autoload, such as `/root/GameMusic`, and below it | empty |
-| Action | `enter_changes/<n>/action` | [Action](#enum-action) | `ACTION_CHANGE_STREAM` in On Enter, `ACTION_FADE_OUT` in On Exit |
-| Stream | `enter_changes/<n>/stream` | `AudioStream`, a file or one built into the scene | `null` |
-| Transition | `enter_changes/<n>/transition` | [AudioStreamTransition](Class-AudioStreamTransition) | `null` |
-| Command | `enter_changes/<n>/command` | [AudioCommand](Class-AudioCommand) | `null` |
-
-- **On Exit:** the same fields as `exit_changes/<n>/...`.
-- **Fade Out:** the row hides Stream. A stream that was set stays saved and is not used.
-- **Run Command:** the row hides Stream and Transition, and only this action shows Command. What was set stays saved and is not used.
-- **By script:** name the player, never a row number, see [set_enter_change](#set_enter_change). The five properties are the saved form.
-- **In C#:** the fields of a row are no properties. The methods are the whole API. A field with no method is read with `Get("enter_changes/0/player")`.
-- **On invalid input:** an `action` that is no value of [Action](#enum-action) gives an error and changes nothing.
-- **A player outside the level:** make it an autoload and type its path, `/root/GameMusic`, with Edit in the menu of the field. The editor accepts the path of an autoload.
-
-**What a change does.** The area calls the player once and holds no fade itself.
-
-| Action | Call on the player | With a transition | With `null` |
-|---|---|---|---|
-| `ACTION_CHANGE_STREAM` | [transition_to](Class-AudioStreamPlayer#transition_to)(stream, transition) | The transition as it is. | What `transition_to()` does with `null`: the lists of the player and of the project, else a crossfade of 1 second. |
-| `ACTION_FADE_OUT` | [fade_out](Class-AudioStreamPlayer#fade_out)(duration, curve, true) | Its `fade_out_duration` and its `curve`. With `MODE_CUT`: 0 seconds. Its `fade_in_duration` is not read. | 1 second, `FADE_CURVE_LINEAR`. |
-| `ACTION_RUN_COMMAND` | [execute](Class-AudioStreamPlayer#execute)(command) | Not read. | Not read. |
-
-- **The rest is the player's:** a silent player starts the stream with its fade in. The same stream goes on and does not start again. A stream that fades out gets loud again. See [transition_to](Class-AudioStreamPlayer#transition_to).
-- **Fade Out on a silent player:** nothing happens, and there is no error.
-- **Run Command:** for what the two other actions cannot do: a volume with a fade, a pause, the next track of a playlist. To change the music of a place, take Change Stream and Fade Out. What each command does on a player: [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers).
-- **Nothing is remembered:** every event is a new call, and the last call to a player wins. That holds for two areas that overlap and change the same player too. In one frame the order below decides.
-- **Read at the event:** a change that is set while bodies are inside counts from the next event on.
-
-**When an event starts.**
-
-- The area counts the bodies inside. Only a `CharacterBody3D` and a `RigidBody3D` count, and classes that extend them, such as `VehicleBody3D`. Collision layer and mask choose among them. A `StaticBody3D`, an `AnimatableBody3D`, a `GridMap`, a `PhysicalBone3D`, a CSG shape with collision, a `SoftBody3D` and other areas never count.
-- Once at the end of a frame, it compares the count with [required_bodies](#required_bodies). Reached, and not entered yet: On Enter starts. No longer reached, and entered: On Exit starts.
-- All changes of the event start in that frame, in the order of the rows.
-- Several areas that start in the same frame are decided together: first every On Exit, from the lowest area in the scene tree to the highest, then every On Enter, from the highest to the lowest. So an area inside another one stands below it in the tree. 2D and 3D areas are decided together.
-- A body that leaves and comes back within one frame starts nothing.
-- Several collision shapes in one area are one place. Going from one shape into the next starts nothing.
-- The check runs only while the area is inside the scene tree and can process, see `process_mode`.
-- When the area can process again, it waits two physics frames and then checks once. The physics engine needs one step to report the bodies that are still inside.
-
-| Case | What starts |
-|---|---|
-| The scene starts with a body inside | On Enter, one or two physics frames later, with its transition. |
-| A body inside is freed | It counts as walking out. |
-| The area or its level is removed with a body inside | Nothing. The players go on as they are. |
-| The area enters the tree again, also below another parent | It starts at zero: a body inside starts On Enter again. |
-| The game pauses and goes on, the body stays | Nothing. |
-| A body is moved out or freed during the pause | On Exit, once, after the game goes on. |
-| The area or a node above it is switched off (`process_mode` Disabled) and on again, the body stays | Nothing. |
-| A body leaves or is freed while the area is switched off | On Exit, once, after it is on again. |
-| `monitoring` is set to `false` with a body inside | On Exit, once. Set to `true` again with the body still inside: On Enter, once. |
-| The scene is open in the editor | Nothing, ever. |
-| A floor, houses or a grid map inside the area | Nothing. They never count. |
-| A character built as an `AnimatableBody3D` walks in | Nothing. Build it as a `CharacterBody3D`. |
-| The game is loaded with a body inside two areas, one inside the other | On Enter of both, the outer one first: the inner one wins on a player both change. |
-| A teleport out of two areas into a third | On Exit of both, then On Enter of the third: its change wins. |
-
-**If something is missing.** In the game, a change is skipped with one error that names the area, and the other changes still start, if:
-
-- its `player` is empty, leads to no node, or leads to a node that is none of the three players
-- its action is `ACTION_CHANGE_STREAM` and it has no stream
-- its action is `ACTION_RUN_COMMAND` and it has no command
-
-A command that the player refuses is not skipped by the area: [execute](Class-AudioStreamPlayer#execute) prints its own error, the area adds none, and the other changes still start.
-
-In the editor, the node shows a warning sign with one line per problem:
-
-| Problem | The line names |
-|---|---|
-| On Enter and On Exit have no rows | that the area changes nothing |
-| A row has no player: none is set, the node was deleted, it is no audio player, or the path starts with `/root/` and names no autoload | the event and the row, counted from 1 |
-| A row with Change Stream has no stream | the event and the row, counted from 1 |
-| A row with Run Command has no command | the event and the row, counted from 1 |
-| A row with Run Command has a command that never works on a player: Enqueue, Dequeue, Clear, Play One Shot or Stop All | the event, the row, counted from 1, and the command |
-| A shape of the area is a `ConcavePolygonShape3D` | the node of the shape |
-
-- **No warning for an autoload:** a path to an autoload or below it. Whether that node is an audio player shows in the game.
-- **Hollow shapes:** a `ConcavePolygonShape3D` finds a body only while it touches the surface: with Jolt from both sides, with Godot Physics only from outside. In the middle it is never found. So the place would count as empty while somebody stands in it.
-- **No warning:** boxes, `CollisionPolygon3D` and all other solid shapes. A `HeightMapShape3D` gives none either.
-- **The texts:** word for word in [#3014](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3014), block "Every text, as the user reads it".
-
-**The same player twice.** The methods keep one change per player and event. The inspector lets two rows of one event name the same player. Then both start in the order of the rows, so the lower row wins, and the methods mean the upper one.
+- **Two lists:** On Enter ([enter_change_count](#enter_change_count)) starts when bodies walk in, On Exit ([exit_change_count](#exit_change_count)) when they walk out. How many bodies: [required_bodies](#required_bodies).
+- **A change:** names one audio player and what happens to it, its [Action](#enum-action). The area calls the player once and holds no fade itself.
+- **Nothing is remembered:** every event is a new call, and the last call to a player wins. That holds for two areas that overlap and change the same player too.
+- **By script:** name the player, never a row number, see [set_enter_change](#set_enter_change).
+- **Edge cases and warnings:** at the end of the page, under [Decisions](#decisions).
 
 It works on all platforms and in the web export. It needs an engine with 3D physics, as `Area3D` does. Use it from the main thread.
 
@@ -187,6 +111,18 @@ In C#: `AudioStreamTransitionArea3D.Action`. A C# script that extends this node 
 | 0.4.0 | `ACTION_FADE_OUT` | 1 | The player gets silent and stops. |
 | 0.4.0 | `ACTION_RUN_COMMAND` | 2 | The player runs the audio command of the change. |
 
+The call each action makes:
+
+| Action | Call on the player | With a transition | With `null` |
+|---|---|---|---|
+| `ACTION_CHANGE_STREAM` | [transition_to](Class-AudioStreamPlayer#transition_to)(stream, transition) | The transition as it is. | What `transition_to()` does with `null`: the lists of the player and of the project, else a crossfade of 1 second. |
+| `ACTION_FADE_OUT` | [fade_out](Class-AudioStreamPlayer#fade_out)(duration, curve, true) | Its `fade_out_duration` and its `curve`. With `MODE_CUT`: 0 seconds. Its `fade_in_duration` is not read. | 1 second, `FADE_CURVE_LINEAR`. |
+| `ACTION_RUN_COMMAND` | [execute](Class-AudioStreamPlayer#execute)(command) | Not read. | Not read. |
+
+- **Change Stream:** the rest is the player's. A silent player starts the stream with its fade in. The same stream goes on and does not start again. A stream that fades out gets loud again. See [transition_to](Class-AudioStreamPlayer#transition_to).
+- **Fade Out:** on a silent player nothing happens, and there is no error.
+- **Run Command:** for what the two other actions cannot do: a volume with a fade, a pause, the next track of a playlist. To change the music of a place, take Change Stream and Fade Out. What each command does on a player: [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers).
+
 ## Property Descriptions
 
 ### enter_change_count
@@ -194,16 +130,39 @@ In C#: `AudioStreamTransitionArea3D.Action`. A C# script that extends this node 
 - `void set_enter_change_count(value: int)`
 - `int get_enter_change_count()`
 
-The number of changes of On Enter. A larger number adds changes at the end: no player, `ACTION_CHANGE_STREAM`, no stream, no transition, no command. A smaller number removes changes from the end. The button "Add Player" of the inspector raises it by one.
+The number of changes of On Enter. The inspector shows each change as a row. Its button "Add Player" raises the number by one.
+
+- **A larger number:** adds changes at the end: no player, `ACTION_CHANGE_STREAM`, no stream, no transition, no command.
+- **A smaller number:** removes changes from the end.
 
 On invalid input: a negative number gives an error and changes nothing.
+
+**The fields of a change.** They are saved with the node in the scene. `<n>` is the number of the row, counted from 0.
+
+| Field | Property | Type | Default |
+|---|---|---|---|
+| Player | `enter_changes/<n>/player` | `NodePath` from the area to an `AudioStreamPlayer`, `AudioStreamPlayer2D` or `AudioStreamPlayer3D`, or the path of an autoload, such as `/root/GameMusic`, and below it | empty |
+| Action | `enter_changes/<n>/action` | [Action](#enum-action) | `ACTION_CHANGE_STREAM` in On Enter, `ACTION_FADE_OUT` in On Exit |
+| Stream | `enter_changes/<n>/stream` | `AudioStream`, a file or one built into the scene | `null` |
+| Transition | `enter_changes/<n>/transition` | [AudioStreamTransition](Class-AudioStreamTransition) | `null` |
+| Command | `enter_changes/<n>/command` | [AudioCommand](Class-AudioCommand) | `null` |
+
+- **Fade Out:** the row hides Stream. A stream that was set stays saved and is not used.
+- **Run Command:** the row hides Stream and Transition, and only this action shows Command. What was set stays saved and is not used.
+- **By script:** name the player, never a row number, see [set_enter_change](#set_enter_change). The five properties are the saved form.
+- **In C#:** the fields of a row are no properties. The methods are the whole API. A field with no method is read with `Get("enter_changes/0/player")`.
+- **On invalid input:** an `action` that is no value of [Action](#enum-action) gives an error and changes nothing.
+- **A player outside the level:** make it an autoload and type its path, `/root/GameMusic`, with Edit in the menu of the field. The editor accepts the path of an autoload.
 
 ### exit_change_count
 `int` **exit_change_count** = `0`
 - `void set_exit_change_count(value: int)`
 - `int get_exit_change_count()`
 
-The number of changes of On Exit. As [enter_change_count](#enter_change_count), but a new change starts as `ACTION_FADE_OUT`.
+The number of changes of On Exit. As [enter_change_count](#enter_change_count), with two differences:
+
+- **A new change:** starts as `ACTION_FADE_OUT`.
+- **The fields:** the same, as `exit_changes/<n>/...`.
 
 On invalid input: the same as for [enter_change_count](#enter_change_count).
 
@@ -212,9 +171,15 @@ On invalid input: the same as for [enter_change_count](#enter_change_count).
 - `void set_required_bodies(value: int)`
 - `int get_required_bodies()`
 
-How many bodies must be inside. On Enter starts when the count reaches it, On Exit when the count falls below it again. With 1, a second body starts nothing. With 2, a co-op gate waits for both players, and On Exit starts when one of them leaves.
+How many bodies must be inside. On Enter starts when the count reaches it, On Exit when the count falls below it again.
 
-Setting it checks at once, not at the end of the frame: from 2 to 1 with one body inside starts On Enter, from 1 to 2 starts On Exit. While the area is outside the scene tree, cannot process or still waits its two physics frames, the new value counts at its next check.
+- **With 1:** a second body starts nothing.
+- **With 2:** a co-op gate waits for both players, and On Exit starts when one of them leaves.
+- **Bodies that count:** only a `CharacterBody3D` and a `RigidBody3D`, and classes that extend them, such as `VehicleBody3D`. Collision layer and mask choose among them.
+- **Never count:** a `StaticBody3D`, an `AnimatableBody3D`, a `GridMap`, a `PhysicalBone3D`, a CSG shape with collision, a `SoftBody3D` and other areas.
+- **Compared once, at the end of a frame:** reached, and not entered yet: On Enter starts. No longer reached, and entered: On Exit starts. All changes of the event start in that frame, in the order of the rows.
+- **Set by script:** it checks at once, not at the end of the frame. From 2 to 1 with one body inside starts On Enter, from 1 to 2 starts On Exit. While the area is outside the scene tree, cannot process or still waits its two physics frames, the new value counts at its next check.
+- **Every other case:** [What starts in which case?](#what-starts-in-which-case)
 
 On invalid input: a value below 1 is stored as 1, with no error.
 
@@ -264,11 +229,13 @@ On invalid input: the same as there.
 
 `void` **set_enter_change**(player: `NodePath`, stream: `AudioStream`, transition: `AudioStreamTransition` = null)
 
-Says that On Enter changes `player` to `stream`, the way `transition` says. The action of the change is `ACTION_CHANGE_STREAM`, and its command is `null`. With `null` as `transition`, see the table in [Description](#description).
+Says that On Enter changes `player` to `stream`, the way `transition` says. The action of the change is `ACTION_CHANGE_STREAM`, and its command is `null`. With `null` as `transition`, see the table of [Action](#enum-action).
 
 - **The player:** the path from the area to the player, or an absolute path such as `/root/GameMusic`. The node may be missing while you call this, for example because the area is not in the tree yet.
 - **Once per event:** if On Enter has a change of that player, it is replaced and keeps its row. Else the change is added as the last row.
 - **The same player:** two paths mean the same player only if they are written the same. `^"../Music"` and `^"../../City/Music"` count as two.
+- **From the next event:** a change that is set while bodies are inside counts from the next event on.
+- **Two rows, one player:** the methods keep one change per player and event. The inspector lets two rows of one event name the same player. Then both start in the order of the rows, so the lower row wins, and the methods mean the upper one.
 
 On invalid input: an empty `player`, or `null` as `stream`, gives an error and changes nothing.
 
@@ -374,6 +341,66 @@ No. The player tells it: `stream_changed` when the new stream starts, `fade_fini
 ```gdscript
 $Music.stream_changed.connect(_on_music_changed)
 ```
+
+### What starts in which case?
+
+The area checks only while it is inside the scene tree and can process, see `process_mode`. When it can process again, it waits two physics frames and then checks once. The physics engine needs one step to report the bodies that are still inside.
+
+| Case | What starts |
+|---|---|
+| The scene starts with a body inside | On Enter, one or two physics frames later, with its transition. |
+| A body inside is freed | It counts as walking out. |
+| The area or its level is removed with a body inside | Nothing. The players go on as they are. |
+| The area enters the tree again, also below another parent | It starts at zero: a body inside starts On Enter again. |
+| The game pauses and goes on, the body stays | Nothing. |
+| A body is moved out or freed during the pause | On Exit, once, after the game goes on. |
+| The area or a node above it is switched off (`process_mode` Disabled) and on again, the body stays | Nothing. |
+| A body leaves or is freed while the area is switched off | On Exit, once, after it is on again. |
+| `monitoring` is set to `false` with a body inside | On Exit, once. Set to `true` again with the body still inside: On Enter, once. |
+| The scene is open in the editor | Nothing, ever. |
+| A floor, houses or a grid map inside the area | Nothing. They never count. |
+| A character built as an `AnimatableBody3D` walks in | Nothing. Build it as a `CharacterBody3D`. |
+| The game is loaded with a body inside two areas, one inside the other | On Enter of both, the outer one first: the inner one wins on a player both change. |
+| A teleport out of two areas into a third | On Exit of both, then On Enter of the third: its change wins. |
+| A body leaves and comes back within one frame | Nothing. |
+| A body goes from one collision shape of the area into the next | Nothing. Several collision shapes in one area are one place. |
+
+### Which area wins in one frame?
+
+Several areas that start in the same frame are decided together:
+
+1. Every On Exit, from the lowest area in the scene tree to the highest.
+2. Every On Enter, from the highest to the lowest.
+
+So an area inside another one stands below it in the tree. 2D and 3D areas are decided together.
+
+### What if a change is incomplete?
+
+In the game, the change is skipped with one error that names the area, and the other changes still start, if:
+
+- its `player` is empty, leads to no node, or leads to a node that is none of the three players
+- its action is `ACTION_CHANGE_STREAM` and it has no stream
+- its action is `ACTION_RUN_COMMAND` and it has no command
+
+A command that the player refuses is not skipped by the area: [execute](Class-AudioStreamPlayer#execute) prints its own error, the area adds none, and the other changes still start.
+
+### Which warnings does the editor show?
+
+The node shows a warning sign with one line per problem:
+
+| Problem | The line names |
+|---|---|
+| On Enter and On Exit have no rows | that the area changes nothing |
+| A row has no player: none is set, the node was deleted, it is no audio player, or the path starts with `/root/` and names no autoload | the event and the row, counted from 1 |
+| A row with Change Stream has no stream | the event and the row, counted from 1 |
+| A row with Run Command has no command | the event and the row, counted from 1 |
+| A row with Run Command has a command that never works on a player: Enqueue, Dequeue, Clear, Play One Shot or Stop All | the event, the row, counted from 1, and the command |
+| A shape of the area is a `ConcavePolygonShape3D` | the node of the shape |
+
+- **No warning for an autoload:** a path to an autoload or below it. Whether that node is an audio player shows in the game.
+- **Hollow shapes:** a `ConcavePolygonShape3D` finds a body only while it touches the surface: with Jolt from both sides, with Godot Physics only from outside. In the middle it is never found. So the place would count as empty while somebody stands in it.
+- **No warning:** boxes, `CollisionPolygon3D` and all other solid shapes. A `HeightMapShape3D` gives none either.
+- **The texts:** word for word in [#3014](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3014), block "Every text, as the user reads it".
 
 ## Example
 

@@ -43,8 +43,10 @@ A 2D area that changes the streams of audio players when bodies walk in or out.
 &emsp;7.8\. [set_exit_change](#set_exit_change)<br>
 &emsp;7.9\. [set_exit_command](#set_exit_command)<br>
 &emsp;7.10\. [set_exit_fade_out](#set_exit_fade_out)<br>
-8\. [Example](#example)<br>
-9\. [Guides](#guides)
+8\. [Decisions](#decisions)<br>
+&emsp;8.1\. [Which shapes are hollow in 2D?](#which-shapes-are-hollow-in-2d)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -56,21 +58,12 @@ A 2D area that changes the streams of audio players when bodies walk in or out.
 
 ## Description
 
-It works as [AudioStreamTransitionArea3D](Class-AudioStreamTransitionArea3D#description) does: the same rows, the same actions, the same trigger and the same cases. Every member below has the same name, type and default. This page only says what differs in 2D.
+It works as [AudioStreamTransitionArea3D](Class-AudioStreamTransitionArea3D) does: the same rows, the same actions, the same trigger and the same cases. Every member below has the same name, type and default. This page only says what differs in 2D.
 
-- **Base class:** an `Area2D`, so a `CharacterBody2D` and a `RigidBody2D` count, chosen by collision layer and mask. A `StaticBody2D`, an `AnimatableBody2D` and a `TileMapLayer` never count. The bones of a 2D ragdoll (`PhysicalBone2D`) count.
+- **Bodies:** the 2D bodies count, see [required_bodies](#required_bodies).
 - **Players:** a change may name an `AudioStreamPlayer`, `AudioStreamPlayer2D` or `AudioStreamPlayer3D`, as in 3D.
+- **Hollow shapes:** two kinds give a warning, see [Decisions](#decisions).
 - **Engine:** it needs an engine with 2D physics, as `Area2D` does.
-
-Two kinds of hollow shapes give a warning line in the editor. Both find a body only at their edges, not in the middle:
-
-| Problem | The line names |
-|---|---|
-| A shape of the area is a `ConcavePolygonShape2D` | the node of the shape |
-| A `CollisionPolygon2D` of the area has the build mode Segments | the polygon, and that Build Mode should be Solids |
-
-- **No warning:** rectangles, circles and a `CollisionPolygon2D` in the build mode Solids.
-- **The texts:** word for word in [#3014](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3014), block "Every text, as the user reads it".
 
 ## Properties
 
@@ -134,7 +127,10 @@ On invalid input: the same as there.
 - `void set_required_bodies(value: int)`
 - `int get_required_bodies()`
 
-As [required_bodies](Class-AudioStreamTransitionArea3D#required_bodies) of the 3D node.
+As [required_bodies](Class-AudioStreamTransitionArea3D#required_bodies) of the 3D node. The bodies differ in 2D:
+
+- **Bodies that count:** a `CharacterBody2D` and a `RigidBody2D`, chosen by collision layer and mask. The bones of a 2D ragdoll (`PhysicalBone2D`) count.
+- **Never count:** a `StaticBody2D`, an `AnimatableBody2D` and a `TileMapLayer`.
 
 On invalid input: the same as there.
 
@@ -219,6 +215,22 @@ On invalid input: the same as there.
 As [set_exit_fade_out](Class-AudioStreamTransitionArea3D#set_exit_fade_out) of the 3D node.
 
 On invalid input: the same as there.
+
+## Decisions
+
+As [Decisions](Class-AudioStreamTransitionArea3D#decisions) of the 3D node: the same cases, the same order in one frame, the same errors and warnings. One answer differs in 2D.
+
+### Which shapes are hollow in 2D?
+
+Two kinds of hollow shapes give a warning line in the editor. Both find a body only at their edges, not in the middle:
+
+| Problem | The line names |
+|---|---|
+| A shape of the area is a `ConcavePolygonShape2D` | the node of the shape |
+| A `CollisionPolygon2D` of the area has the build mode Segments | the polygon, and that Build Mode should be Solids |
+
+- **No warning:** rectangles, circles and a `CollisionPolygon2D` in the build mode Solids.
+- **The texts:** word for word in [#3014](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3014), block "Every text, as the user reads it".
 
 ## Example
 
