@@ -219,6 +219,9 @@ void Car::enter_car() {
 
 A speaker runs only "Set Volume". A new move starts where the volume stands, and it waits in a pause like a `Tween`.
 
+> [!WARNING]
+> The volume moves evenly in dB, so two speakers that swap dip half way. Here `Outside` and `Inside` both stand at -40 dB after 0.25 s: the song is nearly gone for a moment. Ends that lie closer together make the dip small: between 0 and -12 dB both stand at -6 dB. See [execute](Class-AudioSpeaker#execute).
+
 ### 5. Reach all radios at once
 
 `AudioStreamPlayerServer.execute()` runs the same command on every player whose name fits **Channel**, such as `Radio*`. Players without a playlist are passed over.
