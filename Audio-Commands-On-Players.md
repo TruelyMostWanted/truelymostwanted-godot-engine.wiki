@@ -61,6 +61,12 @@ command = 9
 command_name = &"restart"
 command = 20
 
+[sub_resource type="AudioCommand" id="AudioCommand_l"]
+command_name = &"loud"
+command = 14
+volume_db = 0.0
+fade_time = 0.5
+
 [sub_resource type="AudioCommand" id="AudioCommand_d"]
 command_name = &"speaker_down"
 command = 14
@@ -80,7 +86,7 @@ stream_path = "res://audio/station_rock.tres"
 transition_path = "res://audio/station_change.tres"
 
 [resource]
-commands = Array[AudioCommand]([SubResource("AudioCommand_n"), SubResource("AudioCommand_r"), SubResource("AudioCommand_d"), SubResource("AudioCommand_u"), SubResource("AudioCommand_s")])
+commands = Array[AudioCommand]([SubResource("AudioCommand_n"), SubResource("AudioCommand_r"), SubResource("AudioCommand_l"), SubResource("AudioCommand_d"), SubResource("AudioCommand_u"), SubResource("AudioCommand_s")])
 ```
 
 In CSV the command is written by its name, such as `restart_track` or `use_transition`. `transition_path` is one more column in CSV and one more key in JSON and INI. Lists of 0.3 load as before, also without it.
@@ -141,13 +147,15 @@ void Jukebox::_on_next_pressed() {
 
 ### 3. Move the playlist
 
-"Play Next", "Play Previous", "Set Queue Index", "Restart Track" and "Finish Track" move the playlist by one track, like the buttons `[<] [<<] [>>] [>]`. "Set Queue Index" takes the track number from **Queue Index**. How the change sounds is set by the playlist, not by the command. On a mixer channel, "Restart Track" plays the current entry again and "Finish Track" goes to the next entry, as at its end; there the command reads **Channel**, **Fade Time** and **Loop Mode** (`AudioMixerServer.execute()`). Several commands in a row run with `execute_commands()`:
+"Play Next", "Play Previous", "Set Queue Index", "Restart Track" and "Finish Track" move the playlist by one track, like the buttons `[<] [<<] [>>] [>]`. "Set Queue Index" takes the track number from **Queue Index**. How the change sounds is set by the playlist, not by the command. On a mixer channel, "Restart Track" plays the current entry again and "Finish Track" goes to the next entry, as at its end; there the command reads **Channel**, **Fade Time** and **Loop Mode** (`AudioMixerServer.execute()`).
+
+`execute_commands()` runs a list in its order, all in the same moment: no command waits for the one before. So a list holds commands that do different things. This jukebox plays quietly (**Volume dB** -12) until someone pays. A coin makes it loud and starts the next song:
 
 **GDScript**
 ```gdscript
 func _on_coin_inserted() -> void:
 	var start := AudioCommands.new()
-	start.add_command(commands.find_command(&"restart"))
+	start.add_command(commands.find_command(&"loud"))
 	start.add_command(commands.find_command(&"next"))
 	execute_commands(start)
 ```
@@ -157,7 +165,7 @@ func _on_coin_inserted() -> void:
 public void OnCoinInserted()
 {
     var start = new AudioCommands();
-    start.AddCommand(command: Commands.FindCommand(name: "restart"));
+    start.AddCommand(command: Commands.FindCommand(name: "loud"));
     start.AddCommand(command: Commands.FindCommand(name: "next"));
     ExecuteCommands(commands: start);
 }
@@ -167,11 +175,15 @@ public void OnCoinInserted()
 ```cpp
 void Jukebox::_on_coin_inserted() {
 	Ref<Resource> start = ClassDBSingleton::get_singleton()->instantiate("AudioCommands");
-	start->call("add_command", commands->call("find_command", StringName("restart")));
+	start->call("add_command", commands->call("find_command", StringName("loud")));
 	start->call("add_command", commands->call("find_command", StringName("next")));
 	call("execute_commands", start);
 }
 ```
+
+- **Song 3 stands at 1:10:** song 4 comes in as the playlist says, and the jukebox gets loud in 0.5 seconds.
+- **Nothing plays:** the playlist starts with its first track.
+- **Two playlist moves in one list:** the second counts from the first. "Play Next" twice goes two tracks forward. "Restart Track" and then "Play Next" starts the track again and leaves it at once: take "Play Next" alone.
 
 ### 4. Fade a speaker
 
