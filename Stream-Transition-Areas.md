@@ -5,7 +5,9 @@
 > **STATUS:** 🟡 Planned<br>
 > **FEATURE:** [#3010](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3010)
 
-Your player walks out of the rain into a city: the city music comes in and the rain goes out. On the way out the music fades away and the rain comes back. A stream transition area does that for a whole place, with no script.
+Your player walks out of the rain into a city: the city music comes in and the rain goes out. On the way out the music fades away and the rain comes back.
+
+A stream transition area does that for a whole place, with no script.
 
 - **You do:** lay one area over the city and say per audio player what happens when somebody walks in or out.
 - **This page builds:** the city, then a forest beside it and a tavern inside it.
@@ -17,16 +19,24 @@ Every name is explained in [[Class-AudioStreamTransitionArea3D]] and [[Class-Aud
 **Contents**
 
 1\. [The area](#the-area)<br>
+&emsp;1.1\. [Which bodies count](#which-bodies-count)<br>
+&emsp;1.2\. [The shape](#the-shape)<br>
 2\. [On Enter](#on-enter)<br>
+&emsp;2.1\. [A time for each change](#a-time-for-each-change)<br>
+&emsp;2.2\. [What the actions do](#what-the-actions-do)<br>
 3\. [On Exit](#on-exit)<br>
+&emsp;3.1\. [Turning around](#turning-around)<br>
 4\. [Required Bodies](#required-bodies)<br>
 5\. [Several places](#several-places)<br>
 &emsp;5.1\. [Places side by side](#places-side-by-side)<br>
 &emsp;5.2\. [A place inside a place](#a-place-inside-a-place)<br>
 &emsp;5.3\. [The same music in two places](#the-same-music-in-two-places)<br>
 &emsp;5.4\. [Music that outlives the level](#music-that-outlives-the-level)<br>
-&emsp;5.5\. [Music and sky of one place](#music-and-sky-of-one-place)<br>
+&emsp;5.5\. [Where the path of a player starts](#where-the-path-of-a-player-starts)<br>
+&emsp;5.6\. [Music and sky of one place](#music-and-sky-of-one-place)<br>
 6\. [Run Command](#run-command)<br>
+&emsp;6.1\. [What a command row does](#what-a-command-row-does)<br>
+&emsp;6.2\. [Which commands fit](#which-commands-fit)<br>
 7\. [In a script](#in-a-script)<br>
 8\. [When it starts, and when not](#when-it-starts-and-when-not)<br>
 9\. [When something goes wrong](#when-something-goes-wrong)<br>
@@ -39,7 +49,7 @@ Every name is explained in [[Class-AudioStreamTransitionArea3D]] and [[Class-Aud
 
 The area is an `Area3D` with two lists of changes, in a 2D game an `Area2D`. Everything on this page works the same in both.
 
-The scene of this page is `City`, with two plain `AudioStreamPlayer` nodes:
+The scene is `City`, with two plain `AudioStreamPlayer` nodes:
 
 - `Rain` plays `rain.ogg` from the start.
 - `Music` is silent.
@@ -47,13 +57,8 @@ The scene of this page is `City`, with two plain `AudioStreamPlayer` nodes:
 Add the area:
 
 1. Select `City`, press **Add Child Node** and search for **AudioStreamTransitionArea3D**. Name it `CityArea`. In a 2D game take **AudioStreamTransitionArea2D**.
-2. Give it a shape over the whole city, not only over its gate. Add a **CollisionPolygon3D** below it and click the outline point by point. A **CollisionShape3D** with one box is the simplest.
-3. Under **Collision > Mask** choose the layer of your player character. Then an enemy or a crate does not change the music.
-
-Which bodies start a change:
-
-- **Count:** only a `CharacterBody` and a `RigidBody`: your character, an enemy, a loose crate.
-- **Never count:** floors, houses, tile maps, grid maps and other areas.
+2. Add a shape below it, over the whole city and not only over its gate: a **CollisionShape3D** with one box, or a **CollisionPolygon3D** clicked point by point.
+3. Under **Collision > Mask** choose the layer of your player character.
 
 ![Sketch of the 3D view: the area is a volume over the whole city, the body walks in on the road](images/Stream-Transition-Areas/view-3d.png)
 
@@ -65,18 +70,27 @@ The same city in 2D, with a **CollisionPolygon2D**:
 
 <!-- phase 2: screenshot images/Stream-Transition-Areas/view-2d.png -->
 
-The legend in each picture of this page names its numbers.
+The legend in each picture names its numbers.
 
-> [!NOTE]
-> - **The edge of the shape is the border of the sound.** Put it where the player should hear the change, a few steps before the gate.
-> - **Several shapes in one area are one place.** Walking from one shape into the next starts nothing.
+### Which bodies count
+
+- **Count:** only a `CharacterBody` and a `RigidBody`: your character, an enemy, a loose crate.
+- **Never count:** floors, houses, tile maps, grid maps and other areas.
+- **The mask chooses among them.** With the layer of your character only, an enemy or a crate does not change the music.
+
+> [!WARNING]
+> An `AnimatableBody` starts nothing. Build your character as a `CharacterBody`.
+
+### The shape
+
+- **Its edge is the border of the sound.** Put it where the player should hear the change, a few steps before the gate.
+- **Several shapes in one area are one place.** Walking from one shape into the next starts nothing.
 
 > [!TIP]
 > A `CollisionPolygon3D` grows along its Z axis. Turn the node by 90 degrees, then **Depth** is the height of the place.
 
 > [!WARNING]
-> - **Take solid shapes.** A hollow shape finds a body only at its surface, so the place counts as empty while somebody stands in the middle. The editor warns you, see [When something goes wrong](#when-something-goes-wrong).
-> - **An `AnimatableBody` starts nothing.** Build your character as a `CharacterBody`.
+> Take solid shapes. A hollow shape finds a body only at its surface, so the place counts as empty while somebody stands in the middle. The editor warns you, see [In the editor](#in-the-editor).
 
 ## On Enter
 
@@ -95,7 +109,9 @@ That is a working gate. Start the game and walk in: the city music comes.
 
 - **Transition** may stay empty. Then the change is a crossfade of 1 second, unless a list of transitions of the player or of the project has a rule for it.
 
-Now give each change its own time. Make four `AudioStreamTransition` files as in [Make the files](Stream-Transitions#1-make-the-files):
+### A time for each change
+
+Make four `AudioStreamTransition` files as in [Make the files](Stream-Transitions#1-make-the-files):
 
 - `in_1s.tres` with **Fade In Duration** 1, and `in_8s.tres` with 8
 - `out_2s.tres` with **Fade Out Duration** 2, and `out_5s.tres` with 5
@@ -103,16 +119,19 @@ Now give each change its own time. Make four `AudioStreamTransition` files as in
 Drag `in_1s.tres` into **Transition** of the `Music` row. Then let the rain go:
 
 1. Press **Add Player** again and pick `Rain`.
-2. Set **Action** to **Fade Out**. The row hides **Stream**, because a fade out needs none.
+2. Set **Action** to **Fade Out**. The row hides **Stream**: a fade out needs none.
 3. Drag `out_2s.tres` into **Transition**.
 
 ![Sketch of the Scene dock and the Inspector of CityArea: On Enter and On Exit with two rows each, below them the group Trigger](images/Stream-Transition-Areas/inspector-filled-v2.png)
 
 <!-- phase 2: screenshot images/Stream-Transition-Areas/inspector-filled-v2.png -->
 
-The tags at the right name the type of each field. They are not a part of the editor.
+The tags at the right name the type of each field. The editor shows none.
 
-What the actions do:
+> [!NOTE]
+> All rows of **On Enter** start in the same moment, each with its own time: the music is in after 1 second, the rain out after 2. The change runs over time, so your player may stand still.
+
+### What the actions do
 
 - **Change Stream:** the player changes to **Stream**.
   - A silent player starts it with its fade in.
@@ -122,9 +141,6 @@ What the actions do:
   - Without a transition it takes 1 second.
   - A player that plays nothing gives no error.
 - **Run Command:** the player runs an audio command, see [Run Command](#run-command).
-
-> [!NOTE]
-> All rows of **On Enter** start in the same moment, each with its own time: the music is in after 1 second, the rain is out after 2. The change runs over time, so your player may stand still.
 
 > [!TIP]
 > One area changes any number of players, and the three kinds of players may be mixed: music without a position, a fountain in 2D, a bell tower in 3D.
@@ -140,13 +156,11 @@ Walk out: the music fades for 5 seconds, and the rain comes back over 8.
 
 - **Nothing is remembered.** The area does not know what played before. What should come back stands in **On Exit**, as `rain.ogg` here.
 - **No row, no change.** A player that **On Exit** does not name plays on. An empty **On Exit** is no mistake.
+
+### Turning around
+
 - **Turning around is safe.** Walk back in 2 seconds into the fade out: the city music gets loud again from the volume it has, and it does not start again.
 - **Fast in and out.** In and out ten times in a second still leaves one stream per player, and the last event counts.
-
-> [!NOTE]
-> The rows are saved with the scene. Where the path of a player starts:
-> - **A player of the scene:** at the area. Place the city scene twice in a level, and each copy changes its own players.
-> - **The typed path of an autoload**, such as `/root/GameMusic`: at the root. Every copy changes that one player, see [Music that outlives the level](#music-that-outlives-the-level).
 
 ## Required Bodies
 
@@ -200,7 +214,7 @@ A forest lies beside the city. Each place gets its own area.
 A tavern stands in the city. `TavernArea` lies inside `CityArea`.
 
 - **It names both ways:** **On Enter** changes `Music` to `tavern.ogg`, **On Exit** changes it back to `city.ogg`.
-- **It stands below `CityArea` in the Scene dock**, as a later sibling or as a child. Then a game loaded in the tavern plays the tavern music, and a teleport from the tavern into the forest plays the forest music.
+- **It stands below `CityArea` in the Scene dock**, as a later sibling or a child. Then a game loaded in the tavern plays the tavern music, and a teleport from the tavern into the forest plays the forest music.
 - **Walking into the tavern starts only the tavern.** The body is still inside the city, so the city starts nothing.
 
 ![Sketch of the Scene dock with TavernArea below CityArea, the tavern area inside the city area and the Inspector of both: On Exit of the tavern changes the music to city.ogg](images/Stream-Transition-Areas/place-inside-a-place-v2.png)
@@ -208,7 +222,7 @@ A tavern stands in the city. `TavernArea` lies inside `CityArea`.
 <!-- phase 2: screenshot images/Stream-Transition-Areas/place-inside-a-place-v2.png -->
 
 > [!WARNING]
-> With `TavernArea` above `CityArea`, a game loaded in the tavern plays the city music. A tavern scene that is added to the tree before its city stands above it too: add the outer place first.
+> With `TavernArea` above `CityArea`, a game loaded in the tavern plays the city music. A tavern scene added to the tree before its city stands above it too: add the outer place first.
 
 ### The same music in two places
 
@@ -232,8 +246,15 @@ Make it an autoload and name it by its path. The path starts at the root, so eve
 
 <!-- phase 2: screenshot images/Stream-Transition-Areas/inspector-autoload-player.png -->
 
-- **Typed, not picked.** **Assign...** shows the nodes of the open scene only.
-- **Below an autoload.** A player below an autoload works too: `/root/Audio/Music`.
+The path is typed, not picked: **Assign...** shows the nodes of the open scene only.
+
+### Where the path of a player starts
+
+The rows are saved with the scene.
+
+- **A player of the scene:** at the area. Place the city scene twice in a level, and each copy changes its own players.
+- **The typed path of an autoload**, such as `/root/GameMusic`: at the root. Every copy changes that one player.
+- **A player below an autoload** works too: `/root/Audio/Music`.
 - **A typing mistake below the autoload** gives no warning. It shows in the game, as an error that names the area.
 
 > [!NOTE]
@@ -255,14 +276,14 @@ Both areas lie on the same spot, and you draw the outline once:
 
 > [!NOTE]
 > - **Collision > Mask** and **Required Bodies** are set on both areas.
-> - `city_outline.tscn` alone shows a warning sign, because its shape has no area above it. In the level the sign is gone.
+> - `city_outline.tscn` alone shows a warning sign: its shape has no area above it. In the level the sign is gone.
 
 > [!WARNING]
-> Move the points in `city_outline.tscn`. A point moved in the level changes one area only.
+> A point moved in the level changes one area only.
 
 ## Run Command
 
-**Run Command** is for volume, pause and next track; the music of a place stays with **Change Stream** and **Fade Out**. The row runs one audio command on its player, see [[Class-AudioCommand]].
+**Run Command** runs one audio command on its player: volume, pause, next track. See [[Class-AudioCommand]].
 
 The city gets a third `AudioStreamPlayer`, `Crowd`. It plays quietly all the time, and whoever walks in hears it get louder.
 
@@ -277,15 +298,25 @@ The city gets a third `AudioStreamPlayer`, `Crowd`. It plays quietly all the tim
 
 Walk in: the crowd moves to -6 dB in 2 seconds, while the music comes and the rain goes.
 
+### What a command row does
+
 - **One player per row.** **Command Name**, **Group** and **Channel** of the command stay empty. A player does not read them.
-- **Every event runs it.** The command runs at each **On Enter**, also when the game starts inside.
+- **Every event runs it**, also a game that starts inside the place.
 - **A command always runs.** A stream that plays already goes on, a command runs again: **Play Next** moves one track on each time, on a player with a playlist.
 - **Nothing is remembered.** The crowd stays at -6 dB after you walk out. For the way back, give **On Exit** a **Run Command** row for `Crowd` with its own **Set Volume**.
 - **Changing the action keeps the fields.** A row set from **Change Stream** to **Run Command** keeps its stream and transition saved. It runs only the command.
-- **Not every command works on a player.** The editor warns for **Enqueue**, **Dequeue**, **Clear**, **Play One Shot** and **Stop All**. The table of [[Class-AudioCommand]] says where each command works, and [[Audio-Commands-On-Players]] shows them on a player.
 
-> [!NOTE]
-> Why not a command for the music too? A **Cross Fade** command starts a song again that already plays, and a **Fade Out** command prints an error on a player that plays nothing. The actions **Change Stream** and **Fade Out** do neither.
+### Which commands fit
+
+The music of a place stays with **Change Stream** and **Fade Out**, not with a command:
+
+- A **Cross Fade** command starts a song again that already plays.
+- A **Fade Out** command prints an error on a player that plays nothing.
+
+Not every command works on a player. The editor warns for **Enqueue**, **Dequeue**, **Clear**, **Play One Shot** and **Stop All**.
+
+- Where each command works: the table of [[Class-AudioCommand]].
+- The commands on a player: [[Audio-Commands-On-Players]].
 
 ## In a script
 
@@ -343,39 +374,19 @@ private static AudioStreamTransition Transition(string name)
 
 In 2D only the class name differs: `AudioStreamTransitionArea2D`.
 
-- **Once per player.** A second `set_enter_change()` for `^"../Music"` replaces the first. `set_enter_fade_out()` and `set_enter_command()` replace it too.
-- **Paths as written.** `^"../Music"` and `^"../../City/Music"` count as two players.
-- **From the next event.** A change that you set while somebody is inside counts the next time.
-- **The command is not copied.** The area keeps `louder` itself. Change `louder.volume_db` later, and the next event uses the new value.
-- **No command.** `null` as command gives an error and changes nothing.
-- **No signal.** The player tells you when its stream changed, see [Know when it is done](Stream-Transitions#7-know-when-it-is-done).
-- **Nothing to read.** `get_enter_change_stream()` returns `null` for a player with no change, with a **Fade Out** or with a command. There is no error.
-- **Other fields.** No method reads the action, the transition, the command or the players of an area. Read the saved field, rows count from 0 here:
-  - GDScript: `city_area.get("enter_changes/0/player")`
-  - C#: `cityArea.Get(property: "enter_changes/0/player")`
+- What each call replaces, keeps and refuses: [Method Descriptions](Class-AudioStreamTransitionArea3D#method-descriptions).
+- A field that no method reads: [The fields of a change](Class-AudioStreamTransitionArea3D#enter_change_count).
+- No signal of the area: [Know when it is done](Stream-Transitions#7-know-when-it-is-done).
 
 > [!WARNING]
 > In a C# script that extends the node, the word `Action` means the enum of the node. Write `System.Action` for the delegate of .NET.
 
 ## When it starts, and when not
 
-Walking in and out is the common case. The others a level meets:
+Walking in and out is the common case. A start inside the place, a teleport, a freed body, a removed level: [What starts in which case?](Class-AudioStreamTransitionArea3D#what-starts-in-which-case)
 
-| Case | What happens |
-|---|---|
-| The game starts inside, for example at a save point in the city | It counts as walking in. **On Enter** starts with its transition, not as a cut. |
-| A game is loaded inside two places, a tavern in a city | Both start **On Enter**, the inner one last, so its music plays. See [A place inside a place](#a-place-inside-a-place). |
-| A teleport | It counts as walking in or out. Out of two places at once into a third: the music of the third plays. |
-| The pause menu | Nothing starts. A fade that runs stands still and goes on at the same volume afterwards. |
-| A level is switched off (**Process > Mode** set to **Disabled**) and on again | It behaves like a pause. |
-| A body leaves or is freed during the pause | **On Exit** starts once, after the game goes on. |
-| A body is freed inside | It counts as walking out. |
-| The area or its level is removed with the player inside | No **On Exit** starts, and the music plays on. |
-| The area comes into the tree again, also below another parent | A body inside starts **On Enter** again. The same stream goes on, so nothing restarts. A command runs again. |
-| A script sets `monitoring` to `false` with a body inside | It counts as walking out. Set to `true` again with the body still inside: **On Enter** starts once. |
-| The scene is open in the editor | Nothing plays and no player changes. |
-
-All cases: [What starts in which case?](Class-AudioStreamTransitionArea3D#what-starts-in-which-case)
+- **The pause menu:** nothing starts. A fade that runs stands still and goes on at the same volume afterwards. A level that is switched off (**Process > Mode** set to **Disabled**) behaves like a pause.
+- **The area comes into the tree again:** a body inside starts **On Enter** again. The same stream goes on, so nothing restarts. A command runs again.
 
 ## When something goes wrong
 
@@ -395,26 +406,27 @@ In 2D two kinds of shapes are hollow:
 
 <!-- phase 2: screenshot images/Stream-Transition-Areas/warnings-2d.png -->
 
-| What you see | Why |
+Why each line comes: [Which warnings does the editor show?](Class-AudioStreamTransitionArea3D#which-warnings-does-the-editor-show), in 2D [Which shapes are hollow in 2D?](Class-AudioStreamTransitionArea2D#which-shapes-are-hollow-in-2d)
+
+| The line says | What to do |
 |---|---|
-| "On Enter and On Exit have no rows, so this area changes nothing. Add a player to one of them." | A new node. Press **Add Player**. |
-| "On Enter, row 1: no player is set." | The row has no player, its node was deleted, or the node is no audio player. Rows count from the top, starting at 1. |
-| The same line, on a row with a path that starts with `/root/` | No autoload has that name. Compare it with **Project > Project Settings > Globals > Autoload**. |
-| "On Exit, row 2: no stream is set." | A **Change Stream** row needs a stream. Choose one, or set **Action** to **Fade Out**. |
-| "On Enter, row 3: no command is set." | A **Run Command** row needs a command. Choose **New AudioCommand** in the menu of **Command**, or drag a file in. |
-| "On Enter, row 3: the command "Enqueue" does not work on an audio player. Choose another command." | **Enqueue**, **Dequeue**, **Clear**, **Play One Shot** and **Stop All** never work on a player. Choose another one. |
-| "The shape of "Walls" is a ConcavePolygonShape3D. It is hollow: ..." | Only its surface is found. Take a **CollisionPolygon3D** or a box. |
-| "The shape of "Walls" is a ConcavePolygonShape2D. It is hollow: ..." | Only its edges are found. Take a **CollisionPolygon2D** or a rectangle. |
-| ""Outline" is a CollisionPolygon2D in the build mode Segments. It is hollow: ..." | Set **Build Mode** of the polygon to **Solids**. |
-| Two rows of one event name the same player | The Inspector allows it. Both start, and the lower row wins. |
+| The area has no rows | Press **Add Player**. |
+| No player is set | Pick an audio player with **Assign...**. Rows count from 1. |
+| No player is set, and the path starts with `/root/` | Compare the name with **Project > Project Settings > Globals > Autoload**. |
+| No stream is set | Choose a stream, or set **Action** to **Fade Out**. |
+| No command is set | Choose **New AudioCommand** in the menu of **Command**, or drag a file in. |
+| The command does not work on an audio player | Choose another command. |
+| A `ConcavePolygonShape3D` is hollow | Take a **CollisionPolygon3D** or a box. |
+| A `ConcavePolygonShape2D` is hollow | Take a **CollisionPolygon2D** or a rectangle. |
+| A `CollisionPolygon2D` in the build mode Segments is hollow | Set its **Build Mode** to **Solids**. |
 
 ### In the game
 
 | What you see or hear | Why |
 |---|---|
-| The music stops in the middle of the place | A hollow shape: the body counts as outside there. See the three hollow lines of [In the editor](#in-the-editor). |
+| The music stops in the middle of the place | A hollow shape: the body counts as outside there. See the last three lines of [In the editor](#in-the-editor). |
 | An error names the area, and one player does not change | A row has no player, no stream or no command, for example because the player was freed. That row is skipped, the others still start. |
-| An error names a player and its command, not the area, and a **Run Command** row did nothing | The player refused the command: **Play Next** with no playlist, or a **Fade Out** command on a player that plays nothing. The other rows still start. |
+| An error names a player and its command, not the area | The player refused the command of a **Run Command** row: **Play Next** with no playlist, or a **Fade Out** command on a silent player. The other rows still start. |
 | Nothing changes when you walk in | **Collision > Mask** of the area does not hold the layer of the body, **Required Bodies** is above 1, or the body is no `CharacterBody` or `RigidBody`. |
 | The music stays the same after you turn around between two places | The two areas touch or overlap. Leave a gap that is wider than the body. |
 | The city music plays in the tavern after loading | `TavernArea` stands above `CityArea` in the Scene dock. Move it below. |
