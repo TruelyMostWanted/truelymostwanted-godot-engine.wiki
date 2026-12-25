@@ -120,9 +120,9 @@ To use a transition in several areas, save it as a file: open the menu of the fi
 
 **On Exit** has the same two fields, for walking out. Drag `field.tres` into **Environment** and `out_8s.tres` into **Transition**.
 
-![Sketch of the Scene dock and the Inspector of CityArea: On Enter with city.tres and in_3s.tres, On Exit with field.tres and out_8s.tres, below them the group Trigger](images/Environment-Transition-Areas/inspector-filled-v2.png)
+![Sketch of the Scene dock and the Inspector of CityArea: On Enter with city.tres and in_3s.tres, On Exit with field.tres and out_8s.tres, below them the group Trigger](images/Environment-Transition-Areas/inspector-filled-v3.png)
 
-<!-- phase 2: screenshot images/Environment-Transition-Areas/inspector-filled-v2.png -->
+<!-- phase 2: screenshot images/Environment-Transition-Areas/inspector-filled-v3.png -->
 
 The legend in the picture names its numbers.
 
