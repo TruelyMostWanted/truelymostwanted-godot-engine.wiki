@@ -323,6 +323,10 @@ The path of an [AudioStreamTransition](Class-AudioStreamTransition) file for "Us
 
 - **Empty:** the player finds the transition itself, as [`transition_to()`](Class-AudioStreamPlayer#transition_to) with `null`: its lists, else a crossfade of one second.
 - **Loaded:** when the command runs.
+- **Text:** a `res://` or a `uid://` path. Text files hold it as it is.
+- **Inspector:** a file field, as [stream_path](#stream_path): a button opens the file dialog, a file can be dropped on the field from the FileSystem dock, a text can be typed. A picked or dropped file is saved as its `uid://` text.
+- **File dialog:** offers the endings that can hold an `AudioStreamTransition`: `tres` and `res`. A `.tres` can hold any resource, so the dialog cannot offer transition files only. A wrong pick gives the error below.
+- **A file that moves:** the `uid://` text still loads after the file moved in the editor. A `res://` text, such as one typed by hand in a CSV, does not follow. Nothing warns in the editor: the error comes when the command runs.
 
 On invalid input: a file that is missing or is no `AudioStreamTransition` gives an error (`ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED`, as a bad `stream_path`). Nothing changes, and the stream that plays goes on.
 
@@ -380,6 +384,7 @@ Where each command works. "Error" names the right place in its message, and noth
 - **Inspector:** shows the fields the chosen command uses at any place; a player's playlist ignores `fade_time` and `loop_mode` (its own `loop` and `loop_track` decide), a channel reads them. Hidden values stay in the file.
 - **Fields of the new values:** "Restart Track": none on a player; `loop_mode` on a channel. "Finish Track": none on a player; `fade_time`, `loop_mode` on a channel. "Use Transition": `stream_path`, `transition_path`. The tooltip of each command says where it works.
 - **Text files:** JSON and INI get the key `transition_path`, CSV one column more. A file without it loads as before. The command is written `use_transition`; `Use Transition` and `22` are read too.
+- **Changed:** [stream_path](#stream_path): "Use Transition" reads it too, as the stream to change to. Its text and its file field are as [transition_path](#transition_path) says: `res://` or `uid://`, and a picked file is saved as its `uid://` text. New: the file dialog offers only the endings that can hold an `AudioStream`: `ogg`, `wav`, `mp3`, `opus`, `tres`, `res` and four import endings (`sample`, `mp3str`, `oggopusstr`, `oggvorbisstr`). Before, it offered every file. Saved values do not change.
 - **`channel`:** read by the two servers, not by a node.
 - **After #927:** its table above gives an error for "Play Next", "Play Previous" and "Set Queue Index" on a player. With this feature, a player with a playlist moves it instead.
 - **Old engines:** a `.tres` with 20, 21 or 22 loads there, but `execute()` refuses it.

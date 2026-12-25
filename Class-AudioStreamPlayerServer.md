@@ -130,6 +130,8 @@ On invalid input, nothing changes:
 
 Runs all commands in order. If one fails, the others still run. Returns `OK` or the first error. On invalid input: `null` gives an error and `ERR_INVALID_PARAMETER`.
 
+Nothing waits: every command runs inside this call, one right after the other, also when the one before started a fade or a transition. So a list holds what happens at one moment.
+
 The commands can come from a CSV file. [`CSVDeserializer.deserialize_from_file_into()`](Class-CSVDeserializer#deserialize_from_file_into) reads the rows into a list:
 
 **GDScript**
@@ -373,3 +375,9 @@ AudioStreamPlayerServer.RestartTrack(pattern: "Music");
 > **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 `execute()` runs the playlist moves on every player that fits: "Play Next", "Play Previous", "Set Queue Index", and the new "Restart Track" and "Finish Track" of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers). They call the five methods above with one track. Players without a playlist are passed over; if none fits, an error that says "needs a playlist" and `ERR_UNAVAILABLE`. "Enqueue", "Dequeue", "Clear" and "Play One Shot" still give an error that names `AudioMixerServer`. This replaces the error of these three moves in the table above. A single player node runs the same with its own [`execute()`](Class-AudioStreamPlayer#audio-commands).
+
+`execute()` also runs the new "Use Transition" on every player that fits. Each one changes to the stream at `stream_path` with its own [`transition_to()`](Class-AudioStreamPlayer#transition_to) and the transition file at [`transition_path`](Class-AudioCommand#transition_path).
+
+- **Same song:** a player that already plays that stream goes on and does not start again. It counts as done, without an error.
+- **Empty `transition_path`:** each player chooses its transition itself, as `transition_to()` without one.
+- **Wrong input:** an empty `stream_path`, or a stream or transition file that is missing or of the wrong kind, is found before any player changes. The result is the one of the table of [execute](#execute); a bad transition file counts as a bad stream file there.

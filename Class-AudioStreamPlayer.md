@@ -468,6 +468,8 @@ On invalid input, nothing changes:
 
 Runs all commands in order on this player. If one fails, the others still run. Returns `OK` or the first error. `null` gives an error and `ERR_INVALID_PARAMETER`.
 
+Nothing waits: every command runs inside this call, one right after the other, also when the one before started a fade or a transition. So a list holds what happens at one moment. Example: [step 3 of the guide](Audio-Commands-On-Players#3-move-the-playlist).
+
 ##### finish_track
 
 > [!IMPORTANT]
