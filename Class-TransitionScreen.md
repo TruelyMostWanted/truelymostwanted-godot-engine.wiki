@@ -203,6 +203,8 @@ Name of the animation of `animation_player` that replaces the built-in fade-in. 
 - `void set_layer(value: int)`
 - `int get_layer()`
 
+The draw order of the screen, see [`CanvasLayer.layer`](https://docs.godotengine.org/en/latest/classes/class_canvaslayer.html#class-canvaslayer-property-layer). The default `100` puts it above the HUD layers of the scenes it covers.
+
 ### min_duration
 `float` **min_duration** = `0.0`
 - `void set_min_duration(value: float)`
@@ -235,6 +237,8 @@ Optional assets that are loaded into the [ResourceDatabase](Class-ResourceDataba
 `Node.ProcessMode` **process_mode** = `3`
 - `void set_process_mode(value: Node.ProcessMode)`
 - `Node.ProcessMode get_process_mode()`
+
+When the screen runs, see [`Node.process_mode`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-property-process-mode). The default `Node.PROCESS_MODE_ALWAYS` (`3`) keeps the screen running while the tree is paused.
 
 ### skippable
 `bool` **skippable** = `false`

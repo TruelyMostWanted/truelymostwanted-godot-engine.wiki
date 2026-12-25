@@ -288,40 +288,6 @@ public override void _Input(InputEvent @event)
 }
 ```
 
-**C#**
-
-```csharp
-private StringName _waitingAction = "";
-private int _waitingSlot = 0;
-
-private void OnJumpKeyButtonPressed()
-{
-    _waitingAction = "jump";
-    _waitingSlot = 0;
-}
-
-public override void _Input(InputEvent @event)
-{
-    if (_waitingAction.IsEmpty || !@event.IsPressed())
-    {
-        return;
-    }
-    if (InputAction.GetEventDevice(@event) == InputAction.InputDevice.Max)
-    {
-        return; // Mouse motion, touch, ...
-    }
-    GetViewport().SetInputAsHandled();
-    foreach (string other in InputMapSettingsServer.FindConflicts(@event, _waitingAction))
-    {
-        InputMapSettingsServer.RemoveEvent(other, @event);
-    }
-    InputMapSettingsServer.Rebind(_waitingAction, @event, _waitingSlot);
-    GetNode<Button>("JumpKeyButton").Text = InputMapSettingsServer.GetEventLabel(@event);
-    _waitingAction = "";
-}
-
-```
-
 ## Guides
 
 - [Input Map Settings](Input-Map-Settings)
