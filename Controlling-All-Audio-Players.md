@@ -78,10 +78,10 @@ func start() -> void:
 
 **C#**
 ```csharp
-// Cutscene.cs
+// SilentCutscene.cs
 using Godot;
 
-public partial class Cutscene : Node
+public partial class SilentCutscene : Node
 {
     public void Start()
     {
@@ -301,7 +301,31 @@ The game goes on in each case.
 
 ### C++ (GDExtension)
 
-<!-- chapter 3: example with AudioStreamPlayerServer::get_singleton() -->
+Step 1 as a class of a GDExtension. godot-cpp knows `AudioStreamPlayerServer` only if you regenerate `extension_api.json` with this engine:
+
+```cpp
+#include <godot_cpp/classes/audio_stream_player_server.hpp>
+#include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/core/class_db.hpp>
+
+using namespace godot;
+
+class SilentCutscene : public Node {
+	GDCLASS(SilentCutscene, Node)
+
+protected:
+	static void _bind_methods() {
+		ClassDB::bind_method(D_METHOD("start"), &SilentCutscene::start);
+	}
+
+public:
+	void start() {
+		AudioStreamPlayerServer::get_singleton()->stop("Steps", 0.5);
+	}
+};
+```
+
+The engine already has a class `Cutscene`, so the C# and the C++ class have another name.
 
 ## Example
 
