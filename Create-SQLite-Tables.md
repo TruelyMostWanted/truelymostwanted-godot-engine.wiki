@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1616](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1616)
 
 The New Table window makes a table for an SQLite database: from one of your classes, by hand in a list, or from a `CREATE TABLE` statement you paste. Related: [SQLite](SQLite), [Class-SQLiteDatabase](Class-SQLiteDatabase).
@@ -21,7 +21,8 @@ The New Table window makes a table for an SQLite database: from one of your clas
 &emsp;5.1\. [When the SQL has an error](#when-the-sql-has-an-error)<br>
 &emsp;5.2\. [Rules the list cannot show](#rules-the-list-cannot-show)<br>
 6\. [Example: save swords into the table](#example-save-swords-into-the-table)<br>
-7\. [Further](#further)
+7\. [Measurements](#measurements)<br>
+8\. [Further](#further)
 <!-- /toc -->
 
 ## Where you see it
@@ -30,7 +31,7 @@ The New Table window makes a table for an SQLite database: from one of your clas
 - Inspector menu of a list: **Save In SQLite Database > Create New Table**. It also inserts the entries.
 - Both windows have the same list and the same tabs.
 
-<!-- chapter 3: screenshot of the window in the dock -->
+![The list in Save In SQLite Database > Create New Table](images/Create-SQLite-Tables/save-in-window.png)
 
 ## The class of this guide
 
@@ -78,10 +79,10 @@ public partial class Sword : BaseItem
 
 1. Set **Table name** to `swords`.
 2. Set **Columns from** to **Class** and pick `sword.gd` or `Sword.cs`.
-3. Remove what you do not need with the trash button left of its name.
+3. Remove what you do not need with the trash button left of its name. It refuses a column that a rule of the table or of another column still names, and says which rule.
 4. Press **Create Table**.
 
-![The list with the columns of the class Sword](images/Create-Table/list-from-class.png)
+![The list with the columns of the class Sword](images/Create-SQLite-Tables/list-from-class.png)
 
 - The columns are the ones saving needs. An enum is `TEXT enum`, a `Vector2` named `pos` becomes `pos.x` and `pos.y`.
 - If **Data Files > Mapping > Enum Form** is **Number** in the Project Settings, an enum is `INTEGER enum`.
@@ -91,7 +92,7 @@ public partial class Sword : BaseItem
 
 Turn off **Include Inherited Properties** to take only the properties of `Sword`. The window names what is left out. Saving a `Sword` adds these columns again, so use this for tables you fill yourself.
 
-![The list without id and name, with a hint below](images/Create-Table/list-own-properties.png)
+![The list without id and name, with a hint below](images/Create-SQLite-Tables/list-own-properties.png)
 
 ## The six columns
 
@@ -109,13 +110,13 @@ Turn off **Include Inherited Properties** to take only the properties of `Sword`
 - **Primary Key** names the row. No two rows share it. A column called `id` gets it by itself. With more than one Primary Key, the columns together are the key.
 - **Foreign Key** points to a row of another table. Example: `shop_id` of a sword points to `shops.id`.
 
-![The four choices of Key](images/Create-Table/key-choice.png)
+![The four choices of Key](images/Create-SQLite-Tables/key-choice.png)
 
 ### References
 
 Set **Key** to **Foreign Key**, then pick the target. The menu shows only columns a foreign key can point to: primary keys and `UNIQUE` columns, also those of the new table.
 
-![The References menu with shops.id](images/Create-Table/foreign-key-references.png)
+![The References menu with shops.id](images/Create-SQLite-Tables/foreign-key-references.png)
 
 If the target table does not exist yet, you get a warning. Create it before you add rows.
 
@@ -125,7 +126,7 @@ If the target table does not exist yet, you get a warning. Create it before you 
 2. Change the text, or paste a statement, for example from an AI chat.
 3. Go back to **Column List** to see the same table there, or press **Create Table** right away.
 
-![A pasted statement in Advanced](images/Create-Table/advanced-valid.png)
+![A pasted statement in Advanced](images/Create-SQLite-Tables/advanced-valid.png)
 
 - The open tab is the one you edit. In **Advanced**, **Table name** and **Columns from** are locked; the table name comes from the statement.
 - Exactly one `CREATE TABLE` is allowed. `CREATE INDEX` and other statements run in the query editor of the dock.
@@ -136,7 +137,7 @@ If the target table does not exist yet, you get a warning. Create it before you 
 
 **Advanced** stays open with your text and the message of SQLite. Fix the marked line, then switch.
 
-![An ENUM column with the message of SQLite](images/Create-Table/advanced-error.png)
+![An ENUM column with the message of SQLite](images/Create-SQLite-Tables/advanced-error.png)
 
 SQLite has no enum type. Use `TEXT`. To allow only some names, add a rule. Saving writes enum names in lower case:
 
@@ -148,7 +149,7 @@ kind TEXT CHECK (kind IN ('blade', 'axe'))
 
 `UNIQUE`, `CHECK`, `AUTOINCREMENT`, `COLLATE` and `ON DELETE` exist only in **Advanced**. The list marks such a column, and the tooltip names the rule. The rules stay when you change the list, also with a new column name. Comments in the text are lost then.
 
-![A column with a CHECK rule](images/Create-Table/list-extra-rules.png)
+![A column with a CHECK rule](images/Create-SQLite-Tables/list-extra-rules.png)
 
 Some statements are too special for the list. It is read-only then, and you go on in **Advanced**.
 
@@ -187,7 +188,13 @@ if (!result.IsOk())
 db.Close();
 ```
 
-<!-- chapter 3: embed markers to the test project -->
+## Measurements
+
+New Table window at editor scale 100 %, Windows.
+
+| What | Expected | Measured |
+|---|---|---|
+| Size | 740 x 437 to 473 | 740 x 464 |
 
 ## Further
 
