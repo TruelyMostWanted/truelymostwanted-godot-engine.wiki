@@ -30,7 +30,7 @@ Arrange menus and controls. Choose a guide below.
 
 ## Coming in 0.4.0
 
-- [Add charts that show data in a running game](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937)
+- [Add charts that show data in a running game](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937) · Guide: [Charts](Charts)
 - [Add a range slider with two handles](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316)
 - [Add a container that adapts its layout to the screen size](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962) · Guide: [Responsive Layouts](Responsive-Layouts)
 - [Add named color tokens with light, dark and high-contrast variants](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938)

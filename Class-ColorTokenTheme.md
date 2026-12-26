@@ -89,7 +89,7 @@ Use it on the main thread. It works the same on all platforms and on the web.
 - `void set_built_in_links(value: bool)`
 - `bool is_built_in_links()`
 
-If `true`, the controls of the engine use the [common names](Class-ColorTokens#description): panels `surface`, text `text`, pressed buttons `accent` and so on. The tokens of [ToastView](Class-ToastView#theme-properties) are in its table. Items that `source` sets are left alone. If `false`, only [color_links](#color_links) are used.
+If `true`, the controls of the engine use the [common names](Class-ColorTokens#description): panels `surface`, text `text`, pressed buttons `accent` and so on. A box without a border gets one, an input field keeps its line below. The tokens of [ToastView](Class-ToastView#theme-properties) are in its table. Items that `source` sets are left alone. If `false`, only [color_links](#color_links) are used.
 
 ### color_links
 `Dictionary[String, StringName]` **color_links** = `{}`

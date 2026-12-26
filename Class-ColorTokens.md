@@ -75,10 +75,10 @@ A token is a name for a role, such as `ink` or `problem`. It has up to four colo
 | `surface` | panels, buttons, menus | `surface` |
 | `surface_hover` | a button or row under the mouse | `accent` |
 | `border` | border of panels, buttons and fields | `border` |
-| `accent` | pressed, selected and filled parts | `accent` |
+| `accent` | pressed and selected parts, the filled part of a slider | `accent` |
 | `accent_text` | text on `accent` | `text` |
 | `accent_border` | border of pressed and selected parts | `accent_border` |
-| `selection` | behind selected text | `selection` |
+| `selection` | behind selected text, the filled part of a `ProgressBar` | `selection` |
 | `focus` | outline of the control with the focus | `focus` |
 | `ok`, `caution`, `problem` | success, warning, error | the same name |
 | `info` | neutral message | `text` |

@@ -94,7 +94,7 @@
 </details>
 
 <details>
-<summary><b>Image, sound, video, font and scene files</b> (8)</summary>
+<summary><b>Image, sound, video, font and scene files</b> (9)</summary>
 
 - [Image files](Image-Files)
 - [Animated images](Animated-Images)
@@ -102,6 +102,7 @@
 - [Opus audio](Opus-Audio)
 - [Video files](Video-Files)
 - [WebM video](WebM-Video)
+- [Video transitions](Video-Transitions)
 - [Font files](Font-Files)
 - [Scene formats](Scene-Formats)
 
@@ -270,7 +271,7 @@
 </details>
 
 <details>
-<summary><b>2D and tile maps</b> (11)</summary>
+<summary><b>2D and tile maps</b> (12)</summary>
 
 - [Sprite sheet](Sprite-Sheet)
 - [TileSet Coordinate Axes](TileSet-Coordinate-Axes)
@@ -283,6 +284,7 @@
 - [World-space progress bars](World-Space-Progress-Bars)
 - [Free Sprites](Free-Sprites)
 - [Texture Paths](Texture-Paths)
+- [Free Paths in 2D](Free-Paths-In-2D)
 
 </details>
 
@@ -295,13 +297,14 @@
 </details>
 
 <details>
-<summary><b>User interface</b> (5)</summary>
+<summary><b>User interface</b> (6)</summary>
 
 - [Flex container](Flex-Container)
 - [Container Separation](Container-Separation)
 - [Callable Server](Callable-Server)
 - [Images by path](Images-By-Path)
 - [Responsive Layouts](Responsive-Layouts)
+- [Charts](Charts)
 
 </details>
 
@@ -355,10 +358,11 @@
 # Class Reference
 
 <details>
-<summary><b>2D and physics</b> (20)</summary>
+<summary><b>2D and physics</b> (22)</summary>
 
 - [CollisionChunk2D](Class-CollisionChunk2D)
 - [Mask2D](Class-Mask2D)
+- [PathGraph2D](Class-PathGraph2D)
 - [PhysicsDirectSpaceState2D](Class-PhysicsDirectSpaceState2D)
 - [PhysicsDirectSpaceState3D](Class-PhysicsDirectSpaceState3D)
 - [PhysicsIntersectRaysResult2D](Class-PhysicsIntersectRaysResult2D)
@@ -377,6 +381,7 @@
 - [TileMapPathGraphOptions](Class-TileMapPathGraphOptions)
 - [TileSet](Class-TileSet)
 - [Trail2D](Class-Trail2D)
+- [WaypointGraph2D](Class-WaypointGraph2D)
 
 </details>
 
