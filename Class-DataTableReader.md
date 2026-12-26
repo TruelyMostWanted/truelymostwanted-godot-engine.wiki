@@ -42,7 +42,7 @@ Reads a table file row by row.
 
 Other formats are read by the reader of their module: [INIReader](Class-INIReader), [XMLReader](Class-XMLReader), [YAMLReader](Class-YAMLReader) and [TOMLReader](Class-TOMLReader). `open()` returns `ERR_CANT_OPEN` for an INI, XML, YAML or TOML file.
 
-The cells have the types of their columns: the types the file declares, or the types of the [DataLayout](Class-DataLayout) passed to [`open()`](#open). Text cells of untyped columns (CSV) become numbers or bools, cell by cell. A cell that does not convert to its column type is absent from the row.
+The cells have the types of their columns: the types the file declares, or the types of the [DataLayout](Class-DataLayout) passed to [`open()`](#open). Text cells of untyped columns (CSV) become numbers or bools, cell by cell. A cell that does not convert to its column type is absent from the row. Values under an empty key or column name, such as `{"": 1}` in JSON, are left out with one warning per file: a column needs a name.
 
 The file is read through [FileAccess](https://docs.godotengine.org/en/stable/classes/class_fileaccess.html), so `res://`, `user://` and packed files work on every platform, including the Web export. Nothing is read in a thread. [`close()`](#close), a new [`open()`](#open), an error and freeing the reader release the file.
 
