@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
 
 Large tables become small [Apache Parquet](https://parquet.apache.org/) files, one field of a large file loads alone, and you change single values without a script or without writing the file again. Related: [Binary Layout](Binary-Layout), [Data Tables](Data-Tables). The classes are listed under [Further](#further).
@@ -160,7 +160,7 @@ func show_levels() -> void:
 ```csharp
 private void ShowLevels()
 {
-    var reader = ParquetReader.Open(path: "user://drops.parquet");
+    using var reader = ParquetReader.Open(path: "user://drops.parquet"); // closes the file at the end
     var message = GetNode<Label>(path: "Message");
     if (!reader.IsOpen())
     {
@@ -177,6 +177,8 @@ private void ShowLevels()
     DrawChart(levels: levels);
 }
 ```
+
+**C#: close every reader**, with `using` or `Close()`. Otherwise the file stays open until the garbage collector runs, and Windows does not replace or delete an open file: the next save fails.
 
 ![A chart of item levels in a game](images/Compact-Table-Files/game-level-chart.png)
 
@@ -384,18 +386,18 @@ private void SetPrice(BinaryLayout layout, int index, int price)
 - All platforms and web. Write to `user://`: in an exported game `res://` is read-only, also for a single value. Files in `res://` are exported with the game.
 - Web: the `request_` calls work in small steps on the main thread.
 - Parquet holds one flat table. `Color`, `Vector2`, `TimeSpan`, `DateTime` and lists of simple values are stored as text.
-- Classes: [ParquetOptions](Class-ParquetOptions), [ParquetSerializer](Class-ParquetSerializer), [ParquetDeserializer](Class-ParquetDeserializer), [ParquetWriter](Class-ParquetWriter), [ParquetReader](Class-ParquetReader), [BinaryLayout](Class-BinaryLayout#planned-changes), [BinaryRecordReader](Class-BinaryRecordReader#planned-changes), [BinaryRecordWriter](Class-BinaryRecordWriter#planned-changes), [DataTableReader](Class-DataTableReader#planned-changes)
+- Classes: [ParquetOptions](Class-ParquetOptions), [ParquetSerializer](Class-ParquetSerializer), [ParquetDeserializer](Class-ParquetDeserializer), [ParquetWriter](Class-ParquetWriter), [ParquetReader](Class-ParquetReader), [BinaryLayout](Class-BinaryLayout), [BinaryRecordReader](Class-BinaryRecordReader), [BinaryRecordWriter](Class-BinaryRecordWriter), [DataTableReader](Class-DataTableReader)
 - Issue: [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
 
 ## Measurements
 
-<!-- chapter 3: Expected | Measured of the concept -->
+Windows, editor build c045ef41a, 2026-12-24, records of the item log with zstd, times are the median of 5 runs.
 
-Group sizes, measured before the default of `records_per_group` is decided: 500, 5,000 and 65,536, each on 1,000 and on 100,000 records of the item log, with zstd.
-
-| Case | Expected | Measured |
-|---|---|---|
-| File size, per group size and table | baseline first | |
-| All records loaded, per group size and table | baseline first | |
-| One record in the middle read, per group size and table | baseline first | |
-| Memory while writing, per group size and table | baseline first | |
+| Records | Records per group | File size | Load all | Read one record | Memory while writing |
+|---|---|---|---|---|---|
+| 1,000 | 500 | 0.011 MB | 13.29 ms | 0.27 ms | 0.10 MiB |
+| 1,000 | 5,000 | 0.010 MB | 12.94 ms | 0.28 ms | 0.17 MiB |
+| 1,000 | 65,536 | 0.010 MB | 13.42 ms | 0.28 ms | 0.17 MiB |
+| 100,000 | 500 | 1.087 MB | 1600 ms | 1.03 ms | 0.27 MiB |
+| 100,000 | 5,000 | 0.816 MB | 1567 ms | 0.57 ms | 0.82 MiB |
+| 100,000 | 65,536 | 0.697 MB | 1409 ms | 3.48 ms | 12.28 MiB |
