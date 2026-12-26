@@ -89,7 +89,7 @@ New here? [Make your own fork](Go-Fork-Yourself), [build it](How-To-Build-Locall
 - [Agentic Workflows](Agentic-Workflows): two ways to build a feature with AI agents, and which one fits.
 - [Parameters and Limits](Workflow-Parameters): the one file that controls the workflow, every setting and limit, and what to copy for a workflow of your own.
 - [Human in the Loop](Human-In-The-Loop): how a feature goes through four phases in small, reviewable tasks so a person stays in control of what AI agents build.
-- [Issue-Symbols](Issue-Symbols): what TRACKER ⏱️, FEATURE 📦, CONCEPT 💡, CONTRACT 🤝, CODE 💻, BUGFIX 🔨 and the other issue title prefixes mean.
+- [Issue-Symbols](Issue-Symbols): what ⏱️, ✨, ❌, 💻, 📄 and the other symbols in front of an issue title mean.
 - [Design-Decisions](Design-Decisions): results of the concept issues.
 - [Template-Guide](Template-Guide) and [Template-Class-Reference](Template-Class-Reference): copy for a new page.
 - Feature checks in GDScript and C#: [truelymostwanted-godot-engine-testing](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing).

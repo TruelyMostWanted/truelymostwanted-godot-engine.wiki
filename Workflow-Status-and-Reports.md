@@ -46,13 +46,13 @@ Every line of a report starts with one of these:
 
 ## 3. An example
 
-- [IN PROGRESS]🟨 ISSUE #100 - FEATURE 📦 Add a countdown
-  - [DONE]✅ ISSUE #101 - CODE 💻 Implement the class Countdown
+- [IN PROGRESS]🟨 ISSUE #100 - ✨ Add a countdown
+  - [DONE]✅ ISSUE #101 - 💻 Implement the class Countdown
     - [MERGED]🟪 PR #104 - Add the class Countdown
-  - [IN PROGRESS]🟨 ISSUE #102 - UI/UX 🎨 Implement the control CountdownLabel
+  - [IN PROGRESS]🟨 ISSUE #102 - 🧱 Implement the control CountdownLabel
     - [REJECTED]🟥 PR #105 - Add CountdownLabel as a window
     - [FAILED]❌ PR #106 - Add CountdownLabel
-  - [PLANNED]🟦 ISSUE #103 - FILES 📁 Create the test project of the countdown
+  - [PLANNED]🟦 ISSUE #103 - 📦 Create the test project of the countdown
 
 *The feature and its numbers are invented.*
 

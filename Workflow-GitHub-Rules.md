@@ -89,7 +89,7 @@ gitGraph
 
 - Short and direct, with one thread from top to bottom.
 - Built with the [form of their type](Issue-Symbols#in-issue-titles). Pull requests have [a template](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/.github/PULL_REQUEST_TEMPLATE.md) too.
-- Titled `TYPE symbol Title`, for example `CODE 💻 Implement the resource class VideoCommand`.
+- Titled `symbol Title`, for example `💻 Implement the resource class VideoCommand`. The word of the type stands in the first line of the text.
 - Something is open? It is asked, not hidden.
 
 Whoever knows Godot should understand any issue without opening the code.

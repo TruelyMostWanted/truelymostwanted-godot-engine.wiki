@@ -228,16 +228,16 @@ From the inside to the outside. Every task needs only the ones before it.
 
 | Order | Kind | What | Example title |
 |---|---|---|---|
-| 1 | CODE 💻 | Data types and resource classes | `CODE 💻 Add the video commands` |
-| 2 | CODE 💻 | Servers and logic | `CODE 💻 Extend the scene notifications with priorities` |
-| 3 | CODE 💻 | Node classes | `CODE 💻 Add the 3D collision chunks` |
-| 4 | ART 🧱 | Icons, 2D, 3D, audio, video | `ART 🧱 Add the piano roll icons` |
-| 5 | UI/UX 🎨 | Control classes | `UI/UX 🎨 Add the time span picker` |
-| 6 | UI/UX 🎨 | Inspectors, docks and windows | `UI/UX 🎨 Redesign the piano roll dock` |
-| 7 | FILES 📁 | Test project, scenes, resources, examples | `FILES 📁 Add the time span picker examples` |
+| 1 | CODE 💻 | Data types and resource classes | `💻 Add the video commands` |
+| 2 | CODE 💻 | Servers and logic | `💻 Extend the scene notifications with priorities` |
+| 3 | CODE 💻 | Node classes | `💻 Add the 3D collision chunks` |
+| 4 | ART 🎨 | Icons, 2D, 3D, audio, video | `🎨 Add the piano roll icons` |
+| 5 | UI/UX 🧱 | Control classes | `🧱 Add the time span picker` |
+| 6 | UI/UX 🧱 | Inspectors, docks and windows | `🧱 Redesign the piano roll dock` |
+| 7 | FILES 📦 | Test project, scenes, resources, examples | `📦 Add the time span picker examples` |
 
 - **The size of the feature decides the number of tasks:** [How many tasks for a feature?](Workflow-Pull-Request-Size#4-how-many-tasks-for-a-feature) In a small feature one task holds all rows, except ART.
-- **The title** is kind, verb, topic. The verb is Add, Extend, Adjust, Refactor or Redesign.
+- **The title** is the symbol of the kind, verb, topic. The verb is Add, Extend, Adjust, Refactor or Redesign.
 - **Unit tests** belong to their CODE task.
 
 #### 3.3.2. What is in a task?
