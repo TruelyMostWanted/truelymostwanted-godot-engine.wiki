@@ -76,7 +76,7 @@ For a large level, put several chunks side by side. A wall on the border belongs
 
 Select the chunk. The inspector lists the walls that stayed single. A click on a name selects the wall.
 
-![Sketch of the inspector with numbers and reasons, and of the warning in the Scene dock](images/Collision-Chunks-3D/inspector-and-warnings.png)
+![The inspector of the dungeon: 3 shapes instead of 48, a row for each group, and the four walls that stay single with their reasons](images/Collision-Chunks-3D/inspector.png)
 
 | Reason | What you can do |
 |---|---|
@@ -99,7 +99,7 @@ A step on wood sounds different from a step on stone, so your walls are in group
 
 ![Sketch of the view with an empty list, with two groups, with a group that is not listed, and of a hit in the game](images/Collision-Chunks-3D/groups-viewport.png)
 
-![Sketch of the inspector with two groups, with a misspelled name, and of the warning in the Scene dock](images/Collision-Chunks-3D/groups-inspector.png)
+![A misspelled group name: wod shows 0 walls in the warning color, and the node has a warning sign in the Scene dock](images/Collision-Chunks-3D/wrong-group.png)
 
 Walls without a group are merged as before. The other reasons of step 3 still count, also in a listed group.
 
