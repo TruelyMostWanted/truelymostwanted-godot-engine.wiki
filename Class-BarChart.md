@@ -17,14 +17,15 @@ A chart that draws data as bars, side by side or stacked.
 2\. [Description](#description)<br>
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
-5\. [Theme Properties](#theme-properties)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [stacked](#stacked)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [get_bar_rect](#get_bar_rect)<br>
-8\. [Decisions](#decisions)<br>
-9\. [Example](#example)<br>
-10\. [Guides](#guides)
+5\. [What Applies When](#what-applies-when)<br>
+6\. [Theme Properties](#theme-properties)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [stacked](#stacked)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [get_bar_rect](#get_bar_rect)<br>
+9\. [Decisions](#decisions)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -36,21 +37,12 @@ A chart that draws data as bars, side by side or stacked.
 
 ## Description
 
-Use `BarChart` to compare single things, such as what each item earned. It has everything of [AxisChart](Class-AxisChart), and takes the same [ChartSeries](Class-ChartSeries) as a [LineChart](Class-LineChart). The sketches are in the mockup [#1297](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1297).
+Use `BarChart` to compare single things, such as what each item earned. It takes the same [ChartSeries](Class-ChartSeries) as a [LineChart](Class-LineChart).
 
-- **Direction:** bars always grow along the y axis, away from 0. With a [corner](Class-AxisChart#coordinate_anchor) at the top, they grow downwards.
-- **Zero:** every bar starts at 0. An automatic range always has 0 in it. A value below 0 goes the other way.
-- **Several series:** at each x, their bars stand side by side, in the order of `series`. With [stacked](#stacked), they stand on top of each other.
-- **Places:** the smallest distance between two x is the room for one place. The x axis gets half a place more at both ends, also with a fixed range. So the first and the last bar are complete.
-- **Labels:** stand under the middle of the bars, grid lines between them. If not all fit, only every second, fifth or tenth one is shown. With `tick_step`, you choose them yourself.
-- **Little room:** first the gaps get smaller, then the bars, down to 1 pixel.
-- **Gaps:** a value that is `NAN` or `INF` has no bar. Its room stays free.
-- **Tooltip:** the whole height above and below a bar counts, so a small value is easy to hit. In a stack, it is the nearest part.
-- **Markers:** with several series, each bar has the marker of its series near its end, if there is room. So color-blind players find it in the legend.
-- **Fixed range without 0:** bars are cut off at the edge.
-- **Not used:** `line_shape` and `curve` of a series. If a series has a [Curve](https://docs.godotengine.org/en/stable/classes/class_curve.html), its points are drawn, and the scene dock shows a warning.
-
-Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
+- **Direction:** bars grow along the y axis, away from 0. With a [corner](Class-AxisChart#coordinate_anchor) at the top, downwards.
+- **Zero:** every bar starts at 0, and an automatic range always has 0 in it. A value below 0 goes the other way.
+- **Several series:** at each x side by side, in the order of `series`, or [stacked](#stacked).
+- **Not used:** `line_shape` and `curve` of a series.
 
 ## Properties
 
@@ -64,11 +56,26 @@ Like every control in the scene tree, use it only on the main thread. From anoth
 |---|---|---|
 | 0.4.0 | `Rect2` | [get_bar_rect](#get_bar_rect)(series: `ChartSeries`, index: `int`) const |
 
+## What Applies When
+
+| When | What applies or shows |
+|---|---|
+| Places | The smallest distance between two x is the room for one place. The x axis gets half a place more at both ends, also with a fixed range, so the first and last bar are complete. |
+| Labels | Under the middle of the bars, grid lines between them. If not all fit, only every second, fifth or tenth one. `tick_step` chooses them. |
+| Little room | First the gaps get smaller, then the bars, down to 1 pixel. |
+| A value is `NAN` or `INF` | No bar. Its room stays free. |
+| The mouse is above or below a bar | Its whole height counts, so a small value is easy to hit. In a stack, the nearest part. |
+| Several series | Each bar has its series marker near its end, if there is room, for color-blind players. |
+| A fixed range without 0 | Bars are cut off at the edge. |
+| A series has a [Curve](https://docs.godotengine.org/en/stable/classes/class_curve.html) | Its points are drawn, and the scene dock shows a warning. |
+
 ## Theme Properties
+
+Tokens are those of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938).
 
 | Version | Type | Name | Description |
 |---|---|---|---|
-| 0.4.0 | `Color` | marker_color = as token `surface` | Markers inside the bars. Token of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938): `surface`. |
+| 0.4.0 | `Color` | marker_color = as token `surface` | Markers inside the bars. |
 | 0.4.0 | `int` | bar_separation = `2` | Space between two bars at the same x, side by side or stacked, in pixels. A negative number counts as 0. |
 | 0.4.0 | `int` | group_separation = `12` | Space between the bars of two places, in pixels. A negative number counts as 0. |
 | 0.4.0 | `int` | bar_max_width = `64` | Largest width of a bar in pixels, as `icon_max_width` of `Button`. `0` means no limit. |
@@ -80,7 +87,7 @@ Like every control in the scene tree, use it only on the main thread. From anoth
 - `void set_stacked(value: bool)`
 - `bool is_stacked()`
 
-If `true`, the bars at the same x stand on top of each other, the first series next to 0. Values above and below 0 are stacked separately. The automatic range then fits the sums. The tooltip still shows the single value. No input is invalid.
+If `true`, the bars at the same x stand on top of each other, the first series next to 0. Values above and below 0 are stacked separately. The automatic range then fits the sums. The tooltip still shows the single value.
 
 ## Method Descriptions
 
@@ -91,14 +98,14 @@ Returns place and size of one bar in the control, in pixels. `index` is the plac
 
 ## Decisions
 
+Decided by the agent, 2026-12-20.
+
 | Question | Decision | Example |
 |---|---|---|
-| Why do bars always start at 0? | Otherwise 101 next to 100 could look twice as large. (decided by the agent, 2026-12-20) | With 100 and 101, the axis goes from 0 to 150. |
-| Side by side or stacked? | Both. Side by side compares, stacked shows the sum. (decided by the agent, 2026-12-20) | `chart.stacked = true` |
-| Why no horizontal bars? | Bars always grow along the y axis. This keeps one meaning for each axis. (decided by the agent, 2026-12-20) | `chart.y_axis` is always the value. |
-| Why the same data class as a line? | You can change your mind. "Change Type" in the scene dock keeps the data. (decided by the agent, 2026-12-20) | `bar_chart.series = line_chart.series` |
-| Can the player change bars? | No, only lines, with [LineChartEdit](Class-LineChartEdit). Nobody needs it yet. (decided by the agent, 2026-12-20) | `LineChartEdit` for waves, `BarChart` for the result. |
-| Why is the gap a theme item and not a property? | It is part of the look, as `h_separation` elsewhere. (decided by the agent, 2026-12-20) | `chart.add_theme_constant_override("group_separation", 24)` |
+| Why do bars always start at 0? | Otherwise 101 next to 100 could look twice as large. | With 100 and 101, the axis goes from 0 to 150. |
+| Why no horizontal bars? | Each axis keeps one meaning. | `chart.y_axis` is always the value. |
+| Why the same data class as a line? | "Change Type" in the scene dock keeps the data. | `bar_chart.series = line_chart.series` |
+| Why is the gap a theme item? | It is part of the look, as `h_separation` elsewhere. | `chart.add_theme_constant_override("group_separation", 24)` |
 
 ## Example
 

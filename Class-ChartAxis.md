@@ -42,16 +42,13 @@ The settings of one axis of a chart: range, grid and labels.
 
 ## Description
 
-Every [AxisChart](Class-AxisChart) has two of them, `x_axis` and `y_axis`. A [RadarChart](Class-RadarChart) has one, `value_axis`, for the range of all its axes. You only change what you need.
+Every [AxisChart](Class-AxisChart) has two of them, `x_axis` and `y_axis`. A [RadarChart](Class-RadarChart) has one, `value_axis`, for all its axes.
 
-- **Range:** both ends follow the data until you turn [auto_min](#auto_min) or [auto_max](#auto_max) off. For money, a fixed lower end of 0 and an automatic upper end fit well.
-- **Wrong range:** if `min_value` is not below `max_value`, the chart uses the automatic range and the scene dock shows a warning.
-- **Unit:** [prefix](#prefix) and [suffix](#suffix) stand at every label, as in `SpinBox`.
-- **Own text:** [label_callback](#label_callback) writes a time, a date or a name under a bar. Set it in a script, a scene cannot save it.
-- **Direction:** an axis does not know it. Where it starts is the [corner](Class-AxisChart#coordinate_anchor) of the chart.
-- **Shared:** two charts may use the same axis. Each calculates its own range.
-
-You can fill a resource on another thread as long as no chart shows it yet. After that, use the main thread. It works the same on all platforms and on the web.
+- **Range:** both ends follow the data until you turn [auto_min](#auto_min) or [auto_max](#auto_max) off.
+- **Text:** [prefix](#prefix) and [suffix](#suffix) as in `SpinBox`, or your own with [label_callback](#label_callback).
+- **Direction:** an axis does not know it. See the [corner](Class-AxisChart#coordinate_anchor) of the chart.
+- **Shared:** two charts may use one axis. Each calculates its own range.
+- **Threads:** fill it on another thread while no chart shows it, then use the main thread. The same on all platforms and the web.
 
 ## Properties
 
@@ -76,35 +73,35 @@ You can fill a resource on another thread as long as no chart shows it yet. Afte
 - `void set_auto_max(value: bool)`
 - `bool is_auto_max()`
 
-If `true`, the upper end follows the data, and the inspector hides [max_value](#max_value). No input is invalid.
+If `true`, the upper end follows the data, and the inspector hides [max_value](#max_value).
 
 ### auto_min
 `bool` **auto_min** = `true`
 - `void set_auto_min(value: bool)`
 - `bool is_auto_min()`
 
-If `true`, the lower end follows the data, and the inspector hides [min_value](#min_value). In a [BarChart](Class-BarChart), a filled [LineChart](Class-LineChart) and a [RadarChart](Class-RadarChart), 0 is always part of an automatic range. No input is invalid.
+If `true`, the lower end follows the data, and the inspector hides [min_value](#min_value). In a [BarChart](Class-BarChart), a filled [LineChart](Class-LineChart) and a [RadarChart](Class-RadarChart), 0 is always part of an automatic range.
 
 ### grid_visible
 `bool` **grid_visible** = `true`
 - `void set_grid_visible(value: bool)`
 - `bool is_grid_visible()`
 
-Shows the grid lines of this axis. No input is invalid.
+Shows the grid lines of this axis.
 
 ### label_callback
 `Callable` **label_callback** = `Callable()`
 - `void set_label_callback(value: Callable)`
 - `Callable get_label_callback()`
 
-A function that gets the number of a label and returns its text. It also writes this number in the tooltip. `prefix` and `suffix` are not added then. Not saved, and not in the inspector. On invalid input: if it returns no text, the result is turned into text. If it cannot be called, the label shows the number, with one error in the console.
+A function that gets the number of a label and returns its text, such as a time, a date or a name under a bar. It also writes this number in the tooltip. `prefix` and `suffix` are not added then. Set it in a script: it is not saved and not in the inspector. On invalid input: if it returns no text, the result is turned into text. If it cannot be called, the label shows the number, with one error in the console.
 
 ### labels_visible
 `bool` **labels_visible** = `true`
 - `void set_labels_visible(value: bool)`
 - `bool are_labels_visible()`
 
-Shows the labels of this axis. Without them, the grid uses the room. No input is invalid.
+Shows the labels of this axis. Without them, the grid uses the room.
 
 ### max_value
 `float` **max_value** = `1.0`
@@ -150,12 +147,13 @@ Name of the axis, such as `Money`. Empty shows none and needs no room. A [RadarC
 
 ## Decisions
 
+Decided by the agent, 2026-12-20.
+
 | Question | Decision | Example |
 |---|---|---|
-| Why two switches for the range? | The usual case has one fixed end: from 0 to what the data needs. (decided by the agent, 2026-12-20) | `axis.auto_min = false` |
-| Why no error for a wrong range? | While you type the two numbers, the range is wrong for a moment. (decided by the agent, 2026-12-20) | `min_value = 100`, then `max_value = 500` |
-| Why not an own format text? | `SpinBox` has prefix and suffix already. For everything else there is the function. (decided by the agent, 2026-12-20) | `TimeSpan.from_seconds(x).format("mm:ss")` |
-| Why is the function not saved? | Godot cannot save a `Callable`. A script sets it in `_ready()`. (decided by the agent, 2026-12-20) | `chart.x_axis.label_callback = _day_text` |
+| Why two switches for the range? | Often one end is fixed: from 0 to what the data needs. | `axis.auto_min = false` |
+| Why no error for a wrong range? | While you type the two numbers, the range is wrong for a moment. | `min_value = 100`, then `max_value = 500` |
+| Why no format text? | `SpinBox` has prefix and suffix. For everything else there is the function. | `TimeSpan.from_seconds(x).format("mm:ss")` |
 
 ## Example
 

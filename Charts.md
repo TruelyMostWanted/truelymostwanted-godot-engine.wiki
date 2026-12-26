@@ -5,7 +5,7 @@
 > **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937)
 
-Charts show data in a running game: as lines, areas, bars, single points, a pie, a ring or a radar chart. This page builds the end of a trading match: how much money every player had on each day, and what each item earned. Then it compares weapons and heroes, shows live data, and lets the player change a chart. Every name is explained in [[Class-Chart]], [[Class-AxisChart]], [[Class-LineChart]], [[Class-BarChart]], [[Class-ScatterChart]], [[Class-PieChart]], [[Class-RadarChart]], [[Class-ChartSeries]], [[Class-ChartAxis]], [[Class-ChartLegend]] and [[Class-LineChartEdit]].
+Charts show data in a running game: as lines, areas, bars, points, a pie, a ring or a radar chart. This page builds the result screen of a trading match, then shows live data and a chart the player changes. Names are explained in [[Class-Chart]], [[Class-AxisChart]], [[Class-LineChart]], [[Class-BarChart]], [[Class-ScatterChart]], [[Class-PieChart]], [[Class-RadarChart]], [[Class-ChartSeries]], [[Class-ChartAxis]], [[Class-ChartLegend]] and [[Class-LineChartEdit]].
 
 <!-- toc -->
 **Contents**
@@ -44,19 +44,19 @@ Charts show data in a running game: as lines, areas, bars, single points, a pie,
 
 ## Where you see it
 
-In a game, with three lines and a legend:
+Lines with a legend:
 
 ![Sketch of a match result: money of Anna, Ben and Cem over 30 days with a legend below](images/Charts/game-money-chart.png)
 
-The same players with bars, one group for each item:
+Bars, one group per item:
 
 ![Sketch of the trade of a week: three bars for each of five items, two of them below 0, with a legend below](images/Charts/game-bar-chart.png)
 
-The other kinds: filled areas, single points, a ring and a radar chart:
+Areas, points, a ring and a radar chart:
 
 ![Sketch of four charts: damage and healing as areas, weapons as points, income as a ring with the sum in the middle, two heroes as a radar chart](images/Charts/game-more-charts.png)
 
-In the inspector, where you type the values, assign a `Curve` or choose the corner:
+The inspector:
 
 ![Sketch of the inspector: values of a series, settings of an axis, a Curve, stacked bars, the corner and the warnings in the scene dock](images/Charts/inspector-line-chart.png)
 
@@ -64,11 +64,10 @@ In the inspector, where you type the values, assign a `Curve` or choose the corn
 
 ## Data model and files
 
-- A `ChartSeries` is one line, one row of bars, one group of points, one slice or one shape: a title and its values. Without anything else, the values are at 0, 1, 2 and so on.
-- A `ChartAxis` holds the settings of one axis. Charts with an x axis and a y axis have two of them from the start, a `RadarChart` has one for its range.
-- Every kind takes the same series. What all share is in `Chart`, what the kinds with axes share in `AxisChart`.
+- A `ChartSeries` is one line, row of bars, group of points, slice or shape: a title and values, at 0, 1, 2 and so on. Every kind takes it.
+- A `ChartAxis` holds the settings of one axis.
 
-Series and axes are resources, so a scene saves them:
+Both are resources, so a scene saves them:
 
 ```
 [sub_resource type="ChartSeries" id="anna"]
@@ -91,7 +90,7 @@ Which chart fits?
 
 ### 1. Show one line
 
-Add a `LineChart` named `MoneyChart` to your menu and give it some room, for example a minimum size of 600 x 300. In the inspector, add a `ChartSeries` to `series` and type the values. Or do it in a script:
+Add a `LineChart` named `MoneyChart` with a minimum size of, say, 600 x 300. Add a `ChartSeries` to `series` in the inspector, or in a script:
 
 **GDScript**
 ```gdscript
@@ -162,11 +161,11 @@ public:
 };
 ```
 
-Move the mouse near a point to read its value.
+The mouse near a point shows its value.
 
 ### 2. Compare players with a legend
 
-Call the function once per player. Each line gets its own color and its own marker. Add a `ChartLegend` below the chart and set its `chart` in the inspector, or in a script:
+Call the function once per player; each line gets its own color and marker. Add a `ChartLegend` below the chart and set its `chart`:
 
 **GDScript**
 ```gdscript
@@ -189,7 +188,7 @@ show_money("Ben", PackedFloat64Array({ 100, 90, 130, 140 }));
 get_node<Control>("%Legend")->set("chart", chart);
 ```
 
-Do you want your own color? Set it on the series:
+For your own color:
 
 **GDScript**
 ```gdscript
@@ -210,7 +209,7 @@ anna->set("color", Color("gold"));
 
 ### 3. Show bars instead
 
-A `BarChart` takes the same series. Here it shows what each item earned. The values are at 0, 1 and 2, and a function writes the name of the item under each bar:
+A `BarChart` shows what each item earned. A function writes the item name under each bar:
 
 **GDScript**
 ```gdscript
@@ -257,13 +256,11 @@ void MatchOver::show_trade(const String &title, const PackedFloat64Array &earned
 }
 ```
 
-Bars always start at 0 and grow along the y axis. A loss, such as -40, goes the other way.
-
-Do you want to see a line as bars? Right-click the node in the scene dock and choose "Change Type". The series and both axes stay. A pie or a radar chart keeps the series, but has no x axis and y axis.
+Bars start at 0, so a loss such as -40 goes the other way. To turn a line into bars, right-click the node and choose "Change Type": series and axes stay.
 
 ### 4. Put bars side by side or stack them
 
-With several series, the bars of one item stand side by side, in the order of the legend. To see the sum, stack them:
+Bars of one item stand side by side. To see the sum, stack them:
 
 **GDScript**
 ```gdscript
@@ -288,11 +285,11 @@ get_node<Control>("%TradeChart")->set("stacked", true);
 
 ![Sketch of all states of bars: one series, side by side, stacked, below 0, gap, no data, one bar, uneven places, many bars, fixed range, tooltip, numbers and legend](images/Charts/bar-chart-states.png)
 
-Values above and below 0 are stacked separately. For more room between the items, set the theme constant `group_separation`.
+Values above and below 0 stack separately. The theme constant `group_separation` sets the room between items.
 
 ### 5. Fill the area below a line
 
-One switch fills the area between each line and 0:
+Fill between each line and 0:
 
 **GDScript**
 ```gdscript
@@ -309,11 +306,11 @@ _chart.Filled = true;
 chart->set("filled", true);
 ```
 
-The range then always has 0 in it. Several areas let each other shine through, and every line stays visible. They are not added up. For a sum, use stacked bars.
+Areas are not added up: for a sum, use stacked bars.
 
 ### 6. Show single points
 
-A `ScatterChart` shows how two numbers belong together. Here, every weapon is a point: its price is x, its damage the value.
+In a `ScatterChart`, every weapon is a point: price is x, damage the value.
 
 **GDScript**
 ```gdscript
@@ -367,11 +364,11 @@ void WeaponMenu::_ready() {
 
 ![Sketch of all states of single points: one series, several series, no data, one point, on top of each other, very many, below 0, fixed range, tooltip, corner and legend](images/Charts/scatter-chart-states.png)
 
-With thousands of points, set `marker` to `MARKER_NONE`. The chart then draws small dots.
+For thousands of points, `marker = MARKER_NONE` draws small dots.
 
 ### 7. Show shares as a pie
 
-In a `PieChart`, every series is one slice. Its title is the name, and its size is the sum of its values. In the inspector, add one `ChartSeries` per slice and type its title and one value. Or do it in a script:
+In a `PieChart`, every series is one slice, as large as the sum of its values. Add one `ChartSeries` per slice with a title and one value:
 
 **GDScript**
 ```gdscript
@@ -425,9 +422,9 @@ void IncomeMenu::show_income(const Dictionary &income) {
 }
 ```
 
-A `ChartLegend` works here as with lines. Or write the names beside the slices: set `slice_label` to `SLICE_LABEL_TITLE`.
+Name the slices with a `ChartLegend`, or set `slice_label` to `SLICE_LABEL_TITLE`.
 
-To find out which slice the player has clicked, connect `gui_input` of the chart. The same call works for every kind of chart:
+For the clicked slice, connect `gui_input`. This works for every kind of chart:
 
 **GDScript**
 ```gdscript
@@ -469,7 +466,7 @@ void IncomeMenu::on_chart_gui_input(const Ref<InputEvent> &event) {
 
 ### 8. Make a ring with a sum in the middle
 
-A ring is a pie with a hole. Add a `Label` named `Sum` as a child of the chart, with the layout preset Center:
+Add a `Label` named `Sum` as a child of the chart, with the layout preset Center:
 
 **GDScript**
 ```gdscript
@@ -507,7 +504,7 @@ get_node<Label>("%Sum")->set_text(vformat("%d G", int(sum)));
 
 ### 9. Compare heroes in a radar chart
 
-Type the names of the abilities into `axis_titles`, in the inspector or in a script. Each hero is a series, and its first value belongs to the first name:
+Type the abilities into `axis_titles`. Each hero is a series; its first value belongs to the first name:
 
 **GDScript**
 ```gdscript
@@ -571,13 +568,13 @@ void HeroMenu::show_hero(const String &title, const PackedFloat64Array &abilitie
 
 ![Sketch of all states of radar charts: two series, only lines, one series, missing value, fixed range, below 0, no data, two axes, without names, tooltip, unit and legend](images/Charts/radar-chart-states.png)
 
-All axes have the same range. If one ability goes to 10 and another one to 500, bring them to one scale first. With many heroes, `filled = false` is easier to read.
+All axes have one range, so bring abilities to one scale first. With many heroes, `filled = false` reads better.
 
 ![Sketch of the inspector: a ring with three series, a radar chart with five names and its range, and two warnings](images/Charts/inspector-more-charts.png)
 
 ### 10. Set the range, the unit and the titles
 
-At first, both axes follow the data. For money as a line, let the axis start at 0. Bars do this by themselves.
+Both axes follow the data. Let a money line start at 0; bars do so by themselves.
 
 **GDScript**
 ```gdscript
@@ -605,11 +602,11 @@ y_axis->set("suffix", " G");
 y_axis->set("auto_min", false); // Starts at min_value, which is 0.
 ```
 
-The upper end still follows the data. For a fixed end, set `auto_max` to `false` and write `max_value`. The first value is at 0. If your first day is 1, see step 13.
+For a fixed upper end, set `auto_max` to `false` and write `max_value`. If your first day is 1, not 0, see step 13.
 
 ### 11. Start in another corner
 
-Both axes of a line, bar or scatter chart start in the bottom left corner. Set `coordinate_anchor` for another one. A dive looks better from the top, where 0 is the surface of the sea:
+Line, bar and scatter charts start bottom left; `coordinate_anchor` changes that. A dive looks better from the top, with 0 as the sea surface:
 
 **GDScript**
 ```gdscript
@@ -628,13 +625,11 @@ get_node<Control>("%DepthChart")->set("coordinate_anchor", int(CORNER_TOP_LEFT))
 
 ![Sketch of the four corners: the same lines and the same bars from bottom left, bottom right, top left and top right](images/Charts/chart-corners.png)
 
-- **Corner at the top:** values grow downwards, and so do bars. The labels of the x axis stand above.
-- **Corner on the right:** x runs to the left. The labels of the y axis stand on the right.
-- The text is never mirrored. The tooltip and `chart_to_local()` work from every corner.
+At the top, values and bars grow downwards. On the right, x runs to the left. Labels move along, text is never mirrored.
 
 ### 12. Choose the line and leave gaps
 
-`line_shape` is `LINE_SHAPE_LINEAR`, `LINE_SHAPE_CURVED` or `LINE_SHAPE_STEPS`. Steps fit a price that holds until it changes. Other kinds do not use it.
+`line_shape` is linear, curved or steps. Steps fit a price that holds until it changes.
 
 **GDScript**
 ```gdscript
@@ -654,13 +649,13 @@ line->set("line_shape", 2); // LINE_SHAPE_STEPS
 line->set("values", PackedFloat64Array({ 20, 24, 22, NAN, NAN, 30 })); // Shop closed on two days.
 ```
 
-A gap works for every kind. In a bar chart, its room stays free.
+Every kind has gaps.
 
 ![Sketch of all states of lines: linear, curved, steps, no data, one point, equal values, gap, live, tooltip, fixed range, own labels, small charts, areas](images/Charts/line-chart-states.png)
 
 ### 13. Say where each point is
 
-Without `x_values`, the points are at 0, 1, 2. If you write only the first one, the others count on from there:
+If you write only the first x value, the others count on:
 
 **GDScript**
 ```gdscript
@@ -696,7 +691,7 @@ line->call("add_point", 7, 210);
 
 ### 14. Show live data
 
-A timer adds the damage per second. With a limit, the oldest points leave and the chart moves on:
+A timer adds the damage per second. With a limit, the oldest points leave:
 
 **GDScript**
 ```gdscript
@@ -746,11 +741,11 @@ void DamageOverlay::on_second_timer_timeout() {
 }
 ```
 
-Always set a limit for data that never ends. Without one, the list grows until the game closes.
+Without a limit, endless data grows until the game closes.
 
 ### 15. Write times and dates on an axis
 
-Give the axis a function that turns the number into a text. Here, seconds become minutes and seconds, with a label every 30 seconds:
+A function turns the number into text, here minutes and seconds, every 30 seconds:
 
 **GDScript**
 ```gdscript
@@ -779,7 +774,7 @@ void MatchOver::show_times() {
 }
 ```
 
-For dates, use the seconds since 1970 as x. They stay exact. One day is 86,400 seconds:
+For dates, x is the seconds since 1970; one day is 86,400:
 
 **GDScript**
 ```gdscript
@@ -813,11 +808,11 @@ void MatchOver::show_today(const Ref<Resource> &line) {
 }
 ```
 
-A scene cannot save the function, so set it in `_ready()`.
+A scene cannot save the function: set it in `_ready()`.
 
 ### 16. Show a Curve
 
-Assign a `Curve` to a series of a `LineChart`, in the inspector or in a script. The chart shows it with its own shape and range, and follows its changes:
+A series of a `LineChart` can show a `Curve`, with its shape and range:
 
 **GDScript**
 ```gdscript
@@ -837,7 +832,7 @@ line->set("curve", ResourceLoader::get_singleton()->load("res://volume_curve.tre
 
 ### 17. Write something on a chart
 
-`chart_to_local()` gives the place of a value. Add a `Control` with this script as a child of the chart, with the layout preset Full Rect, and draw there:
+`chart_to_local()` gives the place of a value. Add a Full Rect `Control` as a child of the chart and draw there:
 
 **GDScript**
 ```gdscript
@@ -879,7 +874,7 @@ void BossMark::_draw() {
 }
 ```
 
-A `RadarChart` has `chart_to_local()` too, with the number of an axis instead of x. A `PieChart` has `get_slice_center()`. For a number on every bar, ask the `BarChart` for the place of each one:
+A `RadarChart` takes an axis number instead of x, a `PieChart` has `get_slice_center()`. For a number on every bar:
 
 **GDScript**
 ```gdscript
@@ -941,11 +936,11 @@ void BarNumbers::_draw() {
 }
 ```
 
-If the data changes, call `queue_redraw()` on this control too. Set its `mouse_filter` to Ignore, so the chart still shows its tooltip.
+Call `queue_redraw()` when the data changes, and set `mouse_filter` to Ignore to keep the tooltip.
 
 ### 18. Show small charts in a list
 
-Turn off the grid and the labels of both axes. Then the data has all the room:
+Without grid and labels, the data gets all the room:
 
 **GDScript**
 ```gdscript
@@ -974,7 +969,7 @@ for (const char *name : { "x_axis", "y_axis" }) {
 
 ### 19. Let the player change points
 
-Use a `LineChartEdit` instead of the `LineChart`. Here, the player sets how many enemies come in each wave. Other kinds cannot be changed by a player.
+With a `LineChartEdit`, the player sets the enemies per wave. No other kind can be changed by a player.
 
 ![Sketch of editing: start, selected, moving, adding, keyboard and read-only](images/Charts/line-chart-edit.png)
 
@@ -1052,8 +1047,7 @@ int WaveEditor::get_enemy_count(int wave) const {
 }
 ```
 
-- A fixed range is easier here: the player sees how far a point can go.
-- If every wave always has exactly one value, set `values_only = true`. The player then moves points only up and down.
+A fixed range shows the player how far a point can go. With `values_only = true`, points move only up and down, one per wave.
 
 ### 20. Add undo
 
@@ -1139,11 +1133,11 @@ WaveEditor::~WaveEditor() {
 }
 ```
 
-Connect both signals to these functions, in C++ in `_ready()` with `chart->connect("edit_started", callable_mp(this, &WaveEditor::on_edit_started))`. `changed` is `false` if the player put the point back with Escape. `undo.undo()` sets the old lists. The signals stay silent then, so nothing runs in a circle.
+Connect both signals, in C++ in `_ready()` with `chart->connect("edit_started", callable_mp(this, &WaveEditor::on_edit_started))`. `changed` is `false` after Escape. `undo.undo()` emits no signal.
 
 ### 21. Make it fit for touch and gamepad
 
-Give the player two buttons, because a finger has no right click and a gamepad no double click. Make the area around a point larger:
+A finger has no right click and a gamepad no double click: add two buttons, and make the area around a point larger:
 
 ![Sketch on a phone: buttons Add and Remove, and the area around a point](images/Charts/line-chart-touch.png)
 
@@ -1187,11 +1181,11 @@ void WaveEditor::connect_buttons() {
 }
 ```
 
-A and B of a gamepad work only after your game has added them to the actions `ui_accept` and `ui_cancel` in its input map, because Godot gives these two no gamepad button. In the project settings, open Input Map, switch on Show Built-in Actions, and add Joypad Button 0 to `ui_accept` and Joypad Button 1 to `ui_cancel`.
+For A and B of a gamepad, open Input Map in the project settings, switch on Show Built-in Actions, and add Joypad Button 0 to `ui_accept` and Joypad Button 1 to `ui_cancel`. Godot gives these two actions no gamepad button.
 
 ### 22. Save the points
 
-A series is a resource. Save it as a file, or save only the lists:
+Save a series as a file, or take back only its lists:
 
 **GDScript**
 ```gdscript
@@ -1215,28 +1209,28 @@ enemies->set("values", saved->get("values"));
 
 ### When something goes wrong
 
-| What you see | Why | What to do |
-|---|---|---|
-| `chart.series.append(line)` or `line.values.append(5)` does nothing | Godot gives your script a copy of the list | `chart.add_series(line)`, `line.add_value(5)` |
-| Only the grid, without numbers | The chart has no points | Check that the series is in this chart and has values |
-| A line ends and goes on later, or a bar or point is missing | A value is `NAN` or `INF`, for example after a division by 0 | Correct the value, or keep the gap |
-| A part of the line or bar is missing | The range is fixed and the value is outside | Raise `max_value`, or set `auto_max` to `true` |
-| The bars are very thin | Two places are very close, for example 59.98 and 60 | Round x, so both series use the same places |
-| The scene dock warns about `min_value` | The lower end is not below the upper end | Correct the two numbers |
-| The scene dock warns about a `Curve` | Only a `LineChart` shows a `Curve` | Use a `LineChart`, or type values |
-| A slice is missing | The sum of its values is 0 or below | Show a loss in a `BarChart` |
-| A pie of money per day makes no sense | A slice is the sum of all values, so every day counts the same money again | Show what was earned, or only the last value |
-| A slice has no text | It would overlap another one | Make the chart larger, or use a legend |
-| A radar chart has no area | It has fewer than three axes, or a value is missing | Add names to `axis_titles`, or values |
-| A hero fills only one corner of the radar chart | His abilities have different scales | Bring them to one scale, such as 0 to 100 |
-| "Invalid access to property" for `y_axis` | Your variable has the type `Chart`, or the chart is a pie or a radar chart | Use the type `AxisChart` |
-| The player cannot change anything | `edited_series` points to nothing, or that line shows a `Curve` | Correct the number, or use points |
-| The legend is empty | No `chart` is set, or the series have no `title` | Set both |
-| "Class "Chart" hides a native class" | A script of yours or of an add-on has the name `Chart` | Give that script another `class_name` |
+| What you see | Why and what to do |
+|---|---|
+| `series.append()` or `values.append()` does nothing | The list is a copy. Use `add_series()`, `add_value()`. |
+| Only the grid, without numbers | The series is not in this chart or has no values. |
+| A gap in a line, a bar or point missing | A value is `NAN` or `INF`, for example after a division by 0. |
+| A part of a line or bar is missing | The value is outside the fixed range. |
+| Very thin bars | Two places are very close, such as 59.98 and 60. Round x. |
+| The scene dock warns about `min_value` | It is not below `max_value`. |
+| The scene dock warns about a `Curve` | Only a `LineChart` shows one. |
+| A slice is missing | Its sum is 0 or below. Show a loss in a `BarChart`. |
+| A pie of money per day makes no sense | It counts the same money again. Show what was earned, or the last value. |
+| A slice has no text | It would overlap. Make the chart larger or use a legend. |
+| A radar chart has no area | Fewer than three axes, or a missing value. |
+| A hero fills one corner of the radar chart | Bring the abilities to one scale, such as 0 to 100. |
+| "Invalid access to property" for `y_axis` | The variable is a `Chart`, or the chart is a pie or radar chart. Use `AxisChart`. |
+| The player cannot change anything | `edited_series` points to nothing, or to a `Curve`. |
+| The legend is empty | Set its `chart` and the `title` of the series. |
+| "Class "Chart" hides a native class" | A script or add-on is named `Chart`. Change its `class_name`. |
 
 ### C++ (GDExtension)
 
-The C++ examples above reach the charts with `call()`, `set()`, `get()` and `connect()`. godot-cpp knows `LineChart`, `PieChart` and the other classes by name only if you regenerate `extension_api.json` with this engine. Until then, a chart is a `Control` and a series is a `Resource`. Register your own classes in your extension as usual.
+The C++ examples use `call()`, `set()`, `get()` and `connect()`, with a chart as `Control` and a series as `Resource`. godot-cpp knows the chart classes by name only with an `extension_api.json` regenerated with this engine.
 
 <!-- chapter 3: embed of the C++ example -->
 
@@ -1246,8 +1240,8 @@ The C++ examples above reach the charts with `call()`, `set()`, `get()` and `con
 
 ## Further
 
-- Works the same on Windows, Linux, macOS, Android, iOS and the web. Touch has no tooltip: show a value in your own label there.
-- Colors come from the theme. With the color tokens of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938), they follow light, dark and high contrast. Both are planned.
+- Same on Windows, Linux, macOS, Android, iOS and the web. Touch has no tooltip: use your own label.
+- Colors come from the theme. With the color tokens of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938), they follow light, dark and high contrast (planned).
 - Not part of it: candlesticks, bubbles, heatmaps, horizontal bars, zoom and a second value axis.
 - Issue: [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937)
 

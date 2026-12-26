@@ -20,27 +20,28 @@ The data and the look of one series in a chart: a line, a row of bars, points, a
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum LineShape](#enum-lineshape)<br>
 &emsp;5.2\. [enum Marker](#enum-marker)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [automatic_color](#automatic_color)<br>
-&emsp;6.2\. [color](#color)<br>
-&emsp;6.3\. [curve](#curve)<br>
-&emsp;6.4\. [line_shape](#line_shape)<br>
-&emsp;6.5\. [marker](#marker)<br>
-&emsp;6.6\. [max_point_count](#max_point_count)<br>
-&emsp;6.7\. [title](#title)<br>
-&emsp;6.8\. [values](#values)<br>
-&emsp;6.9\. [x_values](#x_values)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_point](#add_point)<br>
-&emsp;7.2\. [add_value](#add_value)<br>
-&emsp;7.3\. [clear_points](#clear_points)<br>
-&emsp;7.4\. [get_point_count](#get_point_count)<br>
-&emsp;7.5\. [remove_point](#remove_point)<br>
-&emsp;7.6\. [sample](#sample)<br>
-&emsp;7.7\. [set_point](#set_point)<br>
-8\. [Decisions](#decisions)<br>
-9\. [Example](#example)<br>
-10\. [Guides](#guides)
+6\. [What Applies When](#what-applies-when)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [automatic_color](#automatic_color)<br>
+&emsp;7.2\. [color](#color)<br>
+&emsp;7.3\. [curve](#curve)<br>
+&emsp;7.4\. [line_shape](#line_shape)<br>
+&emsp;7.5\. [marker](#marker)<br>
+&emsp;7.6\. [max_point_count](#max_point_count)<br>
+&emsp;7.7\. [title](#title)<br>
+&emsp;7.8\. [values](#values)<br>
+&emsp;7.9\. [x_values](#x_values)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [add_point](#add_point)<br>
+&emsp;8.2\. [add_value](#add_value)<br>
+&emsp;8.3\. [clear_points](#clear_points)<br>
+&emsp;8.4\. [get_point_count](#get_point_count)<br>
+&emsp;8.5\. [remove_point](#remove_point)<br>
+&emsp;8.6\. [sample](#sample)<br>
+&emsp;8.7\. [set_point](#set_point)<br>
+9\. [Decisions](#decisions)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -52,22 +53,12 @@ The data and the look of one series in a chart: a line, a row of bars, points, a
 
 ## Description
 
-Make one `ChartSeries` for each line, row of bars, group of points, slice or shape, and add it to a chart. Every chart that shows it follows each change. The same series can be a line in one chart and bars in another.
+Add one `ChartSeries` to a chart for each line, row of bars, group of points, slice or shape. Every chart that shows it follows each change.
 
-| Kind | What it does with the values |
-|---|---|
-| [LineChart](Class-LineChart), [BarChart](Class-BarChart), [ScatterChart](Class-ScatterChart) | each one is a point or a bar at its x |
-| [PieChart](Class-PieChart) | their sum is the size of the one slice |
-| [RadarChart](Class-RadarChart) | the first one is on the first axis, the second one on the second |
-
-- **Points:** [values](#values) is enough for data with even steps. The points are then at 0, 1, 2 and so on. For uneven steps, [x_values](#x_values) says where each one is.
-- **Exact numbers:** 64 bits, as `float` in GDScript. Whole numbers up to 2^53 and times since 1970 stay exact.
-- **Order:** with an x axis, points are drawn in the order of x, also if the list is not sorted. The places you use in a script are always those of the list.
-- **Same x twice:** a line goes straight up or down there. Of two bars, the later one is drawn over the other.
-- **Gap:** a value that is `NAN` or `INF`.
-- **Only for lines:** [line_shape](#line_shape) and [curve](#curve). If `curve` is set, a [LineChart](Class-LineChart) draws it instead of the points. Other kinds still draw the points, and the scene dock shows a warning.
-
-You can fill a resource on another thread as long as no chart shows it yet. After that, use the main thread. It works the same on all platforms and on the web.
+- **Points:** [values](#values) is enough for even steps, at 0, 1, 2 and so on. For uneven steps, set [x_values](#x_values).
+- **Exact numbers:** 64 bits. Whole numbers up to 2^53 and times since 1970 stay exact.
+- **Order:** with an x axis, points are drawn in the order of x. Places in a script are those of the list.
+- **Threads:** fill it on another thread while no chart shows it, then use the main thread. The same on all platforms and the web.
 
 ## Properties
 
@@ -118,6 +109,17 @@ You can fill a resource on another thread as long as no chart shows it yet. Afte
 | 0.4.0 | `MARKER_DIAMOND` | 5 | A square on its tip. |
 | 0.4.0 | `MARKER_MAX` | 6 | Number of values. |
 
+## What Applies When
+
+| When | What applies or shows |
+|---|---|
+| In a [LineChart](Class-LineChart), [BarChart](Class-BarChart) or [ScatterChart](Class-ScatterChart) | Each value is a point or a bar at its x. |
+| In a [PieChart](Class-PieChart) | The sum of the values is the size of the one slice. |
+| In a [RadarChart](Class-RadarChart) | The first value is on the first axis, the second on the second. |
+| The same x twice | A line goes straight up or down there. Of two bars, the later one is drawn over the other. |
+| A value is `NAN` or `INF` | A gap. |
+| [line_shape](#line_shape) or [curve](#curve) is set | Only for lines. A [LineChart](Class-LineChart) draws the curve instead of the points; other kinds draw the points, and the scene dock shows a warning. |
+
 ## Property Descriptions
 
 ### automatic_color
@@ -125,14 +127,14 @@ You can fill a resource on another thread as long as no chart shows it yet. Afte
 - `void set_automatic_color(value: bool)`
 - `bool is_automatic_color()`
 
-If `true`, the chart gives the series a color of the theme. If you set [color](#color), it becomes `false` by itself. Setting it back to `true` makes `color` white again. No input is invalid.
+If `true`, the chart gives the series a color of the theme. If you set [color](#color), it becomes `false` by itself. Setting it back to `true` makes `color` white again.
 
 ### color
 `Color` **color** = `Color(1, 1, 1, 1)`
 - `void set_color(value: Color)`
 - `Color get_color()`
 
-Own color of the series. Setting it turns [automatic_color](#automatic_color) off. The inspector shows it only then. No input is invalid.
+Own color of the series. Setting it turns [automatic_color](#automatic_color) off. The inspector shows it only then.
 
 ### curve
 `Curve` **curve** = `null`
@@ -167,7 +169,7 @@ For live data: if there are more points, [add_value](#add_value) and [add_point]
 - `void set_title(value: String)`
 - `String get_title()`
 
-Name of the series in the legend and the tooltip, and beside a slice. Without a title, it is not in the legend. No input is invalid.
+Name of the series in the legend and the tooltip, and beside a slice. Without a title, it is not in the legend.
 
 ### values
 `PackedFloat64Array` **values** = `PackedFloat64Array()`
@@ -222,13 +224,12 @@ Changes a point by its place in the list. On invalid input: a place that does no
 
 ## Decisions
 
+Decided by the agent, 2026-12-20.
+
 | Question | Decision | Example |
 |---|---|---|
-| Why two lists and not a list of `Vector2`? | `Vector2` has 32 bits. Two times one minute apart became the same number. (decided by the agent, 2026-12-20) | `anna.add_point(Time.get_unix_time_from_system(), 120)` |
-| What does `add_value()` do after an old point has left? | It goes on counting. The labels stay right. (decided by the agent, 2026-12-20) | With a limit of 3, five values are at 2, 3 and 4. |
-| Why does the limit not cut a list I set? | A typing mistake in the inspector would delete data. (decided by the agent, 2026-12-20) | `max_point_count = 5`, then `50`: all points are still there. |
-| What does the curved line do at a peak? | It is flat there and does not go higher. (decided by the agent, 2026-12-20) | Money of 0 never looks like -5. |
-| How do series differ for color-blind players? | By their markers, without any setting. (decided by the agent, 2026-12-20) | Anna has circles, Ben squares. |
+| Why two lists and not `Vector2`? | `Vector2` has 32 bits. Two times one minute apart became the same number. | `anna.add_point(Time.get_unix_time_from_system(), 120)` |
+| Why does the limit not cut a list I set? | A typing mistake in the inspector would delete data. | `max_point_count = 5`, then `50`: all points are still there. |
 
 ## Example
 

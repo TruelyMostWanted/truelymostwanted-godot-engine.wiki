@@ -34,16 +34,13 @@ A control that shows which series of a chart is which.
 
 ## Description
 
-Put a `ChartLegend` anywhere in the same menu and set its [chart](#chart). It works with every kind of chart and follows every change: a new series, another title, another color.
+Put a `ChartLegend` anywhere in the same menu and set its [chart](#chart), of any kind. It follows every change of the chart.
 
 - **Entries:** one per series with a title, in the order of `series`.
-- **Sign:** as in the chart: a line with a marker for a [LineChart](Class-LineChart) and a [RadarChart](Class-RadarChart), only a marker for a [ScatterChart](Class-ScatterChart), a filled square with a marker for a [BarChart](Class-BarChart) and a [PieChart](Class-PieChart).
-- **Corner:** where the axes of the chart start changes nothing here.
-- **Size:** the control is at least as large as its entries. It takes no focus and no clicks.
-- **Screen reader:** skips it, because the chart already reads the titles.
-- **Languages:** titles go through the translations of the game. In languages written from right to left, the entries run that way too.
-
-Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
+- **Sign:** a line with a marker for [LineChart](Class-LineChart) and [RadarChart](Class-RadarChart), a marker for [ScatterChart](Class-ScatterChart), a filled square with a marker for [BarChart](Class-BarChart) and [PieChart](Class-PieChart).
+- **Size:** at least as large as its entries. No focus, no clicks. The corner of the axes changes nothing.
+- **Reading:** a screen reader skips it. Titles are translated, and run right to left in such languages.
+- **Threads:** main thread only, else `call_deferred()`. The same on all platforms and the web.
 
 ## Properties
 
@@ -54,9 +51,11 @@ Like every control in the scene tree, use it only on the main thread. From anoth
 
 ## Theme Properties
 
+Tokens are those of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938).
+
 | Version | Type | Name | Description |
 |---|---|---|---|
-| 0.4.0 | `Color` | font_color = as token `text` | The titles. Token of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938): `text`. |
+| 0.4.0 | `Color` | font_color = as token `text` | The titles. |
 | 0.4.0 | `Font` | font = project font | Font of the titles. |
 | 0.4.0 | `int` | font_size = project size | Size of the titles. |
 | 0.4.0 | `int` | h_separation = `20` | Space between two entries next to each other. A negative number counts as 0. |
@@ -76,14 +75,15 @@ The chart to explain, of any kind. On invalid input: with `null`, or after the c
 - `void set_vertical(value: bool)`
 - `bool is_vertical()`
 
-If `true`, the entries stand below each other, otherwise next to each other. Entries do not wrap. No input is invalid.
+If `true`, the entries stand below each other, otherwise next to each other. Entries do not wrap.
 
 ## Decisions
 
+Decided by the agent, 2026-12-20.
+
 | Question | Decision | Example |
 |---|---|---|
-| Why an own control? | You place it where the menu has room, or leave it out. (decided by the agent, 2026-12-20) | Below the chart on a phone, beside it on a screen. |
-| What if a series has no title? | It has no entry. A helper line needs none. (decided by the agent, 2026-12-20) | `target.title = ""` |
+| Why an own control? | You place it where the menu has room, or leave it out. | Below the chart on a phone, beside it on a screen. |
 
 ## Example
 

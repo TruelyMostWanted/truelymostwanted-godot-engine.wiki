@@ -17,20 +17,20 @@ A chart that compares series on several axes around a center.
 2\. [Description](#description)<br>
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
-5\. [Theme Properties](#theme-properties)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [axis_titles](#axis_titles)<br>
-&emsp;6.2\. [filled](#filled)<br>
-&emsp;6.3\. [value_axis](#value_axis)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [chart_to_local](#chart_to_local)<br>
-8\. [Decisions](#decisions)<br>
-9\. [Example](#example)<br>
-10\. [Guides](#guides)
+5\. [What Applies When](#what-applies-when)<br>
+6\. [Theme Properties](#theme-properties)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [axis_titles](#axis_titles)<br>
+&emsp;7.2\. [filled](#filled)<br>
+&emsp;7.3\. [value_axis](#value_axis)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [chart_to_local](#chart_to_local)<br>
+9\. [Decisions](#decisions)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
-
 
 - **Does:** draws one shape per series, on axes that start in the center.
 - **Does not:** draw an x axis and a y axis (that is [AxisChart](Class-AxisChart)), store data ([ChartSeries](Class-ChartSeries)), store the settings of its range ([ChartAxis](Class-ChartAxis)), or explain the colors ([ChartLegend](Class-ChartLegend)).
@@ -39,26 +39,14 @@ A chart that compares series on several axes around a center.
 
 ## Description
 
+Use `RadarChart` to compare a few things in several abilities, such as two heroes. It works best with two or three series and five to eight axes.
 
-Use `RadarChart` to compare a few things in several abilities, such as two heroes. It works best with two or three series and five to eight axes. The sketches are in the mockup [#1297](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1297).
-
-- **Axes:** the first one points up, the others follow clockwise. There are as many as [axis_titles](#axis_titles), or as the longest series has values, whichever is more.
-- **Values:** the first value of a [ChartSeries](Class-ChartSeries) is on the first axis, the second one on the second.
-- **Range:** one for all axes, set in [value_axis](#value_axis). An automatic one always has 0 in it, so for positive values the center is 0.
-- **Outside a fixed range:** a smaller value is drawn in the center, a larger one at the edge. The tooltip shows the real one.
-- **Grid:** rings with straight sides, at round numbers. The numbers stand at the first axis, at 80% of `font_size`.
-- **Several series:** all lines are drawn over all areas. Areas let each other shine through.
-- **Missing value or gap:** the line ends before it and goes on after it. The area beside it stays empty.
-- **Fewer than three axes:** points and a line, but no area. The scene dock shows a warning.
-- **No data:** the grid without numbers. If there are no `axis_titles` either, only the background.
-- **Tooltip:** the nearest point, such as `Mage: 80 (Magic)`.
-- **Screen reader:** also reads the name of each axis with its values.
-- **Not used:** `x_values`, `line_shape` and `curve` of a series. If a series has a [Curve](https://docs.godotengine.org/en/stable/classes/class_curve.html), its points are drawn, and the scene dock shows a warning.
-
-Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
+- **Axes:** the first points up, the others follow clockwise. As many as [axis_titles](#axis_titles) or the longest series, whichever is more.
+- **Values:** the first value of a [ChartSeries](Class-ChartSeries) is on the first axis, and so on.
+- **Range:** one for all axes, in [value_axis](#value_axis). An automatic one always has 0 in it, so for positive values the center is 0.
+- **Not used:** `x_values`, `line_shape` and `curve` of a series.
 
 ## Properties
-
 
 | Version | Type | Name |
 |---|---|---|
@@ -68,25 +56,38 @@ Like every control in the scene tree, use it only on the main thread. From anoth
 
 ## Methods
 
-
 | Version | Return | Signature |
 |---|---|---|
 | 0.4.0 | `Vector2` | [chart_to_local](#chart_to_local)(axis: `int`, value: `float`) const |
 
+## What Applies When
+
+| When | What applies or shows |
+|---|---|
+| A value is outside a fixed range | Smaller: drawn in the center. Larger: at the edge. The tooltip shows the real one. |
+| Grid | Rings with straight sides at round numbers. The numbers stand at the first axis, at 80% of `font_size`. |
+| Several series | All lines are drawn over all areas. Areas let each other shine through. |
+| A value is missing or a gap | The line ends before it and goes on after it. The area beside it stays empty. |
+| Fewer than three axes | Points and a line, but no area. The scene dock shows a warning. |
+| No data | The grid without numbers. Without `axis_titles` too, only the background. |
+| The mouse is on a point | A tooltip such as `Mage: 80 (Magic)`, for the nearest point. |
+| A screen reader reads the chart | Also the name of each axis with its values. |
+| A series has a [Curve](https://docs.godotengine.org/en/stable/classes/class_curve.html) | Its points are drawn, and the scene dock shows a warning. |
+
 ## Theme Properties
 
+Tokens are those of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938).
 
 | Version | Type | Name | Description |
 |---|---|---|---|
-| 0.4.0 | `Color` | grid_color = as token `border` | The rings. Token: `border`. |
-| 0.4.0 | `Color` | axis_color = as token `text_muted` | The axes. Token: `text_muted`. |
-| 0.4.0 | `Color` | title_color = as token `text` | Names of the axes. Token: `text`. |
+| 0.4.0 | `Color` | grid_color = as token `border` | The rings. |
+| 0.4.0 | `Color` | axis_color = as token `text_muted` | The axes. |
+| 0.4.0 | `Color` | title_color = as token `text` | Names of the axes. |
 | 0.4.0 | `int` | grid_separation = `16` | Smallest space between two rings in pixels. Below 8 counts as 8. |
 | 0.4.0 | `int` | fill_opacity = `25` | How strongly an area is filled, in percent from 0 to 100. Outside counts as the nearest end. |
 | 0.4.0 | `int` | line_width = `2` | Width of the lines in pixels. Below 1 counts as 1. |
 
 ## Property Descriptions
-
 
 ### axis_titles
 `PackedStringArray` **axis_titles** = `PackedStringArray()`
@@ -100,7 +101,7 @@ The name of each axis, such as `Strength`. Set the whole list: `chart.axis_title
 - `void set_filled(value: bool)`
 - `bool is_filled()`
 
-If `true`, the area of each shape is filled. If `false`, only its line is drawn, which is easier to read with many series. No input is invalid.
+If `true`, the area of each shape is filled. If `false`, only its line is drawn, which is easier to read with many series.
 
 ### value_axis
 `ChartAxis` **value_axis** = `ChartAxis.new()`
@@ -111,7 +112,6 @@ Range, rings and unit of all axes together. The chart makes one itself, so it is
 
 ## Method Descriptions
 
-
 ### chart_to_local
 `Vector2` **chart_to_local**(axis: `int`, value: `float`) const
 
@@ -119,13 +119,14 @@ Returns the place of a value on an axis in the control, in pixels. The first axi
 
 ## Decisions
 
+Decided by the agent, 2026-12-20.
 
 | Question | Decision | Example |
 |---|---|---|
-| Why one range for all axes? | Otherwise one shape could look larger only because of its range. Bring your values to one scale first. (decided by the agent, 2026-12-20) | `speed / max_speed * 100` |
-| Why are the names a list in the chart? | A [ChartAxis](Class-ChartAxis) has one title, but here many axes share one range. (decided by the agent, 2026-12-20) | `chart.axis_titles = ["Strength", "Speed", "Armor"]` |
-| Why is it filled at first, and a `LineChart` is not? | A shape is easier to recognize than a line around a center. (decided by the agent, 2026-12-20) | `chart.filled = false` with five heroes. |
-| Why is a missing value not 0? | 0 is a value too. Nothing is guessed. (decided by the agent, 2026-12-20) | `mage.values = [20, NAN, 30, 95, 60]` |
+| Why one range for all axes? | Otherwise one shape could look larger only because of its range. | `speed / max_speed * 100` |
+| Why are the names a list in the chart? | A [ChartAxis](Class-ChartAxis) has one title, but here many axes share one range. | `chart.axis_titles = ["Strength", "Speed", "Armor"]` |
+| Why filled at first, unlike a `LineChart`? | A shape is easier to recognize than a line around a center. | `chart.filled = false` |
+| Why is a missing value not 0? | 0 is a value too. Nothing is guessed. | `mage.values = [20, NAN, 30, 95, 60]` |
 
 ## Example
 

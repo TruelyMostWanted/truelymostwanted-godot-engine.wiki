@@ -19,23 +19,23 @@ A chart that shows shares of a whole as a pie or as a ring.
 4\. [Methods](#methods)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum SliceLabel](#enum-slicelabel)<br>
-6\. [Theme Properties](#theme-properties)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [counterclockwise](#counterclockwise)<br>
-&emsp;7.2\. [inner_radius_ratio](#inner_radius_ratio)<br>
-&emsp;7.3\. [prefix](#prefix)<br>
-&emsp;7.4\. [slice_label](#slice_label)<br>
-&emsp;7.5\. [start_angle_degrees](#start_angle_degrees)<br>
-&emsp;7.6\. [suffix](#suffix)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [get_slice_center](#get_slice_center)<br>
-9\. [Decisions](#decisions)<br>
-10\. [Example](#example)<br>
-11\. [Guides](#guides)
+6\. [What Applies When](#what-applies-when)<br>
+7\. [Theme Properties](#theme-properties)<br>
+8\. [Property Descriptions](#property-descriptions)<br>
+&emsp;8.1\. [counterclockwise](#counterclockwise)<br>
+&emsp;8.2\. [inner_radius_ratio](#inner_radius_ratio)<br>
+&emsp;8.3\. [prefix](#prefix)<br>
+&emsp;8.4\. [slice_label](#slice_label)<br>
+&emsp;8.5\. [start_angle_degrees](#start_angle_degrees)<br>
+&emsp;8.6\. [suffix](#suffix)<br>
+9\. [Method Descriptions](#method-descriptions)<br>
+&emsp;9.1\. [get_slice_center](#get_slice_center)<br>
+10\. [Decisions](#decisions)<br>
+11\. [Example](#example)<br>
+12\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
-
 
 - **Does:** draws one slice per series, as large as its share.
 - **Does not:** draw axes (that is [AxisChart](Class-AxisChart)), store data ([ChartSeries](Class-ChartSeries)), write something into the middle of a ring, or explain the colors ([ChartLegend](Class-ChartLegend)).
@@ -44,28 +44,14 @@ A chart that shows shares of a whole as a pie or as a ring.
 
 ## Description
 
+Use `PieChart` to show parts of a whole, such as where the income came from. It works best with up to six slices.
 
-Use `PieChart` to show parts of a whole, such as where the income came from. It works best with up to six slices. The sketches are in the mockup [#1297](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1297).
-
-- **Slice:** each [ChartSeries](Class-ChartSeries) is one slice. Its size is the sum of its values. Type one number, or use what a [BarChart](Class-BarChart) shows: a slice is then all bars of one player together.
-- **What fits:** numbers that make sense as a sum. What each item earned does. The money on each day does not, because it counts the same money again and again.
-- **Name, color, marker:** those of the series. So [ChartLegend](Class-ChartLegend) works as with every chart.
-- **Order:** as in `series`, from the top and clockwise. See [start_angle_degrees](#start_angle_degrees) and [counterclockwise](#counterclockwise).
-- **Text:** stands beside each slice, see [slice_label](#slice_label). A text that would overlap another one is left out. The tooltip still tells it.
-- **Ring:** [inner_radius_ratio](#inner_radius_ratio) makes a hole. The circle is always in the middle of the control. A `Label` as a child with the layout preset Center is in the middle of the ring.
-- **Tooltip:** title, value and share, such as `Iron: 320 G (39%)`. There is none in the hole.
-- **0 or below 0:** a series with such a sum has no slice. Below 0, the scene dock also shows a warning. The others share the whole circle.
-- **No data:** an empty circle, also if every sum is 0.
-- **One slice:** a full circle.
-- **Tiny slice:** at least 2 pixels wide at the edge, so it does not vanish. Its text is `<1%`. The mouse finds it up to 4 pixels beside it.
-- **Gaps:** `NAN` and `INF` are not counted.
-- **Screen reader:** reads title, value and share of each slice.
-- **Not used:** `x_values`, `line_shape` and `curve` of a series. If a series has a [Curve](https://docs.godotengine.org/en/stable/classes/class_curve.html), its points count, and the scene dock shows a warning.
-
-Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
+- **Slice:** one per [ChartSeries](Class-ChartSeries), as large as the sum of its values, with its name, color and marker.
+- **What fits:** numbers that make sense as a sum. Money earned does, money on each day does not.
+- **Order:** as in `series`, from the top and clockwise, see [start_angle_degrees](#start_angle_degrees) and [counterclockwise](#counterclockwise).
+- **Not used:** `x_values`, `line_shape` and `curve` of a series.
 
 ## Properties
-
 
 | Version | Type | Name |
 |---|---|---|
@@ -78,13 +64,11 @@ Like every control in the scene tree, use it only on the main thread. From anoth
 
 ## Methods
 
-
 | Version | Return | Signature |
 |---|---|---|
 | 0.4.0 | `Vector2` | [get_slice_center](#get_slice_center)(series: `ChartSeries`) const |
 
 ## Enumerations
-
 
 ### enum SliceLabel
 
@@ -96,24 +80,39 @@ Like every control in the scene tree, use it only on the main thread. From anoth
 | 0.4.0 | `SLICE_LABEL_TITLE` | 3 | The title of the series, such as `Iron`. You then need no legend. |
 | 0.4.0 | `SLICE_LABEL_MAX` | 4 | Number of values. |
 
+## What Applies When
+
+| When | What applies or shows |
+|---|---|
+| A slice has a text, see [slice_label](#slice_label) | It stands beside the slice. One that would overlap another is left out; the tooltip still tells it. |
+| [inner_radius_ratio](#inner_radius_ratio) makes a ring | The circle is always in the middle of the control, so a `Label` child with the layout preset Center is in the middle of the ring. |
+| The mouse is on a slice | A tooltip with title, value and share, such as `Iron: 320 G (39%)`. None in the hole. |
+| A sum is 0 or below | No slice; the others share the whole circle. Below 0, the scene dock also shows a warning. |
+| No data, or every sum is 0 | An empty circle. |
+| One slice | A full circle. |
+| A tiny slice | At least 2 pixels wide at the edge, text `<1%`. The mouse finds it up to 4 pixels beside it. |
+| A value is `NAN` or `INF` | It is not counted. |
+| A screen reader reads the chart | Title, value and share of each slice. |
+| A series has a [Curve](https://docs.godotengine.org/en/stable/classes/class_curve.html) | Its points count, and the scene dock shows a warning. |
+
 ## Theme Properties
 
+Tokens are those of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938).
 
 | Version | Type | Name | Description |
 |---|---|---|---|
-| 0.4.0 | `Color` | marker_color = as token `surface` | Markers inside the slices. Token of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938): `surface`. |
-| 0.4.0 | `Color` | empty_color = as token `border` | The empty circle without data. Token: `border`. |
+| 0.4.0 | `Color` | marker_color = as token `surface` | Markers inside the slices. |
+| 0.4.0 | `Color` | empty_color = as token `border` | The empty circle without data. |
 | 0.4.0 | `int` | slice_separation = `2` | Space between two slices in pixels. A negative number counts as 0. |
 
 ## Property Descriptions
-
 
 ### counterclockwise
 `bool` **counterclockwise** = `false`
 - `void set_counterclockwise(value: bool)`
 - `bool is_counterclockwise()`
 
-If `true`, the slices go the other way round. No input is invalid.
+If `true`, the slices go the other way round.
 
 ### inner_radius_ratio
 `float` **inner_radius_ratio** = `0.0`
@@ -152,7 +151,6 @@ Text after every value, such as `" G"`. Write the space yourself. No input is in
 
 ## Method Descriptions
 
-
 ### get_slice_center
 `Vector2` **get_slice_center**(series: `ChartSeries`) const
 
@@ -160,14 +158,15 @@ Returns the middle of a slice in the control, in pixels. In a ring, it is the mi
 
 ## Decisions
 
+Decided by the agent, 2026-12-20.
 
 | Question | Decision | Example |
 |---|---|---|
-| Why is a slice a whole series and not one value? | A series has a name, a color and a marker. One value has none of them. (decided by the agent, 2026-12-20) | `slice.title = "Iron"`, in the inspector or in a script. |
-| Why is the sum taken? | So the same series fit bars and a pie. (decided by the agent, 2026-12-20) | Anna earned 320, 180 and 90: her slice is 590. |
-| Why is a ring no class of its own? | It is a pie with a hole. (decided by the agent, 2026-12-20) | `chart.inner_radius_ratio = 0.6` |
-| Why do the texts stand outside? | They are readable on every color, and fit a thin ring. (decided by the agent, 2026-12-20) | `33%` has the color of all labels. |
-| Why can the shares add up to 99%? | Each one is rounded by itself. The tooltip shows the exact value. (decided by the agent, 2026-12-20) | Three equal slices: 33%, 33%, 33%. |
+| Why is a slice a whole series? | A series has a name, a color and a marker. One value has none of them. | `slice.title = "Iron"` |
+| Why the sum? | So the same series fit bars and a pie. | Anna earned 320, 180 and 90: her slice is 590. |
+| Why is a ring no class of its own? | It is a pie with a hole. | `chart.inner_radius_ratio = 0.6` |
+| Why do the texts stand outside? | Readable on every color, and they fit a thin ring. | `33%` has the color of all labels. |
+| Why can the shares add up to 99%? | Each one is rounded by itself. The tooltip shows the exact value. | Three equal slices: 33%, 33%, 33%. |
 
 ## Example
 

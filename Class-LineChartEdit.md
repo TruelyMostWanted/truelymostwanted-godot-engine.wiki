@@ -22,22 +22,23 @@ A line chart in which the player adds, moves and deletes points.
 &emsp;5.2\. [edit_started()](#edit_started)<br>
 &emsp;5.3\. [point_selected(index: `int`)](#point_selectedindex-int)<br>
 &emsp;5.4\. [points_edited()](#points_edited)<br>
-6\. [Constants](#constants)<br>
-7\. [Theme Properties](#theme-properties)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [editable](#editable)<br>
-&emsp;8.2\. [edited_series](#edited_series)<br>
-&emsp;8.3\. [value_snap](#value_snap)<br>
-&emsp;8.4\. [values_only](#values_only)<br>
-&emsp;8.5\. [x_snap](#x_snap)<br>
-9\. [Method Descriptions](#method-descriptions)<br>
-&emsp;9.1\. [add_point_after_selected](#add_point_after_selected)<br>
-&emsp;9.2\. [get_selected_point](#get_selected_point)<br>
-&emsp;9.3\. [remove_selected_point](#remove_selected_point)<br>
-&emsp;9.4\. [select_point](#select_point)<br>
-10\. [Decisions](#decisions)<br>
-11\. [Example](#example)<br>
-12\. [Guides](#guides)
+6\. [What Applies When](#what-applies-when)<br>
+7\. [Constants](#constants)<br>
+8\. [Theme Properties](#theme-properties)<br>
+9\. [Property Descriptions](#property-descriptions)<br>
+&emsp;9.1\. [editable](#editable)<br>
+&emsp;9.2\. [edited_series](#edited_series)<br>
+&emsp;9.3\. [value_snap](#value_snap)<br>
+&emsp;9.4\. [values_only](#values_only)<br>
+&emsp;9.5\. [x_snap](#x_snap)<br>
+10\. [Method Descriptions](#method-descriptions)<br>
+&emsp;10.1\. [add_point_after_selected](#add_point_after_selected)<br>
+&emsp;10.2\. [get_selected_point](#get_selected_point)<br>
+&emsp;10.3\. [remove_selected_point](#remove_selected_point)<br>
+&emsp;10.4\. [select_point](#select_point)<br>
+11\. [Decisions](#decisions)<br>
+12\. [Example](#example)<br>
+13\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -49,20 +50,7 @@ A line chart in which the player adds, moves and deletes points.
 
 ## Description
 
-Use `LineChartEdit` where a player shapes data, such as the number of enemies per wave. It has everything of [LineChart](Class-LineChart), also the corner in which the axes start. The sketches are in the mockup [#1297](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1297).
-
-- **Mouse:** a click chooses a point, dragging moves it, a double click on a free place adds one, a right click deletes one. A single click on a free place only ends the selection.
-- **Touch:** tap, drag and double tap do the same. Swiping beside a point scrolls the page. For deleting, give the player a button that calls [remove_selected_point](#remove_selected_point).
-- **Keyboard:** left and right choose the next point on that side. Enter picks it up, arrows move it where they point, Enter lets go. This is the same from every corner: with a corner at the top, up makes the value smaller. Insert adds a point after it, Delete removes it. Up, down and Tab go to the next control.
-- **Gamepad:** directions choose, A picks up and lets go, B puts back. A and B work only after your game has added them to the actions `ui_accept` and `ui_cancel` in its input map, because Godot gives these two no gamepad button. Add and delete are buttons of your game.
-- **Taking back:** Escape during a move puts the point back.
-- **Steps of the arrow keys:** [x_snap](#x_snap) and [value_snap](#value_snap). Without them, a fiftieth of the range.
-- **Limits of a move:** a point stops at its neighbours and at the edge of the range. During a move the range stands still, after it an automatic range adapts. For a player, a fixed range is easier.
-- **Adding:** stops when `max_point_count` of the series is reached. No old point leaves here.
-- **Markers:** every point of the edited series has one, also if the series has none.
-- **Script changes** are silent. If a script changes the points during a move, the move ends and the new points stay.
-
-Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
+Use `LineChartEdit` where a player shapes data, such as the number of enemies per wave. It has everything of [LineChart](Class-LineChart), also the corner of the axes ([mockup #1297](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1297)).
 
 ## Properties
 
@@ -101,6 +89,21 @@ Emitted when the player selects a point, or ends the selection: then `index` is 
 
 Emitted each time the player changes the points, also many times during a move. Not emitted when a script changes them.
 
+## What Applies When
+
+| When | What applies or shows |
+|---|---|
+| Mouse | A click chooses a point, dragging moves it, a double click on a free place adds one, a right click deletes one. A single click on a free place only ends the selection. |
+| Touch | Tap, drag and double tap do the same. Swiping beside a point scrolls the page. To delete, give the player a button that calls [remove_selected_point](#remove_selected_point). |
+| Keyboard | Left and right choose the next point on that side. Enter picks it up, arrows move it where they point, Enter lets go; from every corner, so with a top corner up makes the value smaller. Insert adds a point after it, Delete removes it. Up, down and Tab go to the next control. |
+| Gamepad | Directions choose, A picks up and lets go, B puts back. A and B work only after your game has added them to `ui_accept` and `ui_cancel` in its input map, because Godot gives these two no gamepad button. Add and delete are buttons of your game. |
+| Escape during a move | The point goes back. |
+| Arrow keys | Their steps are [x_snap](#x_snap) and [value_snap](#value_snap), else a fiftieth of the range. |
+| A move | A point stops at its neighbours and at the edge of the range. The range stands still; after it, an automatic range adapts. A fixed range is easier for a player. |
+| Adding | Stops at `max_point_count` of the series. No old point leaves here. |
+| The edited series | Every point has a marker, also if the series has none. |
+| A script changes the points | No signal. During a move, the move ends and the new points stay. |
+
 ## Constants
 
 | Version | Constant | Value | Description |
@@ -109,9 +112,11 @@ Emitted each time the player changes the points, also many times during a move. 
 
 ## Theme Properties
 
+Tokens are those of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938).
+
 | Version | Type | Name | Description |
 |---|---|---|---|
-| 0.4.0 | `Color` | selected_color = as token `accent_border` | Frame of the selected point, and the point while it moves. Token of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938): `accent_border`. |
+| 0.4.0 | `Color` | selected_color = as token `accent_border` | Frame of the selected point, and the point while it moves. |
 | 0.4.0 | `int` | grab_size = `32` | Size in pixels of the area around a point that takes a click or a tap. Use 44 for touch. Below 8 counts as 8. |
 | 0.4.0 | `StyleBox` | focus = as in `Button` | Frame around the control while keys or a gamepad use it. Token of its `border_color`: `focus`. |
 
@@ -122,7 +127,7 @@ Emitted each time the player changes the points, also many times during a move. 
 - `void set_editable(value: bool)`
 - `bool is_editable()`
 
-If `false`, the player can only look. The line is paler and the control takes no focus. A script can still change the points. No input is invalid.
+If `false`, the player can only look. The line is paler and the control takes no focus. A script can still change the points.
 
 ### edited_series
 `int` **edited_series** = `0`
@@ -143,7 +148,7 @@ Step of the values while the player moves or adds a point: with `1`, only whole 
 - `void set_values_only(value: bool)`
 - `bool is_values_only()`
 
-If `true`, the player moves points only up and down. No adding, no deleting, no moving sideways. Good for one value per day or wave. No input is invalid.
+If `true`, the player moves points only up and down. No adding, no deleting, no moving sideways. Good for one value per day or wave.
 
 ### x_snap
 `float` **x_snap** = `0.0`
@@ -176,13 +181,14 @@ Selects a point of the edited series. `NO_POINT` ends the selection. Emits no si
 
 ## Decisions
 
+Decided by the agent, 2026-12-20.
+
 | Question | Decision | Example |
 |---|---|---|
-| Why an own control? | A chart that only shows has no focus, no signals and no settings for editing. (decided by the agent, 2026-12-20) | `LineChart` for the result, `LineChartEdit` for the level editor. |
-| Why three signals for a change? | Undo needs the moment before, a preview every step, saving the end. (decided by the agent, 2026-12-20) | `edit_started`: keep `values`. `edit_ended(true)`: save. |
-| Do the two methods for buttons emit signals? | Yes. The player has pressed the button, and one function handles every change. (decided by the agent, 2026-12-20) | `add_button.pressed.connect(chart.add_point_after_selected)` |
-| Why do arrow keys not follow the value? | A player looks at the screen, not at the axis. (decided by the agent, 2026-12-20) | Corner at the top: the up key moves the point up, 8 becomes 7. |
-| Can a point pass its neighbour? | No. Its place in the list stays the same during a move. (decided by the agent, 2026-12-20) | Wave 5 never becomes wave 6. |
+| Why an own control? | A chart that only shows has no focus, signals or edit settings. | `LineChart` for the result, `LineChartEdit` for the level editor. |
+| Why three signals for a change? | Undo needs the moment before, a preview every step, saving the end. | `edit_started`: keep `values`. `edit_ended(true)`: save. |
+| Why do arrow keys not follow the value? | A player looks at the screen, not at the axis. | Corner at the top: the up key moves the point up, 8 becomes 7. |
+| Can a point pass its neighbour? | No. Its place in the list stays the same during a move. | Wave 5 never becomes wave 6. |
 
 ## Example
 **GDScript**
