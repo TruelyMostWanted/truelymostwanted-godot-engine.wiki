@@ -100,5 +100,6 @@ Load, save and stream everything your game needs. Choose a guide below.
 - [Load and save large data files in the background](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919)
 - [Support animated PNG and GIF images](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931) · Guide: [Animated images](Animated-Images)
 - [Support streaming a video into a DrawableTexture2D](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)
+- [Add VideoStreamTransition for changes between videos](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) · Guide: [Video transitions](Video-Transitions)
 
 [Home](Home) · Previous topic: [Paths and Files](Topic-Paths-And-Files) · Next topic: [Data Formats](Topic-Data-Formats)

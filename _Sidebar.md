@@ -94,7 +94,7 @@
 </details>
 
 <details>
-<summary><b>Image, sound, video, font and scene files</b> (8)</summary>
+<summary><b>Image, sound, video, font and scene files</b> (9)</summary>
 
 - [Image files](Image-Files)
 - [Animated images](Animated-Images)
@@ -102,6 +102,7 @@
 - [Opus audio](Opus-Audio)
 - [Video files](Video-Files)
 - [WebM video](WebM-Video)
+- [Video transitions](Video-Transitions)
 - [Font files](Font-Files)
 - [Scene formats](Scene-Formats)
 

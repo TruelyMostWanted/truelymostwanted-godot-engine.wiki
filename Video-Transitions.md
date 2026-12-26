@@ -24,8 +24,7 @@ With one line of script, a TV in your game changes the channel, without an empty
 &emsp;4.8\. [When something goes wrong](#when-something-goes-wrong)<br>
 &emsp;4.9\. [C++ (GDExtension)](#c-gdextension)<br>
 5\. [Example](#example)<br>
-6\. [Further](#further)<br>
-7\. [Measurements](#measurements)
+6\. [Further](#further)
 <!-- /toc -->
 
 ## When to use it
@@ -270,15 +269,11 @@ void Tv::_on_transition_finished() {
 
 ### C++ (GDExtension)
 
-The C++ lines above use `call()`, `set()` and `connect()`. godot-cpp knows the new names only if you regenerate `extension_api.json` with this engine. `player`, `channels` and `current` are members of your class `Tv`.
-
-<!-- chapter 3: embed of the C++ example -->
+The C++ lines above use `call()`, `set()` and `connect()`. godot-cpp knows the new names only if you regenerate `extension_api.json` with this engine. `player`, `channels` and `current` are members of your class `Tv`. The C++ lines stand in the steps [2](#2-change-the-channel), [3](#3-one-list-for-the-whole-game) and [6](#6-know-when-it-is-done).
 
 ## Example
 
-The TV and the list of this page in GDScript and C#.
-
-<!-- chapter 3: link to the folder video-transitions in the test project -->
+The TV is the script of [step 2](#2-change-the-channel), its list is the one of [step 3](#3-one-list-for-the-whole-game), and [step 6](#6-know-when-it-is-done) shows the name of the channel.
 
 ## Further
 
@@ -286,7 +281,3 @@ The TV and the list of this page in GDScript and C#.
 - Opening the new film took 3 to 20 ms on a fast computer. The old one plays meanwhile.
 - Related: [[Video-Playlists]], [[Video-On-Many-Surfaces]], [[Stream-Transitions]], [[WebM-Video]], [[Video-Files]]
 - Issue: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
-
-## Measurements
-
-<!-- chapter 3: frames without a picture, one film against two films, phone and web, Expected | Measured -->
