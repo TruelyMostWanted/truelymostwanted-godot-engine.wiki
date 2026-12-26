@@ -5,7 +5,7 @@
 > **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
 
-With one line of script, a video player changes from one film to another, without an empty frame. A `VideoStreamTransition` says how it looks: at once, as a crossfade, through a color, or with your own shader. This page builds a TV with channels, then one list of changes for the whole game. Every name is explained in [[Class-VideoStreamTransition]], [[Class-VideoStreamTransitionRule]], [[Class-VideoStreamTransitions]] and [[Class-VideoStreamPlayer]].
+With one line of script, a TV in your game changes the channel, without an empty frame. A `VideoStreamTransition` says how it looks: at once, as a crossfade, through a color, or with your own shader. Every name is explained in [[Class-VideoStreamTransition]], [[Class-VideoStreamTransitionRule]], [[Class-VideoStreamTransitions]] and [[Class-VideoStreamPlayer]].
 
 <!-- toc -->
 **Contents**
@@ -32,8 +32,8 @@ With one line of script, a video player changes from one film to another, withou
 
 | You want | Take |
 |---|---|
-| Another film at any moment, such as a TV channel | `transition_to()`, step 2 |
-| The same changes everywhere in the game | One `VideoStreamTransitions` in the project settings, step 3 |
+| Another film at any moment, such as a TV channel | `transition_to()` |
+| The same changes everywhere in the game | One `VideoStreamTransitions` in the project settings |
 | Several films one after the other, without a script | [[Video-Playlists]] |
 | One film on many surfaces | `target_texture`, see [[Video-On-Many-Surfaces]] |
 | A change between two scenes | [[Scene-Transitions]] |
@@ -41,11 +41,11 @@ With one line of script, a video player changes from one film to another, withou
 
 ## Where you see it
 
-All TVs in a level change the channel together:
+In the game:
 
 ![Sketch of a game: two TVs in a room show the same film, then both change the channel with a wipe](images/Video-Transitions/game-films.png)
 
-The inspector shows each change as five small pictures:
+In the inspector of a transition:
 
 ![Sketch of the inspector of VideoStreamTransition: crossfade, through black, cut, own shader, a white flash, and a shader that does not fit](images/Video-Transitions/inspector-transition.png)
 
@@ -53,7 +53,7 @@ The inspector shows each change as five small pictures:
 
 ## Data model and files
 
-A transition names no films, so one file fits all of them. This is `res://films/black.tres`:
+A transition names no films, so one file fits all of them. This is `res://films/black.tres`, without the values at their default:
 
 ```
 [gd_resource type="VideoStreamTransition" format=3]
@@ -64,20 +64,16 @@ fade_out_duration = 0.5
 fade_in_duration = 0.5
 ```
 
-`mode = 2` means fade out, then in. The color is not in the file, because it has its default, black.
-
 ## Use it
 
 ### 1. Make a transition
 
-1. Create a resource `VideoStreamTransition` and save it as `black.tres`. Set **Mode** to **Fade Out In** and both times to 0.5 seconds. With it, the old film turns into black, and the new one comes out of it.
-2. Make a second file `crossfade.tres`. Leave **Mode** at **Crossfade** and **Duration** at 1 second.
-
-The sound goes along: it gets quiet and loud together with the picture. For a flash, take white as **Color** and a short **Fade Out Duration**.
+1. Create a resource `VideoStreamTransition` and save it as `black.tres`. Set **Mode** to **Fade Out In** and both times to 0.5 seconds.
+2. Make a second file `crossfade.tres`. Leave everything as it is: a crossfade of 1 second.
 
 ### 2. Change the channel
 
-A TV in the level shows films in a texture, as in [[Video-On-Many-Surfaces]]. `transition_to()` changes to another film at any moment, and every surface with the texture shows the change:
+The TV shows its film in a texture, as in [[Video-On-Many-Surfaces]]. Every surface with this texture shows the change:
 
 **GDScript**
 ```gdscript
@@ -126,11 +122,11 @@ void Tv::next_channel() {
 
 ![Sketch of the script editor with transition_to, the inspector of the TV and three errors in the debugger](images/Video-Transitions/script-and-messages.png)
 
-You do not have to check what plays at the moment. The same channel again simply goes on. Back to the old channel, the change runs backwards. With a third channel, the picture you see stands still and goes away:
+You do not have to check what plays. The same channel again simply goes on, and back to the old channel, the change runs backwards. All cases: [`transition_to()`](Class-VideoStreamPlayer#transition_to).
 
 ![Sketch of six moments: turned around, a third film, paused game, the old film ends early, asked for twice, nothing plays yet](images/Video-Transitions/change-moments.png)
 
-Without a transition in the call, it is a crossfade of one second. Name another one like this:
+This is a crossfade of one second. Name another transition like this:
 
 **GDScript**
 ```gdscript
@@ -151,7 +147,7 @@ player->call("transition_to", news, loader->load("res://films/black.tres"));
 ### 3. One list for the whole game
 
 1. Create a resource `VideoStreamTransitions` and save it as `res://films/transitions.tres`.
-2. Choose `black.tres` as **Default Transition**. It is used for all films without a rule.
+2. Choose `black.tres` as **Default Transition**.
 3. Press **Add Rule**. Leave the left side at **Any stream**, drop `menu_loop.webm` on the right side and `crossfade.tres` below them.
 
 ![Sketch of the inspector of VideoStreamTransitions: a list with three rules, a list with marked rules, an empty list](images/Video-Transitions/inspector-list.png)
@@ -160,9 +156,9 @@ player->call("transition_to", news, loader->load("res://films/black.tres"));
 
 ![Sketch of the project setting and of a video player, each with and without a list](images/Video-Transitions/setting-and-player.png)
 
-Now every `transition_to()` in the game goes through black, and the way back to the film of the menu is a crossfade. No script has to name a transition.
+Now every `transition_to()` in the game goes through black, and only the way to the film of the menu is a crossfade.
 
-One player can have a list of its own. Save it as `tv_channels.tres` and choose it at the TV as **Transitions**, or set it in a script:
+One player can have a list of its own. Choose it at the player as **Transitions**, or set it in a script:
 
 **GDScript**
 ```gdscript
@@ -179,20 +175,11 @@ Player.Transitions = GD.Load<VideoStreamTransitions>(path: "res://films/tv_chann
 player->set("transitions", ResourceLoader::get_singleton()->load("res://films/tv_channels.tres"));
 ```
 
-The first one found is used:
-
-| Step | Where |
-|---|---|
-| 1 | The transition in the call, step 2 |
-| 2 | A rule in the list of the player |
-| 3 | A rule in the list of the project |
-| 4 | **Default Transition** of the player's list |
-| 5 | **Default Transition** of the project's list |
-| 6 | A crossfade of one second |
+A transition in the call always wins. The order of the lists: [`transition_to()`](Class-VideoStreamPlayer#transition_to).
 
 ### 4. Another list for the web and for phones
 
-A crossfade decodes two films at once. That can be too much for a phone or a browser. A cut and a fade through a color play one film at a time.
+A crossfade and a shader decode two films at once, which can be too much for a phone or a browser. A cut and a fade through a color decode one.
 
 1. Make a second list `res://films/web.tres` with `black.tres` as **Default Transition** and no rules.
 2. Select **Default List** in the project settings, press **Add Override** and choose **web**. Do the same for **mobile**.
@@ -200,7 +187,7 @@ A crossfade decodes two films at once. That can be too much for a phone or a bro
 
 ### 5. Write your own shader
 
-A wipe moves the new film over the old one. Create a shader `res://films/wipe.gdshader`:
+This wipe is `res://films/wipe.gdshader`:
 
 ```glsl
 shader_type texture_blit;
@@ -216,13 +203,13 @@ void blit() {
 ```
 
 1. Create a resource `VideoStreamTransition` and save it as `wipe.tres`. Set **Mode** to **Shader**.
-2. Create a new `ShaderMaterial` at **Material** and choose `wipe.gdshader` as its shader. The small pictures show the wipe at once.
+2. Create a new `ShaderMaterial` at **Material** and choose `wipe.gdshader` as its shader.
 
-The player gives the shader both pictures and `progress` from 0.0 to 1.0. Do not use `TIME`: it goes on in a paused game.
+The inspector shows the wipe at once. What the shader gets: [`material`](Class-VideoStreamTransition#material).
 
 ### 6. Know when it is done
 
-`stream_changed` comes when the new film starts. From then on, a [[Class-SubtitlePlayer]] shows its subtitles. `transition_finished` comes when the new film is fully visible:
+`stream_changed` comes when the new film starts, `transition_finished` when it is fully visible:
 
 **GDScript**
 ```gdscript
@@ -259,13 +246,14 @@ void Tv::_on_transition_finished() {
 }
 ```
 
-If the film plays already, nothing changes and no signal comes. So use the signal, and do not wait for it with `await`.
+> [!WARNING]
+> Do not wait for these signals with `await`. If the film plays already and no change is running, nothing happens and no signal comes. If the change to this film is still running, it goes on, and `transition_finished` comes once, at its end.
 
 ### 7. Pause and stop
 
-With `get_tree().paused = true`, both films, both sounds and the change stand still. Afterwards they go on from the same point. The same counts for **Paused** of the player. A player with `process_mode` **Always** is not paused.
-
-`stop()` ends everything at once. A jump with `stream_position` ends the change and stays in the new film.
+- **`get_tree().paused` or `paused`:** both films, both sounds and the change stand still, then go on from the same point. When the game is paused, a player with `process_mode` **Always** plays on.
+- **`stop()`:** ends everything at once.
+- **`stream_position`:** a jump ends the change and stays in the new film.
 
 ### When something goes wrong
 
@@ -274,30 +262,28 @@ With `get_tree().paused = true`, both films, both sounds and the change stand st
 | "Cannot change to a null stream; use stop() to end the video." | No film is chosen. The old one plays on. |
 | "The film res://films/old_logo.webm cannot be opened. The old film goes on." | The file is missing or broken. |
 | "The material of the transition is missing or has no texture_blit shader. A crossfade is used." | The first line of the shader must be `shader_type texture_blit;`. |
-| A yellow line in the inspector | The rule is never used, or the shader does not fit. The line says why. |
+| A yellow line in the inspector | A rule is never used, or a shader does not fit. The line says why. |
 | The wrong transition is used | A closer rule fits, or the list of the player comes first. |
 | The old picture is stretched during the change | The films have different shapes. Use one size for all channels. |
-| The films stutter during a crossfade | Two films are too much for the device. Use smaller films, or another list, step 4. |
+| The films stutter during a crossfade | Two films are too much for the device. Use smaller films or step 4. |
 | A surface keeps showing an old film | It uses `get_video_texture()`. Take `target_texture`. |
 
 ### C++ (GDExtension)
 
-The C++ examples above use `call()`, `set()` and `connect()`. godot-cpp knows `VideoStreamTransition`, `VideoStreamTransitions` and `transition_to()` by name only if you regenerate `extension_api.json` with this engine. `Tv` is a class of your extension. `player`, `channels` and `current` are their members.
+The C++ lines above use `call()`, `set()` and `connect()`. godot-cpp knows the new names only if you regenerate `extension_api.json` with this engine. `player`, `channels` and `current` are members of your class `Tv`.
 
 <!-- chapter 3: embed of the C++ example -->
 
 ## Example
 
-The TV with channels and the list of the game, in GDScript and in C#.
+The TV and the list of this page in GDScript and C#.
 
 <!-- chapter 3: link to the folder video-transitions in the test project -->
 
 ## Further
 
-- Works on Windows, Linux, macOS, Android, iOS and the web, also without threads, in all three renderers. It works with `.webm`, `.ogv` and formats of extensions, also from one format to another.
-- The new film is opened while the old one plays. Opening a film took 3 to 20 ms on a fast computer.
-- The change follows the speed of the film. With **Speed Scale** 2 it takes half the time.
-- Films do not play in the editor, as before.
+- Works on Windows, Linux, macOS, Android, iOS and the web, also without threads, in all three renderers. The films can be `.webm`, `.ogv` or a format of an extension, also mixed.
+- Opening the new film took 3 to 20 ms on a fast computer. The old one plays meanwhile.
 - Related: [[Video-Playlists]], [[Video-On-Many-Surfaces]], [[Stream-Transitions]], [[WebM-Video]], [[Video-Files]]
 - Issue: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
 
