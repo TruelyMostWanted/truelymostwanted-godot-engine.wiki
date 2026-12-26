@@ -35,7 +35,7 @@ Arrange menus and controls. Choose a guide below.
 - [Add a container that adapts its layout to the screen size](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962) · Guide: [Responsive Layouts](Responsive-Layouts)
 - [Add named color tokens with light, dark and high-contrast variants](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938)
 - [Add toast notifications](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
-- [Add a BitmaskEdit control for bit flags](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946)
+- [Add a BitmaskEdit control for bit flags](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946) · Guide: [Bit-Flags](Bit-Flags)
 - [Add RefTextureRect to set a texture by its path](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3047) · Guide: [Images by path](Images-By-Path)
 
 [Home](Home) · Previous topic: [2D and Physics](Topic-2D-And-Physics) · Next topic: [Dialogues and Game Flow](Topic-Dialogues-And-Game-Flow)
