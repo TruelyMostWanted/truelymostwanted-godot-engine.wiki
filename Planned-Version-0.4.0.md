@@ -832,7 +832,7 @@ A slider with two handles, as shops use it to filter by price: the range goes fr
 
 #### Add `RefTextureRect` to set a texture by its path
 
-**State:** 🔵 Frozen · **ClassRef:** [`RefTextureRect`](Class-RefTextureRect) · **Guide:** [Images by path](Images-By-Path) · **Issue:** [#3047](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3047) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`RefTextureRect`](Class-RefTextureRect) · **Guide:** [Images by path](Images-By-Path) · **Issue:** [#3047](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3047) · **PR:**
 
 <a href="Images-By-Path"><img src="images/RefTextureRect/inspector-filled.png" alt="Sketch of the inspector: Texture Path holds the path of a sword, Texture and the 2D view show it" width="100%"></a>
 
