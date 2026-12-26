@@ -72,7 +72,7 @@ Play music, sounds, voices and subtitles. Choose a guide below.
 - [Add an AudioStreamPlayerServer to manage all players](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) · Guide: [Controlling all audio players](Controlling-All-Audio-Players)
 - [Add a Pad base class and AudioStreamPad for soundboards](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/929)
 - [Add AudioStreamTransition for changes between streams](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) · Guide: [Stream transitions](Stream-Transitions)
-- [Add AudioSpectrumTexture for live spectrum and waveform textures](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928)
+- [Add AudioSpectrumTexture for live spectrum and waveform textures](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928) · Guide: [Audio Spectrum Texture](Audio-Spectrum-Texture)
 - [Add a mute button node for games](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953)
 - [Add AudioStreamTransitionArea2D and 3D that change the music of a place](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3010) · Guide: [Stream transition areas](Stream-Transition-Areas)
 - [Run audio commands on a player or a speaker](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) · Guide: [Audio commands on players](Audio-Commands-On-Players)

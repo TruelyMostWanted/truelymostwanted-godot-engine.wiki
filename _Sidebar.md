@@ -181,7 +181,7 @@
 </details>
 
 <details>
-<summary><b>Audio</b> (13)</summary>
+<summary><b>Audio</b> (14)</summary>
 
 - [Audio mixer](Audio-Mixer)
 - [Audio commands](Audio-Commands)
@@ -196,6 +196,7 @@
 - [Audio commands on players](Audio-Commands-On-Players)
 - [Controlling all audio players](Controlling-All-Audio-Players)
 - [Stream transitions](Stream-Transitions)
+- [Audio Spectrum Texture](Audio-Spectrum-Texture)
 
 </details>
 
