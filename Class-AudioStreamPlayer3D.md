@@ -111,7 +111,7 @@ Members: [finish_track](#finish_track), [play_next_track](#play_next_track), [pl
 - **Start:** at once, not near the end of the old track. A fade out takes at most the time that is left of the old track.
 - **No click:** with a cut, or with a `fade_time` of 0, the old track is silent within 0.01 seconds. Then the new one starts.
 - **At most two tracks:** if two sound already, the older one is silent within 0.01 seconds first.
-- **Back to a track that still fades out:** it gets loud again where it is. It does not start again.
+- **Back to a track that still fades out:** it gets loud again where it is. It does not start again. Near its end, this takes at most half of the time it has left. With 0.02 seconds or less left, it starts from its beginning.
 - **Paused:** with `stream_paused` or a paused game, the calls count, and the chosen track comes when the sound goes on.
 - **Other fades:** `fade_in()`, `fade_out()`, `crossfade_to()` and `transition_to()` of the player go on and count for the new track too.
 - **`transition_to()` waits, and the old playlist has ended already:** a call does nothing, without an error. The new stream comes.
