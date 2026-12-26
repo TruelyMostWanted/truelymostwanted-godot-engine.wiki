@@ -51,7 +51,7 @@ All calls are static. The value can be:
 | a list of simple values | one column `value` |
 
 - An object inside an object becomes columns such as `reward.gold`.
-- `Color`, `Vector2` and a list of simple values become text, as in CSV.
+- `Color`, `Vector2`, `TimeSpan`, `DateTime` and a list of simple values become text, as in CSV.
 - A value that is `null` or not there is stored as missing.
 - A column with whole numbers and floats becomes `float`. A column with texts and numbers is an error that names it.
 

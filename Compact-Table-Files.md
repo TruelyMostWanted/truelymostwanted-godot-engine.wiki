@@ -383,7 +383,7 @@ private void SetPrice(BinaryLayout layout, int index, int price)
 
 - All platforms and web. Write to `user://`: in an exported game `res://` is read-only, also for a single value. Files in `res://` are exported with the game.
 - Web: the `request_` calls work in small steps on the main thread.
-- Parquet holds one flat table. `Color`, `Vector2` and lists of simple values are stored as text.
+- Parquet holds one flat table. `Color`, `Vector2`, `TimeSpan`, `DateTime` and lists of simple values are stored as text.
 - Classes: [ParquetOptions](Class-ParquetOptions), [ParquetSerializer](Class-ParquetSerializer), [ParquetDeserializer](Class-ParquetDeserializer), [ParquetWriter](Class-ParquetWriter), [ParquetReader](Class-ParquetReader), [BinaryLayout](Class-BinaryLayout#planned-changes), [BinaryRecordReader](Class-BinaryRecordReader#planned-changes), [BinaryRecordWriter](Class-BinaryRecordWriter#planned-changes), [DataTableReader](Class-DataTableReader#planned-changes)
 - Issue: [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
 
