@@ -96,7 +96,7 @@ Use it if one place has to reach many players, such as a cutscene that silences 
 
 ### playing_changed(player: `Node`, playing: `bool`)
 
-Emitted when any player of the list starts or stops to sound, also by a pause, at its end and when it leaves the tree. It comes right after the signal `playing_changed` of the player itself. A player that starts again while it plays does not emit it.
+Emitted when any player of the list starts or stops to sound, also by a pause, at its end and when it leaves the tree. It comes right after the signal `playing_changed` of the player itself. A player that starts again while it plays does not emit it. A player that is being freed does not emit it either: use its `tree_exiting` for that. If only a node above it is freed, the player leaves the tree first and emits it. Use `queue_free()` to free a player in a handler.
 
 ## What Applies When
 
