@@ -213,9 +213,9 @@ GetNode<AudioStreamPlayer3D>(path: "Radio/Player").PlaybackType = AudioServer.Pl
 
 ## Measurements
 
-Debug build of the editor, headless, Ryzen 9 9900X, commit 61ce20d56a. One run of `AudioEffectSpectrumAnalyzer` took 57.3 us.
+Debug build of the editor, headless, Ryzen 9 9900X, two builds, one start each. One run of `AudioEffectSpectrumAnalyzer` took 56 to 57 us.
 
 | What | Expected | Measured |
 |---|---|---|
-| Frame with 1 texture | at most 2 runs of the analyzer | 1.22 runs, 70 us |
-| Frame with 8 textures | at most 2 runs per texture | 1.01 runs per texture, 462 us |
+| Frame with 1 texture | at most 2 runs of the analyzer | 1.22 and 1.58 runs, 70 and 88 us |
+| Frame with 8 textures | at most 2 runs per texture | 1.01 and 1.33 runs per texture, 462 and 592 us |
