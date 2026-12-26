@@ -5,30 +5,31 @@
 > **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962)
 
-One menu for every screen: a row on a desktop, a column on a phone, and nothing under the notch. This page builds a title screen with four buttons, and an inventory with one container inside another. Every name is explained in [[Class-ResponsiveContainer]], [[Class-ResponsiveRule]] and [[Class-SafeAreaContainer]].
+One menu for every screen: a row on a desktop, a column on a phone, and nothing under the notch. This page builds a title screen and an inventory. Every name is explained in [[Class-ResponsiveContainer]], [[Class-ResponsiveRule]] and [[Class-SafeAreaContainer]].
+
+![Sketch of the menu on a desktop, a tablet and a phone](images/Responsive-Layouts/menu-desktop-tablet-phone.png)
+
+<!-- chapter 3: screenshots title-desktop.png and title-phone.png -->
 
 <!-- toc -->
 **Contents**
 
 1\. [When to use it](#when-to-use-it)<br>
-2\. [Where you see it](#where-you-see-it)<br>
-3\. [Data model and files](#data-model-and-files)<br>
-4\. [Use it](#use-it)<br>
-&emsp;4.1\. [1. Choose the limit](#1-choose-the-limit)<br>
-&emsp;4.2\. [2. Build the column for the phone](#2-build-the-column-for-the-phone)<br>
-&emsp;4.3\. [3. Add a rule for the row](#3-add-a-rule-for-the-row)<br>
-&emsp;4.4\. [4. Look at every layout](#4-look-at-every-layout)<br>
-&emsp;4.5\. [5. Stay away from the notch](#5-stay-away-from-the-notch)<br>
-&emsp;4.6\. [6. Use one rule in several menus](#6-use-one-rule-in-several-menus)<br>
-&emsp;4.7\. [7. Do more when the layout changes](#7-do-more-when-the-layout-changes)<br>
-&emsp;4.8\. [8. Use it in a small place](#8-use-it-in-a-small-place)<br>
-&emsp;4.9\. [9. Put one inside another](#9-put-one-inside-another)<br>
-&emsp;4.10\. [10. Test sizes you do not have](#10-test-sizes-you-do-not-have)<br>
-&emsp;4.11\. [When something goes wrong](#when-something-goes-wrong)<br>
-&emsp;4.12\. [C++ (GDExtension)](#c-gdextension)<br>
-5\. [Example](#example)<br>
-6\. [Further](#further)<br>
-7\. [Measurements](#measurements)
+2\. [Data model and files](#data-model-and-files)<br>
+3\. [Use it](#use-it)<br>
+&emsp;3.1\. [1. Choose the limit](#1-choose-the-limit)<br>
+&emsp;3.2\. [2. Build the column for the phone](#2-build-the-column-for-the-phone)<br>
+&emsp;3.3\. [3. Add a rule for the row](#3-add-a-rule-for-the-row)<br>
+&emsp;3.4\. [4. Look at every layout](#4-look-at-every-layout)<br>
+&emsp;3.5\. [5. Stay away from the notch](#5-stay-away-from-the-notch)<br>
+&emsp;3.6\. [6. Use one rule in several menus](#6-use-one-rule-in-several-menus)<br>
+&emsp;3.7\. [7. Do more when the layout changes](#7-do-more-when-the-layout-changes)<br>
+&emsp;3.8\. [8. Use it in a small place](#8-use-it-in-a-small-place)<br>
+&emsp;3.9\. [9. Put one inside another](#9-put-one-inside-another)<br>
+&emsp;3.10\. [10. Test sizes you do not have](#10-test-sizes-you-do-not-have)<br>
+&emsp;3.11\. [When something goes wrong](#when-something-goes-wrong)<br>
+&emsp;3.12\. [C++ (GDExtension)](#c-gdextension)<br>
+4\. [Further](#further)
 <!-- /toc -->
 
 ## When to use it
@@ -36,17 +37,8 @@ One menu for every screen: a row on a desktop, a column on a phone, and nothing 
 | You want | Take |
 |---|---|
 | A row on wide screens, a column on narrow ones | `ResponsiveContainer` |
-| Two areas that each adapt to their own room | One `ResponsiveContainer` inside another, see step 9 |
 | Cards of the same size that fill the lines | [[Class-FlexContainer]] with `wrap`, no rules needed |
 | Content away from the notch | `SafeAreaContainer` |
-| Larger text and buttons on a phone | `Window.content_scale_factor` |
-| Two completely different screens | Two scenes |
-
-## Where you see it
-
-![Sketch of the menu on a desktop, a tablet and a phone](images/Responsive-Layouts/menu-desktop-tablet-phone.png)
-
-<!-- chapter 3: screenshots title-desktop.png and title-phone.png -->
 
 ## Data model and files
 
@@ -70,14 +62,18 @@ One menu for every screen: a row on a desktop, a column on a phone, and nothing 
 
 ### 1. Choose the limit
 
-A rule can ask for a width or for an aspect ratio. Which one sees a phone depends on Display, Window, Stretch in the project settings. These are the widths in a project with 1152 x 648 pixels:
+A rule asks for a width or for an aspect ratio. Which one notices a phone depends on **Project > Project Settings > Display > Window > Stretch**. In a project with 1152 x 648 pixels:
 
-| Stretch mode | Desktop 1920 x 1080 | Upright phone 1080 x 2400 | Take |
+| Mode, aspect | Desktop 1920 x 1080 | Upright phone 1080 x 2400 | Take |
 |---|---|---|---|
-| `canvas_items`, aspect `expand` | 1152 | 1152 | `min_aspect_ratio`, because the width is the same |
-| `disabled`, with the scale of the screen | 1920 | about 411 | `min_width` or `min_aspect_ratio` |
+| `canvas_items`, `expand` | 1152 wide, ratio 1.78 | 1152 wide, ratio 0.45 | `min_aspect_ratio` |
+| `canvas_items`, `keep` | 1152 wide, ratio 1.78 | 1152 wide, ratio 1.78 | `expand` instead, if you want the column |
+| `disabled`, with the scale of the screen | 1920 wide, ratio 1.78 | about 411 wide, ratio 0.45 | `min_width` or `min_aspect_ratio` |
 
-For the second row, set the scale once when the game starts. Otherwise everything is tiny on a phone:
+> [!WARNING]
+> With `keep`, the picture has the same shape on every screen, and black bars fill the rest. The ratio of this visible picture counts, so a rule by ratio never changes anything, also on an upright phone. If you want the column there, take `expand`.
+
+With `disabled`, set the scale once when the game starts. Otherwise everything is tiny on a phone:
 
 **GDScript**
 ```gdscript
@@ -95,13 +91,13 @@ GetWindow().ContentScaleFactor = DisplayServer.ScreenGetScale();
 get_window()->set_content_scale_factor(DisplayServer::get_singleton()->screen_get_scale());
 ```
 
-The title screen uses the aspect ratio, so it works with both.
+The title screen takes `min_aspect_ratio`. It works with `expand` and with `disabled`.
 
 ### 2. Build the column for the phone
 
 1. Add the nodes from above. Set `TitleScreen`, `Background` and `Safe` to "Full Rect".
 2. Set `direction` of `Menu` to Column and `gap` to 8. These values count when no rule applies.
-3. Give the buttons a `custom_minimum_size` of 100 x 44, so a finger hits them. In the row they stand in the middle, in the column they are as wide as it.
+3. Give the buttons a `custom_minimum_size` of 100 x 44, so a finger hits them.
 
 ### 3. Add a rule for the row
 
@@ -150,19 +146,17 @@ menu->set("rules", rules);
 
 ### 4. Look at every layout
 
-The inspector shows one picture per layout below the rules, and how wide the content is. The layout in use has a blue frame. You do not have to start the game.
+The inspector shows a picture of every layout below the rules. The one in use has a blue frame.
 
-To see the real buttons, start the game and drag the edge of the window. Make it higher than wide, and the row becomes a column.
+To see the real buttons, start the game and make the window higher than wide. The row becomes a column. It also does when a translation is too long for the row, so no button is cut off.
 
 ![Sketch of the states: above and below the limit, long text, sidebar, scroll bar](images/Responsive-Layouts/layout-states.png)
 
-If a translation is too long for the row, the column comes too. No button is cut off.
-
 ### 5. Stay away from the notch
 
-`Safe` does it already. `Background` is outside, so it fills the whole screen.
+`Safe` does it already. `Background` is outside and fills the whole screen. Try it with a test notch:
 
-1. Open the project settings, Debug, Safe Area. Set "Test Margins" to 90, 0, 0, 40.
+1. Open **Project > Project Settings > Debug > Safe Area** and set "Test Margins" to 90, 0, 0, 40.
 2. Select `Safe`. The 2D editor shows the covered part striped, and the menu has moved.
 3. Start the game. It keeps the same distance. An exported game ignores the setting and asks the phone.
 
@@ -190,11 +184,11 @@ safe->set("safe_sides", int64_t(safe->get("safe_sides")) & ~8); // SAFE_SIDE_BOT
 
 ### 6. Use one rule in several menus
 
-Click the arrow next to the rule, choose "Save As" and name it `wide.tres`. Load it in the rules of the other menus. If you change the limit in the file, all menus follow.
+Click the arrow next to the rule, choose "Save As" and name it `wide.tres`. Load it in the other menus. A change in the file reaches all of them.
 
 ### 7. Do more when the layout changes
 
-A rule only places the children. Everything else is one line in a script, for example a logo that hides on a phone:
+A rule only places the children. The rest is a line in your script, for example a logo that hides on a phone:
 
 **GDScript**
 ```gdscript
@@ -261,11 +255,11 @@ On an upright phone no rule applies at the start, so no signal comes. Hide the l
 
 ### 8. Use it in a small place
 
-`min_width` looks at the container, not at the window. Put the list of tools into a sidebar with 160 pixels and give it a rule from 400. It stays a column, also on a large screen. If the player drags the sidebar wider, it becomes a row.
+`min_width` looks at the container, not at the window. A list of tools with a rule from 400 stays a column in a sidebar of 160 pixels, also on a large screen. If the player drags the sidebar wider, it becomes a row.
 
 ### 9. Put one inside another
 
-An inventory has cards and the details of one item. On a desktop the details stand next to the cards, on a phone below them. Each container decides for itself, so you can nest them in any order.
+An inventory has cards and the details of one item. On a desktop the details stand next to the cards, on a phone below them. Each container decides for itself.
 
 ![Sketch of the inventory, wide, in between and narrow, and without Expand](images/Responsive-Layouts/inventory-nested.png)
 
@@ -273,7 +267,7 @@ An inventory has cards and the details of one item. On a desktop the details sta
 2. `Layout`: set `direction` to Column, `gap` to 16, and load `wide.tres` into its rules.
 3. `Cards`: set `wrap` to Wrap and `gap` and `line_gap` to 8. Each card has a `custom_minimum_size` of 96 x 96.
 4. `Details`: set `direction` to Column and `gap` to 8, and add a rule with a `min_width` of 420, `align_items` on Start and `gap` 8. Start keeps the picture from growing as high as the window. The picture is 128 x 128, the text has `autowrap_mode` on Word.
-5. Switch on "Expand" in the horizontal size of `Cards`, `Details` and `Text`. In a row, a child without it gets no more than the width it needs. The cards would stand one below the other, and the details would stay narrow.
+5. Switch on "Expand" in the horizontal size of `Cards`, `Details` and `Text`. Without it, a child in a row gets only the width it needs, and no warning tells you.
 
 The main part in code:
 
@@ -338,7 +332,7 @@ details->set("rules", inner_rules);
 details->set_h_size_flags(Control::SIZE_EXPAND_FILL);
 ```
 
-This is what you get, on the phone with the scale from step 1:
+This is what to expect with the stretch mode `disabled`, on the phone with the scale from step 1. The widths are calculated, not measured:
 
 | Window | Cards and details | Width of `Details` | Picture and text |
 |---|---|---|---|
@@ -346,9 +340,10 @@ This is what you get, on the phone with the scale from step 1:
 | 800 x 600 | side by side | 392 | below each other |
 | 411 x 914 | below each other | 379 | below each other |
 
-Use `min_width` for the inner container. An aspect ratio looks at the window, so it is the same inside and outside. With the same limit both would change together, even if the details are still narrow.
+> [!TIP]
+> Use `min_width` for the inner container. The aspect ratio is the same inside and outside, so both would change together.
 
-In a project with the stretch mode `canvas_items`, an upright phone is 1152 wide. There the details get the whole width, and picture and text stand side by side.
+With `canvas_items` and `expand`, an upright phone is 1152 wide. The details stand below the cards and get the whole width, so picture and text stand side by side.
 
 ### 10. Test sizes you do not have
 
@@ -380,27 +375,21 @@ UtilityFunctions::print(wide->get_name()); // Wide
 
 | What you see | Why |
 |---|---|
-| On the phone it is still a row | The stretch mode keeps the width. Use `min_aspect_ratio`, see step 1. |
+| On the phone it is still a row | The stretch mode keeps the width: use `min_aspect_ratio`. With black bars the ratio stays too: set the aspect to `expand`. See step 1. |
 | It is always a column | The content needs more room than there is. The inspector shows how much. |
-| Always a column, with a warning in the scene dock | The container is only as wide as its content. Set its horizontal size to Fill. |
-| Inside a row it keeps the narrow layout, without a warning | It gets only the width it needs. Switch on "Expand" too, see step 9. |
-| "The smallest width of a rule cannot be negative: -600. Nothing changed." | A typo. The old value stays. |
+| Inside a row it keeps the narrow layout, without a warning | "Expand" is off, see step 9. |
 | Buttons are very high in the column | `flex_basis` is a height there. Use `custom_minimum_size`. |
 | No distance to the notch in the browser | The browser does not report it. |
+
+A wrong number gives an error, and the old value stays:
 
 ![Sketch of the completion in the script editor and of the errors](images/Responsive-Layouts/script-and-messages.png)
 
 ### C++ (GDExtension)
 
-godot-cpp knows the three classes by name only if you regenerate `extension_api.json` with this engine. Without that, reach them with `call()`, `set()`, `get()` and `connect()`, as in the examples above. Create a rule by its name with `ClassDBSingleton`. Register `TitleScreen` in your extension like any other class.
+godot-cpp knows the three classes by name only if you regenerate `extension_api.json` with this engine. Without that, reach them with `call()`, `set()`, `get()` and `connect()`, as in the examples above. Register `TitleScreen` like any other class.
 
 <!-- chapter 3: embed of the C++ example -->
-
-## Example
-
-<!-- chapter 3: embed of the title screen from the test project, GDScript and C# -->
-
-The title screen from above, with buttons that give the window the shape of a desktop, a tablet and a phone. The inventory is the second scene.
 
 ## Further
 
@@ -409,6 +398,5 @@ The title screen from above, with buttons that give the window the shape of a de
 - Works on Windows, Linux, macOS, Android, iOS and the web, also without threads.
 - Issue: [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962)
 
-## Measurements
-
-<!-- chapter 3: time to resize a row with 100 children, without and with 10 rules -->
+<!-- chapter 3: section Example before Further: embed of the title screen from the test project, GDScript and C# -->
+<!-- chapter 3: section Measurements at the end: time to resize a row with 100 children, without and with 10 rules -->

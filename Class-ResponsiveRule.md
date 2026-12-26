@@ -10,6 +10,9 @@
 
 One layout for the children of a `ResponsiveContainer`, and from which size on it applies.
 
+**Not to be confused with:**
+- [FlexContainer](Class-FlexContainer): has the same layout values, but no limit. It is a node, a rule is a resource.
+
 <!-- toc -->
 **Contents**
 
@@ -26,8 +29,7 @@ One layout for the children of a `ResponsiveContainer`, and from which size on i
 &emsp;4.7\. [min_width](#min_width)<br>
 &emsp;4.8\. [wrap](#wrap)<br>
 5\. [Decisions](#decisions)<br>
-6\. [Example](#example)<br>
-7\. [Guides](#guides)
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -41,12 +43,10 @@ One layout for the children of a `ResponsiveContainer`, and from which size on i
 
 Both limits have to be reached. A limit of 0 always is, so a rule without limits means: use this layout as soon as the content fits.
 
-The layout values are those of [FlexContainer](Class-FlexContainer). A rule always sets all of them. Only the gaps can come from the container.
-
+- **Layout:** a rule always sets all values. Only the gaps can come from the container.
 - **Name:** set `resource_name`, for example "Wide". The inspector shows it, and scripts can compare it.
 - **Shared:** save the rule as a file and use it in several containers. A change reaches all of them in the same frame.
-
-Use it only on the main thread. It works the same on all platforms.
+- Use it only on the main thread. It works the same on all platforms.
 
 ## Properties
 
@@ -61,7 +61,7 @@ Use it only on the main thread. It works the same on all platforms.
 | 0.4.0 | `int` | [min_width](#min_width) = `0` |
 | 0.4.0 | `WrapMode` | [wrap](#wrap) = `0` |
 
-The four enums are those of [FlexContainer](Class-FlexContainer#enumerations).
+The four enums are those of [FlexContainer](Class-FlexContainer#enumerations). On invalid input, an unknown number gives an error and changes nothing.
 
 ## Property Descriptions
 
@@ -70,14 +70,14 @@ The four enums are those of [FlexContainer](Class-FlexContainer#enumerations).
 - `void set_align_items(value: AlignMode)`
 - `AlignMode get_align_items()`
 
-Where the children stand across the direction. The default is `ALIGN_STRETCH`. On invalid input: an unknown number gives an error and changes nothing.
+Where the children stand across the direction. The default is `ALIGN_STRETCH`.
 
 ### direction
 `DirectionMode` **direction** = `0`
 - `void set_direction(value: DirectionMode)`
 - `DirectionMode get_direction()`
 
-Row or column, also reversed. The default is `DIRECTION_ROW`. On invalid input: an unknown number gives an error and changes nothing.
+Row or column, also reversed. The default is `DIRECTION_ROW`.
 
 ### gap
 `int` **gap** = `-1`
@@ -91,7 +91,7 @@ Pixels between two children. Every negative number means the gap of the containe
 - `void set_justify(value: JustifyMode)`
 - `JustifyMode get_justify()`
 
-What happens with free space along the direction. The default is `JUSTIFY_START`. On invalid input: an unknown number gives an error and changes nothing.
+What happens with free space along the direction. The default is `JUSTIFY_START`.
 
 ### line_gap
 `int` **line_gap** = `-1`
@@ -105,7 +105,16 @@ Pixels between two lines. It only matters with [wrap](#wrap). Every negative num
 - `void set_min_aspect_ratio(value: float)`
 - `float get_min_aspect_ratio()`
 
-The rule applies from this ratio of width to height on. It is the ratio of the window, not of the container. 1.0 is a square, so 1.0 and more means sideways. A desktop has about 1.78, an upright phone about 0.45.
+The rule applies from this ratio of width to height on. It is the ratio of the visible picture, the window without its black bars, not of the container. 1.0 is a square, a desktop has about 1.78, an upright phone about 0.45.
+
+| Where | Ratio of |
+|---|---|
+| Window without black bars | the window |
+| Window with black bars | `Window.content_scale_size`, exactly |
+| `SubViewport` | the `SubViewport` |
+| 2D editor | the window size in the project settings |
+
+There are bars only with a stretch mode. With the aspect `keep` the ratio never changes. `keep_width` has bars only in a window wider than the project, `keep_height` only in a narrower one, `ignore` only with the stretch `integer`.
 
 On invalid input: a negative number, `NAN` or `INF` gives an error and changes nothing.
 
@@ -123,36 +132,17 @@ On invalid input: a negative number gives an error and changes nothing.
 - `void set_wrap(value: WrapMode)`
 - `WrapMode get_wrap()`
 
-Whether children that do not fit go to a new line. The default is `WRAP_NONE`. On invalid input: an unknown number gives an error and changes nothing.
+Whether children that do not fit go to a new line. The default is `WRAP_NONE`.
 
 ## Decisions
 
-| Question | Decision | Example |
-|---|---|---|
-| Why no largest width? | Another rule with a higher limit takes over there. (decided by the agent, 2026-12-20) | one rule from 600, one from 1000 |
-| Why no own property for the name? | Every resource has `resource_name`. (decided by the agent, 2026-12-20) | `rule.resource_name == "Wide"` |
-| Why are the layout values not "as the container"? | A rule then shows the whole layout, without looking at a second place. The gaps are often the same, so they can. (decided by the agent, 2026-12-20) | `gap = -1` |
-
-## Example
-
-**GDScript**
-```gdscript
-var wide := ResponsiveRule.new()
-wide.resource_name = "Wide"
-wide.min_aspect_ratio = 1.0
-wide.justify = FlexContainer.JUSTIFY_CENTER
-$Menu.rules = [wide] as Array[ResponsiveRule]
-```
-
-**C#**
-```csharp
-var wide = new ResponsiveRule();
-wide.ResourceName = "Wide";
-wide.MinAspectRatio = 1.0f;
-wide.Justify = FlexContainer.JustifyMode.Center;
-GetNode<ResponsiveContainer>(path: "Menu").Rules = new Godot.Collections.Array<ResponsiveRule> { wide };
-```
+| Question | Decision |
+|---|---|
+| Why no largest width? | Another rule with a higher limit takes over there. |
+| Why no own property for the name? | Every resource has `resource_name`. |
+| Why are the layout values not "as the container"? | A rule then shows the whole layout in one place. The gaps are often the same, so they can. |
+| Why do black bars not count? | The menu has the same room as before, so its layout stays. |
 
 ## Guides
 
-- [Responsive layouts](Responsive-Layouts)
+- [Responsive layouts](Responsive-Layouts): the examples in GDScript, C# and C++
