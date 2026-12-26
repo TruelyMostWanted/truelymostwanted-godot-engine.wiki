@@ -23,6 +23,9 @@ Measure your game and work faster in the editor. Choose a guide below.
 <td><b><a href="Screenshots">Screenshots</a></b><br>Take a screenshot with one call. <code>ScreenshotServer</code> captures the main window, any <code>Window</code> or <code>SubViewport</code>, or a whole screen, and saves the image to a project-wide folder with a file name pattern.</td>
 </tr>
 <tr>
+<td colspan="2"><b><a href="Record-Clips">Record clips</a></b><br>Record the running game as a WebM with sound or as a GIF, while the player plays on.</td>
+</tr>
+<tr>
 <td width="38%"><a href="Performance-Recorder"><img src="images/Home/guides/Performance-Recorder.webp" alt="Performance recorder" width="100%"></a></td>
 <td><b><a href="Performance-Recorder">Performance recorder</a></b><br>Find out how long each frame took on the player's phone or in the browser, in a release export, and fail a CI run when the game gets slower.</td>
 </tr>

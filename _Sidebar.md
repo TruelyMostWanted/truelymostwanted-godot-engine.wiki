@@ -333,10 +333,11 @@
 </details>
 
 <details>
-<summary><b>Display and performance</b> (3)</summary>
+<summary><b>Display and performance</b> (4)</summary>
 
 - [Viewport registry](Viewport-Registry)
 - [Screenshots](Screenshots)
+- [Record Clips](Record-Clips)
 - [Performance recorder](Performance-Recorder)
 
 </details>
@@ -856,8 +857,10 @@
 </details>
 
 <details>
-<summary><b>Video</b> (3)</summary>
+<summary><b>Video</b> (5)</summary>
 
+- [ClipRecorderServer](Class-ClipRecorderServer)
+- [ClipRecordingOptions](Class-ClipRecordingOptions)
 - [VideoStream](Class-VideoStream)
 - [VideoStreamPlayer](Class-VideoStreamPlayer)
 - [VideoStreamWebm](Class-VideoStreamWebm)
