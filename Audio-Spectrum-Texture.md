@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#928](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928)
 
 Let a shader move to the sound that plays right now: bars behind a menu, the display of a radio, an electric line for a voice. Related: [[Class-AudioSpectrumTexture]], [[Audio-Waveform]] for the picture of a whole sound file.

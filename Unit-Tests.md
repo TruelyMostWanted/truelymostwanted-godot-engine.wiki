@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924)
 
 A unit test is a small function that checks one rule of your game. Mark it with `@test` (GDScript) or `[Test]` (C#), and the **Tests** tab of the debugger runs it. The examples test a player's armor, shield and bag. All rules: [[Class-GDScript-Annotations]], [[Class-TestAttribute]] and [[Class-ProjectSettings]].

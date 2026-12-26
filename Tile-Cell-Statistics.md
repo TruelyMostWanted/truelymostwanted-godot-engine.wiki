@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#2729](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2729)
 
 The inspector shows what a `TileMapLayer` or a `TileMapCells` file holds: how many cells are painted, from where to where, and which tiles how often. This page reads the numbers of one level, finds the cells of a tile and opens a cells file alone. Related: [[Shared-Tile-Cells]], [[Class-TileMapCells]], [[Class-TileMapLayer]].

@@ -259,7 +259,7 @@ The texture repeats every 2 m, because it is square and the band is 2 m wide. Fo
 ### 5. Draw an electric line for a voice
 
 > [!NOTE]
-> This step needs `AudioSpectrumTexture` of [#928](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928), which is not in the engine yet.
+> This step uses `AudioSpectrumTexture` of [#928](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928), see [[Audio-Spectrum-Texture]].
 
 [[Audio-Spectrum-Texture]] gives a live texture of a sound, and a band shows it along a path. The shader gets the place on the band as `UV`, so the band itself needs no texture.
 

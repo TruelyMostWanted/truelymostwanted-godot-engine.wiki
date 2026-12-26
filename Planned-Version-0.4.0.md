@@ -429,7 +429,7 @@ An [`AudioCommand`](Class-AudioCommand) runs right on an audio player or a speak
 
 #### Add `AudioSpectrumTexture` for live spectrum and waveform textures
 
-**State:** 🔵 Frozen · **ClassRef:** [`AudioSpectrumTexture`](Class-AudioSpectrumTexture) · **Guide:** [Audio Spectrum Texture](Audio-Spectrum-Texture) · **Issue:** [#928](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`AudioSpectrumTexture`](Class-AudioSpectrumTexture) · **Guide:** [Audio Spectrum Texture](Audio-Spectrum-Texture) · **Issue:** [#928](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928) · **PR:**
 
 <a href="Audio-Spectrum-Texture"><img src="images/Audio-Spectrum-Texture/game-radio-and-menu.png" alt="A radio and a menu that move to the sound" width="100%"></a>
 
@@ -623,7 +623,7 @@ Painted cells and their path data live in a resource, [`TileMapCells`](Class-Til
 
 #### Add statistics of painted tile cells to the inspector
 
-**State:** 🔵 Frozen · **ClassRef:** [`TileMapCells`](Class-TileMapCells), [`TileMapLayer`](Class-TileMapLayer) · **Guide:** [Tile Cell Statistics](Tile-Cell-Statistics) · **Issue:** [#2729](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2729) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`TileMapCells`](Class-TileMapCells), [`TileMapLayer`](Class-TileMapLayer) · **Guide:** [Tile Cell Statistics](Tile-Cell-Statistics) · **Issue:** [#2729](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2729) · **PR:**
 
 **Needs:** [Share painted tile cells between `TileMapLayer` nodes](#share-painted-tile-cells-between-tilemaplayer-nodes)
 
@@ -635,7 +635,7 @@ Select a `TileMapLayer` or a [`TileMapCells`](Class-TileMapCells) file, and the 
 
 #### Add a path graph node for free paths in 2D
 
-**State:** 🔵 Frozen · **ClassRef:** [`PathGraph2D`](Class-PathGraph2D), [`WaypointGraph2D`](Class-WaypointGraph2D) · **Guide:** [Free Paths in 2D](Free-Paths-In-2D) · **Issue:** [#933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`PathGraph2D`](Class-PathGraph2D), [`WaypointGraph2D`](Class-WaypointGraph2D) · **Guide:** [Free Paths in 2D](Free-Paths-In-2D) · **Issue:** [#933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933) · **PR:**
 
 <a href="Free-Paths-In-2D"><img src="images/Free-Paths-In-2D/editor-2d-view.png" alt="Sketch of the 2D view: a village with roads, the toolbar and a selected point" width="100%"></a>
 
@@ -717,7 +717,7 @@ Put your shapes between `draw_batch_start()` and `draw_batch_end()`, and they go
 
 #### Add `TexturePath2D` and `TexturePath3D` for a texture band along a path
 
-**State:** 🔵 Frozen · **ClassRef:** [`TexturePath2D`](Class-TexturePath2D), [`TexturePath3D`](Class-TexturePath3D) · **Guide:** [Texture Paths](Texture-Paths) · **Issue:** [#954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`TexturePath2D`](Class-TexturePath2D), [`TexturePath3D`](Class-TexturePath3D) · **Guide:** [Texture Paths](Texture-Paths) · **Issue:** [#954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954) · **PR:**
 
 A texture lies as a band along a path: an audio line, a conveyor belt or rails. The band is a child of `Path2D` or `Path3D` and follows every change of it. The texture lies there once or repeats, closed paths have no seam, and it can move at the speed of the boxes on the belt. In 3D the band lies flat with the tilt of the path, or it faces the camera.
 
@@ -877,7 +877,7 @@ The engine forgets the start parameters it used itself, such as `--headless`. Th
 
 #### Add unit tests in code with `@test` and `[Test]`
 
-**State:** 🔵 Frozen · **ClassRef:** [`TestAttribute`](Class-TestAttribute) · **Guide:** [Unit-Tests](Unit-Tests) · **Issue:** [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`TestAttribute`](Class-TestAttribute) · **Guide:** [Unit-Tests](Unit-Tests) · **Issue:** [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924) · **PR:**
 
 <a href="Unit-Tests"><img src="images/Unit-Tests/tests-tab.png" alt="Sketch of the Tests tab: three scripts with six tests, one of them failed with its message and line" width="100%"></a>
 
