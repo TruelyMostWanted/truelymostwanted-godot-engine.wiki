@@ -396,7 +396,6 @@ Time per frame while one point of the path moves in every frame:
 | `TexturePath3D`, 103 m | below the same mesh built in GDScript, 1.1 ms | 0.232 ms, GDScript 1.196 ms |
 | `CSGPolygon3D`, the same path | 9.8 ms | 10.817 ms |
 | `Line2D` without a band | as in the engine before this feature | 0.470 ms, before 0.465 ms |
-| `Path2D` without a band | as in the engine before this feature | 0.001 ms, before 0.001 ms |
-| `Path3D` without a band | as in the engine before this feature | 0.000 ms, before 0.001 ms |
+| `Path2D` and `Path3D` without a band | as in the engine before this feature | too short to measure, before and now |
 
 Windows editor build without a window, AMD Ryzen 9 9900X, middle of three rounds. This is the work of the CPU only: drawing, shaders and the upload to the graphics card are not measured.
