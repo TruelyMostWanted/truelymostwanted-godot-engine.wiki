@@ -438,7 +438,7 @@ music->fade_in(2.0f);
 
 ### Version 0.4.0
 
-Features: [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Frozen), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen). When a feature is released, its rows and texts move into the sections above.
+Features: [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Frozen), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen), [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123) (Planned). When a feature is released, its rows and texts move into the sections above.
 
 #### Methods
 
@@ -451,6 +451,7 @@ Features: [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-eng
 | 0.4.0 | `void` | [play_previous_track](#play_previous_track)(amount: `int` = 1) |
 | 0.4.0 | `void` | [play_track](#play_track)(index: `int`) |
 | 0.4.0 | `void` | [restart_track](#restart_track)() |
+| 0.4.0 | `bool` | [set_cached_audio_stream](#set_cached_audio_stream)(path: `String`) |
 
 #### Property Descriptions
 
@@ -587,6 +588,43 @@ On invalid input: the same as in `finish_track()`.
 - **Place:** both tracks keep the place, the distance and the bus of the area.
 
 Use them on the main thread. They work the same on all platforms, also on the web, where playlists are never played as samples.
+
+##### set_cached_audio_stream
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123)
+
+`bool` **set_cached_audio_stream**(path: `String`)
+
+Sets `stream` to the sound at `path`, but only when it is in memory already. Returns `true` when it was set. Else it returns `false` and changes nothing. It never loads, so the game never waits.
+
+On invalid input: every other path gives `false`, without an error. That is a file that is not loaded, a missing one, an empty path, an unknown `uid://`, or a resource that is no `AudioStream`. On `true` it is the same as setting `stream`: what plays stops, also when it is the same sound. Call `play()` after it. On `false` the old sound plays on.
+
+- **Loaded:** the file counts while something still holds it: a node, a variable, a preloaded list. While its load runs in the background it does not count. Once the load is complete it does, also before `load_threaded_get()`.
+- **Path:** as for `load()`: `res://`, a `uid://`, `sounds/steps_grass.ogg`, or an own prefix. Upper and lower case count, on Windows too.
+- **Not to be confused with:** `load()`, which reads the file when it is not in memory, and [`ResourceLoader.get_cached_ref()`](https://docs.godotengine.org/en/stable/classes/class_resourceloader.html#class-resourceloader-method-get-cached-ref), which gives the resource without setting it, also a sound that is only half loaded.
+
+**GDScript**
+```gdscript
+# "ground" is "grass", "stone" or "snow".
+func step(ground: String) -> void:
+	if $Steps.set_cached_audio_stream("res://sounds/steps_%s.ogg" % ground):
+		$Steps.play()
+```
+
+**C#**
+```csharp
+public void Step(string ground)
+{
+    var steps = GetNode<AudioStreamPlayer2D>(path: "Steps");
+    if (steps.SetCachedAudioStream(path: $"res://sounds/steps_{ground}.ogg"))
+    {
+        steps.Play();
+    }
+}
+```
 
 #### Next and previous track
 > [!IMPORTANT]

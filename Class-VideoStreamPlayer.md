@@ -199,7 +199,7 @@ player.Play();
 
 ### Version 0.4.0
 
-Features: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) (Released), [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564) (Planned), [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602) (Frozen). When a feature is released, its rows and texts move into the sections above.
+Features: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) (Released), [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564) (Planned), [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602) (Frozen), [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123) (Planned). When a feature is released, its rows and texts move into the sections above.
 
 #### Properties
 
@@ -221,6 +221,7 @@ Features: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-eng
 | 0.4.0 | `void` | [play_previous_track](#play_previous_track)(amount: `int` = 1) |
 | 0.4.0 | `void` | [play_track](#play_track)(index: `int`) |
 | 0.4.0 | `void` | [restart_track](#restart_track)() |
+| 0.4.0 | `bool` | [set_cached_video_stream](#set_cached_video_stream)(path: `String`) |
 | 0.4.0 | `void` | [transition_to](#transition_to)(stream: `VideoStream`, transition: `VideoStreamTransition` = null) |
 
 #### Property Descriptions
@@ -406,6 +407,40 @@ On invalid input: the same as in `finish_track()`.
 | `stream_changed` | Does not come between the films. `track_changed` does. |
 | `audio_track` | Counts for each film |
 | `get_video_texture()` | A new texture for every film, so use `target_texture` for surfaces |
+
+##### set_cached_video_stream
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123)
+
+`bool` **set_cached_video_stream**(path: `String`)
+
+Sets `stream` to the film at `path`, but only when its resource is in memory already. Returns `true` when it was set. Else it returns `false` and changes nothing.
+
+On invalid input: every other path gives `false`, without an error. That is a file that is not loaded, a missing one, an empty path, an unknown `uid://`, or a resource that is no `VideoStream`. On `true` it is the same as setting `stream`: what plays stops, also when it is the same film. Call `play()` after it. On `false` the old film plays on.
+
+- **The film file:** the resource holds only the path of the film. The file itself is opened when the film is set, as with `stream`. If it is missing by then, the engine prints an error.
+- **Loaded:** the file counts while something still holds it: a node, a variable, a preloaded list. While its load runs in the background it does not count. Once the load is complete it does, also before `load_threaded_get()`.
+- **Path:** as for `load()`: `res://`, a `uid://`, `films/menu.ogv`, or an own prefix. Upper and lower case count, on Windows too.
+- **Not to be confused with:** `load()`, which reads the resource when it is not in memory, and [`ResourceLoader.get_cached_ref()`](https://docs.godotengine.org/en/stable/classes/class_resourceloader.html#class-resourceloader-method-get-cached-ref), which gives the resource without setting it.
+
+**GDScript**
+```gdscript
+# The film behind the menu. Without it, the still picture stays.
+if $Backdrop.set_cached_video_stream("res://films/menu.ogv"):
+	$Backdrop.play()
+```
+
+**C#**
+```csharp
+var backdrop = GetNode<VideoStreamPlayer>(path: "Backdrop");
+if (backdrop.SetCachedVideoStream(path: "res://films/menu.ogv"))
+{
+    backdrop.Play();
+}
+```
 
 ##### transition_to
 > [!IMPORTANT]
