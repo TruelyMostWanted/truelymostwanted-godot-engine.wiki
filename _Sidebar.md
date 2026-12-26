@@ -284,8 +284,9 @@
 </details>
 
 <details>
-<summary><b>Physics</b> (1)</summary>
+<summary><b>Physics</b> (2)</summary>
 
+- [Collision Chunks](Collision-Chunks)
 - [Physics intersect rays](Physics-Intersect-Rays)
 
 </details>
@@ -347,8 +348,9 @@
 # Class Reference
 
 <details>
-<summary><b>2D and physics</b> (13)</summary>
+<summary><b>2D and physics</b> (14)</summary>
 
+- [CollisionChunk2D](Class-CollisionChunk2D)
 - [Mask2D](Class-Mask2D)
 - [PhysicsDirectSpaceState2D](Class-PhysicsDirectSpaceState2D)
 - [PhysicsDirectSpaceState3D](Class-PhysicsDirectSpaceState3D)

@@ -55,6 +55,9 @@ Build 2D worlds, tile maps and rays. Choose a guide below.
 <tr>
 <td colspan="2"><b><a href="Physics-Intersect-Rays">Physics intersect rays</a></b><br>Cast many rays with one call to <code>intersect_rays_into()</code> on <code>PhysicsDirectSpaceState3D</code> or <code>PhysicsDirectSpaceState2D</code>.</td>
 </tr>
+<tr>
+<td colspan="2"><b><a href="Collision-Chunks">Collision Chunks</a></b><br>Merge many single static walls into one collider, so physics has less to do.</td>
+</tr>
 </table>
 
 ## Coming in 0.4.0
@@ -62,7 +65,7 @@ Build 2D worlds, tile maps and rays. Choose a guide below.
 - [Share painted tile cells between TileMapLayers](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786)
 - [Add a path graph node for free paths in 2D](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933)
 - [Draw thousands of Y-sorted sprites with one node](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/932)
-- [Support merging static 2D colliders into chunks](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934)
+- [Support merging static 2D colliders into chunks](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934) · Guide: [Collision Chunks](Collision-Chunks)
 - [Support sending many draw commands to the GPU as one batch](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/935)
 
 [Home](Home) · Previous topic: [Languages](Topic-Languages) · Next topic: [User Interface](Topic-User-Interface)
