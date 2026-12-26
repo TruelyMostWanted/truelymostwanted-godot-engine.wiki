@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958)
 
 A player lands a crazy jump and wants to send it to a friend. Here a jump game gets a record key. Related: [ClipRecorderServer](Class-ClipRecorderServer), [ClipRecordingOptions](Class-ClipRecordingOptions), [Screenshots](Screenshots), [WebM video](WebM-Video).

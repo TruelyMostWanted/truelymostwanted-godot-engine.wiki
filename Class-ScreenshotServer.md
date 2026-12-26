@@ -114,7 +114,7 @@ public override void _UnhandledInput(InputEvent @event)
 
 ### Version 0.4.0
 
-Features: [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959) (Released), [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958) (Planned). When a feature is released, its rows and texts move into the sections above.
+Features: [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959) (Released), [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958) (Released). When a feature is released, its rows and texts move into the sections above.
 
 #### Screenshot Overlays
 
@@ -153,7 +153,7 @@ Guide: [Screenshot Overlays](Screenshot-Overlays).
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958)
 
 [ClipRecorderServer](Class-ClipRecorderServer) records clips of the game. No call of this class changes.
