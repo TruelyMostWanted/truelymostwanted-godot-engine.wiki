@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **LAST UPDATED IN:** -<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#934](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934)
 
 **Inherits:** [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html)
@@ -118,7 +118,7 @@ Emitted after the chunk was built: at the start, after [bake](#bake), and after 
 ### bake_polygons
 `bool` **bake_polygons**
 
-If `true`, a visible `Polygon2D` directly below a static body counts as a shape too. Use it for walls that are only painted. Grass in front of a wall would become solid as well, so it is off by default. The group of the static body counts. If the painted polygon itself is in a group, the wall stays single. On invalid input: a polygon with fewer than three points is ignored.
+If `true`, a visible `Polygon2D` directly below a static body counts as a shape too. Use it for walls that are only painted. Grass in front of a wall would become solid as well, so it is off by default. The group of the static body counts. If the painted polygon itself is in a group, the wall stays single. Changed in the game, it takes effect with the next [bake](#bake). On invalid input: a polygon with fewer than three points is ignored.
 
 ### collider_groups
 `Array[StringName]` **collider_groups**

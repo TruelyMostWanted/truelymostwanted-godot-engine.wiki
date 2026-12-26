@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#934](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934)
 
 A collision chunk merges many single walls into one collider, so physics has less to do. You keep building with single walls. This page does it for a castle. Every name is explained in [[Class-CollisionChunk2D]].
@@ -38,9 +38,7 @@ A collision chunk merges many single walls into one collider, so physics has les
 
 ## Where you see it
 
-![Sketch of the 2D view: walls without a chunk, merged, with a door that stays single, an empty area and a chunk that is switched off](images/Collision-Chunks/viewport-states.png)
-
-<!-- chapter 3: screenshot images/Collision-Chunks/castle.png -->
+![The 2D view: a castle of 23 walls as 4 shapes, a door and a rock stay single](images/Collision-Chunks/merged.png)
 
 ## Data model and files
 
@@ -64,7 +62,7 @@ For a large level, put several chunks side by side. A wall on the border belongs
 
 Select the chunk. The inspector shows how many shapes are left and which walls stayed single. A click on a name selects the wall.
 
-![Sketch of the inspector with numbers and reasons, and of the warning in the Scene dock](images/Collision-Chunks/inspector-and-warnings.png)
+![The inspector: shapes left, and the walls that stayed single with the reason](images/Collision-Chunks/inspector.png)
 
 | Reason | What you can do |
 |---|---|
@@ -88,9 +86,7 @@ A step on wood sounds different from a step on stone. Your walls are in groups f
 2. Click "Add Element" for each group and type its name, here `wood` and `stone`. The field suggests the global groups of the project.
 3. Each group gets a color in the view. The inspector shows its walls and shapes.
 
-![Sketch of the view with an empty list, with two groups, with a group that is not listed, and of a hit in the game](images/Collision-Chunks/groups-viewport.png)
-
-![Sketch of the inspector with two groups, with a misspelled name, and of the warning in the Scene dock](images/Collision-Chunks/groups-inspector.png)
+![Two groups: each has its color in the view and its walls and shapes in the inspector](images/Collision-Chunks/groups.png)
 
 - Walls without a group are merged as before.
 - A wall in a group that is not in the list stays single, also a wall in two listed groups.
@@ -283,8 +279,6 @@ void Level::build_wall(const Vector2 &p_at) {
 }
 ```
 
-![Sketch of a game with visible collision shapes: merged walls, a bomb breaks one, the chunk without it](images/Collision-Chunks/game-wall-breaks.png)
-
 ### 7. Compare
 
 Turn off "Enabled" and run the game again. Every wall has its own collider then. Compare "Physics Process", and "Collision Pairs" of "Physics 2D", in the debugger under Monitors.
@@ -305,11 +299,9 @@ Turn off "Enabled" and run the game again. Every wall has its own collider then.
 
 The C++ examples above reach the chunk with `is_class()`, `set()` and `call()`. godot-cpp knows `CollisionChunk2D` by name only if you regenerate `extension_api.json` with this engine.
 
-<!-- chapter 3: embed of the C++ example -->
-
 ## Example
 
-<!-- chapter 3: link to the folder collision_chunks in the test project -->
+The folder [collision-chunks](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/unit-test-projects/collision-chunks) of the test project has the castle in GDScript and C#.
 
 ## Further
 
@@ -322,4 +314,13 @@ The C++ examples above reach the chunk with `is_class()`, `set()` and `call()`. 
 
 ## Measurements
 
-<!-- chapter 3: 720 walls with 100 and 400 characters, single and merged; time of bake(); 1, 4 and 12 groups -->
+Windows, editor build with C#, no window, 2026-12-26. The times vary a lot from run to run.
+
+| Case | Expected | Measured |
+|---|---|---|
+| `move_and_slide()` of 100 characters, 720 single walls | 3.0 to 3.1 ms | 3.77 and 3.81 ms |
+| The same with chunks | 1.9 ms up to the single walls | 2.92 and 2.73 ms |
+| `bake()` of 720 walls against a `TileMapLayer`, median of 5 runs | at most 1.5 times | 0.98 times (0.78 to 1.50) |
+| 400 characters, 1 group | baseline | 11.72 and 11.42 ms |
+| 400 characters, 4 groups | at most 10 % more | 10.95 and 11.33 ms |
+| 400 characters, 12 groups | at most 10 % more | 10.83 and 12.29 ms |
