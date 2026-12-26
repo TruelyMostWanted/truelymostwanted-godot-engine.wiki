@@ -82,7 +82,7 @@ Every change emits `changed`. Change it from the main thread only. It works the 
 ### add_point
 `int` **add_point**(position: `Vector2`, weight_scale: `float` = `1.0`)
 
-Adds a point without connections and returns its number. On invalid input: a position or weight that is not a finite number, or a weight below 0, gives an error and returns -1.
+Adds a point without connections and returns its number. On invalid input: a position or weight that is not a finite number, or a weight below 0, gives an error and returns -1. When all numbers up to 2147483647 are used, it gives an error and returns -1 too.
 
 ### are_points_connected
 `bool` **are_points_connected**(id: `int`, to_id: `int`, bidirectional: `bool` = `true`) const
@@ -159,7 +159,7 @@ Moves the point. On invalid input: an unknown number, or a position that is not 
 
 Sets how slow the way to this point is. 1.0 is normal, 3.0 counts as three times the length. On invalid input: an unknown number, a value below 0, or one that is not a finite number, gives an error and changes nothing.
 
-Keep weights at 1.0 or more. With less, the search may miss the cheapest way, as in `AStar2D`.
+[PathGraph2D.get_global_path](Class-PathGraph2D#get_global_path) finds the cheapest way with every weight. A weight near 0 makes the search slower.
 
 ## Decisions
 
