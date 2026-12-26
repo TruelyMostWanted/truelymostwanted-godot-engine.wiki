@@ -32,13 +32,11 @@ A color token is a name such as `ink` with a color for light, dark and high cont
 
 The same game in light, dark and high contrast:
 
-![Sketch of the game in three looks: map, trees, river and menu change together](images/Color-Tokens/game-looks.png)
+![The game in light, dark and high contrast: map, trees, river and menu change together](images/Color-Tokens/game-looks-screenshot.png)
 
 The colors are in **Project > Project Settings > Colors**:
 
-![Sketch of the tab Colors: the resource, the preview and a table with one row per name](images/Color-Tokens/project-settings-colors.png)
-
-<!-- chapter 3: screenshot images/Color-Tokens/colors-tab.png -->
+![The tab Colors: the resource, the preview and a table with one row per name](images/Color-Tokens/colors-tab.png)
 
 ## Data model and files
 
