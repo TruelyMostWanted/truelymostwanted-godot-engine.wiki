@@ -27,7 +27,9 @@ Maps objects, typed arrays, typed dictionaries and resources to plain values and
 &emsp;3.9\. [try_to_values](#try_to_values)<br>
 &emsp;3.10\. [unregister_converter](#unregister_converter)<br>
 &emsp;3.11\. [values_to_tables](#values_to_tables)<br>
-4\. [Guides](#guides)
+4\. [Guides](#guides)<br>
+5\. [Planned Changes](#planned-changes)<br>
+&emsp;5.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -126,3 +128,18 @@ Turns an `Array` of records into flat tables: a dictionary of table name to rows
 ## Guides
 
 - No guide yet.
+
+## Planned Changes
+
+### Version 0.4.0
+
+Features: [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919) (Frozen). When a feature is released, its rows and texts move into the sections above.
+
+#### Feature #919
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919)
+
+- **[tables_to_values](#tables_to_values):** with `key`, it returns a dictionary of records keyed by it, also when the tables were made without a key.

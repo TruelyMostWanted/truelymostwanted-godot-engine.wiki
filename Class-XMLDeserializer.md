@@ -25,7 +25,9 @@ Reads XML text or files as objects and values.
 &emsp;3.7\. [try_deserialize_from_file_into](#try_deserialize_from_file_into)<br>
 &emsp;3.8\. [try_deserialize_into](#try_deserialize_into)<br>
 4\. [Example](#example)<br>
-5\. [Guides](#guides)
+5\. [Guides](#guides)<br>
+6\. [Planned Changes](#planned-changes)<br>
+&emsp;6.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -88,3 +90,18 @@ var items = XmlDeserializer.DeserializeFromFile("user://items.xml", typeof(Item[
 ## Guides
 
 - [Data tables](Data-Tables)
+
+## Planned Changes
+
+### Version 0.4.0
+
+Features: [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919) (Frozen). When a feature is released, its rows and texts move into the sections above.
+
+#### Feature #919
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919)
+
+- **List types:** for an array or dictionary type, a top element with attributes and no child element is no list and gives `ERR_INVALID_DATA`; the target stays as it was.
