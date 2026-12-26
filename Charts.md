@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937)
 
 Charts show data in a running game: as lines, areas, bars, points, a pie, a ring or a radar chart. This page builds the result screen of a trading match, then shows live data and a chart the player changes. Names are explained in [[Class-Chart]], [[Class-AxisChart]], [[Class-LineChart]], [[Class-BarChart]], [[Class-ScatterChart]], [[Class-PieChart]], [[Class-RadarChart]], [[Class-ChartSeries]], [[Class-ChartAxis]], [[Class-ChartLegend]] and [[Class-LineChartEdit]].
