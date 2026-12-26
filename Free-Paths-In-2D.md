@@ -42,9 +42,7 @@ Draw roads into a 2D scene and let units find the way on them, without tiles. Th
 
 Select a `PathGraph2D`, and the 2D view shows its toolbar and the graph. Green is open, deeper green is slow, red with a cross is closed. An arrow marks a one-way road.
 
-![Sketch of the 2D view: a village with roads, the toolbar and a selected point](images/Free-Paths-In-2D/editor-2d-view.png)
-
-<!-- chapter 3: screenshot images/Free-Paths-In-2D/village.png -->
+![The 2D view with the toolbar, a one-way road, a closed point and its weight](images/Free-Paths-In-2D/editor-2d-view.png)
 
 ## Data model and files
 
@@ -76,7 +74,7 @@ Select a `PathGraph2D`, and the 2D view shows its toolbar and the graph. Green i
 
 A click on a connection puts a new point into it. That is how a crossroads comes later.
 
-![Sketch of the steps: empty node, adding a point, splitting a connection, one-way, closed and slow point](images/Free-Paths-In-2D/editor-steps.png)
+![A point put into a connection with one click](images/Free-Paths-In-2D/editor-steps.png)
 
 Deleted the wrong point? Undo works for every step. To use the graph in other scenes, save it as `village_roads.tres` with the menu of "Graph" in the inspector.
 
@@ -90,7 +88,7 @@ Deleted the wrong point? Undo works for every step. To use the graph in other sc
 
 Choose "Preview Path" and click a start and an end. With Alt+click it works in every mode.
 
-![Sketch of the preview: a way over the bridge, and the text for a place that cannot be reached](images/Free-Paths-In-2D/editor-preview.png)
+![The preview of a way from Start to End](images/Free-Paths-In-2D/editor-preview.png)
 
 ### 4. Let the guard walk
 
@@ -197,7 +195,7 @@ The guard now takes the cliff. On his way back he cannot jump up, so he takes th
 
 To watch it, turn on "Visible Paths" in the Debug menu and run the game:
 
-![Sketch of the running game: the bridge is closed and the guard takes the cliff](images/Free-Paths-In-2D/game-visible-paths.png)
+![The running game with "Visible Paths": the bridge is closed and the guard takes the cliff](images/Free-Paths-In-2D/game-visible-paths.png)
 
 ### 6. If there is no way
 
