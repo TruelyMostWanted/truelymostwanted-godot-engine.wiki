@@ -66,7 +66,7 @@ The band is a child of the path and follows every point you move.
 3. Choose `belt.png` as "Texture". It lies once from start to end.
 4. Set "Texture Mode" to Tile and "Width" to 64. Now plate follows plate.
 
-![Sketch of the shapes: once, repeated, width and color, closed, bends](images/Texture-Paths/band-shapes.png)
+![The shapes of a band: once, repeated, width and color, closed, bends and corners](images/Texture-Paths/band-shapes-v2.png)
 
 For a ring, put the last point on the first one: the plates fit without a seam. A click on the belt selects it in the 2D view, and one path can have several bands.
 
@@ -197,7 +197,7 @@ The belt is a picture and does not push bodies. For that, give a `StaticBody2D` 
 3. Move the node up by 0.03 m, so that it does not flicker on the ground.
 4. To let the rails lean in a bend, turn the tilt of a point of the path.
 
-![Sketch of the 3D view with rails, the inspector and the Scene dock](images/Texture-Paths/editor-3d-view.png)
+![The 3D view with selected rails, the Inspector and the Scene dock](images/Texture-Paths/editor-3d-view-v2.png)
 
 **GDScript**
 ```gdscript
