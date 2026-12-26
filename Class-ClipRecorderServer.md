@@ -112,7 +112,7 @@ Stops the clip and removes its file. It also works while the clip is being saved
 
 `int` **get_dropped_frame_count**() const
 
-How many pictures of the running clip, or of the last one, were left out because writing was too slow. A slow device does not slow the game down, and the clip keeps its speed. A warning is printed after the clip if it is more than 0. On the web it is always 0 for a WebM. No input is invalid.
+How many pictures of the running clip, or of the last one, were left out because writing was too slow or because they arrived after a newer one was written. A slow device does not slow the game down, and the clip keeps its speed. A warning is printed after the clip if it is more than 0. On the web it is always 0 for a WebM. No input is invalid.
 
 ### get_recording_length
 
