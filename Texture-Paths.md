@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954)
 
 A texture path is a picture that follows a path: a conveyor belt, rails, an electric line. You draw the path once, and everything on it stays together. Related: [[Class-TexturePath2D]], [[Class-TexturePath3D]], [[Audio-Spectrum-Texture]].
