@@ -293,7 +293,7 @@ A static `Callable` bound to a node crashed the game while it closed (exit code 
 
 #### Store data field after field, with Apache Parquet as a new format
 
-**State:** 🔵 Frozen · **ClassRef:** [`ParquetDeserializer`](Class-ParquetDeserializer), [`ParquetOptions`](Class-ParquetOptions), [`ParquetReader`](Class-ParquetReader), [`ParquetSerializer`](Class-ParquetSerializer), [`ParquetWriter`](Class-ParquetWriter) · **Guide:** [Compact table files](Compact-Table-Files) · **Issue:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`ParquetDeserializer`](Class-ParquetDeserializer), [`ParquetOptions`](Class-ParquetOptions), [`ParquetReader`](Class-ParquetReader), [`ParquetSerializer`](Class-ParquetSerializer), [`ParquetWriter`](Class-ParquetWriter) · **Guide:** [Compact table files](Compact-Table-Files) · **Issue:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916) · **PR:**
 
 <a href="Compact-Table-Files"><img src="images/Compact-Table-Files/tables-dock-parquet.png" alt="Tables dock with a Parquet file" width="100%"></a>
 
