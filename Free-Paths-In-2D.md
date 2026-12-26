@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933)
 
 Draw roads into a 2D scene and let units find the way on them, without tiles. This page builds a village with a guard, a bridge and a ford. Every name is explained in [[Class-PathGraph2D]] and [[Class-WaypointGraph2D]].
