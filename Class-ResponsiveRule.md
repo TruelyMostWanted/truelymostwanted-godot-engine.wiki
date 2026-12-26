@@ -105,14 +105,16 @@ Pixels between two lines. It only matters with [wrap](#wrap). Every negative num
 - `void set_min_aspect_ratio(value: float)`
 - `float get_min_aspect_ratio()`
 
-The rule applies from this ratio of width to height on. It is the ratio of the visible picture, not of the container. 1.0 is a square, a desktop has about 1.78, an upright phone about 0.45.
+The rule applies from this ratio of width to height on. It is the ratio of the visible picture, the window without its black bars, not of the container. 1.0 is a square, a desktop has about 1.78, an upright phone about 0.45.
 
 | Where | Ratio of |
 |---|---|
 | Window without black bars | the window |
-| Window with black bars, such as the stretch aspect `keep` | the picture without the bars, exactly as the project sets it |
+| Window with black bars | `Window.content_scale_size`, exactly |
 | `SubViewport` | the `SubViewport` |
 | 2D editor | the window size in the project settings |
+
+There are bars only with a stretch mode. With the aspect `keep` the ratio never changes. `keep_width` has bars only in a window wider than the project, `keep_height` only in a narrower one, `ignore` only with the stretch `integer`.
 
 On invalid input: a negative number, `NAN` or `INF` gives an error and changes nothing.
 

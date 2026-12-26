@@ -77,7 +77,7 @@ Set its own values, such as `direction`, for the smallest screen. Then add [rule
 | Both limits of a rule are reached and its content fits | this rule |
 | Several rules fit | the largest `min_width`, then the largest `min_aspect_ratio`, then the upper one in the list |
 | No rule fits | the own values of the container, also if their content does not fit. A rule never changes them |
-| The size changes | the layout changes at most once per new size |
+| The content changes at the same size | the rules are checked again. A layout without room is always left, and one that was left is not taken again in the same frame |
 | A scroll bar makes the width swing around a limit | the narrower layout stays until the container gets a third width |
 | One container is inside another | the outer one decides first, then the inner one by the width it got, both in the same frame |
 | A child has "Expand" or `flex_basis` | both work along the direction: a width in a row, a height in a column |
@@ -116,7 +116,7 @@ Returns the rule that applies now, and `null` if the own values of the container
 
 Emitted when another rule applies, after the children have their new places. `rule` is `null` when the own values of the container count again. It also comes when a rule applies for the first time, and not while the container is hidden.
 
-If your script changes children here, the container checks its rules again, at most once.
+If your script changes children here, the container checks its rules again. A layout without room is always left. One that was left is not taken again in the same frame while the size stays the same, so a script cannot make it go on forever.
 
 ## Decisions
 
