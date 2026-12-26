@@ -603,7 +603,7 @@ One call records the running game as WebM with sound or as GIF, while the player
 
 #### Add a node that draws thousands of Y-sorted sprites
 
-**State:** 🔵 Frozen · **ClassRef:** [`PlacedSprites`](Class-PlacedSprites), [`SpriteLayer`](Class-SpriteLayer), [`SpriteSet`](Class-SpriteSet), [`SpriteSetEntry`](Class-SpriteSetEntry) · **Guide:** [Free Sprites](Free-Sprites) · **Issue:** [#932](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/932) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`PlacedSprites`](Class-PlacedSprites), [`SpriteLayer`](Class-SpriteLayer), [`SpriteSet`](Class-SpriteSet), [`SpriteSetEntry`](Class-SpriteSetEntry) · **Guide:** [Free Sprites](Free-Sprites) · **Issue:** [#932](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/932) · **PR:**
 
 A `SpriteLayer` draws thousands of sprites at free positions, for example a forest with an army. Each one is sorted by its feet with tiles and other nodes, exact to 1 pixel. A `SpriteSet` says what can be drawn, and `PlacedSprites` says what stands where. A dock places and scatters them, each sprite can play its own animation, and parts of the map can be turned off.
 
