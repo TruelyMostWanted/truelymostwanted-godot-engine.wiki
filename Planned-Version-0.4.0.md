@@ -704,7 +704,7 @@ The guide [Skill trees, quests and recipes](Skill-Trees-Quests-And-Recipes) show
 
 #### Send many draw commands to the GPU as one batch
 
-**State:** 🔵 Frozen · **ClassRef:** [`CanvasItem`](Class-CanvasItem) · **Guide:** [Draw Batches](Draw-Batches) · **Issue:** [#935](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/935) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`CanvasItem`](Class-CanvasItem) · **Guide:** [Draw Batches](Draw-Batches) · **Issue:** [#935](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/935) · **PR:**
 
 <a href="Draw-Batches"><img src="images/Draw-Batches/game-star-map.png" alt="Sketch of a star map without and with a batch, and of text between the shapes" width="100%"></a>
 
