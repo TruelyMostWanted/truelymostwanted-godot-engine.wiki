@@ -342,10 +342,11 @@
 </details>
 
 <details>
-<summary><b>Display and performance</b> (4)</summary>
+<summary><b>Display and performance</b> (5)</summary>
 
 - [Viewport registry](Viewport-Registry)
 - [Screenshots](Screenshots)
+- [Screenshot Overlays](Screenshot-Overlays)
 - [Record Clips](Record-Clips)
 - [Performance recorder](Performance-Recorder)
 
@@ -742,11 +743,12 @@
 </details>
 
 <details>
-<summary><b>Screens and progress</b> (8)</summary>
+<summary><b>Screens and progress</b> (9)</summary>
 
 - [LoadingScreen](Class-LoadingScreen)
 - [ProgressBarServer](Class-ProgressBarServer)
 - [ProgressBarStyle](Class-ProgressBarStyle)
+- [ScreenshotOverlayServer](Class-ScreenshotOverlayServer)
 - [ScreenshotServer](Class-ScreenshotServer)
 - [SplashScreen](Class-SplashScreen)
 - [TransitionScreen](Class-TransitionScreen)

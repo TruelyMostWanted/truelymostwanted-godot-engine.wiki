@@ -525,7 +525,7 @@ Put a GIF or an animated PNG into your project and it moves: in menus, on sprite
 
 #### Add info overlays to screenshots (version, date, system info)
 
-**State:** 🔵 Frozen · **ClassRef:** [`ScreenshotOverlayServer`](Class-ScreenshotOverlayServer) · **Guide:** [Screenshot Overlays](Screenshot-Overlays) · **Issue:** [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`ScreenshotOverlayServer`](Class-ScreenshotOverlayServer) · **Guide:** [Screenshot Overlays](Screenshot-Overlays) · **Issue:** [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959) · **PR:**
 
 Screenshots of the [screenshot server](Screenshots) can show where they come from: application title, engine version, CPU, GPU, RAM, date and time. You choose a box or one line and one of the four corners, or use your own scene. This is the base of a "Report a problem" feature.
 

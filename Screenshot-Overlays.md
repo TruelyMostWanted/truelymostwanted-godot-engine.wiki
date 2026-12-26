@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959)
 
 A player sends you a picture of a bug. With an overlay, the picture itself says which version, level and graphics card it was. The lines are only in the saved file, never on the screen. This page adds them to a farm game. Every name is explained in [ScreenshotOverlayServer](Class-ScreenshotOverlayServer).
@@ -451,7 +451,7 @@ godot-cpp knows `ScreenshotServer` and `ScreenshotOverlayServer` by name only if
 
 ## Example
 
-The farm with all steps from above.
+The farm with all steps from above, in GDScript and C#: [minimal-test-projects/screenshot-overlays](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/screenshot-overlays).
 
 ## Further
 

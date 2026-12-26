@@ -114,13 +114,13 @@ public override void _UnhandledInput(InputEvent @event)
 
 ### Version 0.4.0
 
-Features: [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959) (Frozen), [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958) (Planned). When a feature is released, its rows and texts move into the sections above.
+Features: [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959) (Released), [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958) (Planned). When a feature is released, its rows and texts move into the sections above.
 
 #### Screenshot Overlays
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959)
 
 Two methods can write info lines into the picture, such as version, date and level. [ScreenshotOverlayServer](Class-ScreenshotOverlayServer) draws them, as a box, as one line or with a scene of your own. No name and no parameter changes.
