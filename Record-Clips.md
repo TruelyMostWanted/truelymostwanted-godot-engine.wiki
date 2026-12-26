@@ -345,7 +345,7 @@ The whole script is in the folder `record-clips/` of the [test project](https://
 | "A recording is running already" | Second start, or still saving | Wait for `recording_saved` |
 | "Use .webm or .gif" | Wrong ending | Change it |
 | "Cannot write", `recording_failed` | Disk full or folder not writable | Free space. No half file stays |
-| "Pictures were left out" | Writing too slow, clip is saved | Lower **Max Height** or frame rate |
+| "Pictures were left out" | Writing too slow, or a picture came after a newer one. The clip is saved | If it happens often: lower **Max Height** or frame rate |
 | `ERR_UNAVAILABLE` | Headless, Movie Maker on, no WebM in the build, or web WebM of a `SubViewport` | Take GIF or the window |
 | Silent clip, or dots | GIF has no sound and 256 colors; or the game was muted | Take WebM |
 
