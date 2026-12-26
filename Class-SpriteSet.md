@@ -45,12 +45,11 @@ The list of what a [SpriteLayer](Class-SpriteLayer) can draw.
 
 ## Description
 
-A person, an elephant, a mouse: every figure is one entry. It works like a `TileSet`, but without a grid, so each entry keeps its own size.
+Every figure is one entry: a person, an elephant, a mouse. It works like a `TileSet` without a grid, so each entry keeps its own size.
 
 Placed sprites remember the number of their entry. So an entry can get another image, name or size at any time, and all its sprites follow. Several layers can share one `SpriteSet`.
 
 It works the same on all platforms and on the web. While a layer shows it, change it only on the main thread.
-
 
 ## Properties
 
@@ -104,12 +103,12 @@ Returns an entry. On invalid input: an unknown number returns `null`, without an
 ### get_entry_ids
 `PackedInt32Array` **get_entry_ids**() const
 
-Returns all numbers, the smallest first. Takes no input, so nothing can be invalid.
+Returns all numbers, the smallest first. Nothing can be invalid.
 
 ### has_entry
 `bool` **has_entry**(id: `int`) const
 
-Returns `true` if there is an entry with this number. On invalid input: there is none, every number may be asked.
+Returns `true` if there is an entry with this number. No number is invalid.
 
 ### remove_entry
 `void` **remove_entry**(id: `int`)
@@ -129,7 +128,7 @@ $Trees.sprite_set = preload("res://nature.tres")
 
 ### What happens to 300 trees when their entry is deleted?
 
-They stay, but nothing is drawn. Adding the entry again with the same number brings them back. (decided by the agent, 2026-12-20)
+They stay, but are not drawn. Adding the entry again with the same number brings them back. (decided by the agent, 2026-12-20)
 
 ```gdscript
 sprites.remove_entry(4)

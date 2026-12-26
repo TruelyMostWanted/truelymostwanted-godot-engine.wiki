@@ -62,18 +62,12 @@ Draws thousands of sprites at free positions, each sorted by Y with tiles and ot
 
 ## Description
 
-It is the counterpart of [TileMapLayer](Class-TileMapLayer) for figures without a grid. Use it for forests, stones, crowds and units. A figure that needs a script, a collision or child nodes stays a node of its own, and both are sorted together.
+The counterpart of [TileMapLayer](Class-TileMapLayer) for figures without a grid: forests, stones, crowds and units. A figure that needs a script, a collision or child nodes stays a node of its own, and both are sorted together.
 
-**Order.** The parent needs `y_sort_enabled` too, as with a `TileMapLayer`. Sprites whose feet are in the same row of pixels are drawn together. So the order towards other nodes is exact to 1 pixel, and exact on whole pixels. In a layer that is turned, the order follows its own Y axis.
-
-**Speed.** Sprites that stand still cost almost nothing. When one moves, its rows are filled again. So put trees into one layer and soldiers into another, under the same parent. Use one image file for as many entries as possible, because each change of the image costs a draw call.
-
-**Quadrants.** The map is divided into rectangles of the size of `first_quadrant`. A quadrant that is off is not drawn. A sprite belongs to the quadrant where it stands and is hidden as a whole. Its animation goes on.
-
-If the project setting `rendering/2d/snap/snap_2d_transforms_to_pixel` is on, every sprite is drawn on whole pixels.
-
-It works on all platforms and on the web, without threads. Use the node on the main thread only.
-
+- **Order:** the parent must sort too, see [y_sort_enabled](#y_sort_enabled).
+- **Speed:** sprites that stand still cost almost nothing. When one moves, its rows are filled again. So put trees and soldiers into two layers under the same parent. Each change of the image file costs a draw call, so let many entries share one.
+- **Whole pixels:** every sprite is drawn on them if the project setting `rendering/2d/snap/snap_2d_transforms_to_pixel` is on.
+- **Platforms:** all, also the web, without threads. Use the node on the main thread only.
 
 ## Properties
 
@@ -117,14 +111,16 @@ Emitted when an animation that plays once shows its last frame to the end. The s
 - `void set_animation_time(value: float)`
 - `float get_animation_time()`
 
-The clock of all animations in this layer, in seconds. It starts at 0 when the layer enters the scene tree and stands still while the node is paused. It is not saved. For a save game with running animations, keep it next to the sprites and set it again. On invalid input: `NAN` or infinity changes nothing, with an error.
+The clock of all animations in this layer, in seconds. It starts at 0 when the layer enters the scene tree and stands still while the node is paused. It is not saved. For a save game with running animations, keep it next to the sprites and set it again. A value past the end of an animation that plays once shows its last frame without [animation_finished](#animation_finishedsprite-int), also later. On invalid input: `NAN` or infinity changes nothing, with an error.
 
 ### disabled_quadrants
 `Array[Vector2i]` **disabled_quadrants** = `[]`
 - `void set_disabled_quadrants(value: Array[Vector2i])`
 - `Array[Vector2i] get_disabled_quadrants()`
 
-The quadrants that are off. The getter returns a sorted copy, so assign the array again after a change. On invalid input: double entries are kept once.
+The quadrants that are off, so they are not drawn. A sprite belongs to the quadrant where it stands and is hidden as a whole. Its animation goes on.
+
+The getter returns a sorted copy, so assign the array again after a change. Double entries are kept once. If one call of [set_quadrants_enabled](#set_quadrants_enabled) turned off more than 1024 x 1024 quadrants, only those where a sprite stands are listed and saved. Turn the block off again after loading.
 
 ### first_quadrant
 `Rect2` **first_quadrant** = `Rect2(0, 0, 1024, 1024)`
@@ -138,42 +134,46 @@ Place and size of the quadrant (0, 0), in pixels of the layer. All others follow
 - `void set_placed_sprites(value: PlacedSprites)`
 - `PlacedSprites get_placed_sprites()`
 
-What stands where. A new node gets an empty list of its own. Two layers with the same list show the same sprites. `null` draws nothing. Every value is valid.
+What stands where. A new node gets an empty list of its own. Two layers with the same list show the same sprites. `null` draws nothing.
 
 ### quadrant_flip_x
 `bool` **quadrant_flip_x** = `false`
 - `void set_quadrant_flip_x(value: bool)`
 - `bool is_quadrant_flip_x()`
 
-If `true`, the X numbers of the quadrants run the other way. Works like `TileSet.flip_x`. A change clears `disabled_quadrants`, as for `first_quadrant`. Every value is valid.
+If `true`, the X numbers of the quadrants run the other way. Works like `TileSet.flip_x`. A change clears `disabled_quadrants`, as for `first_quadrant`.
 
 ### quadrant_flip_y
 `bool` **quadrant_flip_y** = `false`
 - `void set_quadrant_flip_y(value: bool)`
 - `bool is_quadrant_flip_y()`
 
-If `true`, the Y numbers of the quadrants run the other way. Works like `TileSet.flip_y`. A change clears `disabled_quadrants`, as for `first_quadrant`. Every value is valid.
+If `true`, the Y numbers of the quadrants run the other way. Works like `TileSet.flip_y`. A change clears `disabled_quadrants`, as for `first_quadrant`.
 
 ### quadrant_swap_x_and_y_axis
 `bool` **quadrant_swap_x_and_y_axis** = `false`
 - `void set_quadrant_swap_x_and_y_axis(value: bool)`
 - `bool is_quadrant_swap_x_and_y_axis()`
 
-If `true`, X counts downwards and Y to the right. Works like `TileSet.swap_x_and_y_axis`. A change clears `disabled_quadrants`, as for `first_quadrant`. Every value is valid.
+If `true`, X counts downwards and Y to the right. Works like `TileSet.swap_x_and_y_axis`. A change clears `disabled_quadrants`, as for `first_quadrant`.
 
 ### sprite_set
 `SpriteSet` **sprite_set** = `null`
 - `void set_sprite_set(value: SpriteSet)`
 - `SpriteSet get_sprite_set()`
 
-What can be drawn. Without it the layer draws nothing, and the Scene dock shows a warning. Every value is valid.
+What can be drawn. Without it the layer draws nothing, and the Scene dock shows a warning.
 
 ### y_sort_enabled
 `bool` **y_sort_enabled** = `true`
 - `void set_y_sort_enabled(value: bool)`
 - `bool is_y_sort_enabled()`
 
-From `CanvasItem`, where the default is `false`. If `false`, nothing is sorted: the sprites lie in the order they were placed, and the layer is in front of or behind other nodes as a whole. Every value is valid.
+From `CanvasItem`, where the default is `false`. The parent needs it too, as with a `TileMapLayer`.
+
+Sprites whose feet are in the same row of pixels are drawn together. So the order towards other nodes is exact to 1 pixel, and exact on whole pixels. In a layer that is turned, the order follows its own Y axis.
+
+If `false`, nothing is sorted: the sprites lie in the order they were placed, and the layer is in front of or behind other nodes as a whole.
 
 ## Method Descriptions
 
@@ -185,7 +185,7 @@ Returns the quadrant of a position in the layer. With `Rect2(0, 0, 400, 250)`, t
 ### get_quadrant_rect
 `Rect2` **get_quadrant_rect**(quadrant: `Vector2i`) const
 
-Returns place and size of a quadrant, in pixels of the layer. On invalid input: there is none, every number may be asked.
+Returns place and size of a quadrant, in pixels of the layer. No number is invalid.
 
 ### get_sprite_at
 `int` **get_sprite_at**(position: `Vector2`) const
@@ -205,7 +205,7 @@ Returns all sprites whose image touches the rectangle, the ones at the back firs
 ### is_quadrant_enabled
 `bool` **is_quadrant_enabled**(quadrant: `Vector2i`) const
 
-Returns `true` if the quadrant is on. All are on at first. On invalid input: there is none, every number may be asked.
+Returns `true` if the quadrant is on. All are on at first. No number is invalid.
 
 ### play_sprite
 `void` **play_sprite**(sprite: `int`, animation: `StringName`)
@@ -215,7 +215,7 @@ Starts an animation from its first frame now, on the clock of this layer. The sp
 ### set_quadrant_enabled
 `void` **set_quadrant_enabled**(quadrant: `Vector2i`, enabled: `bool`)
 
-Turns one quadrant on or off. On invalid input: there is none, every number may be asked.
+Turns one quadrant on or off. No number is invalid.
 
 ### set_quadrants_enabled
 `void` **set_quadrants_enabled**(quadrants: `Rect2i`, enabled: `bool`)
@@ -225,7 +225,9 @@ Turns a block of quadrants on or off. `Rect2i(0, 0, 4, 4)` are 16 quadrants. On 
 ### set_sprite_animation_speed
 `void` **set_sprite_animation_speed**(sprite: `int`, speed: `float`)
 
-Sets how fast one sprite plays its animations, as a factor on the speed in `SpriteFrames`, like `speed_scale` of `AnimatedSprite2D`. `0.5` is half as fast. `0` lets it stand still, and it goes on from there with the next speed. The picture does not jump. If several layers share the sprites, the speed counts in all of them, but the picture can jump in a layer with another [animation_time](#animation_time). Read it with [PlacedSprites.get_sprite_animation_speed](Class-PlacedSprites#get_sprite_animation_speed). On invalid input: an unknown sprite, a negative speed, `NAN` or infinity changes nothing, with an error.
+Sets how fast one sprite plays its animations, as a factor on the speed in `SpriteFrames`, like `speed_scale` of `AnimatedSprite2D`. `0` lets it stand still, and it goes on from there with the next speed. The picture does not jump.
+
+If several layers share the sprites, the speed counts in all of them, but the picture can jump in a layer with another [animation_time](#animation_time). Read it with [PlacedSprites.get_sprite_animation_speed](Class-PlacedSprites#get_sprite_animation_speed). On invalid input: an unknown sprite, a negative speed, `NAN` or infinity changes nothing, with an error.
 
 ## Decisions
 
@@ -249,25 +251,13 @@ $World.y_sort_enabled = true  # parent of Trees, Ground and Player
 
 The layer, because it has the clock. `PlacedSprites` only stores when it began. (decided by the agent, 2026-12-20)
 
-```gdscript
-$Army.play_sprite(soldier, &"attack")
-```
-
 ### Can one soldier walk slower than the others?
 
 Yes, with a factor per sprite on top of the speed in `SpriteFrames`. The layer sets it, because it needs its clock to keep the picture from jumping. (decided by me, 2026-12-20)
 
-```gdscript
-$Army.set_sprite_animation_speed(soldier, 0.5)  # poisoned
-```
-
 ### Why can the speed not be negative?
 
 A sprite only stores when its animation began. Backwards, an animation that plays once would have to begin at its end, which needs a rule of its own. (decided by the agent, 2026-12-20)
-
-```gdscript
-$Army.set_sprite_animation_speed(soldier, -1.0)  # error, nothing changes
-```
 
 ### What are the calls for quadrants named?
 
@@ -288,11 +278,7 @@ $Shadow.animation_time = $Army.animation_time
 
 ### Does a large elephant get cut at the edge of a quadrant?
 
-No. It belongs to the quadrant where its feet are and is hidden as a whole. (decided by the agent, 2026-12-20)
-
-```gdscript
-$Trees.set_quadrant_enabled($Trees.get_quadrant_at(position), false)
-```
+No, see [disabled_quadrants](#disabled_quadrants). (decided by the agent, 2026-12-20)
 
 ## Example
 **GDScript**

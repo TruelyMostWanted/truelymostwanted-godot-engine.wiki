@@ -56,7 +56,6 @@ The list of what stands where, for one or more [SpriteLayer](Class-SpriteLayer) 
 
 ## Responsibility
 
-
 - **Does:** holds each sprite with its position, entry, animation, speed, flip and color, and tells its layers about changes.
 - **Does not:** know how an entry looks (that is [SpriteSet](Class-SpriteSet)), and does not draw, keep the time or hide quadrants (that is [SpriteLayer](Class-SpriteLayer)).
 - **Used by:** `SpriteLayer.placed_sprites`, the Sprite Layer dock, scripts, save games.
@@ -64,17 +63,15 @@ The list of what stands where, for one or more [SpriteLayer](Class-SpriteLayer) 
 
 ## Description
 
+Every sprite has a number, which `add_sprite()` returns. Keep it to move, change or remove the sprite later. It is never given to a second sprite of the same list.
 
-Every sprite has a number, which `add_sprite()` returns. Keep it to move, change or remove the sprite later. A number is never given to a second sprite of the same list.
+All changes of one frame reach the layers together. For many sprites, use `add_sprites()` and `set_sprite_positions()`.
 
-All changes of one frame reach the layers together. For many sprites, use the calls with lists: `add_sprites()` and `set_sprite_positions()`.
+Every scene that starts gets its own copy, see [resource_local_to_scene](#resource_local_to_scene).
 
-Each time a scene starts, it gets its own copy, as with [TileMapCells](Class-TileMapCells). So a felled tree stands again when the level starts again. Switch `resource_local_to_scene` off when two running scenes must show the same sprites.
-
-Without a layer, you can fill the list in a background thread. Once a layer in the scene tree shows it, change it only on the main thread. It works the same on all platforms. The web export does it without threads.
+Without a layer, you can fill the list in a background thread. Once a layer in the scene tree shows it, change it only on the main thread. It works the same on all platforms, on the web without threads.
 
 ## Properties
-
 
 | Version | Type | Name |
 |---|---|---|
@@ -82,7 +79,6 @@ Without a layer, you can fill the list in a background thread. Once a layer in t
 | 0.4.0 | `PackedByteArray` | [sprite_data](#sprite_data) = `PackedByteArray()` |
 
 ## Methods
-
 
 | Version | Return | Signature |
 |---|---|---|
@@ -111,20 +107,18 @@ Without a layer, you can fill the list in a background thread. Once a layer in t
 
 ## Signals
 
-
 ### changed()
 
 From `Resource`. Emitted once at the end of a frame in which sprites changed, however many they were. Layers do not need it, they follow on their own.
 
 ## Property Descriptions
 
-
 ### resource_local_to_scene
 `bool` **resource_local_to_scene** = `true`
 - `void set_local_to_scene(value: bool)`
 - `bool is_local_to_scene()`
 
-From `Resource`, where the default is `false`. If `true`, every scene that starts gets its own copy, shared by the layers of that scene. If `false`, all running scenes use the same sprites. Every value is valid.
+From `Resource`, where the default is `false`. If `true`, every scene that starts gets its own copy, shared by the layers of that scene, as with [TileMapCells](Class-TileMapCells). So a felled tree stands again when the level starts again. If `false`, all running scenes use the same sprites.
 
 ### sprite_data
 `PackedByteArray` **sprite_data** = `PackedByteArray()`
@@ -134,7 +128,6 @@ From `Resource`, where the default is `false`. If `true`, every scene that start
 All sprites as bytes, for files and save games. Assigning it replaces all sprites. An empty array removes them all. On invalid input: cut off data or an unknown format changes nothing, with an error.
 
 ## Method Descriptions
-
 
 ### add_sprite
 `int` **add_sprite**(position: `Vector2`, entry: `int`, animation: `StringName` = &"", start_time: `float` = 0.0)
@@ -149,7 +142,7 @@ Adds one sprite per position, all with the same entry, and returns their numbers
 ### clear
 `void` **clear**()
 
-Removes all sprites. Takes no input, so nothing can be invalid.
+Removes all sprites. Nothing can be invalid.
 
 ### get_sprite_animation
 `StringName` **get_sprite_animation**(sprite: `int`) const
@@ -164,7 +157,7 @@ Returns how fast the sprite plays its animation, as a factor on the speed in `Sp
 ### get_sprite_count
 `int` **get_sprite_count**() const
 
-Returns how many sprites there are. Takes no input, so nothing can be invalid.
+Returns how many sprites there are. Nothing can be invalid.
 
 ### get_sprite_entry
 `int` **get_sprite_entry**(sprite: `int`) const
@@ -174,7 +167,7 @@ Returns the number of the entry. On invalid input: an unknown sprite returns `-1
 ### get_sprite_ids
 `PackedInt32Array` **get_sprite_ids**() const
 
-Returns the numbers of all sprites, the one placed first at the start. Takes no input, so nothing can be invalid.
+Returns the numbers of all sprites, the one placed first at the start. Nothing can be invalid.
 
 ### get_sprite_modulate
 `Color` **get_sprite_modulate**(sprite: `int`) const
@@ -194,7 +187,7 @@ Returns the time at which its animation began, see [set_sprite_animation](#set_s
 ### has_sprite
 `bool` **has_sprite**(sprite: `int`) const
 
-Returns `true` if the sprite is in the list. On invalid input: there is none, every number may be asked.
+Returns `true` if the sprite is in the list. No number is invalid.
 
 ### is_sprite_flipped_h
 `bool` **is_sprite_flipped_h**(sprite: `int`) const
@@ -214,7 +207,9 @@ Removes a sprite. On invalid input: an unknown sprite changes nothing, with an e
 ### set_sprite_animation
 `void` **set_sprite_animation**(sprite: `int`, animation: `StringName`, start_time: `float` = 0.0)
 
-Sets the animation and the time at which it began, in seconds of [SpriteLayer.animation_time](Class-SpriteLayer#animation_time). Different times keep a forest from moving in step, negative ones are fine. The speed of the sprite stays as it is. At speed 0, `start_time` is the place in the animation where the sprite stands still. In a running game, [SpriteLayer.play_sprite](Class-SpriteLayer#play_sprite) is easier. An animation that the entry does not have is stored, and the sprite plays the one of its entry. On invalid input: an unknown sprite, `NAN` or infinity changes nothing, with an error.
+Sets the animation and the time at which it began, in seconds of [SpriteLayer.animation_time](Class-SpriteLayer#animation_time). Different times keep a forest from moving in step, negative ones are fine. In a running game, [SpriteLayer.play_sprite](Class-SpriteLayer#play_sprite) is easier.
+
+The speed of the sprite stays as it is. At speed 0, `start_time` is the place in the animation where the sprite stands still. An animation that the entry does not have is stored, and the sprite plays the one of its entry. On invalid input: an unknown sprite, `NAN` or infinity changes nothing, with an error.
 
 ### set_sprite_entry
 `void` **set_sprite_entry**(sprite: `int`, entry: `int`)
@@ -248,14 +243,9 @@ Moves many sprites in one call, the first sprite to the first position and so on
 
 ## Decisions
 
-
 ### What is the class called?
 
 `PlacedSprites`, because it holds the sprites that are placed. It is the counterpart of `TileMapCells`. (decided by me, 2026-12-20)
-
-```gdscript
-$Trees.placed_sprites = preload("res://forest.tres")
-```
 
 ### Is a number used again?
 
@@ -270,13 +260,9 @@ army.has_sprite(soldier)  # false, for ever
 
 With one call. 5,000 single calls from a script take longer than the sorting. (decided by the agent, 2026-12-20)
 
-```gdscript
-army.set_sprite_positions(soldiers, positions)
-```
-
 ### Can a sprite be turned or scaled?
 
-Not yet. My notes name position, entry, animation, start time, flip and color. A second entry with another `size` helps in a few cases. (decided by the agent, 2026-12-20)
+Not yet. A second entry with another `size` helps in a few cases. (decided by the agent, 2026-12-20)
 
 ```gdscript
 small_tree.size = Vector2(32, 48)

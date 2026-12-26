@@ -46,12 +46,11 @@ One thing that a [SpriteLayer](Class-SpriteLayer) can draw, for example a tree.
 
 Give it an image in `texture`, or animations in `sprite_frames`. An image can be a whole file or an `AtlasTexture` that shows a part of a sheet.
 
-Its name in the dock and for [SpriteSet.find_entry](Class-SpriteSet#find_entry) is `resource_name`, which every resource has.
+Its name in the dock and for [SpriteSet.find_entry](Class-SpriteSet#find_entry) is `resource_name`.
 
-By default the figure stands in the middle of its lower edge. So a large and a small figure stand on the same ground, and the one further down the screen is in front.
+By default the figure stands in the middle of its lower edge. So large and small figures stand on the same ground, and the one further down the screen is in front.
 
 It works the same on all platforms and on the web.
-
 
 ## Properties
 
@@ -85,7 +84,7 @@ The animation of sprites that name none of their own. If `sprite_frames` does no
 - `void set_material(value: Material)`
 - `Material get_material()`
 
-The material of all sprites of this entry. `null` uses the one of the layer. Sprites with different materials cost extra draw calls. Every value is valid.
+The material of all sprites of this entry. `null` uses the one of the layer. Sprites with different materials cost extra draw calls.
 
 ### origin_ratio
 `Vector2` **origin_ratio** = `Vector2(0.5, 1)`
@@ -106,27 +105,27 @@ The size in pixels. If `x` or `y` is 0, the size of the image is used. On invali
 - `void set_sprite_frames(value: SpriteFrames)`
 - `SpriteFrames get_sprite_frames()`
 
-The animations. If it is set, `texture` is not drawn. The speed of each animation (`get_animation_speed()`, in frames per second), the duration of each frame (`get_frame_duration()`) and the loop mode (`get_animation_loop_mode()`) come from here. So it looks the same as an `AnimatedSprite2D` with `speed_scale` 1. A single sprite plays faster or slower with [SpriteLayer.set_sprite_animation_speed](Class-SpriteLayer#set_sprite_animation_speed). Every value is valid.
+The animations. If it is set, `texture` is not drawn. Speed (`get_animation_speed()`, in frames per second), duration of each frame (`get_frame_duration()`) and loop mode (`get_animation_loop_mode()`) come from here. So it looks the same as an `AnimatedSprite2D` with `speed_scale` 1. A single sprite plays faster or slower with [SpriteLayer.set_sprite_animation_speed](Class-SpriteLayer#set_sprite_animation_speed).
 
 ### texture
 `Texture2D` **texture** = `null`
 - `void set_texture(value: Texture2D)`
 - `Texture2D get_texture()`
 
-The image. Without an image and without animations, the sprites of this entry are not drawn. Every value is valid.
+The image. Without an image and without animations, the sprites of this entry are not drawn.
 
 ### y_sort_origin
 `int` **y_sort_origin** = `0`
 - `void set_y_sort_origin(value: int)`
 - `int get_y_sort_origin()`
 
-Moves the line that decides what is in front, in pixels down from the feet. The same as `y_sort_origin` of a tile. Every number is valid.
+Moves the line that decides what is in front, in pixels down from the feet. The same as `y_sort_origin` of a tile.
 
 ## Decisions
 
 ### Where does a figure stand by default?
 
-In the middle of its lower edge. Most images are drawn that way, so most entries need no setting. (decided by the agent, 2026-12-20)
+In the middle of its lower edge, because most images are drawn that way. (decided by the agent, 2026-12-20)
 
 ```gdscript
 entry.origin_ratio = Vector2(0.5, 0.5)  # a coin that lies in the middle of its image
@@ -135,11 +134,6 @@ entry.origin_ratio = Vector2(0.5, 0.5)  # a coin that lies in the middle of its 
 ### Where is the name of an entry?
 
 In `resource_name`. Every resource has it already, and a second name would only confuse. (decided by the agent, 2026-12-20)
-
-```gdscript
-tree.resource_name = "tree"
-print(sprites.find_entry("tree"))
-```
 
 ### How do I take a part of a sheet?
 
