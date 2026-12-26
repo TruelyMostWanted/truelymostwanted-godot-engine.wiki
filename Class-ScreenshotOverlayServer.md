@@ -205,9 +205,23 @@ Draws the lines on `image` and changes it. It does not look at [enabled](#enable
 ### get_value
 `String` **get_value**(name: `String`) const
 
-Returns one value as text, for a script in your [scene](#scene), see [Screenshot Overlays](Screenshot-Overlays). `name` is a placeholder without braces, such as `"gpu"`, or the name of a line of the game, such as `"Level"`. While a picture is made, all calls give the same values as the picture.
+Returns one value as text, for a script in your [scene](#scene). `name` is a placeholder without braces, such as `"gpu"`, or the name of a line of the game, such as `"Level"`. While a picture is made, all calls give the same values as the picture.
 
 On invalid input: an unknown name gives an empty text, without an error.
+
+**GDScript**
+```gdscript
+func _ready() -> void:
+	$WebIcon.visible = ScreenshotOverlayServer.get_value("os") == "Web"
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    GetNode<TextureRect>(path: "WebIcon").Visible = ScreenshotOverlayServer.GetValue(name: "os") == "Web";
+}
+```
 
 ### line_remove
 `void` **line_remove**(name: `String`)
