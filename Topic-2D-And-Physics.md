@@ -64,7 +64,7 @@ Build 2D worlds, tile maps and rays. Choose a guide below.
 
 - [Share painted tile cells between TileMapLayers](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786)
 - [Add a path graph node for free paths in 2D](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933)
-- [Draw thousands of Y-sorted sprites with one node](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/932)
+- [Draw thousands of Y-sorted sprites with one node](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/932) · Guide: [Free Sprites](Free-Sprites)
 - [Support merging static 2D colliders into chunks](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934) · Guide: [Collision Chunks](Collision-Chunks)
 - [Support sending many draw commands to the GPU as one batch](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/935)
 

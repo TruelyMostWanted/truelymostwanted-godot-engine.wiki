@@ -270,7 +270,7 @@
 </details>
 
 <details>
-<summary><b>2D and tile maps</b> (9)</summary>
+<summary><b>2D and tile maps</b> (10)</summary>
 
 - [Sprite sheet](Sprite-Sheet)
 - [TileSet Coordinate Axes](TileSet-Coordinate-Axes)
@@ -281,6 +281,7 @@
 - [Mask2D](Mask2D)
 - [2D rendering performance](2D-Rendering-Performance)
 - [World-space progress bars](World-Space-Progress-Bars)
+- [Free Sprites](Free-Sprites)
 
 </details>
 
@@ -353,7 +354,7 @@
 # Class Reference
 
 <details>
-<summary><b>2D and physics</b> (14)</summary>
+<summary><b>2D and physics</b> (18)</summary>
 
 - [CollisionChunk2D](Class-CollisionChunk2D)
 - [Mask2D](Class-Mask2D)
@@ -363,6 +364,10 @@
 - [PhysicsIntersectRaysResult3D](Class-PhysicsIntersectRaysResult3D)
 - [PhysicsRayQueryParameters2D](Class-PhysicsRayQueryParameters2D)
 - [PhysicsRayQueryParameters3D](Class-PhysicsRayQueryParameters3D)
+- [PlacedSprites](Class-PlacedSprites)
+- [SpriteLayer](Class-SpriteLayer)
+- [SpriteSet](Class-SpriteSet)
+- [SpriteSetEntry](Class-SpriteSetEntry)
 - [SpriteSheet](Class-SpriteSheet)
 - [TileMapLayer](Class-TileMapLayer)
 - [TileMapPathGraph](Class-TileMapPathGraph)
