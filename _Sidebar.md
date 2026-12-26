@@ -2,7 +2,8 @@
 
 **[Features overview](Features-Overview)**
 
-**[Planned: Version 0.4.0](Planned-Version-0.4.0)**
+**[Planned: Version 0.4.0](Planned-Version-0.4.0)**<br>
+**[Planned: Version 0.5.0](Planned-Version-0.5.0)**
 
 # Workflows
 

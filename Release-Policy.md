@@ -48,6 +48,7 @@ The stage names apply from version 0.4.0 on. Earlier releases keep their names, 
 
 | Truely | Godot base | Published |
 |---|---|---|
+| 0.5.0 | 4.8 | not released, planned ([plan](Planned-Version-0.5.0)) |
 | 0.4.0 | 4.8 | not released, in development ([plan](Planned-Version-0.4.0)) |
 | [0.3.3](Whats-New-0.3.3) | 4.8 | 2026-12-19 |
 | [0.3.2](Whats-New-0.3.2) | 4.8 RC 3 | 2026-12-10 |

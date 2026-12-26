@@ -34,9 +34,8 @@ After [Version 0.3.3](Whats-New-0.3.3)
 &emsp;2.11\. [Physics (2D and 3D)](#physics-2d-and-3d)<br>
 &emsp;2.12\. [Rendering (2D and 3D)](#rendering-2d-and-3d)<br>
 &emsp;2.13\. [GUI](#gui)<br>
-&emsp;2.14\. [Editor](#editor)<br>
-&emsp;2.15\. [Parameters](#parameters)<br>
-&emsp;2.16\. [Tests](#tests)<br>
+&emsp;2.14\. [Parameters](#parameters)<br>
+&emsp;2.15\. [Tests](#tests)<br>
 3\. [Feature Descriptions](#feature-descriptions)<br>
 &emsp;3.1\. [Core](#core-1)<br>
 &emsp;3.2\. [File formats](#file-formats-1)<br>
@@ -51,9 +50,8 @@ After [Version 0.3.3](Whats-New-0.3.3)
 &emsp;3.11\. [Physics (2D and 3D)](#physics-2d-and-3d-1)<br>
 &emsp;3.12\. [Rendering (2D and 3D)](#rendering-2d-and-3d-1)<br>
 &emsp;3.13\. [GUI](#gui-1)<br>
-&emsp;3.14\. [Editor](#editor-1)<br>
-&emsp;3.15\. [Parameters](#parameters-1)<br>
-&emsp;3.16\. [Tests](#tests-1)<br>
+&emsp;3.14\. [Parameters](#parameters-1)<br>
+&emsp;3.15\. [Tests](#tests-1)<br>
 4\. [Later ideas](#later-ideas)
 <!-- /toc -->
 
@@ -102,8 +100,6 @@ After [Version 0.3.3](Whats-New-0.3.3)
 - [#955](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955) [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions)
 - [#1239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1239) [Add an `EventPad` that sends events](#add-an-eventpad-that-sends-events)
 - [#3010](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3010) [Add `AudioStreamTransitionArea2D` and 3D that change the music of a place](#add-audiostreamtransitionarea2d-and-3d-that-change-the-music-of-a-place)
-- [#930](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/930) [Add playback of `.mid` files](#add-playback-of-mid-files)
-- [#956](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/956) [Add MIDI output to devices](#add-midi-output-to-devices)
 
 ### Images
 
@@ -160,10 +156,6 @@ After [Version 0.3.3](Whats-New-0.3.3)
 - [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946) [Add a `BitmaskEdit` control for bit flags](#add-a-bitmaskedit-control-for-bit-flags)
 - [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) [Add a range slider with two handles](#add-a-range-slider-with-two-handles)
 - [#3047](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3047) [Add `RefTextureRect` to set a texture by its path](#add-reftexturerect-to-set-a-texture-by-its-path)
-
-### Editor
-
-- [#957](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/957) [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock)
 
 ### Parameters
 
@@ -495,22 +487,6 @@ The player walks out of the rain into a city: the city music comes in, the rain 
 
 ---
 
-#### Add playback of `.mid` files
-
-**State:** ⏸️ On hold, not part of 0.4.0 · **ClassRef:** · **Guide:** · **Issue:** [#930](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/930) · **PR:**
-
-Play `.mid` files. It needs a SoundFont synthesizer.
-
----
-
-#### Add MIDI output to devices
-
-**State:** ⏸️ On hold, not part of 0.4.0 · **ClassRef:** · **Guide:** · **Issue:** [#956](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/956) · **PR:**
-
-Send MIDI to devices. MIDI input exists as `InputEventMIDI`, the output is missing.
-
----
-
 ### Images
 
 #### Add support for animated PNG (APNG) and GIF
@@ -839,16 +815,6 @@ A slider with two handles, as shops use it to filter by price: the range goes fr
 An inventory slot has to show an item, and the save file only knows the path of its image. [`RefTextureRect`](Class-RefTextureRect) is a `TextureRect` with one more property, `texture_path`: set it and the image is there at once, read it to know which file is shown.
 
 - It does not load in the background or from the internet.
-
----
-
-### Editor
-
-#### Add a `PianoRoll` control and a read-only MIDI dock
-
-**State:** ⏸️ On hold, not part of 0.4.0 · **ClassRef:** · **Guide:** · **Issue:** [#957](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/957) · **PR:**
-
-A `PianoRoll` control and a read-only MIDI dock in the editor. Nice to have.
 
 ---
 

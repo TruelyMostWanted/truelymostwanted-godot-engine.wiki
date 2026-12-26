@@ -39,6 +39,7 @@ Choose what you want to work on. Each topic opens a page with its guides.
 
 | Version | What it brings |
 |---|---|
+| [0.5.0](Planned-Version-0.5.0) | Planned, cannot be downloaded yet |
 | [0.4.0](Planned-Version-0.4.0) | Planned, cannot be downloaded yet |
 | [0.3.3](Whats-New-0.3.3) | The current version |
 | Older | [0.3.2](Whats-New-0.3.2) · [0.3.1](Whats-New-0.3.1) · [0.3.0](Whats-New-0.3.0) · [0.2.2](Whats-New-0.2.2) · [0.2.1](Whats-New-0.2.1) · [0.2.0](Whats-New-0.2.0) · [0.1.0](Whats-New-0.1.0) |
