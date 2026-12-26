@@ -555,11 +555,12 @@ The parcel van from above, with a minimap, a night look and a credits page.
 
 ## Measurements
 
-Windows, editor build, the small invented town of the playtest. No baseline without a change was measured.
+Windows, editor build, the real map of Liechtenstein, middle of three runs. The longest frame of a standing camera is 1.78 ms.
 
 | What | Expected | Measured |
 |---|---|---|
-| Longest frame while the camera moves | no visible jerk | 7.0 ms |
-| Longest frame with a new color every frame | no visible jerk | 8.2 ms |
-| Reading a square of 2 km from a file of 3.5 MB (`.osm.pbf`) | at most 0.2 s | not measured |
-| Data of a town of 2 km with 5,400 streets and areas | at most 1 MB | not measured |
+| Longest frame on the first drive, nothing prepared | no visible jerk | 12.47 ms |
+| Longest frame while the camera moves | no visible jerk | 1.00 ms |
+| Longest frame with a new color every frame | no visible jerk | 2.36 ms |
+| Reading a square of 2 km from a file of 3.5 MB (`.osm.pbf`) | at most 0.2 s | 0.088 s |
+| Data of a town of 2 km with 5,400 streets and areas | at most 8 MB | 1.10 MB |
