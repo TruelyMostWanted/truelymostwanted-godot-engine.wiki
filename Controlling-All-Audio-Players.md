@@ -48,7 +48,7 @@ The tab "Audio Players" of the debugger shows what plays:
 
 ![Sketch of the Audio Players tab: playing only, all players, filtered, no hit, nothing plays, too many players and no game](images/Controlling-All-Audio-Players/debugger-audio-players.png)
 
-<!-- chapter 3: screenshot images/Controlling-All-Audio-Players/audio-players-tab.png -->
+![The Audio Players tab of the running game: five players with path, state, stream, bus, position and volume](images/Controlling-All-Audio-Players/audio-players-tab.png)
 
 ## Data model and files
 
@@ -342,4 +342,11 @@ The engine already has a class `Cutscene`, so the C# and the C++ class have anot
 
 ## Measurements
 
-<!-- chapter 3: finding by name against find_children() -->
+Windows, editor build, headless, 1,000 players among 10,000 nodes. Median of 5 runs.
+
+| What | Expected | Measured |
+|---|---|---|
+| Find by name, against `find_children()` | at most 0.2 times | 0.046 times (26 us, 560 us) |
+| 1,000 players enter the tree, against before | at most 1.1 times | 0.99 times |
+| Frame time with the debugger, tab hidden, against before | same within the noise | 1.01 times |
+| Messages of the game while the tab is hidden | 0 | 0 |
