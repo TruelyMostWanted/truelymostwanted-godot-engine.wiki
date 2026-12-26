@@ -5,7 +5,7 @@
 > **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
 
-Large tables become small [Apache Parquet](https://parquet.apache.org/) files, one field of a large file loads alone, and you change single values without a script or without writing the file again. Related: [Binary Layout](Binary-Layout), [Data Tables](Data-Tables), [ParquetSerializer](Class-ParquetSerializer), [ParquetReader](Class-ParquetReader), [BinaryLayout](Class-BinaryLayout#planned-changes).
+Large tables become small [Apache Parquet](https://parquet.apache.org/) files, one field of a large file loads alone, and you change single values without a script or without writing the file again. Related: [Binary Layout](Binary-Layout), [Data Tables](Data-Tables). The classes are listed under [Further](#further).
 
 <!-- toc -->
 **Contents**
@@ -54,7 +54,7 @@ The same log of 100,000 items with 9 fields, measured in [#917](https://github.c
 
 ## Where you see it
 
-The Tables dock opens `.parquet` files. You can look, filter and sort, and change the file with **Edit Mode**, see [step 5](#5-change-a-parquet-file-in-the-editor).
+The Tables dock opens `.parquet` files, to look, filter, sort and [change them](#5-change-a-parquet-file-in-the-editor).
 
 ![Tables dock with a Parquet file](images/Compact-Table-Files/tables-dock-parquet.png)
 
@@ -83,7 +83,7 @@ public partial class DroppedItem : Resource
 }
 ```
 
-The same three records in the two binary orders. Both files have the same size.
+Three records in the two binary orders:
 
 ```text
 Record after record:  Sword 3 10 | Bow 7 15 | Axe 1 12
@@ -112,7 +112,7 @@ private void SaveDrops()
 }
 ```
 
-The file knows its names and types, so there is no layout to keep. A `DataTable` works the same way: pass the table instead of the list. The file is packed with zstd; `compression` of [ParquetOptions](Class-ParquetOptions#compression) also offers gzip or none.
+A `DataTable` works the same way: pass the table instead of the list. The file is packed with zstd, see [compression](Class-ParquetOptions#compression).
 
 ### 2. Load it
 
@@ -139,7 +139,7 @@ A value that is missing in the file keeps the default of the class: here `level`
 
 ### 3. Draw a chart from one column
 
-The names and prices are not read.
+Only the levels are read.
 
 **GDScript**
 ```gdscript
@@ -197,8 +197,6 @@ ParquetDeserializer.DeserializeFromFileInto(path: "user://drops.parquet", target
 
 ### 5. Change a Parquet file in the editor
 
-A price in the log is wrong, or you want a new column.
-
 1. Click `drops.parquet` in the FileSystem dock. The Tables dock shows it in pages.
 2. Press **Edit Mode**.
 3. Change cells. Add, duplicate or delete rows. Right-click a column title to rename the column, delete it or give it another type. **+ Column** adds one.
@@ -210,7 +208,7 @@ A price in the log is wrong, or you want a new column.
 - **Nothing is written before you save.** The dock keeps your changes of all pages. Changed cells are yellow, new rows green.
 - **Save writes the whole file again**, first as `drops.parquet.tmp`. If it fails or you cancel it, the old file and your changes are still there. The disk needs room for both files.
 - **Memory:** saving holds one group of records (65,536 by default) and your changes, never the whole file.
-- **Group size:** the file remembers how many records one group holds, and Save keeps that number. A file that does not say it gets groups of at least 65,536 records, or as large as its largest group if it has several.
+- **Group size:** Save keeps the one of the file, see [ParquetWriter](Class-ParquetWriter#which-group-size-has-a-file-after-it-is-saved-again).
 - **Another type for a column:** the dock first counts the values that do not fit and asks. If you go on, they become empty.
 - **An empty cell** is a missing value, not 0.
 - After a save, undo starts anew.
@@ -218,9 +216,7 @@ A price in the log is wrong, or you want a new column.
 
 ### 6. Write a log that does not fit into memory
 
-The writer keeps one group of 65,536 records in memory. Name the columns first, so every record may leave some out.
-
-The file remembers this number, so the Tables dock saves it again with the same group size. Set another one with `ParquetOptions.records_per_group`.
+The writer keeps one group of 65,536 records in memory. For less memory, lower [records_per_group](Class-ParquetOptions#records_per_group). Name the columns first, so every record may leave some out.
 
 **GDScript**
 ```gdscript
@@ -318,11 +314,11 @@ You can also set **Order** in the inspector of a saved layout.
 
 ![Order in the inspector](images/Compact-Table-Files/inspector-order.png)
 
-**Keep layout and file together.** The file does not say which order it has. With the wrong order you get wrong values, often without an error. To change the order, read the file with the old layout and write it with the new one.
+**Keep layout and file together.** The file does not say its order, and the wrong one gives wrong values, often without an error. To change the order, read the file with the old layout and write it with the new one.
 
 ### 9. Overwrite one value of a binary file
 
-The bow costs 20 now. Every field has a fixed size, so the game writes only the bytes of this price.
+The bow costs 20 now. The game writes only the bytes of this price.
 
 **GDScript**
 ```gdscript
@@ -348,15 +344,15 @@ private void SetPrice(BinaryLayout layout, int index, int price)
 
 - Records count from 0, so the bow in the list above is record 1.
 - A value of the wrong type, a text that is too long or a record that is not there gives an error, and no byte changes.
-- There is no temp file. If the game crashes in this moment, this one value can be wrong, all others stay. For a save that must be whole, use `BinaryRecordSerializer`.
+- There is no temp file. If the game crashes in this moment, this one value can be wrong. For a save that must be whole, use `BinaryRecordSerializer`.
 - New or removed records need a new file.
 
 ### 10. Write and read Parquet in the editor
 
 - **Serialize As > Parquet** writes a list from the inspector into a file.
 - **Deserialize From** reads it back and shows first which columns fit your variables.
-- **Settings...** in Serialize As opens the Settings window that all formats share. For Parquet it holds **Compression** and **Records Per Group**, and below them the group **Mapping**, where you leave a variable out. The picture shows the two settings inside the dialog.
-- **Replace** or **Append** in Deserialize From, as for every format. Replace is selected each time the dialog opens: the value in the inspector becomes the content of the file. Append adds to what is there, and is not remembered. Ctrl+Z takes the whole load back in one step.
+- **Settings...** in Serialize As opens a window with **Compression**, **Records Per Group** and the group **Mapping**, where you leave a variable out. The picture shows the two settings inside the dialog.
+- **Replace** in Deserialize From puts the content of the file in place of the value, **Append** adds to it. Replace is selected each time the dialog opens. Ctrl+Z takes the whole load back in one step.
 
 ![Serialize As Parquet](images/Compact-Table-Files/serialize-as-parquet.png)
 
@@ -366,7 +362,7 @@ private void SetPrice(BinaryLayout layout, int index, int price)
 |---|---|
 | `"effects" is a list of objects` | Leave the variable out with `mapping.selection`, or use JSON or SQLite. |
 | `column "tags" holds nested values` | Name the other columns in `ParquetOptions.columns`. |
-| `column "price" uses the compression LZ4` | The same. The engine reads none, zstd and gzip. |
+| `column "price" uses the compression LZ4` | As above. The engine reads none, zstd and gzip. |
 | A banner in the Tables dock, Edit Mode is off | One column cannot be read. You can look at the others. |
 | `drops.parquet changed on disk` when you save | The file was written elsewhere. Undo your changes to read it again. |
 | `"item_name" in record 1: the text has 40 bytes, the field has 32` | Use a shorter text, or a larger field and a new file. |
