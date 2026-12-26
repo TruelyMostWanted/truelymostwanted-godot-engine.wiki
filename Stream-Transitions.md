@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
 Calm music turns into fight music when the player walks into the arena. An `AudioStreamTransition` says how: at once, both together, or one after the other. Every name is explained in [[Class-AudioStreamTransition]], [[Class-AudioStreamTransitionRule]], [[Class-AudioStreamTransitions]] and [[Class-AudioStreamPlayer]].

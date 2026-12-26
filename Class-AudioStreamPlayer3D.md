@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** Godot<br>
-> **LAST UPDATED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362) [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322) [!730](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/730)
+> **FEATURES:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362) [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322) [!730](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/730) [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
 **Inherits:** [Node3D](https://docs.godotengine.org/en/stable/classes/class_node3d.html)
 
@@ -16,6 +16,7 @@ Plays positional sound in 3D space.
 **Contents**
 
 1\. [Description](#description)<br>
+&emsp;1.1\. [Stream transitions](#stream-transitions)<br>
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
@@ -47,9 +48,10 @@ Plays positional sound in 3D space.
 &emsp;5.19\. [stream](#stream)<br>
 &emsp;5.20\. [stream_paused](#stream_paused)<br>
 &emsp;5.21\. [subtitle_path](#subtitle_path)<br>
-&emsp;5.22\. [unit_size](#unit_size)<br>
-&emsp;5.23\. [volume_db](#volume_db)<br>
-&emsp;5.24\. [volume_linear](#volume_linear)<br>
+&emsp;5.22\. [transitions](#transitions)<br>
+&emsp;5.23\. [unit_size](#unit_size)<br>
+&emsp;5.24\. [volume_db](#volume_db)<br>
+&emsp;5.25\. [volume_linear](#volume_linear)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [crossfade_to](#crossfade_to)<br>
 &emsp;6.2\. [fade_in](#fade_in)<br>
@@ -66,6 +68,7 @@ Plays positional sound in 3D space.
 &emsp;6.13\. [play](#play)<br>
 &emsp;6.14\. [seek](#seek)<br>
 &emsp;6.15\. [stop](#stop)<br>
+&emsp;6.16\. [transition_to](#transition_to)<br>
 7\. [Example](#example)<br>
 8\. [Guides](#guides)<br>
 9\. [Planned Changes](#planned-changes)<br>
@@ -81,6 +84,10 @@ By default, audio is heard from the camera position. This can be changed by addi
 See also [AudioStreamPlayer](Class-AudioStreamPlayer) to play a sound non-positionally.
 
 **Note:** Hiding an `AudioStreamPlayer3D` node does not disable its audio output. To temporarily disable an `AudioStreamPlayer3D`'s audio output, set `volume_db` to a very low value like `-100` (which isn't audible to human hearing).
+
+### Stream transitions
+
+[transition_to](#transition_to) and [transitions](#transitions) work as in [AudioStreamPlayer](Class-AudioStreamPlayer#stream-transitions). Guide: [Stream transitions](Stream-Transitions#9-change-a-sound-at-a-place).
 
 ## Properties
 
@@ -107,6 +114,7 @@ See also [AudioStreamPlayer](Class-AudioStreamPlayer) to play a sound non-positi
 | Godot | `AudioStream` | [stream](#stream) |
 | Godot | `bool` | [stream_paused](#stream_paused) = `false` |
 | 0.2.0 | `String` | [subtitle_path](#subtitle_path) = `""` |
+| 0.4.0 | `AudioStreamTransitions` | [transitions](#transitions) = `null` |
 | Godot | `float` | [unit_size](#unit_size) = `10.0` |
 | Godot | `float` | [volume_db](#volume_db) = `0.0` |
 | Godot | `float` | [volume_linear](#volume_linear) |
@@ -130,6 +138,7 @@ See also [AudioStreamPlayer](Class-AudioStreamPlayer) to play a sound non-positi
 | Godot | `void` | [play](#play)(from_position: `float` = `0.0`) |
 | Godot | `void` | [seek](#seek)(to_position: `float`) |
 | Godot | `void` | [stop](#stop)() |
+| 0.4.0 | `void` | [transition_to](#transition_to)(stream: `AudioStream`, transition: `AudioStreamTransition` = null) |
 
 ## Signals
 
@@ -330,6 +339,14 @@ If `true`, the playback is paused. You can resume it by setting `stream_paused` 
 
 Overrides [`AudioStream.subtitle_path`](Class-AudioStream#subtitle_path) of the `stream` for a [SubtitlePlayer](Class-SubtitlePlayer) that syncs with this player. If empty, the [SubtitlePlayer](Class-SubtitlePlayer) uses the subtitle of the stream. This is only a path: nothing is loaded until a [SubtitlePlayer](Class-SubtitlePlayer) uses it.
 
+### transitions
+
+`AudioStreamTransitions` **transitions** = `null`
+- `void set_transitions(value: AudioStreamTransitions)`
+- `AudioStreamTransitions get_transitions()`
+
+As in [AudioStreamPlayer](Class-AudioStreamPlayer#transitions), also on invalid input.
+
 ### unit_size
 `float` **unit_size** = `10.0`
 - `void set_unit_size(value: float)`
@@ -450,6 +467,12 @@ Sets the position from which audio will be played, in seconds.
 
 Stops the audio.
 
+### transition_to
+
+`void` **transition_to**(stream: `AudioStream`, transition: `AudioStreamTransition` = null)
+
+As in [AudioStreamPlayer](Class-AudioStreamPlayer#transition_to), also on invalid input. Both streams keep the place, the distance and the bus of the area. A new stream starts in the next physics frame, as with `play()`.
+
 ## Example
 
 **GDScript**
@@ -493,13 +516,7 @@ music->fade_in(2.0f);
 
 ### Version 0.4.0
 
-Features: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) (Frozen), [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Frozen), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen). When a feature is released, its rows and texts move into the sections above.
-
-#### Properties
-
-| Version | Type | Name |
-|---|---|---|
-| 0.4.0 | `AudioStreamTransitions` | [transitions](#transitions) = `null` |
+Features: [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Frozen), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen). When a feature is released, its rows and texts move into the sections above.
 
 #### Methods
 
@@ -512,21 +529,8 @@ Features: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engi
 | 0.4.0 | `void` | [play_previous_track](#play_previous_track)(amount: `int` = 1) |
 | 0.4.0 | `void` | [play_track](#play_track)(index: `int`) |
 | 0.4.0 | `void` | [restart_track](#restart_track)() |
-| 0.4.0 | `void` | [transition_to](#transition_to)(stream: `AudioStream`, transition: `AudioStreamTransition` = null) |
 
 #### Property Descriptions
-
-##### transitions
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
-
-`AudioStreamTransitions` **transitions** = `null`
-- `void set_transitions(value: AudioStreamTransitions)`
-- `AudioStreamTransitions get_transitions()`
-
-As in [AudioStreamPlayer](Class-AudioStreamPlayer#transitions), also on invalid input.
 
 #### Method Descriptions
 
@@ -661,25 +665,6 @@ On invalid input: the same as in `finish_track()`.
 - **Place:** both tracks keep the place, the distance and the bus of the area.
 
 Use them on the main thread. They work the same on all platforms, also on the web, where playlists are never played as samples.
-
-##### transition_to
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
-
-`void` **transition_to**(stream: `AudioStream`, transition: `AudioStreamTransition` = null)
-
-As in [AudioStreamPlayer](Class-AudioStreamPlayer#transition_to), also on invalid input. Both streams keep the place, the distance and the bus of the area. A new stream starts in the next physics frame, as with `play()`.
-
-#### Stream transitions
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
-
-[transition_to](#transition_to) and [transitions](#transitions) work as in [AudioStreamPlayer](Class-AudioStreamPlayer#stream-transitions). Guide: [Stream transitions](Stream-Transitions#9-change-a-sound-at-a-place).
 
 #### Next and previous track
 > [!IMPORTANT]

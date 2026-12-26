@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** Godot<br>
-> **LAST UPDATED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362) [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322) [!730](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/730)
+> **FEATURES:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362) [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322) [!730](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/730) [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
 **Inherits:** [Node](Class-Node)
 
@@ -16,6 +16,7 @@ A node for audio playback.
 **Contents**
 
 1\. [Description](#description)<br>
+&emsp;1.1\. [Stream transitions](#stream-transitions)<br>
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
@@ -37,8 +38,9 @@ A node for audio playback.
 &emsp;5.9\. [stream](#stream)<br>
 &emsp;5.10\. [stream_paused](#stream_paused)<br>
 &emsp;5.11\. [subtitle_path](#subtitle_path)<br>
-&emsp;5.12\. [volume_db](#volume_db)<br>
-&emsp;5.13\. [volume_linear](#volume_linear)<br>
+&emsp;5.12\. [transitions](#transitions)<br>
+&emsp;5.13\. [volume_db](#volume_db)<br>
+&emsp;5.14\. [volume_linear](#volume_linear)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [crossfade_to](#crossfade_to)<br>
 &emsp;6.2\. [fade_in](#fade_in)<br>
@@ -55,6 +57,7 @@ A node for audio playback.
 &emsp;6.13\. [play](#play)<br>
 &emsp;6.14\. [seek](#seek)<br>
 &emsp;6.15\. [stop](#stop)<br>
+&emsp;6.16\. [transition_to](#transition_to)<br>
 7\. [Example](#example)<br>
 8\. [Guides](#guides)<br>
 9\. [Planned Changes](#planned-changes)<br>
@@ -68,6 +71,12 @@ The `AudioStreamPlayer` node plays an audio stream non-positionally. It is ideal
 To use this node, `stream` needs to be set to a valid [AudioStream](Class-AudioStream) resource. Playing more than one sound at the same time is also supported, see `max_polyphony`.
 
 If you need to play audio at a specific position, use [AudioStreamPlayer2D](Class-AudioStreamPlayer2D) or [AudioStreamPlayer3D](Class-AudioStreamPlayer3D) instead.
+
+### Stream transitions
+
+[transition_to](#transition_to) changes to another stream as an [AudioStreamTransition](Class-AudioStreamTransition) describes it. It finds the transition in the list of the player, [transitions](#transitions), or in the list of the project. The tracks of an [AudioStreamPlaylist](Class-AudioStreamPlaylist#stream-transitions) use the same lists.
+
+`play()` uses no list and starts at once, as before. `crossfade_to()` and all other members stay as they are. Guide: [Stream transitions](Stream-Transitions).
 
 ## Properties
 
@@ -84,6 +93,7 @@ If you need to play audio at a specific position, use [AudioStreamPlayer2D](Clas
 | Godot | `AudioStream` | [stream](#stream) |
 | Godot | `bool` | [stream_paused](#stream_paused) = `false` |
 | 0.2.0 | `String` | [subtitle_path](#subtitle_path) = `""` |
+| 0.4.0 | `AudioStreamTransitions` | [transitions](#transitions) = `null` |
 | Godot | `float` | [volume_db](#volume_db) = `0.0` |
 | Godot | `float` | [volume_linear](#volume_linear) |
 
@@ -106,6 +116,7 @@ If you need to play audio at a specific position, use [AudioStreamPlayer2D](Clas
 | Godot | `void` | [play](#play)(from_position: `float` = `0.0`) |
 | Godot | `void` | [seek](#seek)(to_position: `float`) |
 | Godot | `void` | [stop](#stop)() |
+| 0.4.0 | `void` | [transition_to](#transition_to)(stream: `AudioStream`, transition: `AudioStreamTransition` = null) |
 
 ## Signals
 
@@ -232,6 +243,14 @@ If `true`, the sounds are paused. Setting `stream_paused` to `false` resumes all
 
 Overrides [`AudioStream.subtitle_path`](Class-AudioStream#subtitle_path) of the `stream` for a [SubtitlePlayer](Class-SubtitlePlayer) that syncs with this player. If empty, the [SubtitlePlayer](Class-SubtitlePlayer) uses the subtitle of the stream. This is only a path: nothing is loaded until a [SubtitlePlayer](Class-SubtitlePlayer) uses it.
 
+### transitions
+
+`AudioStreamTransitions` **transitions** = `null`
+- `void set_transitions(value: AudioStreamTransitions)`
+- `AudioStreamTransitions get_transitions()`
+
+The own list of this player. It is asked before the list of the project setting [`audio/transitions/default_list`](Class-AudioStreamTransitions#what-applies-when). A new list counts for the next change, and for a playlist from its next start on. On invalid input: `null` means that only the list of the project is asked.
+
 ### volume_db
 `float` **volume_db** = `0.0`
 - `void set_volume_db(value: float)`
@@ -351,6 +370,43 @@ Restarts all sounds to be played from the given `to_position`, in seconds. Does 
 
 Stops all sounds from this node.
 
+### transition_to
+
+`void` **transition_to**(stream: `AudioStream`, transition: `AudioStreamTransition` = null)
+
+Changes from the stream that plays to `stream`. With `null` as `transition`, the first of these is used:
+
+1. the rule for both streams in `transitions`
+2. the rule for both streams in the list of the project
+3. `default_transition` of `transitions`
+4. `default_transition` of the list of the project
+5. a crossfade of one second
+
+A rule of the project wins over the `default_transition` of the player, because it was written for these streams.
+
+What happens in each case:
+
+- **The old stream in a rule:** the stream that plays. If a fade out still waits for the next stream, it is the one that fades out. A playlist counts with its own file and with the track that plays.
+- **Nothing plays:** only rules without an old stream fit. The new stream starts at once and fades in, with `MODE_CUT` at full volume.
+- **The same stream again:** if `stream` plays or waits already, it goes on. If it was fading out, it gets loud again. To start it again, call `play()`.
+- **During another change:** everything that sounds starts from the volume it has and follows the new `transition`. With `MODE_CROSSFADE` and `MODE_CUT`, a stream that still fades out comes back where it is. With `MODE_FADE_OUT_IN`, all others get silent first.
+- **The old stream ends early:** the new one starts at once. `finished` is not emitted for the old one.
+- **Paused:** with `stream_paused` or a paused game, both streams and the change stand still, then go on from the same point. A change that starts in the pause waits until the player goes on. A player with `process_mode` Always is not paused.
+- **Other calls:** `play()`, `stop()`, `fade_in()`, `fade_out()`, `crossfade_to()` and setting `stream` drop a stream that waits. `seek()` keeps the change.
+
+What a script sees:
+
+| Name | During a change |
+|---|---|
+| `stream`, `stream_changed` | Change and signal come when the new stream starts, with `MODE_FADE_OUT_IN` after the fade out. |
+| `fade_finished` | Comes when the new stream is at full volume, also after a cut. |
+| `playing`, `playing_changed` | `playing` stays `true`. The signal comes only if nothing played before. |
+| `is_fading()` | `true` until the old stream is silent too. |
+
+If nothing has to change, there is no signal, so [do not wait for one](Stream-Transitions#7-know-when-it-is-done).
+
+On invalid input: `null` as `stream`, or a player outside the scene tree, gives an error. Nothing changes, and the old stream goes on.
+
 ## Example
 
 **GDScript**
@@ -394,13 +450,7 @@ music->fade_in(2.0f);
 
 ### Version 0.4.0
 
-Features: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) (Frozen), [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Frozen), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen). When a feature is released, its rows and texts move into the sections above.
-
-#### Properties
-
-| Version | Type | Name |
-|---|---|---|
-| 0.4.0 | `AudioStreamTransitions` | [transitions](#transitions) = `null` |
+Features: [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Frozen), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen). When a feature is released, its rows and texts move into the sections above.
 
 #### Methods
 
@@ -413,22 +463,8 @@ Features: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engi
 | 0.4.0 | `void` | [play_previous_track](#play_previous_track)(amount: `int` = 1) |
 | 0.4.0 | `void` | [play_track](#play_track)(index: `int`) |
 | 0.4.0 | `void` | [restart_track](#restart_track)() |
-| 0.4.0 | `void` | [transition_to](#transition_to)(stream: `AudioStream`, transition: `AudioStreamTransition` = null) |
 
 #### Property Descriptions
-
-##### transitions
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
-
-`AudioStreamTransitions` **transitions** = `null`
-- `void set_transitions(value: AudioStreamTransitions)`
-- `AudioStreamTransitions get_transitions()`
-
-The own list of this player. It is asked before the list of the project setting [`audio/transitions/default_list`](Class-AudioStreamTransitions#what-applies-when). A new list counts for the next change, and for a playlist from its next start on. On invalid input: `null` means that only the list of the project is asked.
 
 #### Method Descriptions
 
@@ -554,59 +590,6 @@ Plays the track that plays now again from its start. The old sound is silent wit
 - **Paused:** the call counts, and the track starts again when the sound goes on.
 
 On invalid input: the same as in `finish_track()`.
-
-##### transition_to
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
-
-`void` **transition_to**(stream: `AudioStream`, transition: `AudioStreamTransition` = null)
-
-Changes from the stream that plays to `stream`. With `null` as `transition`, the first of these is used:
-
-1. the rule for both streams in `transitions`
-2. the rule for both streams in the list of the project
-3. `default_transition` of `transitions`
-4. `default_transition` of the list of the project
-5. a crossfade of one second
-
-A rule of the project wins over the `default_transition` of the player, because it was written for these streams.
-
-What happens in each case:
-
-- **The old stream in a rule:** the stream that plays. If a fade out still waits for the next stream, it is the one that fades out. A playlist counts with its own file and with the track that plays.
-- **Nothing plays:** only rules without an old stream fit. The new stream starts at once and fades in, with `MODE_CUT` at full volume.
-- **The same stream again:** if `stream` plays or waits already, it goes on. If it was fading out, it gets loud again. To start it again, call `play()`.
-- **During another change:** everything that sounds starts from the volume it has and follows the new `transition`. With `MODE_CROSSFADE` and `MODE_CUT`, a stream that still fades out comes back where it is. With `MODE_FADE_OUT_IN`, all others get silent first.
-- **The old stream ends early:** the new one starts at once. `finished` is not emitted for the old one.
-- **Paused:** with `stream_paused` or a paused game, both streams and the change stand still, then go on from the same point. A change that starts in the pause waits until the player goes on. A player with `process_mode` Always is not paused.
-- **Other calls:** `play()`, `stop()`, `fade_in()`, `fade_out()`, `crossfade_to()` and setting `stream` drop a stream that waits. `seek()` keeps the change.
-
-What a script sees:
-
-| Name | During a change |
-|---|---|
-| `stream`, `stream_changed` | Change and signal come when the new stream starts, with `MODE_FADE_OUT_IN` after the fade out. |
-| `fade_finished` | Comes when the new stream is at full volume, also after a cut. |
-| `playing`, `playing_changed` | `playing` stays `true`. The signal comes only if nothing played before. |
-| `is_fading()` | `true` until the old stream is silent too. |
-
-If nothing has to change, there is no signal, so [do not wait for one](Stream-Transitions#7-know-when-it-is-done).
-
-On invalid input: `null` as `stream`, or a player outside the scene tree, gives an error. Nothing changes, and the old stream goes on.
-
-#### Stream transitions
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
-
-[transition_to](#transition_to) changes to another stream as an [AudioStreamTransition](Class-AudioStreamTransition) describes it. It finds the transition in the list of the player, [transitions](#transitions), or in the list of the project. The tracks of an [AudioStreamPlaylist](Class-AudioStreamPlaylist#stream-transitions) use the same lists.
-
-`play()` uses no list and starts at once, as before. `crossfade_to()` and all other members stay as they are. Guide: [Stream transitions](Stream-Transitions).
 
 #### Next and previous track
 > [!IMPORTANT]

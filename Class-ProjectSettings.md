@@ -14,11 +14,12 @@ The settings of a project. This page lists only what this engine adds.
 
 1\. [application/run/specific_errors](#applicationrunspecific_errors)<br>
 2\. [Global classes in runs without the editor](#global-classes-in-runs-without-the-editor)<br>
-3\. [Guides](#guides)<br>
-4\. [Planned Changes](#planned-changes)<br>
-&emsp;4.1\. [debug/tests/timeout](#debugteststimeout)<br>
-&emsp;4.2\. [Start parameters](#start-parameters)<br>
-&emsp;4.3\. [Decisions](#decisions)
+3\. [audio/transitions/default_list](#audiotransitionsdefault_list)<br>
+4\. [Guides](#guides)<br>
+5\. [Planned Changes](#planned-changes)<br>
+&emsp;5.1\. [debug/tests/timeout](#debugteststimeout)<br>
+&emsp;5.2\. [Start parameters](#start-parameters)<br>
+&emsp;5.3\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## application/run/specific_errors
@@ -78,6 +79,10 @@ More:
 **Why is the list not saved?** Two runs could overwrite each other's file, and a build server may not write at all.
 
 **Why not only for `--headless`?** The list is as old with a window as without one.
+
+## audio/transitions/default_list
+
+`String`, default `""`. The [AudioStreamTransitions](Class-AudioStreamTransitions) file that all players and playlists ask for a change of stream, after their own list. Empty: no list. An export contains the file. Guide: [Stream transitions](Stream-Transitions). Since 0.4.0 ([#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)).
 
 ## Guides
 

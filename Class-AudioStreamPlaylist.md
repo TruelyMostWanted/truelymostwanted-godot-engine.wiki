@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** Godot<br>
-> **LAST UPDATED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362) [!730](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/730)
+> **FEATURES:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362) [!730](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/730) [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
 **Inherits:** [AudioStream](Class-AudioStream)
 
@@ -16,6 +16,7 @@
 **Contents**
 
 1\. [Description](#description)<br>
+&emsp;1.1\. [Stream transitions](#stream-transitions)<br>
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Property Descriptions](#property-descriptions)<br>
@@ -46,6 +47,27 @@
 ## Description
 
 An audio stream that can play back sub-streams in sequence. Streams can be added to the Playlist with `set_list_stream()`, and shuffled with `shuffle`.
+
+### Stream transitions
+
+The tracks of a playlist can flow into each other. The player looks for an [AudioStreamTransition](Class-AudioStreamTransition) between two tracks, in the order of [`transition_to()`](Class-AudioStreamPlayer#transition_to). No name is new. Guide: [Stream transitions](Stream-Transitions#6-let-the-songs-of-a-playlist-flow-into-each-other).
+
+| Transition found | Old track | Next track |
+|---|---|---|
+| `MODE_CROSSFADE` | fades out in its last `fade_out_duration` seconds | starts at the beginning of that fade |
+| `MODE_FADE_OUT_IN` | fades out in its last `fade_out_duration` seconds | starts when the old one ends, and fades in |
+| `MODE_CUT` | plays to its end, without `fade_time` | starts then, at full volume |
+| none | as before, with `fade_time` | as before |
+
+- **Short tracks:** each fade takes at most half of the shorter of the two tracks. So at most two tracks sound together.
+- **Shuffle and loop:** the change from the last to the first track works like every other. Without `loop`, the last track just ends.
+- **No transition:** the same track again goes on as before, with `loop_track` from its start and without a fade. A track without a known length, such as an `AudioStreamInteractive`, has none either.
+- **A track with a loop of its own:** it is played once, as before.
+- **Signals:** `track_changed` comes when the next track starts to sound. The track information of the player then belongs to it. `stream_changed` and `fade_finished` do not come, and `is_fading()` stays `false`.
+- **Times:** the end of a track is `get_stream_length()`. `get_length()`, `get_stream_start_time()` and `get_stream_index_at()` stay without overlap, because the playlist does not know the list of its player. At a crossfade, the position in the playlist jumps forward by the overlap.
+- **Seek:** it ends a running change. In the last seconds of a track, the fade takes the time that is left.
+- **Edited while it plays:** transitions and lists are read when the playlist starts. Later edits count from its next start on.
+- **Other players of a playlist:** `AudioMixerServer` and playlists inside another stream use `fade_time`, as before.
 
 ## Properties
 
@@ -230,7 +252,7 @@ player->play();
 
 ### Version 0.4.0
 
-Features: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) (Frozen), [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Frozen). When a feature is released, its rows and texts move into the sections above.
+Features: [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Frozen). When a feature is released, its rows and texts move into the sections above.
 
 #### Properties
 
@@ -252,32 +274,6 @@ Features: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engi
 - `bool has_loop_track()`
 
 If `true`, the track that plays starts again at its end, and `finish_track()` starts it again at once. Next, previous and `play_track()` still go to another track, which then repeats. It wins over `loop`, and the round of `shuffle` stays. Changed while a track plays: counts at the end of this track.
-
-#### Stream transitions
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
-
-The tracks of a playlist can flow into each other. The player looks for an [AudioStreamTransition](Class-AudioStreamTransition) between two tracks, in the order of [`transition_to()`](Class-AudioStreamPlayer#transition_to). No name is new. Guide: [Stream transitions](Stream-Transitions#6-let-the-songs-of-a-playlist-flow-into-each-other).
-
-| Transition found | Old track | Next track |
-|---|---|---|
-| `MODE_CROSSFADE` | fades out in its last `fade_out_duration` seconds | starts at the beginning of that fade |
-| `MODE_FADE_OUT_IN` | fades out in its last `fade_out_duration` seconds | starts when the old one ends, and fades in |
-| `MODE_CUT` | plays to its end, without `fade_time` | starts then, at full volume |
-| none | as before, with `fade_time` | as before |
-
-- **Short tracks:** each fade takes at most half of the shorter of the two tracks. So at most two tracks sound together.
-- **Shuffle and loop:** the change from the last to the first track works like every other. Without `loop`, the last track just ends.
-- **No transition:** the same track again goes on as before, with `loop_track` from its start and without a fade. A track without a known length, such as an `AudioStreamInteractive`, has none either.
-- **A track with a loop of its own:** it is played once, as before.
-- **Signals:** `track_changed` comes when the next track starts to sound. The track information of the player then belongs to it. `stream_changed` and `fade_finished` do not come, and `is_fading()` stays `false`.
-- **Times:** the end of a track is `get_stream_length()`. `get_length()`, `get_stream_start_time()` and `get_stream_index_at()` stay without overlap, because the playlist does not know the list of its player. At a crossfade, the position in the playlist jumps forward by the overlap.
-- **Seek:** it ends a running change. In the last seconds of a track, the fade takes the time that is left.
-- **Edited while it plays:** transitions and lists are read when the playlist starts. Later edits count from its next start on.
-- **Other players of a playlist:** `AudioMixerServer` and playlists inside another stream use `fade_time`, as before.
 
 #### Next and previous track
 > [!IMPORTANT]
