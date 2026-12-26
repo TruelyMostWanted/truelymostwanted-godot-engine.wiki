@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.2.2](Whats-New-0.2.2)<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#27](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/27)
+> **FEATURES:** [#27](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/27) [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
 
 **Inherits:** [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -24,9 +24,10 @@ Settings server for accessibility: UI scale, font size, color scheme, focus outl
 &emsp;3.6\. [reduce_motion_changed(enabled: `bool`)](#reduce_motion_changedenabled-bool)<br>
 &emsp;3.7\. [reduce_transparency_changed(enabled: `bool`)](#reduce_transparency_changedenabled-bool)<br>
 &emsp;3.8\. [speak_focused_controls_changed(enabled: `bool`)](#speak_focused_controls_changedenabled-bool)<br>
-&emsp;3.9\. [subtitle_scale_changed(scale: `float`)](#subtitle_scale_changedscale-float)<br>
-&emsp;3.10\. [subtitles_enabled_changed(enabled: `bool`)](#subtitles_enabled_changedenabled-bool)<br>
-&emsp;3.11\. [ui_scale_changed(scale: `float`)](#ui_scale_changedscale-float)<br>
+&emsp;3.9\. [speak_toasts_changed(enabled: `bool`)](#speak_toasts_changedenabled-bool)<br>
+&emsp;3.10\. [subtitle_scale_changed(scale: `float`)](#subtitle_scale_changedscale-float)<br>
+&emsp;3.11\. [subtitles_enabled_changed(enabled: `bool`)](#subtitles_enabled_changedenabled-bool)<br>
+&emsp;3.12\. [ui_scale_changed(scale: `float`)](#ui_scale_changedscale-float)<br>
 4\. [Enumerations](#enumerations)<br>
 &emsp;4.1\. [enum ColorScheme](#enum-colorscheme)<br>
 &emsp;4.2\. [enum ColorblindMode](#enum-colorblindmode)<br>
@@ -50,23 +51,25 @@ Settings server for accessibility: UI scale, font size, color scheme, focus outl
 &emsp;5.17\. [is_reducing_transparency](#is_reducing_transparency)<br>
 &emsp;5.18\. [is_screen_reader_active](#is_screen_reader_active)<br>
 &emsp;5.19\. [is_speaking_focused_controls](#is_speaking_focused_controls)<br>
-&emsp;5.20\. [is_subtitles_enabled](#is_subtitles_enabled)<br>
-&emsp;5.21\. [scale_font_size](#scale_font_size)<br>
-&emsp;5.22\. [scale_subtitle_font_size](#scale_subtitle_font_size)<br>
-&emsp;5.23\. [set_captions_enabled](#set_captions_enabled)<br>
-&emsp;5.24\. [set_color_scheme](#set_color_scheme)<br>
-&emsp;5.25\. [set_colorblind_mode](#set_colorblind_mode)<br>
-&emsp;5.26\. [set_custom_color_scheme_path](#set_custom_color_scheme_path)<br>
-&emsp;5.27\. [set_focus_outline_width](#set_focus_outline_width)<br>
-&emsp;5.28\. [set_font_size_factor](#set_font_size_factor)<br>
-&emsp;5.29\. [set_reduce_motion](#set_reduce_motion)<br>
-&emsp;5.30\. [set_reduce_transparency](#set_reduce_transparency)<br>
-&emsp;5.31\. [set_speak_focused_controls](#set_speak_focused_controls)<br>
-&emsp;5.32\. [set_speech_persona](#set_speech_persona)<br>
-&emsp;5.33\. [set_subtitle_scale](#set_subtitle_scale)<br>
-&emsp;5.34\. [set_subtitles_enabled](#set_subtitles_enabled)<br>
-&emsp;5.35\. [set_ui_scale](#set_ui_scale)<br>
-&emsp;5.36\. [speak_control](#speak_control)<br>
+&emsp;5.20\. [is_speaking_toasts](#is_speaking_toasts)<br>
+&emsp;5.21\. [is_subtitles_enabled](#is_subtitles_enabled)<br>
+&emsp;5.22\. [scale_font_size](#scale_font_size)<br>
+&emsp;5.23\. [scale_subtitle_font_size](#scale_subtitle_font_size)<br>
+&emsp;5.24\. [set_captions_enabled](#set_captions_enabled)<br>
+&emsp;5.25\. [set_color_scheme](#set_color_scheme)<br>
+&emsp;5.26\. [set_colorblind_mode](#set_colorblind_mode)<br>
+&emsp;5.27\. [set_custom_color_scheme_path](#set_custom_color_scheme_path)<br>
+&emsp;5.28\. [set_focus_outline_width](#set_focus_outline_width)<br>
+&emsp;5.29\. [set_font_size_factor](#set_font_size_factor)<br>
+&emsp;5.30\. [set_reduce_motion](#set_reduce_motion)<br>
+&emsp;5.31\. [set_reduce_transparency](#set_reduce_transparency)<br>
+&emsp;5.32\. [set_speak_focused_controls](#set_speak_focused_controls)<br>
+&emsp;5.33\. [set_speak_toasts](#set_speak_toasts)<br>
+&emsp;5.34\. [set_speech_persona](#set_speech_persona)<br>
+&emsp;5.35\. [set_subtitle_scale](#set_subtitle_scale)<br>
+&emsp;5.36\. [set_subtitles_enabled](#set_subtitles_enabled)<br>
+&emsp;5.37\. [set_ui_scale](#set_ui_scale)<br>
+&emsp;5.38\. [speak_control](#speak_control)<br>
 6\. [Example](#example)<br>
 7\. [Guides](#guides)<br>
 8\. [Planned Changes](#planned-changes)<br>
@@ -116,6 +119,7 @@ Settings server for accessibility: UI scale, font size, color scheme, focus outl
 | 0.1.0 | `bool` | [is_reducing_transparency](#is_reducing_transparency)() const |
 | 0.1.0 | `bool` | [is_screen_reader_active](#is_screen_reader_active)() const |
 | 0.1.0 | `bool` | [is_speaking_focused_controls](#is_speaking_focused_controls)() const |
+| 0.4.0 | `bool` | [is_speaking_toasts](#is_speaking_toasts)() const |
 | 0.1.0 | `bool` | [is_subtitles_enabled](#is_subtitles_enabled)() const |
 | 0.1.0 | `int` | [scale_font_size](#scale_font_size)(size: `int`) const |
 | 0.1.0 | `int` | [scale_subtitle_font_size](#scale_subtitle_font_size)(size: `int`) const |
@@ -128,6 +132,7 @@ Settings server for accessibility: UI scale, font size, color scheme, focus outl
 | 0.1.0 | `void` | [set_reduce_motion](#set_reduce_motion)(enabled: `bool`) |
 | 0.1.0 | `void` | [set_reduce_transparency](#set_reduce_transparency)(enabled: `bool`) |
 | 0.1.0 | `void` | [set_speak_focused_controls](#set_speak_focused_controls)(enabled: `bool`) |
+| 0.4.0 | `void` | [set_speak_toasts](#set_speak_toasts)(enabled: `bool`) |
 | 0.1.0 | `void` | [set_speech_persona](#set_speech_persona)(persona: `String`) |
 | 0.1.0 | `void` | [set_subtitle_scale](#set_subtitle_scale)(scale: `float`) |
 | 0.1.0 | `void` | [set_subtitles_enabled](#set_subtitles_enabled)(enabled: `bool`) |
@@ -177,6 +182,9 @@ Use it to make translucent panels opaque.
 ### speak_focused_controls_changed(enabled: `bool`)
 
 Emitted once when a changed [`AccessibilitySettings.speak_focused_controls`](Class-AccessibilitySettings#speak_focused_controls) reached the engine: by [`SettingsServer.apply()`](Class-SettingsServer#apply) (also at startup after the settings file is loaded, and after [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) in `SettingsServer.APPLY_MODE_IMMEDIATE`), [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation), [`SettingsServer.cancel_confirmation()`](Class-SettingsServer#cancel_confirmation) (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; [`SettingsServer.value_changed`](Class-SettingsServer#value_changedname-stringname-value-variant) reports those.
+
+### speak_toasts_changed(enabled: `bool`)
+Emitted once when a changed value was applied.
 
 ### subtitle_scale_changed(scale: `float`)
 
@@ -321,6 +329,11 @@ Returns `true` if `DisplayServer.accessibility_screen_reader_active()` reports a
 
 Returns the pending value of [`AccessibilitySettings.speak_focused_controls`](Class-AccessibilitySettings#speak_focused_controls).
 
+### is_speaking_toasts
+`bool` **is_speaking_toasts**() const
+
+Returns the pending value.
+
 ### is_subtitles_enabled
 `bool` **is_subtitles_enabled**() const
 
@@ -380,6 +393,19 @@ Sets [`AccessibilitySettings.reduce_transparency`](Class-AccessibilitySettings#r
 `void` **set_speak_focused_controls**(enabled: `bool`)
 
 Sets [`AccessibilitySettings.speak_focused_controls`](Class-AccessibilitySettings#speak_focused_controls). When it is applied, the domain connects to `Viewport.gui_focus_changed` of the root window (or disconnects).
+
+### set_speak_toasts
+`void` **set_speak_toasts**(enabled: `bool`)
+
+Sets the value. It counts after `apply()` and is stored by `save()`. No input is invalid. It is [`AccessibilitySettings.speak_toasts`](Class-AccessibilitySettings#speak_toasts). The overlay theme for high contrast also sets the colors and the background of [ToastView](Class-ToastView#theme-properties).
+
+```gdscript
+$Options/SpeakToasts.toggled.connect(AccessibilitySettingsServer.set_speak_toasts)
+```
+
+```csharp
+GetNode<CheckButton>(path: "Options/SpeakToasts").Toggled += on => AccessibilitySettingsServer.SetSpeakToasts(enabled: on);
+```
 
 ### set_speech_persona
 `void` **set_speech_persona**(persona: `String`)
@@ -457,69 +483,7 @@ public void OpenPanel()
 
 ### Version 0.4.0
 
-Features: [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939) (Frozen). When a feature is released, its rows and texts move into the sections above.
-
-#### Methods
-
-| Version | Return | Signature |
-|---|---|---|
-| 0.4.0 | `bool` | [is_speaking_toasts](#is_speaking_toasts)() const |
-| 0.4.0 | `void` | [set_speak_toasts](#set_speak_toasts)(enabled: `bool`) |
-
-#### Signal Descriptions
-
-##### speak_toasts_changed(enabled: `bool`)
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
-
-Emitted once when a changed value was applied.
-
-#### Method Descriptions
-
-##### is_speaking_toasts
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
-
-`bool` **is_speaking_toasts**() const
-
-Returns the pending value.
-
-##### set_speak_toasts
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
-
-`void` **set_speak_toasts**(enabled: `bool`)
-
-Sets the value. It counts after `apply()` and is stored by `save()`. No input is invalid.
-
-#### Messages read aloud
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
-
-The new value [`AccessibilitySettings.speak_toasts`](Class-AccessibilitySettings#planned-changes) gets its methods and its signal, like the other values.
-
-Members: [is_speaking_toasts](#is_speaking_toasts), [set_speak_toasts](#set_speak_toasts), [speak_toasts_changed](#speak_toasts_changed).
-
-The overlay theme for high contrast also sets the colors and the background of [ToastView](Class-ToastView#theme-properties).
-
-```gdscript
-$Options/SpeakToasts.toggled.connect(AccessibilitySettingsServer.set_speak_toasts)
-```
-
-```csharp
-GetNode<CheckButton>(path: "Options/SpeakToasts").Toggled += on => AccessibilitySettingsServer.SetSpeakToasts(enabled: on);
-```
+Features: [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938) (Frozen). When a feature is released, its rows and texts move into the sections above.
 
 ##### Colors of the project in high contrast
 > **Status:** 🔵 Frozen · Contract: [#1270](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1270) · Version: 0.4.0

@@ -298,7 +298,7 @@
 </details>
 
 <details>
-<summary><b>User interface</b> (6)</summary>
+<summary><b>User interface</b> (7)</summary>
 
 - [Flex container](Flex-Container)
 - [Container Separation](Container-Separation)
@@ -306,6 +306,7 @@
 - [Images by path](Images-By-Path)
 - [Responsive Layouts](Responsive-Layouts)
 - [Charts](Charts)
+- [Toasts](Toasts)
 
 </details>
 
@@ -861,7 +862,7 @@
 </details>
 
 <details>
-<summary><b>User interface</b> (7)</summary>
+<summary><b>User interface</b> (10)</summary>
 
 - [Container separation properties](Class-Container-Separation-Properties)
 - [FlexContainer](Class-FlexContainer)
@@ -870,6 +871,9 @@
 - [ResponsiveContainer](Class-ResponsiveContainer)
 - [ResponsiveRule](Class-ResponsiveRule)
 - [SafeAreaContainer](Class-SafeAreaContainer)
+- [ToastMessage](Class-ToastMessage)
+- [ToastServer](Class-ToastServer)
+- [ToastView](Class-ToastView)
 
 </details>
 
