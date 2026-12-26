@@ -46,7 +46,7 @@ Records the running game as a WebM or GIF file while the player plays on.
 ## Responsibility
 
 - **Does:** starts, stops and saves one clip of a view, and says how it is going.
-- **Does not:** hold the choices for a clip (that is [ClipRecordingOptions](Class-ClipRecordingOptions)), take single pictures (that is [ScreenshotServer](Class-ScreenshotServer)), make a movie with perfect frames (that is [MovieWriter](https://docs.godotengine.org/en/stable/classes/class_moviewriter.html)), or play a clip (that is [VideoStreamPlayer](Class-VideoStreamPlayer) and [AnimatedImageTexture](Class-AnimatedImageTexture)).
+- **Does not:** hold the choices for a clip (that is [ClipRecordingOptions](Class-ClipRecordingOptions)), take single pictures (that is [ScreenshotServer](Class-ScreenshotServer)), make a movie with perfect frames (that is [MovieWriter](https://docs.godotengine.org/en/stable/classes/class_moviewriter.html)), or play a clip (a WebM plays in [VideoStreamPlayer](Class-VideoStreamPlayer)).
 - **Used by:** the user's scripts.
 - **Data model:** #1718 `ClipRecording`
 

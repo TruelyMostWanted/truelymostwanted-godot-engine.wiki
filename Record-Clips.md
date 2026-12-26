@@ -5,7 +5,7 @@
 > **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958)
 
-A player lands a crazy jump and wants to send it to a friend. Here a jump game gets a record key. Related: [ClipRecorderServer](Class-ClipRecorderServer), [ClipRecordingOptions](Class-ClipRecordingOptions), [Screenshots](Screenshots), [WebM video](WebM-Video), [Animated images](Animated-Images).
+A player lands a crazy jump and wants to send it to a friend. Here a jump game gets a record key. Related: [ClipRecorderServer](Class-ClipRecorderServer), [ClipRecordingOptions](Class-ClipRecordingOptions), [Screenshots](Screenshots), [WebM video](WebM-Video).
 
 <!-- toc -->
 **Contents**
@@ -117,7 +117,7 @@ To keep a bar out of the clip, record only the `SubViewport` with the game:
 - `ClipExample` (VBoxContainer)
   - `Game` (SubViewportContainer, **Stretch** on) with `View` (SubViewport): your game
   - `Bar` (HBoxContainer): `Status` (Label), `Show`, `Download`, `Record` (Buttons)
-  - `Player` (VideoStreamPlayer), `Preview` (TextureRect, for #931)
+  - `Player` (VideoStreamPlayer)
 
 This adds the view to step 1:
 
@@ -269,15 +269,12 @@ private Error StartChatGif()
 
 ### 5. Show the clip in the game
 
-This adds a preview of the saved file; connect it to `recording_saved` too. The GIF branch needs `AnimatedImage` of [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931): until then, leave it out.
+This adds a preview of a saved WebM; connect it to `recording_saved` too. A preview of a GIF comes with [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931).
 
 **GDScript**
 ```gdscript
 func show_clip(path: String) -> void:
-	if path.get_extension() == "gif":
-		# Needs AnimatedImage (#931).
-		$Preview.texture = AnimatedImageTexture.create_from_animated_image(AnimatedImage.load_from_file(path))
-	else:
+	if path.get_extension() != "gif":
 		$Player.stream = load(path)
 		$Player.play()
 ```
@@ -286,13 +283,7 @@ func show_clip(path: String) -> void:
 ```csharp
 private void ShowClip(string path)
 {
-    if (path.GetExtension() == "gif")
-    {
-        // Needs AnimatedImage (#931).
-        AnimatedImage image = AnimatedImage.LoadFromFile(path: path);
-        GetNode<TextureRect>(path: "Preview").Texture = AnimatedImageTexture.CreateFromAnimatedImage(animatedImage: image);
-    }
-    else
+    if (path.GetExtension() != "gif")
     {
         var player = GetNode<VideoStreamPlayer>(path: "Player");
         player.Stream = GD.Load<VideoStream>(path: path);
