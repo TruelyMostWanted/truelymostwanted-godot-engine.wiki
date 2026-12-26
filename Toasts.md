@@ -394,6 +394,10 @@ var toast: ToastMessage
 
 func _ready() -> void:
 	ToastServer.toast_repeated.connect(_on_toast_repeated)
+	toast.changed.connect(_on_toast_changed, CONNECT_DEFERRED)  # A thread may change the text.
+	_on_toast_changed()
+
+func _on_toast_changed() -> void:
 	_show_count(ToastServer.get_repeat_count(toast))
 
 func _on_toast_repeated(repeated: ToastMessage, count: int) -> void:
@@ -412,15 +416,25 @@ public partial class CarrotToast : PanelContainer
 {
     public ToastMessage Toast { get; set; }
 
+    private Callable _changed;
+
     public override void _Ready()
     {
         ToastServer.ToastRepeated += OnToastRepeated;
-        ShowCount(count: ToastServer.GetRepeatCount(toast: Toast));
+        _changed = Callable.From(OnToastChanged);
+        Toast.Connect(signal: Resource.SignalName.Changed, callable: _changed, flags: (uint)ConnectFlags.Deferred);  // A thread may change the text.
+        OnToastChanged();
     }
 
     public override void _ExitTree()
     {
         ToastServer.ToastRepeated -= OnToastRepeated;
+        Toast.Disconnect(signal: Resource.SignalName.Changed, callable: _changed);
+    }
+
+    private void OnToastChanged()
+    {
+        ShowCount(count: ToastServer.GetRepeatCount(toast: Toast));
     }
 
     private void OnToastRepeated(ToastMessage toast, long count)
@@ -444,8 +458,8 @@ A screen reader reads messages without any work. If the player wants less motion
 
 ```gdscript
 func _ready() -> void:
-	$SpeakToasts.toggled.connect(AccessibilitySettingsServer.set_speak_toasts)
-	$SlowToasts.toggled.connect(_on_slow_toasts_toggled)
+	$HUD/SpeakToasts.toggled.connect(AccessibilitySettingsServer.set_speak_toasts)
+	$HUD/SlowToasts.toggled.connect(_on_slow_toasts_toggled)
 
 func _on_slow_toasts_toggled(on: bool) -> void:
 	ToastServer.default_duration = TimeSpan.from_seconds(8 if on else 4)
@@ -454,8 +468,8 @@ func _on_slow_toasts_toggled(on: bool) -> void:
 ```csharp
 public override void _Ready()
 {
-    GetNode<CheckButton>(path: "SpeakToasts").Toggled += on => AccessibilitySettingsServer.SetSpeakToasts(enabled: on);
-    GetNode<CheckButton>(path: "SlowToasts").Toggled += on => ToastServer.DefaultDuration = Godot.TimeSpan.FromSeconds(seconds: on ? 8 : 4);
+    GetNode<CheckButton>(path: "HUD/SpeakToasts").Toggled += on => AccessibilitySettingsServer.SetSpeakToasts(enabled: on);
+    GetNode<CheckButton>(path: "HUD/SlowToasts").Toggled += on => ToastServer.DefaultDuration = Godot.TimeSpan.FromSeconds(seconds: on ? 8 : 4);
 }
 ```
 
