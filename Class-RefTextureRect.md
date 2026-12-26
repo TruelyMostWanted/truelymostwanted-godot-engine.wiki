@@ -130,4 +130,4 @@ public void ClearItem()
 
 ## Guides
 
-- No guide yet.
+- [Images by path](Images-By-Path)
