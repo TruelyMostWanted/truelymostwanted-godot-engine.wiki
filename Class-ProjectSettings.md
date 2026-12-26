@@ -108,7 +108,7 @@ double seconds = ProjectSettings.GetSetting(name: "debug/tests/timeout").AsDoubl
 
 `float` **debug/tests/timeout** = `10.0`
 
-Seconds that one test may wait. After that it fails with `Waited longer than 10 seconds.`, and the next test starts.
+Seconds that one test may wait. Then it fails with `Waited longer than 10 seconds.`, and the next one starts.
 
 - `0` means no limit. A negative number counts as `0`.
 - Time at a breakpoint does not count.

@@ -35,7 +35,7 @@ Marks a C# method as a unit test. Written as `[Test]`.
 
 ## Description
 
-`[Test]` is the C# side of [@test](Class-GDScript-Annotations). Both appear in the same list. The method returns `bool`, `Error`, `Task<bool>` or `Task<Error>` and may be private.
+`[Test]` is the C# side of [@test](Class-GDScript-Annotations), in the same list. The method returns `bool`, `Error`, `Task<bool>` or `Task<Error>` and may be private.
 
 The class has to be a Godot script: `partial`, with a Godot class as its base and the same name as its file. Only C# has this class. The list shows the state of the last build.
 
@@ -119,7 +119,7 @@ Invalid use stops the build:
 
 ### Why is it called `[Test]` if NUnit has the same name?
 
-It is short and known. In a file that uses both, C# asks which one you mean. One line answers it:
+Short and known. In a file that uses both, C# asks which one you mean; one line answers it:
 
 ```csharp
 using Godot;

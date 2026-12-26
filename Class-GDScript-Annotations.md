@@ -35,9 +35,9 @@ The annotation that this engine adds to GDScript: `@test`.
 
 ## Description
 
-Write `@test` above a function and it appears in the **Tests** tab of the debugger. The function returns `bool` or `Error`. It may stand in the script it tests, or in a script of its own.
+`@test` above a function lists it in the **Tests** tab of the debugger. The function returns `bool` or `Error` and stands in the script it tests, or in one of its own.
 
-In the normal game, `@test` does nothing: the function is there, but nobody calls it.
+In the normal game, `@test` does nothing: nobody calls the function.
 
 ## Decisions
 
@@ -53,7 +53,7 @@ func _test_save() -> Error:
 
 ### Why must the return type be written?
 
-A forgotten `return` would give `null`. With the type, the script editor finds that mistake.
+With the type, the script editor finds a forgotten `return`, which would give `null`.
 
 ### Must the function name start with `test`?
 
@@ -67,7 +67,7 @@ func _armor_halves_damage() -> bool:
 
 ### Why does a script error win over the return value?
 
-After a script error, Godot returns the empty value of the type. For `Error` that is `OK`, so the test would pass.
+A script error returns the empty value of the type: for `Error` that is `OK`, a pass.
 
 ## Annotations
 
@@ -96,8 +96,8 @@ After a script error, Godot returns the empty value of the type. For `Error` tha
 
 **The object**
 
-- Every test gets a new object of the script. It is gone after the test.
-- A node is added to the scene tree first, so `_ready()` has run and `get_tree()` works. It is alone: child nodes of its scene are not there.
+- Every test gets a new object of the script, gone after the test.
+- A node is added to the scene tree first, so `_ready()` has run and `get_tree()` works. Child nodes of its scene are not there.
 - A `static` function gets no object. Use it if `_init()` needs values, if the class is abstract, or to load the scene yourself.
 - If no object can be created, the test fails and says why.
 
@@ -113,7 +113,7 @@ After a script error, Godot returns the empty value of the type. For `Error` tha
 
 **Good to know**
 
-- `await` works: the test is over when the function is done.
+- `await` works: the test ends with the function.
 - Tests of a script run in the order of the file, scripts in the order of their path.
 - Tests of a base script run only for the base script, not again for each child.
 - Autoloads and `static` variables are shared. Reset what a test changes.
