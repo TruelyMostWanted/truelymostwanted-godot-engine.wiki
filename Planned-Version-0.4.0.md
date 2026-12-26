@@ -768,7 +768,7 @@ Charts for data in a running game, for example money over time: lines and filled
 
 #### Add a container that adapts its layout to the screen size
 
-**State:** 🔵 Frozen · **ClassRef:** [`ResponsiveContainer`](Class-ResponsiveContainer), [`ResponsiveRule`](Class-ResponsiveRule), [`SafeAreaContainer`](Class-SafeAreaContainer) · **Guide:** [Responsive Layouts](Responsive-Layouts) · **Issue:** [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`ResponsiveContainer`](Class-ResponsiveContainer), [`ResponsiveRule`](Class-ResponsiveRule), [`SafeAreaContainer`](Class-SafeAreaContainer) · **Guide:** [Responsive Layouts](Responsive-Layouts) · **Issue:** [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962) · **PR:**
 
 <a href="Responsive-Layouts"><img src="images/Responsive-Layouts/menu-desktop-tablet-phone.png" alt="Sketch of the menu on a desktop, a tablet and a phone" width="100%"></a>
 
