@@ -889,7 +889,7 @@ func _draw() -> void:
 			if not is_finite(series.values[i]):
 				continue  # a gap has no bar
 			var place := chart.get_bar_rect(series, i).get_center()
-			draw_string(ThemeDB.fallback_font, place, str(series.values[i]))
+			draw_string(ThemeDB.fallback_font, place, str(series.values[i]).trim_suffix(".0"))
 ```
 
 **C#**
@@ -930,7 +930,7 @@ void BarNumbers::_draw() {
 				continue; // A gap has no bar.
 			}
 			Rect2 bar = chart->call("get_bar_rect", series, i);
-			draw_string(ThemeDB::get_singleton()->get_fallback_font(), bar.get_center(), String::num(values[i]));
+			draw_string(ThemeDB::get_singleton()->get_fallback_font(), bar.get_center(), String::num(values[i]).trim_suffix(".0"));
 		}
 	}
 }
