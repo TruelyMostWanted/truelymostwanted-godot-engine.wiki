@@ -397,7 +397,7 @@ The player enters a fight, and the calm music turns into fight music. [`AudioStr
 
 #### Add next, previous and any track to audio playlists
 
-**State:** 🔵 Frozen · **ClassRef:** [`AudioStreamPlayer`](Class-AudioStreamPlayer), [`AudioStreamPlayer2D`](Class-AudioStreamPlayer2D), [`AudioStreamPlayer3D`](Class-AudioStreamPlayer3D), [`AudioStreamPlayerServer`](Class-AudioStreamPlayerServer), [`AudioStreamPlaylist`](Class-AudioStreamPlaylist) · **Guide:** [Audio Playlist Navigation](Audio-Playlist-Navigation) · **Issue:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`AudioStreamPlayer`](Class-AudioStreamPlayer), [`AudioStreamPlayer2D`](Class-AudioStreamPlayer2D), [`AudioStreamPlayer3D`](Class-AudioStreamPlayer3D), [`AudioStreamPlayerServer`](Class-AudioStreamPlayerServer), [`AudioStreamPlaylist`](Class-AudioStreamPlaylist) · **Guide:** [Audio Playlist Navigation](Audio-Playlist-Navigation) · **Issue:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) · **PR:**
 
 **Needs:** [Add `AudioStreamTransition` for changes between streams](#add-audiostreamtransition-for-changes-between-streams)
 
