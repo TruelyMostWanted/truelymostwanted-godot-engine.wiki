@@ -33,7 +33,7 @@ A pad that sends events.
 
 ## Description
 
-Use an `EventPad` if several objects should react to one press and the pad should know none of them. The pad "Dragon" sends `dragon/appears`. The roar and the spawner listen with `EventServer.add_listener()`. If exactly one function should run, take [CallablePad](Class-CallablePad). Text, color, key and MIDI note are set on the pad, or in a [PadConfig](Class-PadConfig).
+Use an `EventPad` if several objects should react to one press and the pad should know none of them. The pad "Dragon" sends `dragon/appears`. The roar and the spawner listen with `EventServer.add_listener()`. If exactly one function should run, take [CallablePad](Class-CallablePad).
 
 - **One press (`toggle_mode` off):** every press sends `events`.
 - **On and off (`toggle_mode` on):** `events` go out when the pad goes on, `events_when_off` when it goes off. The pad stays lit while it is on.

@@ -330,7 +330,7 @@ The game goes on in each case, and the other events of the pad still go out.
 
 ### C++ (GDExtension)
 
-The C++ examples above reach `EventServer`, `NamedEvents` and the pads with `call()` and `connect()`. godot-cpp knows these classes by name only if you regenerate `extension_api.json` with this engine. Register `Spawner`, `Roar` and `Encounter` in your extension like any other class.
+The C++ examples above reach `EventServer`, `NamedEvents` and the pads with `call()` and `connect()`. godot-cpp knows these classes by name only if you regenerate `extension_api.json` with this engine.
 
 <!-- chapter 3: embed of the C++ example -->
 
