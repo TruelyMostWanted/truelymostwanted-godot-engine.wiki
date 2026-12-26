@@ -20,9 +20,8 @@ Says which transition is used from one film to another.
 &emsp;4.1\. [from_path](#from_path)<br>
 &emsp;4.2\. [to_path](#to_path)<br>
 &emsp;4.3\. [transition](#transition)<br>
-5\. [Decisions](#decisions)<br>
-6\. [Example](#example)<br>
-7\. [Guides](#guides)
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -34,12 +33,12 @@ Says which transition is used from one film to another.
 
 ## Description
 
-A rule is one row in the list of your game: from the studio film to the engine film with this transition. If one side is empty, it fits any film.
+A rule is one row in the list of your game: from the studio film to the engine film with this transition.
 
 - **Files:** the rule keeps only the path of a film and never opens it.
-- **Moved files:** the inspector saves a `uid://`. The rule still fits after you move the film in the FileSystem dock. A `res://` path from a script does not move along.
+- **Moved files:** the inspector saves a `uid://`, which still fits after you move the film in the FileSystem dock. A `res://` path from a script does not move along.
 - **Films made in a script:** [`VideoStream.file`](Class-VideoStream#file) counts. A stream without a file fits only an empty side.
-- **Skipped rules:** a rule with two empty sides or without a transition is never used. The inspector marks it.
+- **Never used:** a rule with two empty sides, without a transition, or from a film to itself. The inspector marks it.
 
 Use it on the main thread. It works the same on all platforms.
 
@@ -73,14 +72,6 @@ File of the new film, as `uid://` or `res://`. Empty means any film. On invalid 
 - `VideoStreamTransition get_transition()`
 
 How the change looks. Many rules can share one file. On invalid input: with `null`, the rule is skipped.
-
-## Decisions
-
-| Question | Decision | Example |
-|---|---|---|
-| Why paths and not streams? | The same form as in [AudioStreamTransitionRule](Class-AudioStreamTransitionRule), and formats of extensions may load the whole film. (decided by the agent, 2026-12-20) | `from_path = "res://films/studio.webm"` |
-| Why is a rule with two empty sides skipped? | It would win over `default_transition`, and a new row is empty on both sides. (decided by the agent, 2026-12-20) | `default_transition` |
-| What does a rule from a film to itself do? | Nothing, because the same film goes on. (decided by the agent, 2026-12-20) | `transition_to(news)` while the news play |
 
 ## Example
 **GDScript**

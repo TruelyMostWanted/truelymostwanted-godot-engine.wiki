@@ -235,7 +235,7 @@ Features: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-eng
 - `void set_transitions(value: VideoStreamTransitions)`
 - `VideoStreamTransitions get_transitions()`
 
-The own list of this player. It is asked before the list of the project setting [`video/transitions/default_list`](Class-VideoStreamTransitions#description). It counts from the next change on. On invalid input: `null` means that only the list of the project is asked.
+The own list of this player. It is asked before the list of the project setting [`video/transitions/default_list`](Class-VideoStreamTransitions#what-applies-when). It counts from the next change on. With `null`, only the list of the project is asked.
 
 #### Method Descriptions
 
@@ -324,7 +324,7 @@ Returns the current film: an entry of the playlist, or `stream` itself for other
 
 `bool` **is_transitioning**() const
 
-Returns `true` from the start of a change until `transition_finished`. It takes no input.
+Returns `true` from the start of a change until `transition_finished`.
 
 ##### play_next_track
 > [!IMPORTANT]
@@ -417,30 +417,30 @@ On invalid input: the same as in `finish_track()`.
 
 Changes from the film that plays to `stream`. With `null` as `transition`, the first of these is used:
 
-1. the rule for both films in `transitions`
-2. the rule for both films in the list of the project
+1. the rule from the film that plays to `stream`, in `transitions`
+2. the same in the list of the project
 3. `default_transition` of `transitions`
 4. `default_transition` of the list of the project
 5. a crossfade of one second
 
-- **The old film in a rule:** the film that plays.
+**Which film plays**
+
 - **Nothing plays:** only rules without an old film fit. The new film comes in at once, without a fade out.
-- **The same film again:** if `stream` plays already, it goes on and does not start again.
+- **The same film again:** it goes on and does not start again.
 - **A third film during a change:** the picture of that moment stands still and becomes the old picture. Both films end, and their sound is silent within 0.1 seconds. So never more than two films are decoded.
-- **Back to the old film during a change:** the change runs backwards with the transition it started with. If the call says `MODE_CUT`, it cuts. With `MODE_FADE_OUT_IN`, the old film is closed once only the color is visible. After that it counts as a third film and starts from the beginning.
-- **First picture:** the old picture stays until the new film has its first one.
-- **The old film ends early:** its last picture stays until the change is over. `finished` is not emitted for it.
-- **The new film ends first:** its last picture stays until the change is over. `finished` comes after `transition_finished`.
-- **Two sizes:** from the start of the new film on, its size counts for the player and for the texture. The old picture is stretched to it.
-- **The property `stream`:** it changes when the new film starts, and `stream_changed` is emitted. With `MODE_FADE_OUT_IN`, that is after the fade out.
-- **Subtitles:** a [SubtitlePlayer](Class-SubtitlePlayer) shows those of the new film from its start on.
-- **Surfaces:** `target_texture` gets the mixed picture, once per game frame during a change. `get_video_texture()` gives the own picture of the new film, never the mixed one.
-- **Playing:** `is_playing()` stays `true` during the whole change, and `playing_changed` is not emitted.
-- **Paused:** with `paused` or a paused game, both films, both sounds and the change stand still. Afterwards they go on from the same point, also a film that waits. A change that starts in the pause waits until the player goes on. A player with `process_mode` Always is not paused.
-- **Speed:** the change follows the film. With `speed_scale` 2 it takes half the time, with 0 it stands still.
+- **Back to the old film during a change:** the change runs backwards with the transition it started with, or cuts if the call says `MODE_CUT`. With `MODE_FADE_OUT_IN`, the old film is closed once only the color is visible. After that it counts as a third film and starts from the beginning.
 - **Other calls:** `play()`, `stop()`, setting `stream` or `stream_position`, and leaving the scene tree end the change. Only the new film counts then.
 
-On invalid input: `null` as `stream`, or a player outside the scene tree, gives an error. Nothing changes, and the old film goes on. The same counts for a film that cannot be opened.
+**During the change**
+
+- **Start of the new film:** the old picture stays until the new film has its first one. Then `stream` changes and `stream_changed` is emitted. With `MODE_FADE_OUT_IN`, that is after the fade out. From then on, a [SubtitlePlayer](Class-SubtitlePlayer) shows the new subtitles, and the new size counts for the player and the texture. The old picture is stretched to it.
+- **A film ends early:** its last picture stays until the change is over. `finished` is not emitted for the old film. For the new one it comes after `transition_finished`.
+- **Surfaces:** `target_texture` gets the mixed picture, once per game frame. `get_video_texture()` gives the picture of the new film, never the mixed one.
+- **Playing:** `is_playing()` stays `true`, and `playing_changed` is not emitted.
+- **Paused:** with `paused` or a paused game, both films, both sounds and the change stand still and go on from the same point. A change that starts in the pause waits until the player goes on. A player with `process_mode` Always is not paused.
+- **Speed:** the change follows `speed_scale`. With 2 it takes half the time, with 0 it stands still.
+
+On invalid input: `null` as `stream`, a film that cannot be opened, or a player outside the scene tree gives an error. Nothing changes, and the old film goes on.
 
 #### Transitions
 > [!IMPORTANT]
@@ -448,16 +448,16 @@ On invalid input: `null` as `stream`, or a player outside the scene tree, gives 
 > **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
 
-The player can change from one film to another while both play, as a [VideoStreamTransition](Class-VideoStreamTransition) describes it. It finds the transition in its own list or in the list of the project. `play()` and all other members stay as they are. Guide: [Video transitions](Video-Transitions).
+The player opens the new film while the old one plays, and mixes both pictures and both sounds as a [VideoStreamTransition](Class-VideoStreamTransition) describes it. `play()` asks no list and starts at once, as before. All other members stay as they are. Guide: [Video transitions](Video-Transitions).
 
-- **Does:** opens the new film while the old one plays, finds the transition, mixes both pictures and both sounds.
 - **Does not:** say how a change looks (that is [VideoStreamTransition](Class-VideoStreamTransition)), or which films it is for (that is [VideoStreamTransitions](Class-VideoStreamTransitions)).
 - **Data model:** [#1520](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1520), `VideoTrack` and `VideoChange`
 
 Members: [transitions](#transitions), [is_transitioning](#is_transitioning), [transition_to](#transition_to).
+
 | Signal | When |
 |---|---|
-| transition_finished() | The new film is fully visible and at full volume, also after a cut. |
+| transition_finished() | The new film is fully visible and at full volume, also after a cut. It also comes after `play()` and `stream_position` end a change early, not after `stop()`, another `stream` or leaving the scene tree. |
 
 **GDScript**
 ```gdscript
@@ -471,12 +471,6 @@ var tvPlayer = GetNode<VideoStreamPlayer>(path: "Player");
 tvPlayer.TransitionTo(stream: news); // Asks the lists.
 tvPlayer.TransitionTo(stream: news, transition: wipe); // Uses wipe.
 ```
-
-| Question | Decision |
-|---|---|
-| Why does a third film not fade together with both others, as sounds do? | Sounds cost almost nothing, films do. (decided by the agent, 2026-12-20) |
-| Why `transition_finished`, when the audio players have `fade_finished`? | A cut and a shader are no fades. (decided by the agent, 2026-12-20) |
-| Does `play()` use a list? | No. It starts at once, as before. (decided by the agent, 2026-12-20) |
 
 #### Playlists
 > [!IMPORTANT]

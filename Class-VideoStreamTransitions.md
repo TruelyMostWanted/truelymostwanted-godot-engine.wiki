@@ -17,14 +17,14 @@ All transitions between the films of a game or of one player, in one file.
 2\. [Description](#description)<br>
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [default_transition](#default_transition)<br>
-&emsp;5.2\. [rules](#rules)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [add_rule](#add_rule)<br>
-&emsp;6.2\. [find_rule](#find_rule)<br>
-&emsp;6.3\. [remove_rule](#remove_rule)<br>
-7\. [Decisions](#decisions)<br>
+5\. [What Applies When](#what-applies-when)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [default_transition](#default_transition)<br>
+&emsp;6.2\. [rules](#rules)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [add_rule](#add_rule)<br>
+&emsp;7.2\. [find_rule](#find_rule)<br>
+&emsp;7.3\. [remove_rule](#remove_rule)<br>
 8\. [Example](#example)<br>
 9\. [Guides](#guides)
 <!-- /toc -->
@@ -38,14 +38,11 @@ All transitions between the films of a game or of one player, in one file.
 
 ## Description
 
-Make one list for your game and name it in the project setting `video/transitions/default_list`. Every video player then uses it, without a script. A player that needs something else gets its own list in `transitions`.
+Make one list for your game and name it in the project setting `video/transitions/default_list`. Every video player then uses it, without a script. A player that needs something else gets its own list in `transitions`. Which one wins: [`transition_to()`](Class-VideoStreamPlayer#transition_to).
 
-- **Order:** the rule of the player, the rule of the project, the general transition of the player, the general transition of the project. Without all of them, the change is a crossfade of one second.
 - **Closest rule:** both films, then only the old one, then only the new one. If two fit equally, the upper one is used.
-- **In the inspector:** one row per rule. A yellow line marks a rule that is never used.
+- **In the inspector:** a yellow line marks a rule that is never used.
 - **Edited while the game runs:** it counts from the next change on.
-- **Project setting:** a `.tres` or `.res` file, empty at first. It is loaded when the first change needs it. Each export contains it. If the file is missing or is no `VideoStreamTransitions`, there is one error, and everything works as without a list.
-- **Another list for weak devices:** add an override with a feature tag, such as `video/transitions/default_list.web` or `.mobile`. A list that uses only `MODE_CUT` and `MODE_FADE_OUT_IN` never plays two films at once.
 
 Use it on the main thread. It works the same on all platforms.
 
@@ -64,6 +61,15 @@ Use it on the main thread. It works the same on all platforms.
 | 0.4.0 | `VideoStreamTransitionRule` | [find_rule](#find_rule)(from: `VideoStream`, to: `VideoStream`) const |
 | 0.4.0 | `void` | [remove_rule](#remove_rule)(index: `int`) |
 
+## What Applies When
+
+| `video/transitions/default_list` | What applies |
+|---|---|
+| empty, as at first | The project has no list. |
+| a `.tres` or `.res` file | It is loaded when the first change needs it. Each export contains it. |
+| missing, or no `VideoStreamTransitions` | One error, then everything works as without a list. |
+| with a feature tag, such as `default_list.web` or `.mobile` | Another list for weak devices. With only `MODE_CUT` and `MODE_FADE_OUT_IN`, it never plays two films at once. |
+
 ## Property Descriptions
 
 ### default_transition
@@ -71,14 +77,14 @@ Use it on the main thread. It works the same on all platforms.
 - `void set_default_transition(value: VideoStreamTransition)`
 - `VideoStreamTransition get_default_transition()`
 
-The general transition, for two films without a rule. On invalid input: `null` means that this list has none.
+The general transition, for two films without a rule. With `null`, this list has none.
 
 ### rules
 `VideoStreamTransitionRule[]` **rules** = `[]`
 - `void set_rules(value: VideoStreamTransitionRule[])`
 - `VideoStreamTransitionRule[] get_rules()`
 
-All rules. The order counts only if two rules fit equally. In a script you get a copy, so use `add_rule()` and `remove_rule()` to change the list. On invalid input: a `null` entry is kept and skipped.
+All rules. In a script you get a copy, so use `add_rule()` and `remove_rule()` to change the list. On invalid input: a `null` entry is kept and skipped.
 
 ## Method Descriptions
 
@@ -90,21 +96,12 @@ Adds `rule` at the end. On invalid input: `null` gives an error and changes noth
 ### find_rule
 `VideoStreamTransitionRule` **find_rule**(from: `VideoStream`, to: `VideoStream`) const
 
-Returns the closest rule of this list, or `null` if none fits. It does not look at `default_transition`, the list of the project or the film that plays. On invalid input: `null` as a film fits only an empty side.
+Returns the [closest rule](#description) of this list, or `null` if none fits. It does not look at `default_transition`, the list of the project or the film that plays. On invalid input: `null` as a film fits only an empty side.
 
 ### remove_rule
 `void` **remove_rule**(index: `int`)
 
 Removes the rule at `index`. On invalid input: an index outside the list gives an error and changes nothing.
-
-## Decisions
-
-| Question | Decision | Example |
-|---|---|---|
-| Do videos use the list of [AudioStreamTransitions](Class-AudioStreamTransitions)? | No. They get their own classes. (decided by me, 2026-12-20) | `VideoStreamTransitions` names only films |
-| Why the same order as for sounds? | One order to learn. It was decided in #952. (decided by the agent, 2026-12-20) | `video/transitions/default_list` |
-| When does an edit count? | From the next change on. The player reads the list each time and keeps no copy. (decided by the agent, 2026-12-20) | `tv_channels.add_rule(rule)` |
-| Does the player switch to a cut by itself on a slow device? | No. The game would look different there, and nobody would know why. (decided by the agent, 2026-12-20) | `default_list.web` |
 
 ## Example
 **GDScript**
