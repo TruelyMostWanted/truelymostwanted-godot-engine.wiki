@@ -101,7 +101,7 @@ Emitted when playback is finished.
 
 ### playing_changed(playing: `bool`)
 
-Emitted when the player starts playing (`play()`), stops (`stop()`, or setting a new stream), finishes (before `finished`), or is paused or resumed (`paused`). `playing` is the new state. A player that is being freed does not emit it: use `tree_exiting` for that.
+Emitted when the player starts playing (`play()`), stops (`stop()`, or setting a new stream), finishes (before `finished`), or is paused or resumed (`paused`). `playing` is the new state. A player that is being freed does not emit it: use `tree_exiting` for that. To remove the player in a handler of this or another of its signals, use `queue_free()`, not `free()`.
 
 ### stream_changed(stream: `VideoStream`)
 
