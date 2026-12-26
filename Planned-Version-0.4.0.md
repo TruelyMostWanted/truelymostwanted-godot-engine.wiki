@@ -692,7 +692,7 @@ The guide [Skill trees, quests and recipes](Skill-Trees-Quests-And-Recipes) show
 
 #### Add `CollisionChunk3D` for merged static colliders
 
-**State:** 🔵 Frozen · **ClassRef:** [`CollisionChunk3D`](Class-CollisionChunk3D) · **Guide:** [Collision Chunks 3D](Collision-Chunks-3D) · **Issue:** [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`CollisionChunk3D`](Class-CollisionChunk3D) · **Guide:** [Collision Chunks 3D](Collision-Chunks-3D) · **Issue:** [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961) · **PR:**
 
 **Needs:** [Merge static 2D colliders into chunks for faster physics](#merge-static-2d-colliders-into-chunks-for-faster-physics)
 
