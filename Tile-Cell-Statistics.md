@@ -32,7 +32,7 @@ The inspector shows what a `TileMapLayer` or a `TileMapCells` file holds: how ma
 
 **In the inspector** of a `TileMapLayer`, below **Shared Cells**, and at the top of a `TileMapCells` file. Look at the section **Cell Statistics**.
 
-![Cell Statistics in the inspector of a layer: pictures, names, missing tiles and folded](images/Tile-Cell-Statistics/cell-statistics-inspector.png)
+![Cell Statistics in the inspector of a layer: pictures, names, missing tiles and folded](images/Tile-Cell-Statistics/cell-statistics-inspector-built.png)
 
 ## Data model and files
 
@@ -75,7 +75,7 @@ The choice is still there after you restart the editor.
 
 A click on a source row selects all cells of that source.
 
-![The water row is selected, next to it the level with its 100 water cells](images/Tile-Cell-Statistics/cell-statistics-select.png)
+![The water row is selected, next to it the level with its 100 water cells](images/Tile-Cell-Statistics/cell-statistics-select-built.png)
 
 ### 4. Find cells that show nothing
 
