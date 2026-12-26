@@ -727,7 +727,7 @@ A texture lies as a band along a path: an audio line, a conveyor belt or rails. 
 
 #### Add `EnvironmentTransition` and the areas that change the environment
 
-**State:** 🔵 Frozen · **ClassRef:** [`EnvironmentTransition`](Class-EnvironmentTransition), [`EnvironmentTransitionArea2D`](Class-EnvironmentTransitionArea2D), [`EnvironmentTransitionArea3D`](Class-EnvironmentTransitionArea3D), [`WorldEnvironment`](Class-WorldEnvironment) · **Guide:** [Environment Transition Areas](Environment-Transition-Areas) · **Issue:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`EnvironmentTransition`](Class-EnvironmentTransition), [`EnvironmentTransitionArea2D`](Class-EnvironmentTransitionArea2D), [`EnvironmentTransitionArea3D`](Class-EnvironmentTransitionArea3D), [`WorldEnvironment`](Class-WorldEnvironment) · **Guide:** [Environment Transition Areas](Environment-Transition-Areas) · **Issue:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011) · **PR:**
 
 <a href="Environment-Transition-Areas"><img src="images/Environment-Transition-Areas/look-before-half-after-v2.png" alt="Sketch of the game: the look of a place before, half way and after the change" width="100%"></a>
 
