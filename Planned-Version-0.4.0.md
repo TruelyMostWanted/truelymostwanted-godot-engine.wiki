@@ -475,7 +475,7 @@ An [`AudioCommand`](Class-AudioCommand) runs right on an audio player or a speak
 
 #### Add `AudioStreamTransitionArea2D` and 3D that change the music of a place
 
-**State:** 🔵 Frozen · **ClassRef:** [`AudioStreamTransitionArea2D`](Class-AudioStreamTransitionArea2D), [`AudioStreamTransitionArea3D`](Class-AudioStreamTransitionArea3D) · **Guide:** [Stream Transition Areas](Stream-Transition-Areas) · **Issue:** [#3010](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3010) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`AudioStreamTransitionArea2D`](Class-AudioStreamTransitionArea2D), [`AudioStreamTransitionArea3D`](Class-AudioStreamTransitionArea3D) · **Guide:** [Stream Transition Areas](Stream-Transition-Areas) · **Issue:** [#3010](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3010) · **PR:**
 
 **Needs:** [Add `AudioStreamTransition` for changes between streams](#add-audiostreamtransition-for-changes-between-streams), [Run audio commands on a player or a speaker](#run-audio-commands-on-a-player-or-a-speaker)
 

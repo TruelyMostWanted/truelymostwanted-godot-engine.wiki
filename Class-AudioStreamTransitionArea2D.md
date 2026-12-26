@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **LAST UPDATED IN:** -<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#3010](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3010)
 
 **Inherits:** [Area2D](https://docs.godotengine.org/en/stable/classes/class_area2d.html) < [CollisionObject2D](https://docs.godotengine.org/en/stable/classes/class_collisionobject2d.html) < [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html) < [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) < [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)

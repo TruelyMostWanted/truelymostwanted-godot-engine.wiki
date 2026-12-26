@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#3010](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3010)
 
 Your player walks out of the rain into a city: the city music comes in and the rain goes out. On the way out the music fades away and the rain comes back.
@@ -433,7 +433,6 @@ Why each line comes: [Which warnings does the editor show?](Class-AudioStreamTra
   - no signal of the area
   - the sound does not depend on the position inside the area
 - A hollow shape warning comes for concave polygon shapes only, not for a height map.
+- To walk through, in GDScript and C#: [`minimal-test-projects/stream-transition-areas`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/stream-transition-areas). All checks: [`unit-test-projects/stream-transition-areas`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/unit-test-projects/stream-transition-areas)
 - Related: [[Stream-Transitions]], [[Audio-Player-Fades-And-Playlists]], [[Audio-Commands-On-Players]]
 - Issue: [#3010](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3010)
-
-<!-- phase 2: link to the folder stream-transition-areas in the test project -->
