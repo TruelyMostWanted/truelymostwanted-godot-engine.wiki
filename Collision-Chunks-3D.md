@@ -42,7 +42,7 @@ A collision chunk turns many small boxes into a few large ones, so physics has l
 
 ![Sketch of the 3D view: plates and blocks without a chunk, merged, with a door that stays single, an empty area and a chunk that is switched off](images/Collision-Chunks-3D/viewport-states.png)
 
-<!-- chapter 3: screenshot images/Collision-Chunks-3D/dungeon.png -->
+![The dungeon in the 3D view: green, wood and stone boxes, door, rock, crate and pillar stay single](images/Collision-Chunks-3D/dungeon.png)
 
 ## Data model and files
 
@@ -316,11 +316,9 @@ Turn off "Enabled", run the game again and compare "Physics Process" in the debu
 
 godot-cpp knows `CollisionChunk3D` by name only if you regenerate `extension_api.json` with this engine. Until then use `is_class()`, `set()` and `call()`, as above.
 
-<!-- chapter 3: embed of the C++ example -->
-
 ## Example
 
-<!-- chapter 3: link to the folder collision_chunks_3d in the test project -->
+The dungeon of this page in GDScript and C#: [`minimal-test-projects/collision-chunks-3d`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/collision-chunks-3d)
 
 ## Further
 
@@ -333,4 +331,13 @@ godot-cpp knows `CollisionChunk3D` by name only if you regenerate `extension_api
 
 ## Measurements
 
-<!-- chapter 3: closed floor of 96 x 96 plates with 200 characters, single and merged, Godot Physics and Jolt; time of bake(); 1, 4 and 12 groups -->
+Windows, editor build with C#, no window, 2026-12-26, one run. A closed floor of 96 x 96 plates with 200 characters.
+
+| Case | Expected, Jolt | Measured, Jolt | Expected, Godot Physics | Measured, Godot Physics |
+|---|---|---|---|---|
+| 200 characters, single plates | 5.3 to 6.0 ms | 4.50 ms | 24.4 to 29.0 ms | 24.01 ms |
+| 200 characters, with a chunk | at most 3.15 ms (70 %) | 2.68 ms | at most 16.81 ms (70 %) | 9.46 ms |
+| 1 group | baseline | 2.73 ms | baseline | 9.26 ms |
+| 4 groups | at most 3.00 ms (10 % more) | 2.71 ms | at most 10.19 ms (10 % more) | 9.68 ms |
+| 12 groups | at most 3.00 ms (10 % more) | 2.97 ms | at most 10.19 ms (10 % more) | 9.61 ms |
+| `bake()` of 9,216 plates, at most 1.5 times a `GridMap` | at most 74.49 ms | 9.93 ms | at most 2.34 ms | 21.97 ms |
