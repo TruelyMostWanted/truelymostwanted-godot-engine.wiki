@@ -346,10 +346,10 @@ Windows, AMD Ryzen 9 9900X, debug build, 60 frames per second, WebM films of 128
 
 | Case | Expected | Measured |
 |---|---|---|
-| Frames without a picture between two films | 0 | TODO |
-| Frames without a picture when a WebM list repeats | 0 | TODO |
-| Frames without a picture when one film of a list repeats | 0 | TODO |
-| Frames without a picture when `loop` of the player repeats a film | no goal, for comparison | TODO |
+| Frames without a picture between two films | 0 | 0 |
+| Frames without a picture when a WebM list repeats | 0 | 0 |
+| Frames without a picture when one film of a list repeats | 0 | 0 |
+| Frames without a picture when `loop` of the player repeats a film | no goal, for comparison | 0 |
 | Player without a list, a simple film, per picture | 2.1 ms | 2.09 ms |
 | Player without a list, a film with much detail, per picture | 3.0 ms | 2.88 ms |
 | List that cuts, both films, per picture | at most 3.0 ms | 2.58 ms |
