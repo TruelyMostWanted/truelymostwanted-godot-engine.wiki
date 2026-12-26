@@ -82,7 +82,7 @@ The kind of file. If `start_recording()` gets a path, the ending of the path cou
 - `void set_frames_per_second(value: int)`
 - `int get_frames_per_second()`
 
-Pictures per second, at most 60. `0` fits the format: WebM 30, GIF 15, GIF on the web 10. A GIF gets at most 50, also with a higher number here: its times are in steps of 0.01 s, and browsers slow pictures below 0.02 s down. A game that runs slower gives fewer pictures. A wrong number gives an error and changes nothing.
+Pictures per second, at most 60. `0` fits the format: WebM 30, GIF 15, GIF on the web 10. A GIF gets at most 50, also with a higher number here. A game that runs slower gives fewer pictures. A wrong number gives an error and changes nothing.
 
 ### max_height
 `int` **max_height** = `0`

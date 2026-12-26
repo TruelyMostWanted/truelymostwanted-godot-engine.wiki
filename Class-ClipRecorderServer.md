@@ -19,27 +19,28 @@ Records the running game as a WebM or GIF file while the player plays on.
 4\. [Signals](#signals)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum State](#enum-state)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [cancel_recording](#cancel_recording)<br>
-&emsp;6.2\. [get_dropped_frame_count](#get_dropped_frame_count)<br>
-&emsp;6.3\. [get_recording_length](#get_recording_length)<br>
-&emsp;6.4\. [get_state](#get_state)<br>
-&emsp;6.5\. [is_format_supported](#is_format_supported)<br>
-&emsp;6.6\. [is_recording](#is_recording)<br>
-&emsp;6.7\. [make_recording_path](#make_recording_path)<br>
-&emsp;6.8\. [start_recording](#start_recording)<br>
-&emsp;6.9\. [stop_recording](#stop_recording)<br>
-7\. [Signal Descriptions](#signal-descriptions)<br>
-&emsp;7.1\. [recording_failed(path: `String`, error: `Error`)](#recording_failedpath-string-error-error)<br>
-&emsp;7.2\. [recording_saved(path: `String`)](#recording_savedpath-string)<br>
-&emsp;7.3\. [state_changed(state: `State`)](#state_changedstate-state)<br>
-8\. [Decisions](#decisions)<br>
-&emsp;8.1\. [Why a server and not a node?](#why-a-server-and-not-a-node)<br>
-&emsp;8.2\. [Why does `stop_recording()` return nothing?](#why-does-stop_recording-return-nothing)<br>
-&emsp;8.3\. [Why "Clip" and not "Video"?](#why-clip-and-not-video)<br>
-&emsp;8.4\. [Why no red dot from the engine?](#why-no-red-dot-from-the-engine)<br>
-9\. [Example](#example)<br>
-10\. [Guides](#guides)
+6\. [What Applies When](#what-applies-when)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [cancel_recording](#cancel_recording)<br>
+&emsp;7.2\. [get_dropped_frame_count](#get_dropped_frame_count)<br>
+&emsp;7.3\. [get_recording_length](#get_recording_length)<br>
+&emsp;7.4\. [get_state](#get_state)<br>
+&emsp;7.5\. [is_format_supported](#is_format_supported)<br>
+&emsp;7.6\. [is_recording](#is_recording)<br>
+&emsp;7.7\. [make_recording_path](#make_recording_path)<br>
+&emsp;7.8\. [start_recording](#start_recording)<br>
+&emsp;7.9\. [stop_recording](#stop_recording)<br>
+8\. [Signal Descriptions](#signal-descriptions)<br>
+&emsp;8.1\. [recording_failed(path: `String`, error: `Error`)](#recording_failedpath-string-error-error)<br>
+&emsp;8.2\. [recording_saved(path: `String`)](#recording_savedpath-string)<br>
+&emsp;8.3\. [state_changed(state: `State`)](#state_changedstate-state)<br>
+9\. [Decisions](#decisions)<br>
+&emsp;9.1\. [Why a server and not a node?](#why-a-server-and-not-a-node)<br>
+&emsp;9.2\. [Why does `stop_recording()` return nothing?](#why-does-stop_recording-return-nothing)<br>
+&emsp;9.3\. [Why "Clip" and not "Video"?](#why-clip-and-not-video)<br>
+&emsp;9.4\. [Why no red dot from the engine?](#why-no-red-dot-from-the-engine)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -51,24 +52,11 @@ Records the running game as a WebM or GIF file while the player plays on.
 
 ## Description
 
-One call starts a clip, one call stops it. The file lands in the folder of the screenshots, `ProjectSettings.display/screenshots/folder`, with the name of `ProjectSettings.display/clips/file_name`.
+One call starts a clip, one call stops it, one clip at a time. The file lands in the screenshot folder, `ProjectSettings.display/screenshots/folder`, named by `ProjectSettings.display/clips/file_name`.
 
-- **Saving takes a moment.** After [stop_recording](#stop_recording) the last pictures are written. [recording_saved](#recording_savedpath-string) says when the file is ready.
-- **One clip at a time.** A second call gives an error until the first clip is saved.
-- **Slow device:** pictures are left out, the game is not slowed down. The clip keeps its speed. See [get_dropped_frame_count](#get_dropped_frame_count).
-- **Time:** real time. A paused game and slow motion are recorded as the player sees them.
-- **Sound:** what the player hears, two channels, only in a WebM. If the player muted the game, the clip is silent.
-- **Window size:** the clip keeps the size it had at the start. If the shape of the window changes, the picture is cut to fit.
-- **End of the game:** quitting the game saves the clip up to there. So does removing the recorded `SubViewport`. A closed browser tab, a crash, or a phone that ends the app does not.
-- **While it is written,** the file is called `<name>.part`. After a crash only this file is there.
-
-Call everything on the main thread. All signals come on the main thread.
-
-| Platform | GIF | WebM |
-|---|---|---|
-| Windows, Linux, macOS, Android, iOS | yes | yes |
-| Web | yes, written between two game frames, so keep it small and short | the browser records the whole game. A `SubViewport` is not possible. The file is `.webm` or `.mp4`, as the browser decides |
-| Headless, or while Movie Maker writes a movie | no | no |
+- **Sound** (WebM only): what the player hears, two channels. A muted game gives a silent clip.
+- **End of the game:** quitting, or removing the recorded `SubViewport`, saves the clip up to there. A closed browser tab, a crash or a phone ending the app does not. On the web, a WebM can lose up to 0.25 seconds at its end when the game quits. `stop_recording()` saves everything.
+- **Threads:** call everything on the main thread. All signals come there.
 
 ## Methods
 
@@ -103,6 +91,15 @@ Call everything on the main thread. All signals come on the main thread.
 | 0.4.0 | `STATE_SAVING` | 2 | The clip has stopped, its last pictures are being written. |
 | 0.4.0 | `STATE_MAX` | 3 | Number of values. |
 
+## What Applies When
+
+| When | What applies |
+|---|---|
+| Windows, Linux, macOS, Android, iOS | GIF and WebM |
+| Web, GIF | Written between two game frames, so keep it small and short |
+| Web, WebM | The browser records the whole game, a `SubViewport` is not possible. The file is `.webm` or `.mp4`, as the browser decides |
+| Headless, or while Movie Maker writes a movie | No clip |
+
 ## Method Descriptions
 
 ### cancel_recording
@@ -115,7 +112,7 @@ Stops the clip and removes its file. It also works while the clip is being saved
 
 `int` **get_dropped_frame_count**() const
 
-How many pictures of the running clip, or of the last one, were left out because writing was too slow. A warning is printed after the clip if it is more than 0. On the web it is always 0 for a WebM. No input is invalid.
+How many pictures of the running clip, or of the last one, were left out because writing was too slow. A slow device does not slow the game down, and the clip keeps its speed. A warning is printed after the clip if it is more than 0. On the web it is always 0 for a WebM. No input is invalid.
 
 ### get_recording_length
 
@@ -151,17 +148,17 @@ The path the next clip would get: the folder of the screenshots, the file name w
 
 `Error` **start_recording**(viewport: `Viewport` = `null`, options: `ClipRecordingOptions` = `null`, path: `String` = `""`)
 
-Starts a clip and returns `OK`.
+Starts a clip and returns `OK`. The clip runs in real time: a paused game and slow motion are recorded as the player sees them. It keeps the size it had at the start; if the shape of the window changes, the picture is cut to fit.
 
 - **viewport:** the view to record. `null` is the main window.
-- **options:** `null` takes the project settings `display/clips/*`. The values are read once, at the start. A GIF gets at most 50 pictures per second, also if the options say more. That is no error.
-- **path:** empty takes [make_recording_path](#make_recording_path). Otherwise its ending, `.webm` or `.gif`, picks the format, and an existing file is replaced. Missing folders are created.
+- **options:** `null` takes the project settings `display/clips/*`. The values are read once, at the start. A GIF gets at most 50 pictures per second; more in the options is no error.
+- **path:** empty takes [make_recording_path](#make_recording_path). Otherwise its ending, `.webm` or `.gif`, picks the format, and an existing file is replaced. Missing folders are created. While it is written, the file is called `<name>.part`; after a crash only this file is there.
 
 | Invalid input | Return value, with an error in the Output panel |
 |---|---|
 | A clip is running or being saved | `ERR_BUSY`. The running clip goes on |
 | Another ending than `.webm` or `.gif` | `ERR_FILE_UNRECOGNIZED` |
-| The build or platform cannot record this format, there is no picture (headless), or Movie Maker writes a movie | `ERR_UNAVAILABLE` |
+| The build or platform cannot record this format, there is no picture (headless), the viewport is not in the scene tree, or Movie Maker writes a movie | `ERR_UNAVAILABLE` |
 | On the web: a `SubViewport` as WebM | `ERR_UNAVAILABLE` |
 | The file cannot be created | `ERR_FILE_CANT_WRITE` |
 
@@ -169,7 +166,7 @@ Starts a clip and returns `OK`.
 
 `void` **stop_recording**()
 
-Stops the clip and saves it. The state changes to `STATE_SAVING`, then `recording_saved` or `recording_failed` follows. It happens by itself after `ClipRecordingOptions.max_length`. No input is invalid: without a running clip nothing happens.
+Stops the clip and saves it, which takes a moment. The state changes to `STATE_SAVING`, then `recording_saved` or `recording_failed` follows. It happens by itself after `ClipRecordingOptions.max_length`. No input is invalid: without a running clip nothing happens.
 
 ## Signal Descriptions
 
