@@ -392,7 +392,7 @@ Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Sp
 
 #### Add `AudioStreamTransition` for changes between streams
 
-**State:** 🔵 Frozen · **ClassRef:** [`AudioStreamTransition`](Class-AudioStreamTransition), [`AudioStreamTransitionRule`](Class-AudioStreamTransitionRule), [`AudioStreamTransitions`](Class-AudioStreamTransitions) · **Guide:** [Stream Transitions](Stream-Transitions) · **Issue:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`AudioStreamTransition`](Class-AudioStreamTransition), [`AudioStreamTransitionRule`](Class-AudioStreamTransitionRule), [`AudioStreamTransitions`](Class-AudioStreamTransitions) · **Guide:** [Stream Transitions](Stream-Transitions) · **Issue:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) · **PR:**
 
 <a href="Stream-Transitions"><img src="images/Stream-Transitions/game-arena.png" alt="Sketch of a game: before the arena the calm music plays, in the arena it fades out while the fight music fades in" width="100%"></a>
 
@@ -812,7 +812,7 @@ The carrots are ripe in four hours, and the player has closed the game. [`Device
 
 #### Add a `BitmaskEdit` control for bit flags
 
-**State:** 🔵 Frozen · **ClassRef:** [`BitmaskEdit`](Class-BitmaskEdit) · **Guide:** [Bit-Flags](Bit-Flags) · **Issue:** [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`BitmaskEdit`](Class-BitmaskEdit) · **Guide:** [Bit-Flags](Bit-Flags) · **Issue:** [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946) · **PR:**
 
 <a href="Bit-Flags"><img src="images/Bit-Flags/game-tower-targets.png" alt="Sketch of the tower menu: one tower with Walkers and Swimmers on, and three towers where Walkers is mixed" width="100%"></a>
 
