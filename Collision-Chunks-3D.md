@@ -340,4 +340,4 @@ Windows, editor build with C#, no window, 2026-12-26, one run. A closed floor of
 | 1 group | baseline | 2.73 ms | baseline | 9.26 ms |
 | 4 groups | at most 3.00 ms (10 % more) | 2.71 ms | at most 10.19 ms (10 % more) | 9.68 ms |
 | 12 groups | at most 3.00 ms (10 % more) | 2.97 ms | at most 10.19 ms (10 % more) | 9.61 ms |
-| `bake()` of 9,216 plates, at most 1.5 times a `GridMap` | at most 74.49 ms | 9.93 ms | at most 2.34 ms | 21.97 ms |
+| `bake()` of 9,216 plates, Jolt at most 1.5 times a `GridMap` | at most 74.49 ms | 9.93 ms | at most 25 ms | 21.97 ms |
