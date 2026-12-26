@@ -5,7 +5,7 @@
 > **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115)
 
-A device notification is a message of the phone or the desktop, such as "Your carrots are ripe". On phones it also comes while the game is closed. This page adds one to a farm game. Every name is explained in [[Class-DeviceNotificationServer]].
+A device notification is a message of the phone or the desktop, such as "Your carrots are ripe". This page adds one to a farm game. Every name is explained in [[Class-DeviceNotificationServer]].
 
 <!-- toc -->
 **Contents**
@@ -22,9 +22,7 @@ A device notification is a message of the phone or the desktop, such as "Your ca
 &emsp;4.6\. [6. Try it from the editor](#6-try-it-from-the-editor)<br>
 &emsp;4.7\. [When something goes wrong](#when-something-goes-wrong)<br>
 &emsp;4.8\. [C++ (GDExtension)](#c-gdextension)<br>
-5\. [Example](#example)<br>
-6\. [Further](#further)<br>
-7\. [Measurements](#measurements)
+5\. [Further](#further)
 <!-- /toc -->
 
 ## When to use it
@@ -38,7 +36,7 @@ A device notification is a message of the phone or the desktop, such as "Your ca
 
 ## Where you see it
 
-The game asks, the message comes, and a tap leads to the field:
+The game asks, the message comes, also while the game is closed, and a tap leads to the field:
 
 ![Sketch of a farm game on a phone: the question, the message on the lock screen, the field after the tap, and the game after a no](images/Device-Notifications/phone-flow.png)
 
@@ -46,11 +44,9 @@ On Windows it shows only while the game runs:
 
 ![Sketch of a Windows desktop: a message of the farm game over the browser](images/Device-Notifications/desktop-windows.png)
 
-<!-- chapter 3: screenshots images/Device-Notifications/android.png, ios.png, windows.png -->
-
 ## Data model and files
 
-A message is a name, a title and a text. You choose the name, best with the part of the game in front:
+You choose the name of a message, best with the part of the game in front:
 
 | Name | Title | Text |
 |---|---|---|
@@ -66,8 +62,8 @@ The same name replaces the old message. You save nothing: the phone keeps planne
 Open **Project > Export**, choose your Android preset and set:
 
 1. **Permissions > Post Notifications:** on. Without it, the player is never asked.
-2. **Permissions > Receive Boot Completed:** on. Then a message survives a restart of the phone.
-3. **Launcher Icons > Adaptive Monochrome:** your icon in one color on a clear ground. It is the small icon of the message.
+2. **Permissions > Receive Boot Completed:** on. Without it, a restart of the phone holds planned messages back until the game is opened.
+3. **Launcher Icons > Adaptive Monochrome 432 X 432:** your icon in one color on a clear ground, the small icon of the message. Without it, it is the one of the template.
 
 ![Sketch of the Android export options with the icon and both permissions](images/Device-Notifications/export-android.png)
 
@@ -130,7 +126,7 @@ public partial class Farm : Node2D
 
 ### 3. Take it back
 
-The player harvests early, so the message must not come. It works also after the game was closed and opened again.
+The player harvests early, so the message must not come. This works also after a restart of the game.
 
 **GDScript**
 ```gdscript
@@ -201,7 +197,7 @@ private void OnNotificationOpened(string id)
 }
 ```
 
-Does your farm load only after a menu? Then it was not there for the signal. Ask in its `_ready()`: `DeviceNotificationServer.get_last_opened_id()`.
+A farm that loads only after a menu misses the signal. Ask in its `_ready()`: `DeviceNotificationServer.get_last_opened_id()`.
 
 ### 5. Show a message now
 
@@ -279,20 +275,10 @@ void Farm::_on_notification_opened(const String &p_id) {
 
 `schedule_notification()` needs a `TimeSpan`. It is a type of this engine, so regenerate `extension_api.json` with it first.
 
-<!-- chapter 3: embed of the C++ example with schedule_notification() -->
-
-## Example
-
-<!-- chapter 3: link to the folder device-notifications in the test project -->
-
 ## Further
 
 - **Android, iOS:** show and plan. **Windows:** show, while the game runs. **macOS, Linux:** as soon as Godot can show a message there. **Web:** not supported.
 - One tap listener on iOS: a plugin that listens too can take the place of the engine.
-- Pictures, buttons and repeating messages: the plugin [Notification Scheduler](https://github.com/godot-mobile-plugins/godot-notification-scheduler) has pictures and repeating ones on Android and iOS.
-- Related: [[Toasts]], [[App-In-Background]], [[Scene-Notifications]], [[Class-DisplayServer]]
+- Not built in: pictures, buttons, repeating messages. The plugin [Notification Scheduler](https://github.com/godot-mobile-plugins/godot-notification-scheduler) has pictures and repeating ones on Android and iOS.
+- Related: [[Class-DisplayServer]]
 - Issue: [#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115)
-
-## Measurements
-
-<!-- chapter 3: how late messages come on Android and iOS, Expected | Measured -->

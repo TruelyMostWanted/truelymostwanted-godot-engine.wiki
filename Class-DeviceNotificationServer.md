@@ -21,21 +21,22 @@ Shows messages of the phone or the desktop, now or later, also while the game is
 &emsp;4.2\. [permission_answered(granted: `bool`)](#permission_answeredgranted-bool)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum PermissionState](#enum-permissionstate)<br>
-6\. [Constants](#constants)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [cancel_all_notifications](#cancel_all_notifications)<br>
-&emsp;7.2\. [cancel_notification](#cancel_notification)<br>
-&emsp;7.3\. [get_last_opened_id](#get_last_opened_id)<br>
-&emsp;7.4\. [get_permission_state](#get_permission_state)<br>
-&emsp;7.5\. [get_scheduled_ids](#get_scheduled_ids)<br>
-&emsp;7.6\. [is_scheduling_supported](#is_scheduling_supported)<br>
-&emsp;7.7\. [is_supported](#is_supported)<br>
-&emsp;7.8\. [request_permission](#request_permission)<br>
-&emsp;7.9\. [schedule_notification](#schedule_notification)<br>
-&emsp;7.10\. [show_notification](#show_notification)<br>
-8\. [Decisions](#decisions)<br>
-9\. [Example](#example)<br>
-10\. [Guides](#guides)
+6\. [What Applies When](#what-applies-when)<br>
+7\. [Constants](#constants)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [cancel_all_notifications](#cancel_all_notifications)<br>
+&emsp;8.2\. [cancel_notification](#cancel_notification)<br>
+&emsp;8.3\. [get_last_opened_id](#get_last_opened_id)<br>
+&emsp;8.4\. [get_permission_state](#get_permission_state)<br>
+&emsp;8.5\. [get_scheduled_ids](#get_scheduled_ids)<br>
+&emsp;8.6\. [is_scheduling_supported](#is_scheduling_supported)<br>
+&emsp;8.7\. [is_supported](#is_supported)<br>
+&emsp;8.8\. [request_permission](#request_permission)<br>
+&emsp;8.9\. [schedule_notification](#schedule_notification)<br>
+&emsp;8.10\. [show_notification](#show_notification)<br>
+9\. [Decisions](#decisions)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -50,31 +51,13 @@ Shows messages of the phone or the desktop, now or later, also while the game is
 
 ## Description
 
-An engine singleton, ready in every script. No node and no setting is needed. A message has a name that you choose, such as `farm/carrots`, a title and a text. The name finds the message again, also after the game was closed.
+An engine singleton, no node or setting needed. A message has a name you choose, such as `farm/carrots`, a title and a text; the name finds it again, also after a restart.
 
-| Platform | [is_supported](#is_supported) | [is_scheduling_supported](#is_scheduling_supported) | Asks the player |
-|---|---|---|---|
-| Android | yes | yes | since Android 13 |
-| iOS, visionOS | yes | yes | yes, once |
-| Windows | yes | no | no, but the player can switch it off |
-| macOS, Linux | no, until Godot has it | no | - |
-| Web | no | no | - |
-| Game started from the editor | yes | yes | plays the question, the answer is yes |
-
-- **The game is open:** the message shows as always. Take it back if you do not want that.
-- **Time:** Android may be up to an hour late, in battery saver more. It is never early. If the phone was off at that time, the message shows after the start.
-- **Look and sound:** the ones of the system. A long text is cut by the system.
-- **From the editor:** a planned message shows at once on Windows. On every system, one line in the Output says when it would come. It stays in the list until then. On macOS and Linux, a message for now prints a line too.
-- **Never:** the editor itself, `@tool` scripts and a game without a window send nothing.
-- **Threads:** call it on the main thread. Another thread gives an error, and nothing happens. Signals come on the main thread.
-
-**Exporting for Android**
-
-| In the export preset | Why |
-|---|---|
-| Permissions, `Post Notifications` | Without it, the player is never asked and the answer is "no". The log names the box. |
-| Permissions, `Receive Boot Completed` | Without it, a restart of the phone holds planned messages back until the game is opened. |
-| Launcher Icons, `Adaptive Monochrome 432 X 432` | The small icon of the message. Without it, it is the one of the template. |
+- **Game open:** the message still shows. Take it back if you do not want that. The system sets look and sound and cuts long text.
+- **Time:** never early. Android may be up to an hour late, in battery saver more. If the phone was off, it shows after the start.
+- **Never:** the editor, `@tool` scripts and a game without a window send nothing.
+- **Threads:** main thread only, else an error and nothing happens. Signals come there too.
+- **Android:** needs [export settings](Device-Notifications#1-prepare-the-android-export).
 
 ## Methods
 
@@ -95,13 +78,13 @@ An engine singleton, ready in every script. No node and no setting is needed. A 
 
 ### notification_opened(id: `String`)
 
-Emitted when the player tapped a message, with its name. A phone brings the game to the front, or starts it. On Windows the signal comes only while the game runs, and the window stays where it is: call `get_window().grab_focus()`.
+The player tapped the message `id`. A phone brings the game to the front, or starts it. On Windows the signal comes only while the game runs, and the window stays where it is: call `get_window().grab_focus()`.
 
 If the tap started the game, the signal comes at the end of the first frame. A function connected in `_ready()` of an autoload or the main scene hears it. Later than that, ask [get_last_opened_id](#get_last_opened_id).
 
 ### permission_answered(granted: `bool`)
 
-Emitted once after each [request_permission](#request_permission), never in the same call. If the player was asked, it comes after the answer.
+Emitted once after each [request_permission](#request_permission), never in the same call; after the answer, if the player was asked.
 
 ## Enumerations
 
@@ -112,6 +95,19 @@ Emitted once after each [request_permission](#request_permission), never in the 
 | 0.4.0 | `PERMISSION_STATE_NOT_ASKED` | 0 | The player was not asked yet. |
 | 0.4.0 | `PERMISSION_STATE_GRANTED` | 1 | Messages may show. |
 | 0.4.0 | `PERMISSION_STATE_DENIED` | 2 | The player said no or switched them off in the system. Also where [is_supported](#is_supported) is `false`. |
+
+## What Applies When
+
+| Platform | [is_supported](#is_supported) | [is_scheduling_supported](#is_scheduling_supported) | Asks the player |
+|---|---|---|---|
+| Android | yes | yes | since Android 13 |
+| iOS, visionOS | yes | yes | yes, once |
+| Windows | yes | no | no, but the player can switch it off |
+| macOS, Linux | no, until Godot has it | no | - |
+| Web | no | no | - |
+| Game started from the editor | yes | yes | plays the question, the answer is yes |
+
+From the editor, a planned message shows at once on Windows and stays in the list until its time. On every system a line in the Output says when it would come. On macOS and Linux, a message for now prints a line too.
 
 ## Constants
 
@@ -129,12 +125,12 @@ Takes back all planned messages and removes the ones that are still shown. No in
 ### cancel_notification
 `bool` **cancel_notification**(id: `String`)
 
-Takes back the planned message `id` and removes it if it is still shown. Returns `true` if it was planned and not shown yet, also when Android is late with it. Works also after the game was closed and opened again. On invalid input: `false`, without an error, for an empty or unknown name.
+Takes back the planned message `id` and removes it if it is still shown. Returns `true` if it was planned and not shown yet, also when Android is late with it. Works also after a restart of the game. On invalid input (empty or unknown name): `false`, without an error.
 
 ### get_last_opened_id
 `String` **get_last_opened_id**() const
 
-Returns the name of the message that was tapped last since the game started, also when that tap started it. Empty if there was none. No input is invalid.
+Returns the name of the last tapped message since the start of the game, also of the tap that started it. Empty if there was none. No input is invalid.
 
 ### get_permission_state
 `PermissionState` **get_permission_state**() const
@@ -149,7 +145,7 @@ Returns the names of the planned messages, the next one first. A message leaves 
 ### is_scheduling_supported
 `bool` **is_scheduling_supported**() const
 
-Returns `true` if messages can be planned here. See the table above. No input is invalid.
+Returns `true` if messages can be planned here, see [What Applies When](#what-applies-when). No input is invalid.
 
 ### is_supported
 `bool` **is_supported**() const
@@ -159,16 +155,16 @@ Returns `true` if messages can be shown here. It says nothing about the permissi
 ### request_permission
 `void` **request_permission**()
 
-Asks the player, if the system allows the question. The answer comes with [permission_answered](#permission_answeredgranted-bool). If the player has already answered, or nobody has to be asked, it comes without a dialog.
+Asks the player, if the system allows the question. The answer comes with [permission_answered](#permission_answeredgranted-bool), without a dialog if the player has already answered or nobody has to be asked.
 
-- While the dialog is open, another call waits for the same answer. The signal still comes once.
+- While the dialog is open, another call waits for the same answer: the signal comes once.
 - On Android the dialog sends the game to the background for a moment, see [ApplicationServer](Class-ApplicationServer).
 - No input is invalid. Where messages are not supported, the answer is `false`.
 
 ### schedule_notification
 `Error` **schedule_notification**(id: `String`, title: `String`, text: `String`, delay: `TimeSpan`)
 
-Plans a message that shows after `delay`, also while the game is closed. A planned message with the same `id` is replaced. The clock of the system counts, not `Engine.time_scale` or a paused game. The texts are stored as they are, so translate them before.
+Plans a message that shows after `delay`. A planned message with the same `id` is replaced. The clock of the system counts, not `Engine.time_scale` or a paused game. The texts are stored as they are, so translate them before.
 
 | Returns | When | In the console |
 |---|---|---|
@@ -183,21 +179,23 @@ After an error nothing has changed. The first reason in the order input, platfor
 ### show_notification
 `Error` **show_notification**(id: `String`, title: `String`, text: `String`)
 
-Shows a message now. One that is shown or planned with the same `id` is replaced. The return values are the ones of [schedule_notification](#schedule_notification), without the limit. `OK` means that the system has taken it. A focus mode of the system can still hold it back.
+Shows a message now and replaces a shown or planned one with the same `id`. Returns as [schedule_notification](#schedule_notification), without the limit. `OK` means the system has taken it; a focus mode can still hold it back.
 
 On invalid input: an empty `id` or `title` gives an error and `ERR_INVALID_PARAMETER`. Nothing is shown.
 
 ## Decisions
 
+All decided by the agent, 2026-12-22.
+
 | Question | Decision | Example |
 |---|---|---|
-| Why not `NotificationServer`? | That sounds like `_notification(what)`. This name says who shows the message. (decided by the agent, 2026-12-22) | `DeviceNotificationServer` |
-| Why a name and not a number? | I choose it, and it is the same after a restart. The next call replaces the old message. (decided by the agent, 2026-12-22) | `cancel_notification("farm/carrots")` |
-| Why `schedule`? | Android, Apple and Unity use the word. (decided by the agent, 2026-12-22) | `schedule_notification(...)` |
-| Why `delay` and not a date? | "In four hours" is the usual case. A date minus now gives it too. (decided by the agent, 2026-12-22) | `ripe_at - DateTime.now()` |
-| Why is "no permission" not printed? | It is the decision of the player, not a mistake. The return value says it. (decided by the agent, 2026-12-22) | `if error == ERR_UNAUTHORIZED:` |
-| Why is there no call that opens the settings of the phone? | Not needed for the first version. A text in the game can say where it is. (decided by the agent, 2026-12-22) | `"Switch on messages in the settings"` |
-| Why not `OS.request_permission()`? | It needs the name of Android's permission and does not know the one of iOS. It still works. (decided by the agent, 2026-12-22) | `request_permission()` |
+| Why not `NotificationServer`? | That sounds like `_notification(what)`. This name says who shows the message. | `DeviceNotificationServer` |
+| Why a name and not a number? | I choose it, and it is the same after a restart. The next call replaces the old message. | `cancel_notification("farm/carrots")` |
+| Why `schedule`? | Android, Apple and Unity use the word. | `schedule_notification(...)` |
+| Why `delay` and not a date? | "In four hours" is the usual case. A date minus now gives it too. | `ripe_at - DateTime.now()` |
+| Why is "no permission" not printed? | It is the decision of the player, not a mistake. The return value says it. | `if error == ERR_UNAUTHORIZED:` |
+| Why is there no call that opens the settings of the phone? | Not needed for the first version. A text in the game can say where it is. | `"Switch on messages in the settings"` |
+| Why not `OS.request_permission()`? | It needs the name of Android's permission and does not know the one of iOS. It still works. | `request_permission()` |
 
 ## Example
 
