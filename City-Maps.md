@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
 
 Put a real town from [OpenStreetMap](https://www.openstreetmap.org) into a 2D game. This page does it for a parcel van in Vaduz. Every name is explained in [[Class-OpenStreetMap2D]] and [[Class-OpenStreetMap]].
