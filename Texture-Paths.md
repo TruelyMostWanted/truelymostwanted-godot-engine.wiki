@@ -37,13 +37,11 @@ A texture path is a picture that follows a path: a conveyor belt, rails, an elec
 
 ## Where you see it
 
-Draw the path with its own toolbar. The band is a child of the path and moves with every point.
+The band is a child of the path and follows every point you move.
 
 ![Sketch of the 2D view with a belt along a path, the inspector and the Scene dock](images/Texture-Paths/editor-2d-view.png)
 
 ![Sketch of three games: a conveyor belt, rails and an electric line](images/Texture-Paths/game-belt-rails-arc.png)
-
-<!-- chapter 3: screenshot images/Texture-Paths/belt.png -->
 
 ## Data model and files
 
@@ -70,7 +68,7 @@ Draw the path with its own toolbar. The band is a child of the path and moves wi
 
 ![Sketch of the shapes: once, repeated, width and color, closed, bends](images/Texture-Paths/band-shapes.png)
 
-Drag a point of the path, and the belt follows. For a ring, put the last point on the first one. The plates then fit without a seam. A click on the belt selects it in the 2D view, and one path can have several bands.
+For a ring, put the last point on the first one: the plates fit without a seam. A click on the belt selects it in the 2D view, and one path can have several bands.
 
 The same by script:
 
@@ -124,9 +122,9 @@ Line2D *Factory::add_band(Path2D *belt) {
 
 ### 2. Let the belt run
 
-Set "Autoscroll" to 64. The belt runs with 64 pixels per second when the game starts, in the editor and in a paused game it stands still. A negative value runs backwards. It runs as evenly after many hours as at the start.
+Set "Autoscroll" to 64. The belt runs with 64 pixels per second in the game, and stands still in the editor and while the game is paused. A negative value runs backwards. It runs as evenly after many hours as at the start.
 
-The boxes should move with it. The offset of the belt has the same unit as the progress of a box:
+The offset of the belt has the same unit as the progress of a box, so a script on `Belt` moves the box with it. The process priority 1 lets this script run after the band has moved. Without it the box is one frame behind.
 
 **GDScript**
 ```gdscript
@@ -136,6 +134,9 @@ extends Path2D
 @export var start := 120.0
 @onready var band: TexturePath2D = $Band
 @onready var box: PathFollow2D = $Box
+
+func _ready() -> void:
+	process_priority = 1
 
 func _process(_delta: float) -> void:
 	box.progress = start + band.scroll_offset
@@ -157,6 +158,7 @@ public partial class Belt : Path2D
     {
         _band = GetNode<TexturePath2D>(path: "Band");
         _box = GetNode<PathFollow2D>(path: "Box");
+        ProcessPriority = 1;
     }
 
     public override void _Process(double delta)
@@ -169,6 +171,10 @@ public partial class Belt : Path2D
 **C++ (GDExtension)**
 ```cpp
 // Needs <godot_cpp/classes/path2d.hpp> and <godot_cpp/classes/path_follow2d.hpp>.
+void Belt::_ready() {
+	set_process_priority(1);
+}
+
 void Belt::_process(double delta) {
 	PathFollow2D *box = get_node<PathFollow2D>("Box");
 	Node *band = get_node<Node>("Band");
@@ -178,7 +184,7 @@ void Belt::_process(double delta) {
 
 Stop the belt with `autoscroll = 0`, and the box stops with it. To move it only a little, for example with a hand wheel, set `scroll_offset` yourself.
 
-The belt is a picture. It does not push bodies. For that, give a `StaticBody2D` a `constant_linear_velocity`.
+The belt is a picture and does not push bodies. For that, give a `StaticBody2D` a `constant_linear_velocity`.
 
 ### 3. Make it thinner and change its color
 
@@ -252,9 +258,12 @@ The texture repeats every 2 m, because it is square and the band is 2 m wide. Fo
 
 ### 5. Draw an electric line for a voice
 
-[[Audio-Spectrum-Texture]] gives a live texture of a sound. A band shows it along a path. The shader gets the place on the band as `UV`, so the band itself needs no texture.
+> [!NOTE]
+> This step needs `AudioSpectrumTexture` of [#928](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928), which is not in the engine yet.
 
-**In 2D:** leave "Texture Mode" on Stretch and give the band the `ShaderMaterial` with the template `Audio Line` from that page. Nothing else changes.
+[[Audio-Spectrum-Texture]] gives a live texture of a sound, and a band shows it along a path. The shader gets the place on the band as `UV`, so the band itself needs no texture.
+
+**In 2D:** leave "Texture Mode" on Stretch and give the band the `ShaderMaterial` with the template `Audio Line` from that page.
 
 **In 3D:** the line should face the camera. Set "Mesh Alignment" to Billboard and use this shader as "Material":
 
@@ -360,15 +369,14 @@ The Scene dock shows a yellow sign at the band:
 
 ### C++ (GDExtension)
 
-The C++ examples create the nodes by name and use `set()` and `get()`. godot-cpp knows `TexturePath2D` and `TexturePath3D` as classes only if you regenerate `extension_api.json` with this engine. Register `Factory`, `Belt`, `Valley` and `Laboratory` in your extension like any other class.
-
-<!-- chapter 3: embed of the C++ example -->
+The C++ examples create the nodes by name, because godot-cpp knows `TexturePath2D` and `TexturePath3D` as classes only if you regenerate `extension_api.json` with this engine. Register `Factory`, `Belt`, `Valley` and `Laboratory` in your extension like any other class.
 
 ## Example
 
-<!-- chapter 3: embed of the factory and the valley from the test project, GDScript and C# -->
+In GDScript and C#: [`minimal-test-projects/texture-paths`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/texture-paths)
 
-A factory with a belt, five boxes and a switch, and a valley with a train on rails.
+- `scenes/example_gd.tscn`, `example_cs.tscn`: the factory of steps 1 to 3 with five boxes and a switch.
+- `scenes/valley_gd.tscn`, `valley_cs.tscn`: the valley of step 4 with a train.
 
 ## Further
 
@@ -380,4 +388,15 @@ A factory with a belt, five boxes and a switch, and a valley with a train on rai
 
 ## Measurements
 
-<!-- chapter 3: time of a changed path with TexturePath2D, TexturePath3D, Line2D and CSGPolygon3D -->
+Time per frame while one point of the path moves in every frame:
+
+| What | Expected | Measured |
+|---|---|---|
+| `TexturePath2D`, 2,241 points | as `Line2D`, 0.6 ms | 0.475 ms, `Line2D` 0.470 ms |
+| `TexturePath3D`, 103 m | below the same mesh built in GDScript, 1.1 ms | 0.232 ms, GDScript 1.196 ms |
+| `CSGPolygon3D`, the same path | 9.8 ms | 10.817 ms |
+| `Line2D` without a band | as in the engine before this feature | 0.470 ms, before 0.465 ms |
+| `Path2D` without a band | as in the engine before this feature | 0.001 ms, before 0.001 ms |
+| `Path3D` without a band | as in the engine before this feature | 0.000 ms, before 0.001 ms |
+
+Windows editor build without a window, AMD Ryzen 9 9900X, middle of three rounds. This is the work of the CPU only: drawing, shaders and the upload to the graphics card are not measured.
