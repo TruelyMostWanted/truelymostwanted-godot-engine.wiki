@@ -5,7 +5,7 @@
 > **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
 
-Put a real town from [OpenStreetMap](https://www.openstreetmap.org) into a 2D game. This page does it for a parcel van in Vaduz: from the map file to the streets, the schools, your own colors and a minimap. Every name is explained in [[Class-OpenStreetMap2D]] and [[Class-OpenStreetMap]].
+Put a real town from [OpenStreetMap](https://www.openstreetmap.org) into a 2D game. This page does it for a parcel van in Vaduz. Every name is explained in [[Class-OpenStreetMap2D]] and [[Class-OpenStreetMap]].
 
 OpenStreetMap and OSM are trademarks of the OpenStreetMap Foundation, used here as its [trademark policy](https://osmfoundation.org/wiki/Trademark_Policy) allows. This engine and its classes are not endorsed by or affiliated with the OpenStreetMap Foundation.
 
@@ -36,11 +36,11 @@ OpenStreetMap and OSM are trademarks of the OpenStreetMap Foundation, used here 
 
 ## Where you see it
 
-In the game, the town has streets, water, green areas and houses. Its source stands in the lower right corner:
+In the game, with the source of the map in the lower right corner:
 
 ![Sketch of the game: a van in the streets of Vaduz, and the same town from farther away](images/City-Maps/game-drive.png)
 
-In the editor, the map is in the 2D view as soon as the file is set:
+In the 2D view of the editor, as soon as the file is set:
 
 ![Sketch of the editor: Scene dock, 2D view with the town, inspector of the OpenStreetMap2D](images/City-Maps/editor-2d-view.png)
 
@@ -48,7 +48,7 @@ In the editor, the map is in the 2D view as soon as the file is set:
 
 ## Data model and files
 
-- `res://maps/liechtenstein.osm.pbf`: the map file. The editor makes a [[Class-OpenStreetMap]] of it, like a texture of a picture.
+- `res://maps/liechtenstein.osm.pbf`: the map file. The editor makes a [[Class-OpenStreetMap]] of it.
 - `res://maps/night_style.tres`: an own look, a [[Class-OpenStreetMapStyle]].
 - The scene:
   - `Game` (Node2D) with the script below
@@ -65,10 +65,10 @@ A map consists of features. Every street, house and bus stop is one, with a shap
 | You need | Take |
 |---|---|
 | A few streets | [openstreetmap.org](https://www.openstreetmap.org/export), button Export. It saves an `.osm` file. |
-| A town or more | [Geofabrik](https://download.geofabrik.de/). It has countries and cities as `.osm.pbf`. |
+| A town or more | [Geofabrik](https://download.geofabrik.de/), as `.osm.pbf`. |
 | A town that does not exist | Draw it with [JOSM](https://josm.openstreetmap.de/) and save it as `.osm`. Never upload it to OpenStreetMap. |
 
-Liechtenstein has 3.5 MB as `.osm.pbf` and more than 44 MB as `.osm`. So take `.osm.pbf` if you can choose.
+Take `.osm.pbf` if you can choose: Liechtenstein has 3.5 MB, as `.osm` more than 44 MB.
 
 ### 2. Choose a part of it
 
@@ -84,7 +84,7 @@ The game only contains this part, about 1 MB.
 
 1. Add an `OpenStreetMap2D` to the scene and drag the file onto "Map".
 2. Set "Pixels Per Meter" to fit your pictures. With 8, a van of 5 m is 40 pixels long.
-3. Run the game. There is no script yet, and the town is there.
+3. Run the game. No script is needed.
 
 ### 4. Start at a real place
 
@@ -99,10 +99,6 @@ extends Node2D
 func _ready() -> void:
 	var town_hall := city.map.get_position(47.1407, 9.5219)
 	$Van.global_position = city.map_to_global(town_hall)
-
-func print_place_of_van() -> void:
-	var place := city.global_to_map($Van.global_position)
-	print("%.4f, %.4f" % [city.map.get_latitude(place), city.map.get_longitude(place)])
 ```
 
 **C#**
@@ -121,12 +117,6 @@ public partial class Game : Node2D
         Vector2 townHall = _city.Map.GetPosition(latitude: 47.1407, longitude: 9.5219);
         _van.GlobalPosition = _city.MapToGlobal(mapPosition: townHall);
     }
-
-    private void PrintPlaceOfVan()
-    {
-        Vector2 place = _city.GlobalToMap(globalPosition: _van.GlobalPosition);
-        GD.Print($"{_city.Map.GetLatitude(position: place):F4}, {_city.Map.GetLongitude(position: place):F4}");
-    }
 }
 ```
 
@@ -134,7 +124,6 @@ public partial class Game : Node2D
 ```cpp
 #include <godot_cpp/classes/node2d.hpp>
 #include <godot_cpp/classes/resource.hpp>
-#include <godot_cpp/variant/utility_functions.hpp>
 
 using namespace godot;
 
@@ -156,19 +145,16 @@ public:
 		Vector2 town_hall = map->call("get_position", 47.1407, 9.5219);
 		van->set_global_position(city->call("map_to_global", town_hall));
 	}
-
-	void print_place_of_van() {
-		Vector2 place = city->call("global_to_map", van->get_global_position());
-		UtilityFunctions::print(map->call("get_latitude", place), ", ", map->call("get_longitude", place));
-	}
 };
 ```
 
-Keep latitude and longitude in two `float` values. A `Vector2` is too coarse for them and can be off by more than a meter.
+The other way, from the van to a place on earth: [`global_to_map()`](Class-OpenStreetMap2D#global_to_map), then `get_latitude()` and `get_longitude()` of the map.
+
+Keep latitude and longitude in two `float` values. A `Vector2` can be off by more than a meter.
 
 ### 5. Find schools, shops and streets
 
-`find_features()` gives numbers. With such a number you get the tags, the shape and the center. The [list of all tags](https://wiki.openstreetmap.org/wiki/Map_features) is in the OpenStreetMap wiki.
+`find_features()` gives the numbers of all features with a tag. The [list of all tags](https://wiki.openstreetmap.org/wiki/Map_features) is in the OpenStreetMap wiki.
 
 **GDScript**
 ```gdscript
@@ -210,23 +196,18 @@ void Game::mark_schools() {
 }
 ```
 
-An address is a tag too: `find_features("addr:street", "Städtle")` gives all houses of a street, and `addr:housenumber` is the number.
+An address is a tag too: `find_features("addr:street", "Städtle")` gives all houses of a street, `addr:housenumber` is the number.
 
-The numbers of the features change when you import the file again. In a save game, keep `get_feature_id()`, such as `way/28712183`.
+The numbers change when you import the file again. In a save game, keep [`get_feature_id()`](Class-OpenStreetMap#get_feature_id).
 
 ### 6. Change single colors
 
-Red houses, dark water? No style is needed for that:
-
-1. Click the node and open "Color Overrides" in the inspector. There are 15 [categories](Class-OpenStreetMap2D#enum-colorcategory), such as Main Roads, Buildings, Water and Grass.
-2. Each one shows the color of the style. Tick the one you want to change.
-3. Choose another color. The map changes at once. Without the tick, the style decides again.
+1. Click the node and open "Color Overrides" in the inspector. There are 15 [categories](Class-OpenStreetMap2D#enum-colorcategory).
+2. Tick the one you want to change and choose a color. Without the tick, the style decides again.
 
 ![Sketch of the inspector with the group Color Overrides, and of a town before and after](images/City-Maps/color-overrides.png)
 
-It works like theme overrides of a button, and only this node changes. A wide river is an area in the file and belongs to Water, a brook belongs to Rivers. Give both the same color.
-
-The same in code, also while the game runs:
+Only this node changes. Wide rivers belong to Water, brooks to Rivers, so give both the same color. In code, also while the game runs:
 
 **GDScript**
 ```gdscript
@@ -272,10 +253,8 @@ void Game::end_flood() {
 
 ### 7. Make a look of your own
 
-For other widths, fewer things or a look for several maps, make a style:
-
 1. Click "Create Style" in the inspector of the node. You get a copy of the built-in look.
-2. Open a rule and change its color, width or edge. The map changes at once.
+2. Open a rule and change its color, width or edge.
 3. Remove a rule to hide what it draws. Rules further down lie on top.
 4. Save the style as `night_style.tres`, so other maps can use it.
 
@@ -283,16 +262,15 @@ For other widths, fewer things or a look for several maps, make a style:
 
 | You want | Use |
 |---|---|
-| Another color on one map | Color override at the node |
-| The same look on several maps | Style |
-| Other widths, another order, hide something | Style |
+| Another color on one map | Color override, step 6 |
+| The same look on several maps, other widths, another order, hide something | Style |
 | A color for something rare, such as cemeteries or bridges | A rule in the style. Cemeteries belong to Grass, so leave the tick at Grass off. |
 
-The order is always the same: the built-in look, or your style in its place. Then the overrides of the node win. So if a color of your style has no effect, look for a tick at the node.
+Overrides of the node win over every style.
 
 ### 8. Change the colors at night
 
-Your game says when it is night. Here that is a plain value, `is_night`. Swap the style when it changes:
+Swap the style when your game says that it is night. `null` is the built-in look.
 
 **GDScript**
 ```gdscript
@@ -342,35 +320,24 @@ void Game::update_look() {
 }
 ```
 
-`null` is the built-in look.
-
-An override does not know day and night. It wins over both styles, so green grass would stay bright at night. If you use overrides, set them again at the same moment, with fixed colors of your own. `update_look()` from above then becomes:
+An override wins over both styles, so it would stay bright at night. If you use overrides, set them again too, at the end of `update_look()`:
 
 **GDScript**
 ```gdscript
-func update_look() -> void:
-	city.style = NIGHT if is_night else null
 	city.set_color_override(OpenStreetMap2D.COLOR_CATEGORY_BACKGROUND, Color("#232733") if is_night else Color("#f2efe9"))
 	city.set_color_override(OpenStreetMap2D.COLOR_CATEGORY_BUILDINGS, Color("#4a4550") if is_night else Color("#c9b7a6"))
 ```
 
 **C#**
 ```csharp
-private void UpdateLook()
-{
-    _city.Style = _isNight ? _night : null;
     _city.SetColorOverride(category: OpenStreetMap2D.ColorCategory.Background, color: new Color(code: _isNight ? "#232733" : "#f2efe9"));
     _city.SetColorOverride(category: OpenStreetMap2D.ColorCategory.Buildings, color: new Color(code: _isNight ? "#4a4550" : "#c9b7a6"));
-}
 ```
 
 **C++ (GDExtension)**
 ```cpp
-void Game::update_look() {
-	city->set("style", is_night ? Variant(night) : Variant());
 	city->call("set_color_override", 0, Color::html(is_night ? "#232733" : "#f2efe9")); // COLOR_CATEGORY_BACKGROUND
 	city->call("set_color_override", 5, Color::html(is_night ? "#4a4550" : "#c9b7a6")); // COLOR_CATEGORY_BUILDINGS
-}
 ```
 
 ### 9. Make houses solid
@@ -466,13 +433,13 @@ void Game::_process(double p_delta) {
 }
 ```
 
-Footpaths disappear by themselves at this size. The credit is shown once in the window, not in both maps.
+Footpaths disappear at this size, and the credit is shown only once in the window.
 
 ![Sketch of a minimap, a map screen with schools, loading, an error and the credits page](images/City-Maps/game-panels.png)
 
 ### 11. Open a map of the player
 
-Files in `user://` are read by [[Class-OSMDeserializer]]. In the background, the game goes on and shows the progress:
+[[Class-OSMDeserializer]] reads files in `user://` in the background, while the game shows the progress:
 
 **GDScript**
 ```gdscript
@@ -534,7 +501,7 @@ If the file is broken, the old town stays. `request.cancel()` stops reading.
 
 ### The rules of the data
 
-The map data is free, also for games that cost money. It has the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) (ODbL). This is what it means for a game. It is no legal advice.
+The map data is free, also for games that cost money, under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) (ODbL). This is no legal advice.
 
 | Rule | What you do |
 |---|---|
@@ -561,7 +528,7 @@ The engine never loads maps from the internet. If your game does it by itself, u
 | "Nothing found around ..." | The center is outside of the file, or latitude and longitude are mixed up. | The message names the area of the file. |
 | The sea looks like land | The file only has the coastline, not the sea. | Draw the sea by hand, as a blue `Polygon2D` along the coast. |
 | A forest around the town is missing | None of its points is inside the square. | Choose a larger size. |
-| The van starts far outside of the town | Latitude and longitude are mixed up. | Latitude comes first. |
+| The van starts far outside of the town | Latitude and longitude are mixed up. | Give the latitude first. |
 | No street names on the map | The map draws no text. | Put labels where you need them, as in step 5. |
 | A color of the style has no effect | The node has an override for this category. | Remove its tick in "Color Overrides". |
 | An override has no effect | The style has no rule that draws this category. | Add the rule, or start from "Create Style". |
@@ -569,7 +536,7 @@ The engine never loads maps from the internet. If your game does it by itself, u
 
 ### C++ (GDExtension)
 
-The C++ examples above reach `OpenStreetMap2D`, `OpenStreetMap` and the other classes with `call()`, `get()`, `set()` and `connect()`. godot-cpp knows them by name only if you regenerate `extension_api.json` with this engine. Until then, the node is a `Node2D` and the map is a `Resource`. Register `Game` in your extension like any other class.
+godot-cpp knows the new classes by name only if you regenerate `extension_api.json` with this engine. Until then, the node is a `Node2D` and the map is a `Resource`, as in the examples above.
 
 <!-- chapter 3: embed of the C++ example -->
 
@@ -583,8 +550,7 @@ The parcel van from above, with a minimap, a night look and a credits page.
 
 - Works on Windows, Linux, macOS, Android, iOS and the web, with every renderer. On the web, files of the player come from `user://`, and reading goes on between the frames.
 - Within 20 km of the center, distances are less than 1 % wrong.
-- Not part of it: a control to move and zoom, maps from the internet, and finding ways. For roads drawn by hand, see [[Free-Paths-In-2D]].
-- 3D comes later as a feature of its own, with the working name `OpenStreetMap3D`.
+- Not part of it: a control to move and zoom, maps from the internet, finding ways, and 3D. For roads drawn by hand, see [[Free-Paths-In-2D]].
 - The maps in the pictures: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 - Issue: [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
 
