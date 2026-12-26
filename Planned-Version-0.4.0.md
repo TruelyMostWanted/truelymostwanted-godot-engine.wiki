@@ -471,7 +471,7 @@ An [`AudioCommand`](Class-AudioCommand) runs right on an audio player or a speak
 
 #### Add an `EventPad` that sends events
 
-**State:** 🔵 Frozen · **ClassRef:** [`EventPad`](Class-EventPad), [`NamedEvent`](Class-NamedEvent), [`NamedEvents`](Class-NamedEvents) · **Guide:** [Event Boards](Event-Boards) · **Issue:** [#1239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1239) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`EventPad`](Class-EventPad), [`NamedEvent`](Class-NamedEvent), [`NamedEvents`](Class-NamedEvents) · **Guide:** [Event Boards](Event-Boards) · **Issue:** [#1239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1239) · **PR:**
 
 **Needs:** [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards), [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions), [Add an event bus for broadcast events](#add-an-event-bus-for-broadcast-events)
 
