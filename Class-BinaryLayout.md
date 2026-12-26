@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.3.3](Whats-New-0.3.3)<br>
-> **LAST UPDATED IN:** [0.3.3](Whats-New-0.3.3)<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810)
+> **FEATURES:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -34,10 +34,14 @@ Describes the bytes of one record of a binary file.
 &emsp;4.15\. [FIELD_COLOR](#field_color)<br>
 &emsp;4.16\. [FIELD_OBJECT](#field_object)<br>
 &emsp;4.17\. [DEFAULT_TEXT_SIZE](#default_text_size)<br>
+&emsp;4.18\. [ORDER_RECORDS](#order_records)<br>
+&emsp;4.19\. [ORDER_FIELDS](#order_fields)<br>
 5\. [Property Descriptions](#property-descriptions)<br>
 &emsp;5.1\. [field_count](#field_count)<br>
 &emsp;5.2\. [inner_layouts](#inner_layouts)<br>
-&emsp;5.3\. [truncate](#truncate)<br>
+&emsp;5.3\. [order](#order)<br>
+&emsp;5.4\. [records_per_block](#records_per_block)<br>
+&emsp;5.5\. [truncate](#truncate)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [add_field](#add_field)<br>
 &emsp;6.2\. [clear](#clear)<br>
@@ -53,10 +57,9 @@ Describes the bytes of one record of a binary file.
 &emsp;6.12\. [set_field_kind](#set_field_kind)<br>
 &emsp;6.13\. [set_field_size](#set_field_size)<br>
 &emsp;6.14\. [set_text_size](#set_text_size)<br>
-7\. [Example](#example)<br>
-8\. [Guides](#guides)<br>
-9\. [Planned Changes](#planned-changes)<br>
-&emsp;9.1\. [Version 0.4.0](#version-040)
+7\. [Decisions](#decisions)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -69,12 +72,38 @@ One object inside a record is a `FIELD_OBJECT` field (one presence byte) followe
 
 Field names are written in `snake_case`; `MaxHp`, `maxHp` and `max_hp` name the same field, and a second field of the same name fails with `ERR_DUPLICATE_SYMBOL`. The layout is saved as one `.tres` file next to the data, with the inner layouts as sub-resources. The numbers of `FieldKind` are fixed and only new ones are added, so a saved layout keeps its meaning.
 
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
+
+- **Does:** describes the bytes of one record, and now also the order of the values in the file.
+- **Does not:** make the file smaller. Both orders have the same size. For small files take [ParquetSerializer](Class-ParquetSerializer).
+
+**The layout and the file belong together.** The file has no header, so it cannot say in which order it was written. With the wrong `order` or `records_per_block` you get wrong values, often without an error. To change the order of a file you have, read it with the old layout and write it with the new one. To change one value, see [`BinaryRecordWriter.overwrite_value()`](Class-BinaryRecordWriter#overwrite_value). A game built with 0.3.x does not know `order` and reads such a file wrongly.
+
+**GDScript**
+```gdscript
+var layout := BinaryLayout.create_from_class(DroppedItem)
+layout.order = BinaryLayout.ORDER_FIELDS
+BinaryRecordSerializer.serialize_to_file("user://drops.bin", drops, layout)
+```
+
+**C#**
+```csharp
+var layout = BinaryLayout.CreateFromClass(type: "DroppedItem");
+layout.Order = BinaryLayout.StorageOrder.Fields;
+BinaryRecordSerializer.SerializeToFile(path: "user://drops.bin", value: Variant.From(from: drops), layout: layout);
+```
+
 ## Properties
 
 | Version | Type | Name |
 |---|---|---|
 | 0.3.3 | `int` | [field_count](#field_count) = `0` |
 | 0.3.3 | `Dictionary[StringName, BinaryLayout]` | [inner_layouts](#inner_layouts) = `{}` |
+| 0.4.0 | `StorageOrder` | [order](#order) = `ORDER_RECORDS` |
+| 0.4.0 | `int` | [records_per_block](#records_per_block) = `4096` |
 | 0.3.3 | `bool` | [truncate](#truncate) = `false` |
 
 ## Methods
@@ -200,6 +229,26 @@ The presence byte of one object inside the record (1 byte): `0` for no object, `
 
 The size in bytes of a text that a constructor or `add_field` creates without a size.
 
+### ORDER_RECORDS
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
+
+`ORDER_RECORDS` = `0`
+
+One record after the other, as today: `1 Sword 10`, `2 Bow 15`, `3 Axe 12`.
+
+### ORDER_FIELDS
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
+
+`ORDER_FIELDS` = `1`
+
+One field after the other: `1 2 3`, `Sword Bow Axe`, `10 15 12`.
+
 ## Property Descriptions
 
 ### field_count
@@ -207,6 +256,26 @@ The number of fields. The inspector shows them as `field_0/name`, `field_0/kind`
 
 ### inner_layouts
 The layouts of the lists of objects, by variable name. A list is its own file, `items.effects.bin` next to `items.bin`; a list inside it is an entry of the inner layout. A layout that holds itself is refused with `ERR_CYCLIC_LINK`.
+
+### order
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
+
+`StorageOrder` **order** = `ORDER_RECORDS`
+
+take `ORDER_FIELDS` when you often read one field alone with [`BinaryRecordReader.read_field_values()`](Class-BinaryRecordReader#read_field_values). Take `ORDER_RECORDS` when you mostly read whole records or single ones. Every call that takes a layout follows it, and both orders give the same records back. Each entry of `inner_layouts` has its own order. On invalid input: a number that is no order is an error and changes nothing.
+
+### records_per_block
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
+
+`int` **records_per_block** = `4096`
+
+only for `ORDER_FIELDS`. The file holds the fields block by block, so a large file never has to be in memory as a whole. The last block is shorter. A larger block reads one field a little faster and takes more memory. On invalid input: a number below 1 or above 1048576 is an error and changes nothing. A block of more than 64 MiB (`records_per_block * get_record_size()`) stops the reader or writer with `ERR_OUT_OF_MEMORY`.
 
 ### truncate
 If `false`, a text that is longer than its field stops the call with `ERR_INVALID_DATA`. If `true`, it is cut at the last full UTF-8 character that fits.
@@ -255,6 +324,14 @@ Sets the size of the text at `index` (1 to 65535 bytes). A field of another kind
 ### set_text_size
 Sets the size of the text field `name` in bytes. Returns `ERR_DOES_NOT_EXIST` if the layout has no such field and `ERR_INVALID_PARAMETER` if it is not a text.
 
+## Decisions
+
+| Question | Decision |
+|---|---|
+| Why not name it "Struct of Arrays"? | `ORDER_FIELDS` says what lies in the file, without a term from C++. (decided by the agent, 2026-12-19) |
+| Do old layouts and files stay valid? | Yes. Without a value the order is `ORDER_RECORDS`. (decided by the agent, 2026-12-19) |
+| Is there a header that names the order? | No. The file holds only values, as before, and old files stay valid. (decided by the agent, 2026-12-19) |
+
 ## Example
 
 **GDScript**
@@ -279,88 +356,3 @@ GD.Print(layout.GetRecordSize()); // 16 + 4 = 20
 
 - [Binary table format](Binary-Table-Format)
 - [Compact table files](Compact-Table-Files)
-
-## Planned Changes
-
-### Version 0.4.0
-
-Features: [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916) (Frozen). When a feature is released, its rows and texts move into the sections above.
-
-#### Constants
-
-##### ORDER_RECORDS
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
-
-`ORDER_RECORDS` = `0`
-
-One record after the other, as today: `1 Sword 10`, `2 Bow 15`, `3 Axe 12`.
-
-##### ORDER_FIELDS
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
-
-`ORDER_FIELDS` = `1`
-
-One field after the other: `1 2 3`, `Sword Bow Axe`, `10 15 12`.
-
-#### Property descriptions
-
-##### order
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
-
-`StorageOrder` **order** = `ORDER_RECORDS`
-
-take `ORDER_FIELDS` when you often read one field alone with [`BinaryRecordReader.read_field_values()`](Class-BinaryRecordReader#planned-changes). Take `ORDER_RECORDS` when you mostly read whole records or single ones. Every call that takes a layout follows it, and both orders give the same records back. Each entry of `inner_layouts` has its own order. On invalid input: a number that is no order is an error and changes nothing.
-
-##### records_per_block
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
-
-`int` **records_per_block** = `4096`
-
-only for `ORDER_FIELDS`. The file holds the fields block by block, so a large file never has to be in memory as a whole. The last block is shorter. A larger block reads one field a little faster and takes more memory. On invalid input: a number below 1 or above 1048576 is an error and changes nothing. A block of more than 64 MiB (`records_per_block * get_record_size()`) stops the reader or writer with `ERR_OUT_OF_MEMORY`.
-
-#### Feature #916
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
-
-- **Does:** describes the bytes of one record, and now also the order of the values in the file.
-- **Does not:** make the file smaller. Both orders have the same size. For small files take [ParquetSerializer](Class-ParquetSerializer).
-
-Members: [order](#order), [records_per_block](#records_per_block), [ORDER_RECORDS](#order_records), [ORDER_FIELDS](#order_fields).
-
-**The layout and the file belong together.** The file has no header, so it cannot say in which order it was written. With the wrong `order` or `records_per_block` you get wrong values, often without an error. To change the order of a file you have, read it with the old layout and write it with the new one. To change one value, see [`BinaryRecordWriter.overwrite_value()`](Class-BinaryRecordWriter#planned-changes). A game built with 0.3.x does not know `order` and reads such a file wrongly.
-
-**GDScript**
-```gdscript
-var layout := BinaryLayout.create_from_class(DroppedItem)
-layout.order = BinaryLayout.ORDER_FIELDS
-BinaryRecordSerializer.serialize_to_file("user://drops.bin", drops, layout)
-```
-
-**C#**
-```csharp
-var layout = BinaryLayout.CreateFromClass(type: "DroppedItem");
-layout.Order = BinaryLayout.StorageOrder.Fields;
-BinaryRecordSerializer.SerializeToFile(path: "user://drops.bin", value: Variant.From(from: drops), layout: layout);
-```
-
-##### Decisions
-| Question | Decision |
-|---|---|
-| Why not name it "Struct of Arrays"? | `ORDER_FIELDS` says what lies in the file, without a term from C++. (decided by the agent, 2026-12-19) |
-| Do old layouts and files stay valid? | Yes. Without a value the order is `ORDER_RECORDS`. (decided by the agent, 2026-12-19) |
-| Is there a header that names the order? | No. The file holds only values, as before, and old files stay valid. (decided by the agent, 2026-12-19) |

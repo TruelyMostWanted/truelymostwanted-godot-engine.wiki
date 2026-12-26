@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
-> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#528](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/528)
+> **FEATURES:** [#528](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/528) [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -31,10 +31,9 @@ Reads a table file row by row.
 &emsp;3.13\. [read_row](#read_row)<br>
 &emsp;3.14\. [read_rows](#read_rows)<br>
 &emsp;3.15\. [seek_row](#seek_row)<br>
-4\. [Example](#example)<br>
-5\. [Guides](#guides)<br>
-6\. [Planned Changes](#planned-changes)<br>
-&emsp;6.1\. [Version 0.4.0](#version-040)
+4\. [Decisions](#decisions)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -50,6 +49,44 @@ The file is read through [FileAccess](https://docs.godotengine.org/en/stable/cla
 
 
 See the guide [Record readers and writers](Text-Serialization).
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
+
+- **Does:** also opens `.parquet` files, row by row or page by page, with the types of the file.
+- **Does not:** read one column alone. That is `read_column_values()` of [ParquetReader](Class-ParquetReader#read_column_values).
+
+No new call. For a `.parquet` file the calls behave like this:
+
+| Call | Behaviour |
+|---|---|
+| `open()` | Reads the names and types of the columns. A column that cannot be read stays in `get_columns()` with the type `TYPE_NIL`, and a warning names it. |
+| `get_row_count()` | The number of rows, right after `open()`. |
+| `read_row()` | A missing value is left out of the `Dictionary`, and so is a column that cannot be read. |
+| `read_columns()` | A missing value is 0 or empty, `get_absent_cells()` says which ones. For a column that cannot be read these are all rows. |
+| `seek_row()` | Jumps to the group of the row and reads on from there. |
+
+- On invalid input, a file that is no Parquet file or is cut: `open()` returns the error, as for every format.
+- [DataTableView](Class-DataTableView) and the Tables dock show `.parquet` files with it. In the dock you can change them with Edit Mode. The reader itself never writes.
+- A file with a column that cannot be read is view only in the dock, because saving would lose that column.
+
+**GDScript**
+```gdscript
+var reader := DataTableReader.new()
+if reader.open("user://drops.parquet") == OK:
+    print(reader.get_row_count())
+```
+
+**C#**
+```csharp
+var reader = new DataTableReader();
+if (reader.Open(path: "user://drops.parquet") == Error.Ok)
+{
+    GD.Print(reader.GetRowCount());
+}
+```
 
 ## Methods
 
@@ -181,6 +218,12 @@ Reads up to `max_rows` rows into `table`, and stops after `max_usec` microsecond
 
 Moves to `row`, so the next [`read_row()`](#read_row) returns it. Binary rows jump to the nearest known 1024th row and read forward from there; formats that cannot seek are opened again and read forward. Returns `ERR_PARAMETER_RANGE_ERROR` if `row` is after the end; the reader then stays at its row. If the file cannot be read up to `row`, prints the error and closes the reader.
 
+## Decisions
+
+| Question | Decision |
+|---|---|
+| One column cannot be read. Why does the file open here, but not in `ParquetDeserializer`? | This reader fills tables to look at, and the column stays visible. A game that loads all data must notice the gap. (decided by the agent, 2026-12-19) |
+
 ## Example
 
 Read the rows of a file with a layout, a page at a time, into a table:
@@ -311,54 +354,3 @@ if (reader.Open(path: "user://items.gdtable") == Error.Ok)
 - [Data tables](Data-Tables)
 - [Files, formats and loading](Files-Formats-And-Loading)
 - [Large data tables](Large-Data-Tables)
-
-## Planned Changes
-
-### Version 0.4.0
-
-Features: [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916) (Frozen). When a feature is released, its rows and texts move into the sections above.
-
-#### Feature #916
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
-
-- **Does:** also opens `.parquet` files, row by row or page by page, with the types of the file.
-- **Does not:** read one column alone. That is `read_column_values()` of [ParquetReader](Class-ParquetReader#read_column_values).
-
-No new call. For a `.parquet` file the calls behave like this:
-
-| Call | Behaviour |
-|---|---|
-| `open()` | Reads the names and types of the columns. A column that cannot be read stays in `get_columns()` with the type `TYPE_NIL`, and a warning names it. |
-| `get_row_count()` | The number of rows, right after `open()`. |
-| `read_row()` | A missing value is left out of the `Dictionary`, and so is a column that cannot be read. |
-| `read_columns()` | A missing value is 0 or empty, `get_absent_cells()` says which ones. For a column that cannot be read these are all rows. |
-| `seek_row()` | Jumps to the group of the row and reads on from there. |
-
-- On invalid input, a file that is no Parquet file or is cut: `open()` returns the error, as for every format.
-- [DataTableView](Class-DataTableView) and the Tables dock show `.parquet` files with it. In the dock you can change them with Edit Mode. The reader itself never writes.
-- A file with a column that cannot be read is view only in the dock, because saving would lose that column.
-
-**GDScript**
-```gdscript
-var reader := DataTableReader.new()
-if reader.open("user://drops.parquet") == OK:
-    print(reader.get_row_count())
-```
-
-**C#**
-```csharp
-var reader = new DataTableReader();
-if (reader.Open(path: "user://drops.parquet") == Error.Ok)
-{
-    GD.Print(reader.GetRowCount());
-}
-```
-
-##### Decisions
-| Question | Decision |
-|---|---|
-| One column cannot be read. Why does the file open here, but not in `ParquetDeserializer`? | This reader fills tables to look at, and the column stays visible. A game that loads all data must notice the gap. (decided by the agent, 2026-12-19) |

@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **LAST UPDATED IN:** -<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
@@ -38,7 +38,7 @@ Writes a list of objects, records or a table as Apache Parquet.
 
 ## Description
 
-[Apache Parquet](https://parquet.apache.org/) is a file format for flat tables. The file knows its column names and types, and it is small. Take it for logs, statistics and large tables that a game writes once and reads often. A script cannot change a single cell in it: for that take [SQLite](SQLite) or a [binary file](Class-BinaryRecordWriter#planned-changes). In the editor you change it in the Tables dock.
+[Apache Parquet](https://parquet.apache.org/) is a file format for flat tables. The file knows its column names and types, and it is small. Take it for logs, statistics and large tables that a game writes once and reads often. A script cannot change a single cell in it: for that take [SQLite](SQLite) or a [binary file](Class-BinaryRecordWriter). In the editor you change it in the Tables dock.
 
 All calls are static. The value can be:
 
