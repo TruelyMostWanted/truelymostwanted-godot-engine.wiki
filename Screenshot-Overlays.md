@@ -5,7 +5,7 @@
 > **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959)
 
-A player sends you a picture of a bug. With an overlay, the picture itself says which version, level and graphics card it was. The lines are only in the saved file, never on the screen. This page adds them to a farm game, first as a box, then with a scene in the look of the game. Every name is explained in [ScreenshotOverlayServer](Class-ScreenshotOverlayServer).
+A player sends you a picture of a bug. With an overlay, the picture itself says which version, level and graphics card it was. The lines are only in the saved file, never on the screen. This page adds them to a farm game. Every name is explained in [ScreenshotOverlayServer](Class-ScreenshotOverlayServer).
 
 <!-- toc -->
 **Contents**
@@ -34,10 +34,9 @@ A player sends you a picture of a bug. With an overlay, the picture itself says 
 
 | You want | Take |
 |---|---|
-| Version, date and level in the pictures of players and testers | This page |
 | Only save a picture | `ScreenshotServer.take_screenshot()`, see [Screenshots](Screenshots) |
 | Show the version while the game runs, for example in the menu | A `Label` |
-| A clean picture for a store page or a photo mode | Step 6 |
+| A clean picture | [Step 6](#6-save-a-clean-picture) |
 
 ## Where you see it
 
@@ -53,13 +52,13 @@ The switch is under **Project Settings > Display > Screenshots**:
 
 ## Data model and files
 
-- Nothing new is saved. Your values are in `project.godot`, the lines of the game live until it ends.
-- The example needs:
-  - `village.tscn`, a level with the script `village.gd` and a `Player` (Node2D)
-  - `overlay_farm.tscn`, the scene that is drawn into the picture (step 5)
-  - `report_form.tscn` with the script `report_form.gd`, a `Picture` (TextureRect) and an `Info` (Label)
-  - `options.tscn` with the script `options.gd` on a `CheckBox`
-  - the action `screenshot` in the input map
+Your settings are in `project.godot`, the lines of the game live until it ends. The example needs:
+
+- `village.tscn`, a level with the script `village.gd` and a `Player` (Node2D)
+- `overlay_farm.tscn`, the scene that is drawn into the picture (step 5)
+- `report_form.tscn` with the script `report_form.gd`, a `Picture` (TextureRect) and an `Info` (Label)
+- `options.tscn` with the script `options.gd` on a `CheckBox`
+- the action `screenshot` in the input map
 
 ## Use it
 
@@ -115,13 +114,11 @@ NVIDIA GeForce RTX 4070
 2026-12-20 18:44:07
 ```
 
-What a platform does not know is left out. In a web export, processor and memory are missing.
-
-**Only in test versions:** leave **Enabled** off and add an override for the feature `debug` to this setting. Then the lines are in debug exports and in the editor, but not in the game that you sell.
+**Only in test versions:** leave **Enabled** off and add an override for the feature `debug` to this setting. Then debug exports and the editor have the lines, the game that you sell does not.
 
 ### 2. Choose lines, layout and corner
 
-Change **Text** to what you need. One line there is one line in the picture.
+Change **Text**. One line there is one line in the picture.
 
 ```
 {project} {version}
@@ -129,9 +126,8 @@ Change **Text** to what you need. One line there is one line in the picture.
 {fps} FPS, physics frame {physics_frame}
 ```
 
-- All placeholders are in the [table of the class page](Class-ScreenshotOverlayServer#text). The ones of the file name work too.
-- A wrong placeholder stays in the picture as you typed it, so you find it at once.
-- **Layout** is a box or one line from left to right. All six values need two rows in a picture of 1280 x 720. Take some out if you want one row.
+- All placeholders are in the [table of the class page](Class-ScreenshotOverlayServer#text).
+- **Layout** is a box or one line from left to right. All six values need [two rows](Class-ScreenshotOverlayServer#layout) in a picture of 1280 x 720.
 - **Corner** moves it away from your map or chat. **Text Scale** makes it larger.
 
 ![Sketch of box and line in all four corners, a line with four values, and a line in three rows on a phone](images/Screenshot-Overlays/layouts-and-corners.png)
@@ -194,7 +190,7 @@ void Village::_exit_tree() {
 
 ### 4. Ask for a value that always changes
 
-The position of the player changes in every frame. Give a method instead of a value. It is only called when a picture is taken.
+For the position of the player, give a method instead of a value. It is only called when a picture is taken.
 
 **GDScript**
 ```gdscript
@@ -230,15 +226,15 @@ Vector2 Village::get_player_position() {
 }
 ```
 
-When the village is gone, this line is gone too. You do not have to remove it. Memory and draw calls work the same way, with a method that returns `Performance.get_monitor()`.
+When the village is gone, this line goes by itself. For memory and draw calls, return `Performance.get_monitor()`.
 
 ### 5. Use a scene of your own
 
-The scene lies over the whole picture. It can have a logo, your font and your colors.
+The scene lies over the whole picture, with your logo, font and colors.
 
 ![Sketch of a saved picture with a bar in the look of the game, the same on a phone, the nodes of the scene and the box as a scene](images/Screenshot-Overlays/own-scene.png)
 
-1. Create a file `overlay_box.tscn` with this text. It looks like the box of the engine, so you have a start:
+1. Create a file `overlay_box.tscn` with this text. It looks like the box of the engine:
 
 ```
 [gd_scene format=3]
@@ -274,7 +270,7 @@ text = "{project} {version}
 {lines}"
 ```
 
-2. Save it as `overlay_farm.tscn` and change it like every other scene. Move the box, add a `TextureRect` with your logo, set a theme.
+2. Save it as `overlay_farm.tscn`. Move the box, add a `TextureRect` with your logo, set a theme.
 3. Write placeholders into your labels. `{Level}` is the line from step 3, `{lines}` are all lines of the game.
 4. Choose the file under **Scene** in the project settings. Or set it in a script:
 
@@ -295,46 +291,16 @@ Ref<PackedScene> scene = ResourceLoader::get_singleton()->load("res://overlay_fa
 overlay->set("scene", scene);
 ```
 
-- Make the scene for 1280 x 720. In a larger picture it grows with it.
+- Make the scene for 1280 x 720. It grows with the picture.
 - Test an upright phone too. A `HFlowContainer` starts a new row if there is no room.
 - In a picture of 320 x 180, small letters cannot be read. Take the box there.
-- The scene is made new for each picture and never shown to the player. `_ready()` runs, `_process()` does not.
+- `_ready()` of the scene runs, `_process()` does not. More on the [class page](Class-ScreenshotOverlayServer#scene).
 
-A script of the scene can ask for single values, for example to show a picture for the web version:
-
-**GDScript**
-```gdscript
-extends VBoxContainer
-
-func _ready() -> void:
-	$WebIcon.visible = ScreenshotOverlayServer.get_value("os") == "Web"
-```
-
-**C#**
-```csharp
-using Godot;
-
-public partial class FarmOverlay : VBoxContainer
-{
-    public override void _Ready()
-    {
-        GetNode<TextureRect>(path: "WebIcon").Visible = ScreenshotOverlayServer.GetValue(name: "os") == "Web";
-    }
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-void FarmOverlay::_ready() {
-	Object *overlay = Engine::get_singleton()->get_singleton("ScreenshotOverlayServer");
-	String os = overlay->call("get_value", "os");
-	get_node<TextureRect>("WebIcon")->set_visible(os == "Web");
-}
-```
+A script of the scene can ask for single values, for example to show a picture only in the web version, see [`get_value()`](Class-ScreenshotOverlayServer#get_value).
 
 ### 6. Save a clean picture
 
-Capture and save in two calls. This never adds lines.
+For a photo mode or a store page, capture and save in two calls. This never adds lines.
 
 **GDScript**
 ```gdscript
@@ -365,7 +331,7 @@ void PhotoMode::take_photo() {
 
 ![Sketch of a bug form with the picture, an option of the player and a photo mode](images/Screenshot-Overlays/game-form-and-option.png)
 
-Take the picture before the form opens, and draw the lines yourself. This also works if the switch is off. The player sees what will be sent.
+Take the picture before the form opens, and draw the lines yourself. This also works if the switch is off.
 
 **GDScript**
 ```gdscript
@@ -420,7 +386,7 @@ void ReportForm::open() {
 
 ### 8. Let the player decide
 
-The lines do not tell who the player is. Some players still do not want them in a picture that they share.
+The lines do not tell who the player is, but some players do not want them in a picture that they share. Your game has to save this choice itself.
 
 **GDScript**
 ```gdscript
@@ -454,16 +420,9 @@ void OverlayOption::_ready() {
 }
 ```
 
-The game has to save this choice itself, like every other option.
-
 ### Every picture
 
-The box is readable on every background. Its size follows the picture.
-
-- Windows, sub viewports and whole screens get the lines, in PNG, JPG and WebP.
-- The time in the picture is the same second as in the file name.
-- `take_screenshot()` returns the path as before, also with a scene. The file is complete then.
-- Box, line and scene also work while the game is paused.
+Windows, sub viewports and whole screens get the lines, in PNG, JPG and WebP, also while the game is paused. The box is readable on every background, and its size follows the picture.
 
 ![Sketch of the box on snow, on many colors, in space, in a web export, in pixel art and on a phone](images/Screenshot-Overlays/readable-everywhere.png)
 
@@ -490,7 +449,7 @@ The box is readable on every background. Its size follows the picture.
 
 ### C++ (GDExtension)
 
-The C++ examples use `call()`, `get()` and the names of the methods. godot-cpp knows `ScreenshotServer` and `ScreenshotOverlayServer` only if you regenerate `extension_api.json` with this engine.
+godot-cpp knows `ScreenshotServer` and `ScreenshotOverlayServer` by name only if you regenerate `extension_api.json` with this engine. Until then use `call()`, `get()` and `set()`, as above.
 
 <!-- chapter 3: embed of the C++ example -->
 
@@ -498,12 +457,12 @@ The C++ examples use `call()`, `get()` and the names of the methods. godot-cpp k
 
 <!-- chapter 3: embed of the village and the bug form from the test project, GDScript and C# -->
 
-The farm from above: a key takes a picture, the village adds level, seed and position, the saved picture has a bar in the look of the farm, a bug form shows picture and lines, and an option switches them off.
+The farm with all steps from above.
 
 ## Further
 
 - Folder, file name and format of the pictures: [Screenshots](Screenshots).
-- Works on Windows, Linux, macOS, Android, iOS and the web. On the web the system is only "Web", processor and memory are missing, and some browsers give a wrong graphics card.
+- Works on Windows, Linux, macOS, Android, iOS and the web. On the web the system is only "Web", and some browsers give a wrong graphics card.
 - Without a window there is nothing to capture. `draw_overlay()` still works on a picture that you have, with the box.
 - Issue: [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959)
 
