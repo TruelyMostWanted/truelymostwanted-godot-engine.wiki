@@ -90,7 +90,7 @@ Remove the water tile from `forest.tres`. The 100 cells stay saved, but the laye
 
 A click on a row selects nothing here, because no layer is edited. **Shown With** starts with the first layer of the scene tab in front and does not remember your choice.
 
-![A cells file opened alone: Shown With, a second TileSet, no open scene, a long list](images/Tile-Cell-Statistics/cell-statistics-cells-file.png)
+![A cells file opened alone: Shown With forest.tres, Shown With winter.tres, and no open scene](images/Tile-Cell-Statistics/cell-statistics-cells-file-built.png)
 
 ### 6. Paint and watch
 
