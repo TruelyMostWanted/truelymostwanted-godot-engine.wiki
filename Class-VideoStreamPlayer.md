@@ -252,7 +252,7 @@ Runs `command` on this player at once and returns `OK`, or an error; on an error
 
 | Command | Runs | Error when |
 |---|---|---|
-| Play | `stream = load(stream_path)` if not empty, `play()`, then `stream_position = position` | the path is no film, the film cannot be opened, or the playlist is empty or has no film that can be opened: `ERR_FILE_NOT_FOUND`; no stream at all: `ERR_UNCONFIGURED`; a handler frees the player or takes it out of the tree before the new film starts: `ERR_UNAVAILABLE`, and the old film is over; `position` is not finite: `ERR_INVALID_PARAMETER` |
+| Play | `stream = load(stream_path)` if not empty, `play()`, then `stream_position = position` | the path is no film, the film cannot be opened, or the playlist is empty or has no film that can be opened: `ERR_FILE_NOT_FOUND`; no stream at all: `ERR_UNCONFIGURED`; a handler frees the player or takes it out of the tree before the new film starts, or a script of the film format frees it: `ERR_UNAVAILABLE`, and the old film is over; `position` is not finite: `ERR_INVALID_PARAMETER` |
 | Stop, Pause, Resume | `stop()`, `paused = true`, `paused = false` | never |
 | Toggle | `stop()` if it plays or is paused, else `play()`: the film that is set, from its start. It uses no field of the command | no stream at all: `ERR_UNCONFIGURED`; no film that can be opened: `ERR_FILE_NOT_FOUND` |
 | Play Track | `play_track(track_index)` | no playlist: `ERR_UNAVAILABLE`; index outside, or an empty playlist: `ERR_INVALID_PARAMETER` |
