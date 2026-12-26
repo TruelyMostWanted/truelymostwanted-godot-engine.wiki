@@ -259,7 +259,7 @@ A command that cannot run changes nothing, prints one error that names the comma
 
 A stream is loaded on first use through the resource cache: it stays in memory while it plays (or while an [AudioCommands](Class-AudioCommands) keeps it with [`AudioCommands.preload_streams()`](Class-AudioCommands#preload_streams)) and is freed afterwards.
 
-`execute()` runs two more values of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers) on a channel: "Restart Track" plays the current queue entry from its start, "Finish Track" goes to the next entry as at the end of the current one, with `loop_mode` and `fade_time` as for "Play Next".
+`execute()` runs two more values of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers) on a channel: "Restart Track" plays the current queue entry from its start, "Finish Track" goes to the next entry as at the end of the current one, with `loop_mode` and `fade_time` as for "Play Next". If nothing follows, the channel gets silent: after a stream that is not from the queue, after the last entry, and if the next file cannot be loaded.
 
 - **Use Transition:** an error on a channel. `execute()` changes nothing, returns `ERR_UNAVAILABLE` and prints `'Use Transition' works on a player and on AudioStreamPlayerServer, not on a channel.` It runs with [`execute()`](Class-AudioStreamPlayer#execute) of a player and with [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute).
 
