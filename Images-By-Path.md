@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#3047](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3047)
 
 Your inventory slot should show the item from the save file, and the save file only knows `res://icons/sword.png`. A `RefTextureRect` takes this path and shows the image. This page builds the slot, saves it, and lets players bring their own icons. Every name is explained in [[Class-RefTextureRect]].
