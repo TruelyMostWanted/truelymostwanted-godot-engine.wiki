@@ -308,7 +308,7 @@ Choose `intro.tres` as **Video Path** of a [[Class-Cutscene]]. Turn **Loop** of 
 
 | What you see or hear | Why |
 |---|---|
-| "The film res://films/old_logo.webm cannot be opened. The playlist goes on with the next one." | The file is missing or broken. The format of the film can add a line that says why. |
+| "The film res://films/old_logo.webm cannot be opened. The playlist goes on with the next one." | The file is missing or broken. The format of the film can add a line that says why. If the file of a film is already missing when a saved list is loaded, the `.tres` itself does not load, and the editor shows the list empty: this is how Godot loads every resource. |
 | "Track 7 is not in the playlist, it has 3 films." | The number in `play_track()` starts at 0 and must be smaller than the number of films. |
 | "The amount must not be negative." | Use `play_previous_track()` to go back. |
 | A yellow line in the inspector | The film cannot play. The line says why. |

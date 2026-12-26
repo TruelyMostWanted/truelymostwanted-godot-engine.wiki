@@ -51,7 +51,7 @@ Use it for the intro of a game, or for a film made of several files. Choose it a
 - **Forward and back:** `restart_track()`, `play_previous_track()`, `play_next_track()`, `finish_track()` and `play_track()` of the [player](Class-VideoStreamPlayer#playlists). With `loop` of the list, they go around its ends.
 - **Subtitles:** each film has its own. A [SubtitlePlayer](Class-SubtitlePlayer) follows the film that is shown.
 - **Cutscenes:** a saved playlist works as `video_path` of a [Cutscene](Class-Cutscene). Skipping ends the whole list.
-- **Films that do not open:** an empty entry, a missing or broken file, and a playlist in the playlist give one error of the player each; the format of the film can add a line that says why. The next film comes. If no film is left, the player stops and emits `finished`.
+- **Films that do not open:** an empty entry, a missing or broken file, and a playlist in the playlist give one error of the player each; the format of the film can add a line that says why. The next film comes. If the file of a film is already missing when a saved list is loaded, the `.tres` itself does not load, and the editor shows the list empty: this is how Godot loads every resource. If no film is left, the player stops and emits `finished`.
 - **Unknown length:** such a film plays to its end. Then it cuts, also if a transition was found.
 - **No total length:** a film tells its length only after it is opened. So the playlist has no length and no start times, unlike [AudioStreamPlaylist](Class-AudioStreamPlaylist).
 - **Edited while it plays:** the film that plays goes on. The next one comes from the new list.
