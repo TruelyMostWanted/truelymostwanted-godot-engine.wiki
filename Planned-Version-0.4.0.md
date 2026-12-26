@@ -647,7 +647,7 @@ Select a `TileMapLayer` or a [`TileMapCells`](Class-TileMapCells) file, and the 
 
 #### Add support for OpenStreetMap data and map nodes
 
-**State:** 🔵 Frozen · **ClassRef:** [`OSMDeserializer`](Class-OSMDeserializer), [`OSMOptions`](Class-OSMOptions), [`OpenStreetMap`](Class-OpenStreetMap), [`OpenStreetMap2D`](Class-OpenStreetMap2D), [`OpenStreetMapStyle`](Class-OpenStreetMapStyle), [`OpenStreetMapStyleRule`](Class-OpenStreetMapStyleRule), [`ResourceImporterOSM`](Class-ResourceImporterOSM) · **Guide:** [City Maps](City-Maps) · **Issue:** [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`OSMDeserializer`](Class-OSMDeserializer), [`OSMOptions`](Class-OSMOptions), [`OpenStreetMap`](Class-OpenStreetMap), [`OpenStreetMap2D`](Class-OpenStreetMap2D), [`OpenStreetMapStyle`](Class-OpenStreetMapStyle), [`OpenStreetMapStyleRule`](Class-OpenStreetMapStyleRule), [`ResourceImporterOSM`](Class-ResourceImporterOSM) · **Guide:** [City Maps](City-Maps) · **Issue:** [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936) · **PR:**
 
 The engine reads `.osm` and `.osm.pbf` files, and `OpenStreetMap2D` shows a part of the map in the game. A car can drive through a real town without a script for the map. The source of the data stands on the map from the start, as its license asks.
 
@@ -741,7 +741,7 @@ The player walks from a dark, foggy field into a city: the fog gets thin, the li
 
 #### Add named color tokens with light, dark and high-contrast variants
 
-**State:** 🔵 Frozen · **ClassRef:** [`ColorTokenServer`](Class-ColorTokenServer), [`ColorTokenTheme`](Class-ColorTokenTheme), [`ColorTokens`](Class-ColorTokens) · **Guide:** [Color-Tokens](Color-Tokens) · **Issue:** [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`ColorTokenServer`](Class-ColorTokenServer), [`ColorTokenTheme`](Class-ColorTokenTheme), [`ColorTokens`](Class-ColorTokens) · **Guide:** [Color-Tokens](Color-Tokens) · **Issue:** [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938) · **PR:**
 
 <a href="Color-Tokens"><img src="images/Color-Tokens/game-looks.png" alt="Sketch of the game in three looks: map, trees, river and menu change together" width="100%"></a>
 
@@ -788,7 +788,7 @@ Charts for data in a running game, for example money over time: lines and filled
 
 #### Add toast notifications
 
-**State:** 🔵 Frozen · **ClassRef:** [`ToastMessage`](Class-ToastMessage), [`ToastServer`](Class-ToastServer), [`ToastView`](Class-ToastView) · **Guide:** [Toasts](Toasts) · **Issue:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`ToastMessage`](Class-ToastMessage), [`ToastServer`](Class-ToastServer), [`ToastView`](Class-ToastView) · **Guide:** [Toasts](Toasts) · **Issue:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939) · **PR:**
 
 <a href="Toasts"><img src="images/Toasts/game-farm.png" alt="Sketch of the farm game: toasts between the blocks of the HUD on the desktop and below the HUD on a phone" width="100%"></a>
 
