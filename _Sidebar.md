@@ -864,12 +864,13 @@
 </details>
 
 <details>
-<summary><b>User interface</b> (10)</summary>
+<summary><b>User interface</b> (11)</summary>
 
 - [Container separation properties](Class-Container-Separation-Properties)
 - [FlexContainer](Class-FlexContainer)
 - [Pad](Class-Pad)
 - [PadConfig](Class-PadConfig)
+- [RefTextureRect](Class-RefTextureRect)
 - [ResponsiveContainer](Class-ResponsiveContainer)
 - [ResponsiveRule](Class-ResponsiveRule)
 - [SafeAreaContainer](Class-SafeAreaContainer)

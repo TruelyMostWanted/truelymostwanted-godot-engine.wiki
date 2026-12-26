@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **LAST UPDATED IN:** -<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#3047](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3047)
 
 **Inherits:** [TextureRect](https://docs.godotengine.org/en/stable/classes/class_texturerect.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) < [CanvasItem](Class-CanvasItem) < [Node](Class-Node)
