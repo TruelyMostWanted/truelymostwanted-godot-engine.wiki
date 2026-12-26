@@ -271,7 +271,7 @@ public void OnlyRadio()
 }
 ```
 
-Commands for a queue, such as "Play Next", work only with `AudioMixerServer`. The [table of commands](Class-AudioCommand#planned-changes) shows what fits a player.
+"Play Next" and the other moves need a playlist on the player. "Enqueue" and "Play One Shot" work only with `AudioMixerServer`. The [table of commands](Class-AudioCommand#commands-on-players-and-speakers) shows what fits a player.
 
 ### 7. Find the sound that hums
 

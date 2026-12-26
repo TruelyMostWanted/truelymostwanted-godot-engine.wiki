@@ -4,7 +4,7 @@
 > **CREATED IN:** Godot<br>
 > **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362) [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322) [!730](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/730) [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
+> **FEATURES:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362) [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322) [!730](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/730) [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 **Inherits:** [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html)
 
@@ -18,6 +18,7 @@ Plays positional sound in 2D space.
 1\. [Description](#description)<br>
 &emsp;1.1\. [Stream transitions](#stream-transitions)<br>
 &emsp;1.2\. [Next and previous track](#next-and-previous-track)<br>
+&emsp;1.3\. [Audio commands](#audio-commands)<br>
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
@@ -47,26 +48,28 @@ Plays positional sound in 2D space.
 &emsp;5.17\. [volume_linear](#volume_linear)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [crossfade_to](#crossfade_to)<br>
-&emsp;6.2\. [fade_in](#fade_in)<br>
-&emsp;6.3\. [fade_out](#fade_out)<br>
-&emsp;6.4\. [finish_track](#finish_track)<br>
-&emsp;6.5\. [get_current_track_index](#get_current_track_index)<br>
-&emsp;6.6\. [get_current_track_stream](#get_current_track_stream)<br>
-&emsp;6.7\. [get_fade_gain](#get_fade_gain)<br>
-&emsp;6.8\. [get_playback_position](#get_playback_position)<br>
-&emsp;6.9\. [get_position_in_playlist](#get_position_in_playlist)<br>
-&emsp;6.10\. [get_stream_playback](#get_stream_playback)<br>
-&emsp;6.11\. [get_track_position](#get_track_position)<br>
-&emsp;6.12\. [has_stream_playback](#has_stream_playback)<br>
-&emsp;6.13\. [is_fading](#is_fading)<br>
-&emsp;6.14\. [play](#play)<br>
-&emsp;6.15\. [play_next_track](#play_next_track)<br>
-&emsp;6.16\. [play_previous_track](#play_previous_track)<br>
-&emsp;6.17\. [play_track](#play_track)<br>
-&emsp;6.18\. [restart_track](#restart_track)<br>
-&emsp;6.19\. [seek](#seek)<br>
-&emsp;6.20\. [stop](#stop)<br>
-&emsp;6.21\. [transition_to](#transition_to)<br>
+&emsp;6.2\. [execute](#execute)<br>
+&emsp;6.3\. [execute_commands](#execute_commands)<br>
+&emsp;6.4\. [fade_in](#fade_in)<br>
+&emsp;6.5\. [fade_out](#fade_out)<br>
+&emsp;6.6\. [finish_track](#finish_track)<br>
+&emsp;6.7\. [get_current_track_index](#get_current_track_index)<br>
+&emsp;6.8\. [get_current_track_stream](#get_current_track_stream)<br>
+&emsp;6.9\. [get_fade_gain](#get_fade_gain)<br>
+&emsp;6.10\. [get_playback_position](#get_playback_position)<br>
+&emsp;6.11\. [get_position_in_playlist](#get_position_in_playlist)<br>
+&emsp;6.12\. [get_stream_playback](#get_stream_playback)<br>
+&emsp;6.13\. [get_track_position](#get_track_position)<br>
+&emsp;6.14\. [has_stream_playback](#has_stream_playback)<br>
+&emsp;6.15\. [is_fading](#is_fading)<br>
+&emsp;6.16\. [play](#play)<br>
+&emsp;6.17\. [play_next_track](#play_next_track)<br>
+&emsp;6.18\. [play_previous_track](#play_previous_track)<br>
+&emsp;6.19\. [play_track](#play_track)<br>
+&emsp;6.20\. [restart_track](#restart_track)<br>
+&emsp;6.21\. [seek](#seek)<br>
+&emsp;6.22\. [stop](#stop)<br>
+&emsp;6.23\. [transition_to](#transition_to)<br>
 7\. [Example](#example)<br>
 8\. [Guides](#guides)<br>
 9\. [Planned Changes](#planned-changes)<br>
@@ -145,6 +148,38 @@ radio.FinishTrack(); // As at the end of the track.
 | Why does a restart not fade? | A fade of a track into itself sounds like an echo. 0.01 seconds is enough against a click. (decided by the agent, 2026-12-20) |
 | What does `finish_track()` do during a change? | The track that comes in counts as ended, as two quick calls of `play_next_track()`. (decided by the agent, 2026-12-20) |
 
+### Audio commands
+
+The player runs an [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers) on itself, the same way as [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute) does for each player that fits. A radio or a jukebox can then keep its actions as data. Guide: [Audio Commands On Players](Audio-Commands-On-Players).
+
+- **Does:** runs one command, or a list in its order, on this player.
+- **Does not:** find players by a pattern (that is [AudioStreamPlayerServer](Class-AudioStreamPlayerServer)), or run queues and one-shots (that is [AudioMixerServer](Class-AudioMixerServer)).
+- **Data model:** [#1595](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1595), `AudioCommand`
+
+Members: [execute](#execute), [execute_commands](#execute_commands).
+**GDScript**
+```gdscript
+extends AudioStreamPlayer2D
+
+@export var commands: AudioCommands
+
+func _on_next_pressed() -> void:
+	execute(commands.find_command(&"next"))
+```
+
+**C#**
+```csharp
+public partial class Jukebox : AudioStreamPlayer2D
+{
+    [Export] public AudioCommands Commands { get; set; }
+
+    public void OnNextPressed()
+    {
+        Execute(command: Commands.FindCommand(name: "next"));
+    }
+}
+```
+
 ## Properties
 
 | Version | Type | Name |
@@ -172,6 +207,8 @@ radio.FinishTrack(); // As at the end of the track.
 | Version | Return | Signature |
 |---|---|---|
 | 0.2.0 | `void` | [crossfade_to](#crossfade_to)(stream: `AudioStream`, duration: `float`, curve: `AudioMixerServer.FadeCurve` = `3`) |
+| 0.4.0 | `Error` | [execute](#execute)(command: `AudioCommand`) |
+| 0.4.0 | `Error` | [execute_commands](#execute_commands)(commands: `AudioCommands`) |
 | 0.2.0 | `void` | [fade_in](#fade_in)(duration: `float`, curve: `AudioMixerServer.FadeCurve` = `0`) |
 | 0.2.0 | `void` | [fade_out](#fade_out)(duration: `float`, curve: `AudioMixerServer.FadeCurve` = `0`, stop_at_end: `bool` = `true`) |
 | 0.4.0 | `void` | [finish_track](#finish_track)() |
@@ -384,6 +421,33 @@ private void OnLevelStarted(AudioStream levelMusic)
 }
 ```
 
+### execute
+`Error` **execute**(command: `AudioCommand`)
+
+Runs `command` on this player. `AudioCommand.channel` is not read, so the same list works here and on the server. Returns `OK` if the player could do it.
+
+- **Playlist moves:** with an [AudioStreamPlaylist](Class-AudioStreamPlaylist) as `stream`, "Play Next", "Play Previous", "Set Queue Index", "Restart Track" and "Finish Track" call `play_next_track()`, `play_previous_track()`, `play_track(queue_index)`, `restart_track()` and `finish_track()`. `fade_time` and `loop_mode` are not read: the playlist decides.
+- **Everything else:** as the table of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers) for a player.
+- **Threads:** call it from the main thread, as `play()`. Web: nothing differs.
+
+On invalid input, nothing changes:
+
+| Input | Result |
+|---|---|
+| `null`, a missing `stream_path` or `clip_name`, `pitch_scale` not above 0 | error, `ERR_INVALID_PARAMETER` |
+| The player is not in the scene tree | error, `ERR_UNCONFIGURED` |
+| A playlist move, but `stream` is no playlist | error that says "needs a playlist", `ERR_UNAVAILABLE` |
+| "Enqueue", "Dequeue", "Clear", "Play One Shot" | error that names `AudioMixerServer`, `ERR_UNAVAILABLE` |
+| "Stop All" | error that names `AudioStreamPlayerServer`, `ERR_UNAVAILABLE` |
+| The stream file is missing or is no audio | error, `ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED` |
+
+### execute_commands
+`Error` **execute_commands**(commands: `AudioCommands`)
+
+Runs all commands in order on this player. If one fails, the others still run. Returns `OK` or the first error. `null` gives an error and `ERR_INVALID_PARAMETER`.
+
+Nothing waits: every command runs inside this call, one right after the other, also when the one before started a fade or a transition. So a list holds what happens at one moment. Example: [step 3 of the guide](Audio-Commands-On-Players#3-move-the-playlist).
+
 ### fade_in
 `void` **fade_in**(duration: `float`, curve: `AudioMixerServer.FadeCurve` = `0`)
 
@@ -566,54 +630,15 @@ music->fade_in(2.0f);
 
 ### Version 0.4.0
 
-Features: [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen), [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123) (Planned). When a feature is released, its rows and texts move into the sections above.
+Features: [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123) (Planned). When a feature is released, its rows and texts move into the sections above.
 
 #### Methods
 
 | Version | Return | Signature |
 |---|---|---|
-| 0.4.0 | `Error` | [execute](#execute)(command: `AudioCommand`) |
-| 0.4.0 | `Error` | [execute_commands](#execute_commands)(commands: `AudioCommands`) |
 | 0.4.0 | `bool` | [set_cached_audio_stream](#set_cached_audio_stream)(path: `String`) |
 
 #### Method Descriptions
-
-##### execute
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
-`Error` **execute**(command: `AudioCommand`)
-
-Runs `command` on this player. `AudioCommand.channel` is not read, so the same list works here and on the server. Returns `OK` if the player could do it.
-
-- **Playlist moves:** with an [AudioStreamPlaylist](Class-AudioStreamPlaylist) as `stream`, "Play Next", "Play Previous", "Set Queue Index", "Restart Track" and "Finish Track" call `play_next_track()`, `play_previous_track()`, `play_track(queue_index)`, `restart_track()` and `finish_track()`. `fade_time` and `loop_mode` are not read: the playlist decides.
-- **Everything else:** as the table of [AudioCommand](Class-AudioCommand#planned-changes) for a player.
-- **Threads:** call it from the main thread, as `play()`. Web: nothing differs.
-
-On invalid input, nothing changes:
-
-| Input | Result |
-|---|---|
-| `null`, a missing `stream_path` or `clip_name`, `pitch_scale` not above 0 | error, `ERR_INVALID_PARAMETER` |
-| The player is not in the scene tree | error, `ERR_UNCONFIGURED` |
-| A playlist move, but `stream` is no playlist | error that says "needs a playlist", `ERR_UNAVAILABLE` |
-| "Enqueue", "Dequeue", "Clear", "Play One Shot" | error that names `AudioMixerServer`, `ERR_UNAVAILABLE` |
-| "Stop All" | error that names `AudioStreamPlayerServer`, `ERR_UNAVAILABLE` |
-| The stream file is missing or is no audio | error, `ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED` |
-
-##### execute_commands
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
-`Error` **execute_commands**(commands: `AudioCommands`)
-
-Runs all commands in order on this player. If one fails, the others still run. Returns `OK` or the first error. `null` gives an error and `ERR_INVALID_PARAMETER`.
-
-Nothing waits: every command runs inside this call, one right after the other, also when the one before started a fade or a transition. So a list holds what happens at one moment. Example: [step 3 of the guide](Audio-Commands-On-Players#3-move-the-playlist).
 
 ##### set_cached_audio_stream
 
@@ -648,42 +673,6 @@ public void Step(string ground)
     if (steps.SetCachedAudioStream(path: $"res://sounds/steps_{ground}.ogg"))
     {
         steps.Play();
-    }
-}
-```
-
-#### Audio commands
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
-The player runs an [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers) on itself, the same way as [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute) does for each player that fits. A radio or a jukebox can then keep its actions as data. Guide: [Audio Commands On Players](Audio-Commands-On-Players).
-
-- **Does:** runs one command, or a list in its order, on this player.
-- **Does not:** find players by a pattern (that is [AudioStreamPlayerServer](Class-AudioStreamPlayerServer)), or run queues and one-shots (that is [AudioMixerServer](Class-AudioMixerServer)).
-- **Data model:** [#1595](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1595), `AudioCommand`
-
-Members: [execute](#execute), [execute_commands](#execute_commands).
-**GDScript**
-```gdscript
-extends AudioStreamPlayer2D
-
-@export var commands: AudioCommands
-
-func _on_next_pressed() -> void:
-	execute(commands.find_command(&"next"))
-```
-
-**C#**
-```csharp
-public partial class Jukebox : AudioStreamPlayer2D
-{
-    [Export] public AudioCommands Commands { get; set; }
-
-    public void OnNextPressed()
-    {
-        Execute(command: Commands.FindCommand(name: "next"));
     }
 }
 ```

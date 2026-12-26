@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
-> **LAST UPDATED IN:** -<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURES:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURES:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926) [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 **Inherits:** [Node3D](https://docs.godotengine.org/en/stable/classes/class_node3d.html)
 
@@ -15,6 +15,7 @@ Plays an audio bus at a place in 3D.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
+&emsp;2.1\. [Audio commands](#audio-commands)<br>
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
 5\. [Property Descriptions](#property-descriptions)<br>
@@ -41,8 +42,7 @@ Plays an audio bus at a place in 3D.
 &emsp;7.2\. [Why does a speaker play both sides as one?](#why-does-a-speaker-play-both-sides-as-one)<br>
 &emsp;7.3\. [Does leaving the range switch the bus back?](#does-leaving-the-range-switch-the-bus-back)<br>
 8\. [Example](#example)<br>
-9\. [Guides](#guides)<br>
-10\. [Planned Changes](#planned-changes)
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -64,6 +64,34 @@ Put one node at every place where the sound of a bus is heard, such as the boxes
 - **Warnings at the node:** the bus does not exist, or it is `Master` with the output mode automatic. Then the whole game comes from this place, also menu clicks.
 - **In the 3D view:** the range is drawn as for a player. With [emission_angle_enabled](#emission_angle_enabled) the direction is drawn too.
 - **Not used:** Doppler, and the bus and echo of an `Area3D`. They work for players only. For an echo, put a reverb effect on the bus.
+
+### Audio commands
+
+The speaker runs "Set Volume" of an [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers): `volume_db` moves to the value of the command over `fade_time`. The knob of a box, as data. Guide: [Audio Commands On Players](Audio-Commands-On-Players).
+
+- **Does:** moves its own `volume_db`, from where it stands.
+- **Does not:** play or stop (that is the player of its bus), or change the bus volume (that is the settings menu, [AudioBusSettings](Class-AudioBusSettings)).
+- **Data model:** [#1595](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1595), `SpeakerVolumeMove`
+
+Members: [execute](#execute), [execute_commands](#execute_commands).
+
+**GDScript**
+```gdscript
+var down := AudioCommand.new()
+down.command = AudioCommand.COMMAND_SET_VOLUME
+down.volume_db = -80.0
+down.fade_time = 0.5
+$AudioSpeaker3D.execute(down)
+```
+
+**C#**
+```csharp
+var down = new AudioCommand();
+down.Command = AudioCommand.CommandEnum.SetVolume;
+down.VolumeDb = -80.0f;
+down.FadeTime = 0.5f;
+GetNode<AudioSpeaker3D>(path: "AudioSpeaker3D").Execute(command: down);
+```
 
 ## Properties
 
@@ -202,11 +230,6 @@ The same volume as a factor: 1 is unchanged, 0.5 is about half of the level. It 
 ## Method Descriptions
 
 ### execute
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
 `Error` **execute**(command: `AudioCommand`)
 
 Runs "Set Volume" on this speaker. `AudioCommand.channel` is not read. A negative `fade_time` sets the value at once. A new move starts where the old one stands. The move runs in the process step of the speaker, so it waits in a pause unless `process_mode` says otherwise. The mix ramps the gain from the start to the end of each block, so nothing clicks; this ramp is new for every `volume_db` change of a speaker.
@@ -228,11 +251,6 @@ On invalid input, nothing changes:
 Leaving the tree ends a move; the value stays where it stands. Threads: main thread only. Web: no extra mixing, the move only sets a number.
 
 ### execute_commands
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
 `Error` **execute_commands**(commands: `AudioCommands`)
 
 Runs all commands in order. If one fails, the others still run. Returns `OK` or the first error. `null` gives an error and `ERR_INVALID_PARAMETER`.
@@ -293,36 +311,3 @@ public void AddBox(Vector3 place)
 
 - [Audio speakers](Audio-Speakers)
 - [Audio commands on players](Audio-Commands-On-Players)
-
-## Planned Changes
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
-The speaker runs "Set Volume" of an [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers): `volume_db` moves to the value of the command over `fade_time`. The knob of a box, as data. Guide: [Audio Commands On Players](Audio-Commands-On-Players).
-
-- **Does:** moves its own `volume_db`, from where it stands.
-- **Does not:** play or stop (that is the player of its bus), or change the bus volume (that is the settings menu, [AudioBusSettings](Class-AudioBusSettings)).
-- **Data model:** [#1595](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1595), `SpeakerVolumeMove`
-
-Members: [execute](#execute), [execute_commands](#execute_commands).
-
-**GDScript**
-```gdscript
-var down := AudioCommand.new()
-down.command = AudioCommand.COMMAND_SET_VOLUME
-down.volume_db = -80.0
-down.fade_time = 0.5
-$AudioSpeaker3D.execute(down)
-```
-
-**C#**
-```csharp
-var down = new AudioCommand();
-down.Command = AudioCommand.CommandEnum.SetVolume;
-down.VolumeDb = -80.0f;
-down.FadeTime = 0.5f;
-GetNode<AudioSpeaker3D>(path: "AudioSpeaker3D").Execute(command: down);
-```

@@ -11,7 +11,7 @@
 Sets the look of a whole world: sky, fog, light and effects. This page lists only what this fork adds. For the other members, see the [Godot class reference](https://docs.godotengine.org/en/stable/classes/class_worldenvironment.html).
 
 **Not to be confused with:**
-- `transition_to()` of [AudioStreamPlayer](Class-AudioStreamPlayer#planned-changes): the same call for a stream. Here it changes the look.
+- `transition_to()` of [AudioStreamPlayer](Class-AudioStreamPlayer#transition_to): the same call for a stream. Here it changes the look.
 - [`SceneTree.change_scene_with_transition()`](Class-SceneTree#change_scene_with_transition): covers the picture and changes the scene. Here the scene stays, and nothing is covered.
 - `Camera3D.environment`: the look of one camera. It wins over this node, and no change of this node is seen through it.
 - [`RenderingServer.sky_set_blend()`](Class-RenderingServer#sky_set_blend): mixes two sky materials. `transition_to()` uses it and mixes all other values too.

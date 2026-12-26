@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 An audio command is one action as data: play, next song, fade a speaker down. This page runs commands right where the sound is: on a jukebox player, on its playlist, and on the speakers of a car radio. Every name is explained in [[Class-AudioCommand]], [[Class-AudioStreamPlayer]] and [[Class-AudioSpeaker]].
@@ -300,13 +300,11 @@ void Car::_on_rock_pressed() {
 
 The C++ examples use `call()`, `set()` and `ClassDBSingleton`. godot-cpp knows `execute()`, `execute_commands()`, the speakers and `AudioStreamPlayerServer` by name only if you regenerate `extension_api.json` with this engine. `Jukebox` and `Car` are classes of your extension; `commands` is their member.
 
-<!-- chapter 3: embed of the C++ example -->
-
 ## Example
 
-A jukebox with a playlist and a car radio with two speakers, in GDScript and in C#.
+A jukebox with a playlist and a car radio with two speakers and two stations, in GDScript and C#: [`minimal-test-projects/audio-commands-on-players`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/audio-commands-on-players)
 
-<!-- chapter 3: link to the folder audio-commands-on-players in the test project -->
+All checks: [`unit-test-projects/audio-commands-on-players`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/unit-test-projects/audio-commands-on-players)
 
 ## Further
 

@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.2.2](Whats-New-0.2.2)<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#74](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/74)
+> **FEATURES:** [#74](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/74) [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -77,9 +77,7 @@ Server for global audio channels with queues, fades and cross-fades.
 &emsp;5.50\. [unduck](#unduck)<br>
 &emsp;5.51\. [unregister_commands](#unregister_commands)<br>
 6\. [Example](#example)<br>
-7\. [Guides](#guides)<br>
-8\. [Planned Changes](#planned-changes)<br>
-&emsp;8.1\. [Version 0.4.0](#version-040)
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -93,9 +91,6 @@ Streams can be given as an [AudioStream](https://docs.godotengine.org/en/stable/
 The volume of a voice is its fade gain (see `get_fade_gain()`) times the channel volume (see `set_channel_volume_db()`) times the volume of its bus. The mixer never changes buses or bus volumes.
 
 Channels can duck (lower their volume) while [TTSServer](Class-TTSServer) speaks, so spoken text stays understandable over music: enable [`AudioMixerChannel.duck_on_tts`](Class-AudioMixerChannel#duck_on_tts) and set [`AudioMixerChannel.duck_volume_db`](Class-AudioMixerChannel#duck_volume_db) and [`AudioMixerChannel.duck_fade_time`](Class-AudioMixerChannel#duck_fade_time). The channels stay ducked until the last utterance ends or is canceled. `duck()` and `unduck()` do the same by hand, for dialog that plays as normal audio. The ducking offset is added to the channel volume, so a `fade_out()` during ducking still ends at silence.
-
-
-
 
 Channels can also be controlled by data: an [AudioCommand](Class-AudioCommand) describes one action (play, stop, toggle, fade, enqueue, ...), an [AudioCommands](Class-AudioCommands) holds many and saves as `.tres`, JSON, INI or CSV. `execute()` runs a command; `register_commands()` makes the commands of a list callable by name (`execute_named()`) and by group (`execute_group()`). The project setting `audio/mixer/default_commands` registers a list at startup.
 
@@ -264,6 +259,10 @@ A command that cannot run changes nothing, prints one error that names the comma
 
 A stream is loaded on first use through the resource cache: it stays in memory while it plays (or while an [AudioCommands](Class-AudioCommands) keeps it with [`AudioCommands.preload_streams()`](Class-AudioCommands#preload_streams)) and is freed afterwards.
 
+`execute()` runs two more values of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers) on a channel: "Restart Track" plays the current queue entry from its start, "Finish Track" goes to the next entry as at the end of the current one, with `loop_mode` and `fade_time` as for "Play Next".
+
+- **Use Transition:** an error on a channel. `execute()` changes nothing, returns `ERR_UNAVAILABLE` and prints `'Use Transition' works on a player and on AudioStreamPlayerServer, not on a channel.` It runs with [`execute()`](Class-AudioStreamPlayer#execute) of a player and with [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute).
+
 ### execute_commands
 `Error` **execute_commands**(commands: `AudioCommands`)
 
@@ -273,7 +272,6 @@ Runs all commands of `commands` in order, without registering them. Every comman
 `Error` **execute_group**(group: `StringName`)
 
 Runs all registered commands whose [`AudioCommand.group`](Class-AudioCommand#group) is `group`, in the order they were registered, for example all ambience commands of a forest. Every command runs even if one fails; returns the first error, or `ERR_DOES_NOT_EXIST` if no registered command has that group.
-
 
 ### execute_named
 `Error` **execute_named**(command_name: `StringName`)
@@ -591,20 +589,3 @@ mixer->play_next("music"); // Cross-fades for 2 seconds.
 - [Guide: Audio-Mixer](Audio-Mixer)
 - [Guide: Audio-Commands](Audio-Commands)
 - [Audio player and playlist](Audio-Player-Fades-And-Playlists)
-
-## Planned Changes
-
-### Version 0.4.0
-
-Features: [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen). When a feature is released, its rows and texts move into the sections above.
-
-#### Feature #1589
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
-`execute()` runs the two new values of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers) on a channel: "Restart Track" plays the current queue entry from its start, "Finish Track" goes to the next entry as at the end of the current one, with `loop_mode` and `fade_time` as for "Play Next". No new member.
-
-- **Use Transition:** the third new value is an error on a channel. `execute()` changes nothing, returns `ERR_UNAVAILABLE` and prints `'Use Transition' works on a player and on AudioStreamPlayerServer, not on a channel.` It runs with [`execute()`](Class-AudioStreamPlayer#execute) of a player and with [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute).

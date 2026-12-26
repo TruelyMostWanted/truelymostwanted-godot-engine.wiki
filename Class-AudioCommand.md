@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
-> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#75](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/75)
+> **FEATURES:** [#75](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/75) [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -14,6 +14,7 @@ One action on an [AudioMixerServer](Class-AudioMixerServer) channel, stored as d
 **Contents**
 
 1\. [Description](#description)<br>
+&emsp;1.1\. [Commands on players and speakers](#commands-on-players-and-speakers)<br>
 2\. [Properties](#properties)<br>
 3\. [Enumerations](#enumerations)<br>
 &emsp;3.1\. [enum Command](#enum-command)<br>
@@ -32,11 +33,10 @@ One action on an [AudioMixerServer](Class-AudioMixerServer) channel, stored as d
 &emsp;5.10\. [position](#position)<br>
 &emsp;5.11\. [queue_index](#queue_index)<br>
 &emsp;5.12\. [stream_path](#stream_path)<br>
-&emsp;5.13\. [volume_db](#volume_db)<br>
+&emsp;5.13\. [transition_path](#transition_path)<br>
+&emsp;5.14\. [volume_db](#volume_db)<br>
 6\. [Example](#example)<br>
-7\. [Guides](#guides)<br>
-8\. [Planned Changes](#planned-changes)<br>
-&emsp;8.1\. [Version 0.4.0](#version-040)
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -45,7 +45,52 @@ An `AudioCommand` describes one audio action as a resource: playing a stream, to
 
 - **Run one:** [`AudioMixerServer.execute()`](Class-AudioMixerServer#execute).
 - **Run many:** collect them in an [AudioCommands](Class-AudioCommands), register them with [`register_commands()`](Class-AudioMixerServer#register_commands) and run them by [command_name](#command_name) or [group](#group).
-- **Files:** every stored property is a plain value, so a list saves as `.tres`, JSON, INI or CSV with one row per command. Text formats write [command](#command), [fade_curve](#fade_curve) and [loop_mode](#loop_mode) as names (for example `Toggle`, `Fade In`) and also load numbers.
+- **Files:** every stored property is a plain value, so a list saves as `.tres`, JSON, INI or CSV with one row per command. Text formats write [command](#command), [fade_curve](#fade_curve) and [loop_mode](#loop_mode) as names (for example `toggle`, `fade_in`). They also load the names of the inspector, such as `Fade In`, and numbers.
+
+### Commands on players and speakers
+
+The three players and three speakers run commands too. Saved files keep their numbers. Where each command works. "Error" names the right place in its message, and nothing changes:
+
+| Command | Channel | Player node | Player server | Speaker |
+|---|---|---|---|---|
+| Play, Stop, Pause, Resume, Toggle, Fade In, Fade Out, Cross Fade, Set Pitch, Seek, Switch To Clip | yes | yes | yes | error |
+| Set Volume | yes | yes | yes | yes |
+| Play Next, Play Previous, Set Queue Index, Restart Track, Finish Track | queue | playlist | playlist | error |
+| Use Transition | error | yes | yes | error |
+| Enqueue, Dequeue, Clear, Play One Shot | yes | error | error | error |
+| Stop All | all channels | error | all players | error |
+
+- **Playlist:** on a player with an [AudioStreamPlaylist](Class-AudioStreamPlaylist), the moves of [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) with one track; `queue_index` is the track number. Without a playlist: error.
+- **Use Transition:** calls [`transition_to()`](Class-AudioStreamPlayer#transition_to) of the player with the stream at `stream_path` (required) and the transition at [transition_path](#transition_path). Unlike "Cross Fade", a stream that already plays goes on and does not start again. A channel and a speaker have no `transition_to()`.
+- **Inspector:** shows the fields the chosen command uses at any place; a player's playlist ignores `fade_time` and `loop_mode` (its own `loop` and `loop_track` decide), a channel reads them. Hidden values stay in the file.
+- **Fields:** "Restart Track": none on a player; `loop_mode` on a channel. "Finish Track": none on a player; `fade_time`, `loop_mode` on a channel. "Use Transition": `stream_path`, `transition_path`. The tooltip of each command says where it works.
+- **Text files:** JSON and INI get the key `transition_path`, CSV one column more. A file without it loads as before. The command is written `use_transition`; `Use Transition` and `22` are read too.
+- **Stream Path:** [stream_path](#stream_path): "Use Transition" reads it too, as the stream to change to. Its text and file field are as at [transition_path](#transition_path). The file dialog offers only the endings that can hold an `AudioStream`: `ogg`, `wav`, `mp3`, `opus`, `tres`, `res` and four import endings (`sample`, `mp3str`, `oggopusstr`, `oggvorbisstr`).
+- **`channel`:** read by the two servers, not by a node.
+- **Old engines:** a `.tres` with 20, 21 or 22 loads there, but `execute()` refuses it.
+
+#### What each command does with a player
+
+A command runs on audio players with [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute), or on one player with its own [`execute()`](Class-AudioStreamPlayer#execute).
+
+With the server, [channel](#channel) is the name, path or [pattern](Class-AudioStreamPlayerServer#patterns) of the players, such as `Steps`. What each command does with a player:
+
+| Command | On a player |
+|---|---|
+| `Play`, `Toggle` | Sets `stream_path` if it is not empty, then plays from `position`. `Toggle` stops a player that plays or is paused. |
+| `Stop` | Stops, after `fade_time`. |
+| `Pause`, `Resume` | As `pause()` and `resume()` of the server. |
+| `Fade In` | Fades in. With a `stream_path`, cross-fades to it. |
+| `Fade Out`, `Cross Fade` | As `fade_out()` and `crossfade_to()` of the player. |
+| `Set Volume` | Moves `volume_db` of the player to the value, in `fade_time` seconds. |
+| `Set Pitch`, `Seek` | Sets `pitch_scale`, jumps to `position`. |
+| `Switch To Clip` | Switches the clip of an `AudioStreamInteractive`. |
+| `Stop All` | Stops all players. On one player: error. |
+| `Enqueue`, `Dequeue`, `Clear`, `Play One Shot` | Error and `ERR_UNAVAILABLE`. Only `AudioMixerServer` has a queue and one-shots. |
+| `Play Next`, `Play Previous`, `Set Queue Index`, `Restart Track`, `Finish Track` | Moves the playlist of the player. Without a playlist: error and `ERR_UNAVAILABLE`. |
+| `Use Transition` | As `transition_to()` of the player, with the two files. |
+
+A negative `fade_time` acts at once. `loop_mode` is not used, because the stream of the player decides. Any other value than `LOOP_MODE_CHANNEL` gives one warning.
 
 ## Properties
 
@@ -63,6 +108,7 @@ An `AudioCommand` describes one audio action as a resource: playing a stream, to
 | 0.1.0 | `float` | [position](#position) = `0.0` |
 | 0.1.0 | `int` | [queue_index](#queue_index) = `-1` |
 | 0.1.0 | `String` | [stream_path](#stream_path) = `""` |
+| 0.4.0 | `String` | [transition_path](#transition_path) = `""` |
 | 0.1.0 | `float` | [volume_db](#volume_db) = `0.0` |
 
 ## Enumerations
@@ -91,6 +137,9 @@ An `AudioCommand` describes one audio action as a resource: playing a stream, to
 | 0.1.0 | `COMMAND_PLAY_ONE_SHOT` | 17 | Plays `stream_path` once on top of the channel (fire and forget, limited by [`AudioMixerChannel.max_polyphony`](Class-AudioMixerChannel#max_polyphony)). See [`AudioMixerServer.play_one_shot()`](Class-AudioMixerServer#play_one_shot). |
 | 0.1.0 | `COMMAND_SWITCH_TO_CLIP` | 18 | Switches the [AudioStreamInteractive](https://docs.godotengine.org/en/stable/classes/class_audiostreaminteractive.html) of the channel to `clip_name`. See [`AudioMixerServer.switch_to_clip()`](Class-AudioMixerServer#switch_to_clip). |
 | 0.1.0 | `COMMAND_STOP_ALL` | 19 | Stops all channels. See [`AudioMixerServer.stop_all()`](Class-AudioMixerServer#stop_all). |
+| 0.4.0 | `COMMAND_RESTART_TRACK` | 20 | Plays the current track again from its start. On a channel: the current queue entry. |
+| 0.4.0 | `COMMAND_FINISH_TRACK` | 21 | Ends the current track; what comes then is as at its end. On a channel: the next queue entry, as at its end. |
+| 0.4.0 | `COMMAND_USE_TRANSITION` | 22 | Changes a player to `stream_path` with the [AudioStreamTransition](Class-AudioStreamTransition) at `transition_path`. See [`transition_to()`](Class-AudioStreamPlayer#transition_to). |
 
 ### enum LoopMode
 
@@ -123,6 +172,9 @@ Each command uses only these properties and ignores the others. `channel` is req
 | `Play One Shot` | `stream_path` (required), `volume_db`, `pitch_scale` |
 | `Switch To Clip` | `clip_name` (required) |
 | `Stop All` | `fade_time` |
+| `Restart Track` | `loop_mode` |
+| `Finish Track` | `fade_time`, `loop_mode` |
+| `Use Transition` | `stream_path` (required), `transition_path` (empty: the player finds the transition itself) |
 
 ## Property Descriptions
 
@@ -210,6 +262,22 @@ The queue entry for `COMMAND_SET_QUEUE_INDEX` and `COMMAND_DEQUEUE`, or the inse
 
 The path of the [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) to play, cross-fade to or enqueue. It is loaded on the first [`AudioMixerServer.execute()`](Class-AudioMixerServer#execute), or earlier with [`AudioCommands.preload_streams()`](Class-AudioCommands#preload_streams), and freed when nothing plays it any more.
 
+### transition_path
+`String` **transition_path** = `""`
+- `void set_transition_path(value: String)`
+- `String get_transition_path()`
+
+The path of an [AudioStreamTransition](Class-AudioStreamTransition) file for "Use Transition". No other command reads it.
+
+- **Empty:** the player finds the transition itself, as [`transition_to()`](Class-AudioStreamPlayer#transition_to) with `null`: its lists, else a crossfade of one second.
+- **Loaded:** when the command runs.
+- **Text:** a `res://` or a `uid://` path. Text files hold it as it is.
+- **Inspector:** a file field, as [stream_path](#stream_path): pick a file with the button, drop one from the FileSystem dock, or type a text. A picked or dropped file is saved as its `uid://` text.
+- **File dialog:** offers `tres` and `res`. Both can hold any resource; a wrong pick gives the error below.
+- **A file that moves:** the `uid://` text still loads after the file moved in the editor. A `res://` text, such as one typed by hand in a CSV, does not follow. Nothing warns in the editor: the error comes when the command runs.
+
+On invalid input: a file that is missing or is no `AudioStreamTransition` gives an error (`ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED`, as a bad `stream_path`). Nothing changes, and the stream that plays goes on.
+
 ### volume_db
 `float` **volume_db** = `0.0`
 - `void set_volume_db(value: float)`
@@ -252,102 +320,3 @@ C++ (GDExtension): see [Audio-Commands](Audio-Commands).
 - [Guide: Audio-Commands](Audio-Commands)
 - [Controlling All Audio Players](Controlling-All-Audio-Players)
 - [Audio commands on players](Audio-Commands-On-Players)
-
-## Planned Changes
-
-### Version 0.4.0
-
-Features: [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) (Released), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen). When a feature is released, its rows and texts move into the sections above.
-
-#### Properties
-
-| Version | Type | Name |
-|---|---|---|
-| 0.4.0 | `String` | [transition_path](#transition_path) = `""` |
-
-#### Enumerations
-
-##### enum Command
-
-| Version | Constant | Value | Description |
-|---|---|---|---|
-| 0.4.0 | `COMMAND_RESTART_TRACK` | 20 | Plays the current track again from its start. On a channel: the current queue entry. |
-| 0.4.0 | `COMMAND_FINISH_TRACK` | 21 | Ends the current track; what comes then is as at its end. On a channel: the next queue entry, as at its end. |
-| 0.4.0 | `COMMAND_USE_TRANSITION` | 22 | Changes a player to `stream_path` with the [AudioStreamTransition](Class-AudioStreamTransition) at `transition_path`. See [`transition_to()`](Class-AudioStreamPlayer#transition_to). |
-
-#### Property Descriptions
-
-##### transition_path
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
-`String` **transition_path** = `""`
-- `void set_transition_path(value: String)`
-- `String get_transition_path()`
-
-The path of an [AudioStreamTransition](Class-AudioStreamTransition) file for "Use Transition". No other command reads it.
-
-- **Empty:** the player finds the transition itself, as [`transition_to()`](Class-AudioStreamPlayer#transition_to) with `null`: its lists, else a crossfade of one second.
-- **Loaded:** when the command runs.
-- **Text:** a `res://` or a `uid://` path. Text files hold it as it is.
-- **Inspector:** a file field, as [stream_path](#stream_path): pick a file with the button, drop one from the FileSystem dock, or type a text. A picked or dropped file is saved as its `uid://` text.
-- **File dialog:** offers `tres` and `res`. Both can hold any resource; a wrong pick gives the error below.
-- **A file that moves:** the `uid://` text still loads after the file moved in the editor. A `res://` text, such as one typed by hand in a CSV, does not follow. Nothing warns in the editor: the error comes when the command runs.
-
-On invalid input: a file that is missing or is no `AudioStreamTransition` gives an error (`ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED`, as a bad `stream_path`). Nothing changes, and the stream that plays goes on.
-
-#### Feature #927
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927)
-
-No new member, and saved files stay as they are. A command can also run on audio players, with [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute). `AudioMixerServer.execute()` does the same as before.
-
-For players, [channel](#channel) is the name, path or [pattern](Class-AudioStreamPlayerServer#patterns) of the players, such as `Steps`. What each command does with a player:
-
-| Command | On a player |
-|---|---|
-| `Play`, `Toggle` | Sets `stream_path` if it is not empty, then plays from `position`. `Toggle` stops a player that plays or is paused. |
-| `Stop` | Stops, after `fade_time`. |
-| `Pause`, `Resume` | As `pause()` and `resume()` of the server. |
-| `Fade In` | Fades in. With a `stream_path`, cross-fades to it. |
-| `Fade Out`, `Cross Fade` | As `fade_out()` and `crossfade_to()` of the player. |
-| `Set Volume` | Moves `volume_db` of the player to the value, in `fade_time` seconds. |
-| `Set Pitch`, `Seek` | Sets `pitch_scale`, jumps to `position`. |
-| `Switch To Clip` | Switches the clip of an `AudioStreamInteractive`. |
-| `Stop All` | Stops all players. |
-| `Enqueue`, `Dequeue`, `Clear`, `Play One Shot` | Error and `ERR_UNAVAILABLE`. Only `AudioMixerServer` has a queue and one-shots. |
-| `Set Queue Index`, `Play Next`, `Play Previous` | The same error. With [#1589](#commands-on-players-and-speakers), a player with a playlist moves it instead. |
-
-A negative `fade_time` acts at once. `loop_mode` is not used, because the stream of the player decides. Any other value than `LOOP_MODE_CHANNEL` gives one warning.
-
-#### Commands on players and speakers
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
-The three players and three speakers run commands too. Saved files keep their numbers. Where each command works. "Error" names the right place in its message, and nothing changes:
-
-| Command | Channel | Player node | Player server | Speaker |
-|---|---|---|---|---|
-| Play, Stop, Pause, Resume, Toggle, Fade In, Fade Out, Cross Fade, Set Pitch, Seek, Switch To Clip | yes | yes | yes | error |
-| Set Volume | yes | yes | yes | yes |
-| Play Next, Play Previous, Set Queue Index, Restart Track, Finish Track | queue | playlist | playlist | error |
-| Use Transition | error | yes | yes | error |
-| Enqueue, Dequeue, Clear, Play One Shot | yes | error | error | error |
-| Stop All | all channels | error | all players | error |
-
-- **Playlist:** on a player with an [AudioStreamPlaylist](Class-AudioStreamPlaylist), the moves of [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) with one track; `queue_index` is the track number. Without a playlist: error.
-- **Use Transition:** calls [`transition_to()`](Class-AudioStreamPlayer#transition_to) of the player with the stream at `stream_path` (required) and the transition at [transition_path](#transition_path). Unlike "Cross Fade", a stream that already plays goes on and does not start again. A channel and a speaker have no `transition_to()`.
-- **Inspector:** shows the fields the chosen command uses at any place; a player's playlist ignores `fade_time` and `loop_mode` (its own `loop` and `loop_track` decide), a channel reads them. Hidden values stay in the file.
-- **Fields of the new values:** "Restart Track": none on a player; `loop_mode` on a channel. "Finish Track": none on a player; `fade_time`, `loop_mode` on a channel. "Use Transition": `stream_path`, `transition_path`. The tooltip of each command says where it works.
-- **Text files:** JSON and INI get the key `transition_path`, CSV one column more. A file without it loads as before. The command is written `use_transition`; `Use Transition` and `22` are read too.
-- **Changed:** [stream_path](#stream_path): "Use Transition" reads it too, as the stream to change to. Its text and file field are as at [transition_path](#transition_path). New: the file dialog offers only the endings that can hold an `AudioStream`: `ogg`, `wav`, `mp3`, `opus`, `tres`, `res` and four import endings (`sample`, `mp3str`, `oggopusstr`, `oggvorbisstr`). Before, it offered every file. Saved values do not change.
-- **`channel`:** read by the two servers, not by a node.
-- **Old engines:** a `.tres` with 20, 21 or 22 loads there, but `execute()` refuses it.

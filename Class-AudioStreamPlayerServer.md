@@ -4,7 +4,7 @@
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
+> **FEATURES:** [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -15,6 +15,7 @@ Singleton that finds and controls all audio players of the running game.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
+&emsp;2.1\. [Audio commands for playlists](#audio-commands-for-playlists)<br>
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
 &emsp;4.1\. [playing_changed(player: `Node`, playing: `bool`)](#playing_changedplayer-node-playing-bool)<br>
@@ -40,9 +41,7 @@ Singleton that finds and controls all audio players of the running game.
 &emsp;6.16\. [stop](#stop)<br>
 7\. [Decisions](#decisions)<br>
 8\. [Example](#example)<br>
-9\. [Guides](#guides)<br>
-10\. [Planned Changes](#planned-changes)<br>
-&emsp;10.1\. [Audio commands for playlists](#audio-commands-for-playlists)
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -61,6 +60,16 @@ Use it if one place has to reach many players, such as a cutscene that silences 
 - **Type:** the players share only the class `Node`. In C#, use `Stop()` of the server or a cast.
 - **Main thread only.** From another thread, every method gives an error and returns 0, an empty list, `null` or `ERR_UNAVAILABLE`.
 - **Platforms:** the same on all. In the editor the list is empty, also for `@tool` scripts.
+
+### Audio commands for playlists
+
+`execute()` runs the playlist moves on every player that fits: "Play Next", "Play Previous", "Set Queue Index", and "Restart Track" and "Finish Track" of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers). They call the five methods of the same name with one track. Players without a playlist are passed over; if none fits, an error that says "needs a playlist" and `ERR_UNAVAILABLE`. "Enqueue", "Dequeue", "Clear" and "Play One Shot" still give an error that names `AudioMixerServer`. A single player node runs the same with its own [`execute()`](Class-AudioStreamPlayer#audio-commands).
+
+`execute()` also runs "Use Transition" on every player that fits. Each one changes to the stream at `stream_path` with its own [`transition_to()`](Class-AudioStreamPlayer#transition_to) and the transition file at [`transition_path`](Class-AudioCommand#transition_path).
+
+- **Same song:** a player that already plays that stream goes on and does not start again. It counts as done, without an error.
+- **Empty `transition_path`:** each player chooses its transition itself, as `transition_to()` without one.
+- **Wrong input:** an empty `stream_path`, or a stream or transition file that is missing or of the wrong kind, is found before any player changes. The result is the one of the table of [execute](#execute); a bad transition file counts as a bad stream file there.
 
 ## Methods
 
@@ -143,7 +152,7 @@ AudioStreamPlayerServer.PlayNextTrack(pattern: "*/House/Radio*"); // Every radio
 ### execute
 `Error` **execute**(command: `AudioCommand`)
 
-Runs `command` on every player that fits the pattern in `AudioCommand.channel`. Returns `OK` if at least one player could do it. [`AudioCommand`](Class-AudioCommand#planned-changes) lists what each command does with a player.
+Runs `command` on every player that fits the pattern in `AudioCommand.channel`. Returns `OK` if at least one player could do it. [`AudioCommand`](Class-AudioCommand#commands-on-players-and-speakers) lists what each command does with a player.
 
 A negative `fade_time` acts at once. "Toggle" looks at each player on its own. "Stop All" needs no `channel` and stops the players, not the channels of `AudioMixerServer`.
 
@@ -154,8 +163,8 @@ On invalid input, nothing changes:
 | `null`, no `channel`, a pattern that can never fit, a missing `stream_path` or `clip_name`, `pitch_scale` not above 0 | error, `ERR_INVALID_PARAMETER` |
 | No player fits | one warning per pattern, `ERR_DOES_NOT_EXIST` |
 | The stream file is missing or is no audio | error, `ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED` |
-| Players fit, but none can do it, such as "Seek" while nothing plays | error, `ERR_UNAVAILABLE` |
-| A queue command or "Play One Shot" | error that names `AudioMixerServer`, `ERR_UNAVAILABLE` |
+| Players fit, but none can do it, such as "Seek" while nothing plays, or a playlist move without a playlist | error, `ERR_UNAVAILABLE` |
+| "Enqueue", "Dequeue", "Clear" or "Play One Shot" | error that names `AudioMixerServer`, `ERR_UNAVAILABLE` |
 
 ### execute_commands
 `Error` **execute_commands**(commands: `AudioCommands`)
@@ -289,20 +298,3 @@ public void EndCutscene()
 
 - [Controlling all audio players](Controlling-All-Audio-Players)
 - [Audio commands on players](Audio-Commands-On-Players)
-
-## Planned Changes
-
-### Audio commands for playlists
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
-`execute()` runs the playlist moves on every player that fits: "Play Next", "Play Previous", "Set Queue Index", and the new "Restart Track" and "Finish Track" of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers). They call the five methods above with one track. Players without a playlist are passed over; if none fits, an error that says "needs a playlist" and `ERR_UNAVAILABLE`. "Enqueue", "Dequeue", "Clear" and "Play One Shot" still give an error that names `AudioMixerServer`. This replaces the error of these three moves in the table above. A single player node runs the same with its own [`execute()`](Class-AudioStreamPlayer#audio-commands).
-
-`execute()` also runs the new "Use Transition" on every player that fits. Each one changes to the stream at `stream_path` with its own [`transition_to()`](Class-AudioStreamPlayer#transition_to) and the transition file at [`transition_path`](Class-AudioCommand#transition_path).
-
-- **Same song:** a player that already plays that stream goes on and does not start again. It counts as done, without an error.
-- **Empty `transition_path`:** each player chooses its transition itself, as `transition_to()` without one.
-- **Wrong input:** an empty `stream_path`, or a stream or transition file that is missing or of the wrong kind, is found before any player changes. The result is the one of the table of [execute](#execute); a bad transition file counts as a bad stream file there.
