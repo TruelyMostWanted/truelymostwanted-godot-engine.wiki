@@ -89,7 +89,7 @@ Tokens are those of [#938](https://github.com/TruelyMostWanted/truelymostwanted-
 | 0.4.0 | `Color` | grid_color = as token `border` | Grid lines. |
 | 0.4.0 | `Color` | axis_color = as token `text_muted` | The two lines that start in the corner, and the line at 0. |
 | 0.4.0 | `Color` | title_color = as token `text` | Titles of the axes. |
-| 0.4.0 | `int` | grid_separation = `46` | Smallest space between two grid lines in pixels. Below 8 counts as 8. |
+| 0.4.0 | `int` | grid_separation = `44` | Smallest space between two grid lines in pixels. Below 8 counts as 8. |
 
 ## Property Descriptions
 

@@ -874,7 +874,7 @@ void BossMark::_draw() {
 }
 ```
 
-A `RadarChart` takes an axis number instead of x, a `PieChart` has `get_slice_center()`. For a number on every bar:
+A `RadarChart` takes an axis number instead of x, a `PieChart` has `get_slice_center()`. For a number at the top of every bar:
 
 **GDScript**
 ```gdscript
@@ -888,8 +888,13 @@ func _draw() -> void:
 		for i in series.get_point_count():
 			if not is_finite(series.values[i]):
 				continue  # a gap has no bar
-			var place := chart.get_bar_rect(series, i).get_center()
-			draw_string(ThemeDB.fallback_font, place, str(series.values[i]).trim_suffix(".0"))
+			var bar := chart.get_bar_rect(series, i)
+			var font := ThemeDB.fallback_font
+			var text := str(series.values[i]).trim_suffix(".0")
+			var place := Vector2(bar.get_center().x - font.get_string_size(text).x / 2, bar.position.y + font.get_ascent() + 3)
+			if chart.series.size() > 1:
+				place.y += 12  # below the marker of the series
+			draw_string(font, place, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, chart.get_theme_color("marker_color"))
 ```
 
 **C#**
@@ -908,8 +913,13 @@ public partial class BarNumbers : Control
             {
                 if (!double.IsFinite(d: series.Values[i]))
                     continue;  // a gap has no bar
-                Vector2 place = chart.GetBarRect(series: series, index: i).GetCenter();
-                DrawString(font: ThemeDB.FallbackFont, pos: place, text: series.Values[i].ToString());
+                Rect2 bar = chart.GetBarRect(series: series, index: i);
+                Font font = ThemeDB.FallbackFont;
+                string text = series.Values[i].ToString();
+                var place = new Vector2(x: bar.GetCenter().X - font.GetStringSize(text: text).X / 2, y: bar.Position.Y + font.GetAscent() + 3);
+                if (chart.Series.Count > 1)
+                    place.Y += 12;  // below the marker of the series
+                DrawString(font: font, pos: place, text: text, modulate: chart.GetThemeColor(name: "marker_color"));
             }
         }
     }
@@ -930,7 +940,13 @@ void BarNumbers::_draw() {
 				continue; // A gap has no bar.
 			}
 			Rect2 bar = chart->call("get_bar_rect", series, i);
-			draw_string(ThemeDB::get_singleton()->get_fallback_font(), bar.get_center(), String::num(values[i]).trim_suffix(".0"));
+			Ref<Font> font = ThemeDB::get_singleton()->get_fallback_font();
+			String text = String::num(values[i]).trim_suffix(".0");
+			Vector2 place(bar.get_center().x - font->get_string_size(text).x / 2, bar.position.y + font->get_ascent() + 3);
+			if (all_series.size() > 1) {
+				place.y += 12; // Below the marker of the series.
+			}
+			draw_string(font, place, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, chart->call("get_theme_color", "marker_color"));
 		}
 	}
 }
