@@ -24,10 +24,8 @@ A `BitmaskEdit` lets the player switch several things on and off that your game 
 &emsp;3.9\. [9. Save the number](#9-save-the-number)<br>
 &emsp;3.10\. [10. Use it in your own editor plugin](#10-use-it-in-your-own-editor-plugin)<br>
 &emsp;3.11\. [When something goes wrong](#when-something-goes-wrong)<br>
-&emsp;3.12\. [C++ (GDExtension)](#c-gdextension)<br>
 4\. [Example](#example)<br>
-5\. [Further](#further)<br>
-6\. [Measurements](#measurements)
+5\. [Further](#further)
 <!-- /toc -->
 
 ## Where you see it
@@ -39,8 +37,6 @@ In a game, the control shows a check icon and a name per bit. If several towers 
 In the inspector, you click the start bits instead of typing a number:
 
 ![Sketch of the inspector: cells for value and high_value, the list of names_setting and the warning in the scene dock](images/Bit-Flags/inspector-bitmask-edit.png)
-
-<!-- chapter 3: screenshot images/Bit-Flags/inspector.png -->
 
 ## Data model and files
 
@@ -398,6 +394,7 @@ func _on_edit_value_changed(value: int) -> void:
 
 ```csharp
 // TargetsProperty.cs
+#if TOOLS
 using Godot;
 
 [Tool]
@@ -421,6 +418,7 @@ public partial class TargetsProperty : EditorProperty
         _edit.Value = GetEditedObject().Get(property: GetEditedProperty()).AsInt64();
     }
 }
+#endif
 ```
 
 Add the row with an `EditorInspectorPlugin`, as for every own property editor.
@@ -435,22 +433,14 @@ Add the row with an `EditorInspectorPlugin`, as for every own property editor.
 | The wrong enemy is attacked in C# | `1 << 40` is an `int` in C# and gives 256 | Write `1L << 40` |
 | `value_changed` does not come | A script changed the number, not the player | Call your function yourself, as in step 4 |
 
-### C++ (GDExtension)
-
-<!-- chapter 3: C++ example -->
-
 ## Example
 
-<!-- chapter 3: link to the tower menu scene in the test project -->
+The tower menu as a scene, in GDScript and C#: [minimal-test-projects/bit-flags](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/946-feature-bitmask-edit/minimal-test-projects/bit-flags).
 
 ## Further
 
 - Works the same on Windows, Linux, macOS, Android, iOS and the web.
 - Names go through the translations of your game. In languages written from right to left, the cells run that way too.
 - A screen reader reads the name or number of a cell and "on", "off" or "mixed".
-- For tags on nodes, see [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922). Godot keeps its 32 collision layers: [#945](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/945) (more layers) is on hold, and this control does not depend on it. Tags are planned.
+- For tags on nodes, see [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922). Godot keeps its 32 collision layers: [#945](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/945) (more layers) is on hold, and this control does not depend on it. Guide for tags: [Node Tags](Node-Tags).
 - Issue: [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946)
-
-## Measurements
-
-<!-- chapter 3: measurements -->

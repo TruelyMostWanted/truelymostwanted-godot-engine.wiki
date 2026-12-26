@@ -122,7 +122,7 @@ Emitted each time the player switches a bit, also one above 64. `value` holds bi
 | 0.4.0 | `Font` | font = project font | Font of numbers and names. |
 | 0.4.0 | `int` | font_size = project size | Size of numbers and names. |
 | 0.4.0 | `Texture2D` | checked, unchecked, indeterminate, each also with `_disabled` = as in `PopupMenu` | Icon in front of a name. `indeterminate` is the mixed state. |
-| 0.4.0 | `StyleBox` | off, disabled, focus = as in `Button` | Background of a number cell: off, read-only. `focus` is the frame of the current cell in both looks. |
+| 0.4.0 | `StyleBox` | off, disabled, focus = as in `Button` | Background of a number cell: off, read-only. `focus` is the frame of the current cell in both looks. A number cell that is on also gets a thin line inside of the frame, in `font_on_color`, so the frame stays visible on it. A `StyleBoxEmpty` removes both. |
 | 0.4.0 | `StyleBox` | hover = as in `Button`, but `Color(0.225, 0.225, 0.225, 0.9)` | Background of a number cell that is off and under the mouse. |
 | 0.4.0 | `StyleBox` | on = `Color(1, 1, 1, 0.72)`, on_disabled = `Color(1, 1, 1, 0.3)` | Background of a number cell that is on, and the same read-only. |
 | 0.4.0 | `StyleBox` | mixed = as `off`, with a frame of 1 px in `Color(1, 1, 1, 0.55)` | Background of a mixed number cell. The dash is drawn on top. |
