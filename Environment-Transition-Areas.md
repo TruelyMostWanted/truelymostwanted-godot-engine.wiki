@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
 
 Your player walks from a dark, foggy field into a city: the fog gets thin, the light warm and the sky blue, softly, within 3 seconds. On the way out the field comes back over 8. An environment transition area does that for a whole place, with no script. This page builds the city, then a forest beside it and a tavern inside it. Every name is explained in [[Class-EnvironmentTransitionArea3D]], [[Class-EnvironmentTransitionArea2D]], [[Class-EnvironmentTransition]] and [[Class-WorldEnvironment]].

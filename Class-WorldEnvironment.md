@@ -2,8 +2,8 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** Godot<br>
-> **LAST UPDATED IN:** -<br>
-> **STATUS:** 🔵 Frozen<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURES:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
 
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
@@ -19,22 +19,32 @@ Sets the look of a whole world: sky, fog, light and effects. This page lists onl
 <!-- toc -->
 **Contents**
 
-1\. [Guides](#guides)<br>
-2\. [Planned Changes](#planned-changes)<br>
-&emsp;2.1\. [Version 0.4.0](#version-040)
+1\. [Responsibility](#responsibility)<br>
+2\. [Changed members](#changed-members)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_displayed_environment](#get_displayed_environment)<br>
+&emsp;5.2\. [is_transitioning](#is_transitioning)<br>
+&emsp;5.3\. [transition_to](#transition_to)<br>
+6\. [Signal Descriptions](#signal-descriptions)<br>
+&emsp;6.1\. [transition_finished(environment: `Environment`)](#transition_finishedenvironment-environment)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
-## Guides
+## Responsibility
+- **Does:** runs one soft change from the look that is shown to another `Environment`, and says when it has ended.
+- **Does not:** say how long it takes (that is [EnvironmentTransition](Class-EnvironmentTransition)), or start it when a body walks in (that is [EnvironmentTransitionArea3D](Class-EnvironmentTransitionArea3D) and [EnvironmentTransitionArea2D](Class-EnvironmentTransitionArea2D)).
+- **Used by:** the two areas, and the user's script, for example a cutscene.
+- **Data model:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011#issuecomment-8069057069), `EnvironmentBlend`
 
-- [Environment transition areas](Environment-Transition-Areas)
+## Changed members
 
-## Planned Changes
+| Member | Before | After |
+|---|---|---|
+| `environment` | The look that is shown. | The same, and the target during a change. Setting it then ends the change, see [transition_to](#transition_to). |
 
-### Version 0.4.0
-
-Features: [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011) (Frozen). When a feature is released, its rows and texts move into the sections above.
-
-#### Methods
+## Methods
 
 | Version | Return | Signature |
 |---|---|---|
@@ -42,20 +52,15 @@ Features: [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-eng
 | 0.4.0 | `bool` | [is_transitioning](#is_transitioning)() const |
 | 0.4.0 | `void` | [transition_to](#transition_to)(environment: `Environment`, transition: `EnvironmentTransition` = null) |
 
-#### Signals
+## Signals
 
 | Version | Signal |
 |---|---|
 | 0.4.0 | [transition_finished](#transition_finishedenvironment-environment)(environment: `Environment`) |
 
-#### Method Descriptions
+## Method Descriptions
 
-##### get_displayed_environment
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
+### get_displayed_environment
 
 `Environment` **get_displayed_environment**() const
 
@@ -63,12 +68,7 @@ Returns the `Environment` that is shown now: the private copy during a change, e
 
 On invalid input: nothing can be wrong, it has no parameter.
 
-##### is_transitioning
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
+### is_transitioning
 
 `bool` **is_transitioning**() const
 
@@ -76,12 +76,7 @@ Returns `true` from a [transition_to](#transition_to) that started a change unti
 
 On invalid input: nothing can be wrong, it has no parameter.
 
-##### transition_to
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
+### transition_to
 
 `void` **transition_to**(environment: `Environment`, transition: `EnvironmentTransition` = null)
 
@@ -212,14 +207,9 @@ public void EndStorm()
 }
 ```
 
-#### Signal Descriptions
+## Signal Descriptions
 
-##### transition_finished(environment: `Environment`)
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
+### transition_finished(environment: `Environment`)
 
 Emitted once when a change has ended. `environment` is the look that is shown then, `null` when it was taken away by hand.
 
@@ -241,21 +231,6 @@ It is always the last step: the property `environment` is that look already, [is
 - **In a function that hears it:** `transition_to()` may be called, its own signal comes later. Setting `environment` there emits nothing.
 - **Never both in one function:** `transition_to()` and then `environment` by hand calls that function again without end. Nothing guards against it.
 
-#### Feature #3011
+## Guides
 
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
-
-##### Responsibility
-- **Does:** runs one soft change from the look that is shown to another `Environment`, and says when it has ended.
-- **Does not:** say how long it takes (that is [EnvironmentTransition](Class-EnvironmentTransition)), or start it when a body walks in (that is [EnvironmentTransitionArea3D](Class-EnvironmentTransitionArea3D) and [EnvironmentTransitionArea2D](Class-EnvironmentTransitionArea2D)).
-- **Used by:** the two areas, and the user's script, for example a cutscene.
-- **Data model:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011#issuecomment-8069057069), `EnvironmentBlend`
-
-##### Changed members
-
-| Member | Before | After |
-|---|---|---|
-| `environment` | The look that is shown. | The same, and the target during a change. Setting it then ends the change, see [transition_to](#transition_to). |
+- [Environment transition areas](Environment-Transition-Areas)
