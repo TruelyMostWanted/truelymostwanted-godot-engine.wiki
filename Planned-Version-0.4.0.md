@@ -156,6 +156,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 - [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946) [Add a `BitmaskEdit` control for bit flags](#add-a-bitmaskedit-control-for-bit-flags)
 - [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) [Add a range slider with two handles](#add-a-range-slider-with-two-handles)
 - [#3047](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3047) [Add `RefTextureRect` to set a texture by its path](#add-reftexturerect-to-set-a-texture-by-its-path)
+- [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123) [Add `set_cached` methods for textures, sounds and videos](#add-set_cached-methods-for-textures-sounds-and-videos)
 
 ### Parameters
 
@@ -183,7 +184,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 #### Add a `DateTime` class for dates and times
 
-**State:** 🔵 Frozen · **ClassRef:** [`DateTime`](Class-DateTime), [`DateTimeDialog`](Class-DateTimeDialog), [`DateTimePicker`](Class-DateTimePicker), [`DateTimePickerButton`](Class-DateTimePickerButton) · **Guide:** [Dates and Times](Dates-And-Times) · **Issue:** [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) · **PR:** [!2714](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2714)
+**State:** 🟢 Released · **ClassRef:** [`DateTime`](Class-DateTime), [`DateTimeDialog`](Class-DateTimeDialog), [`DateTimePicker`](Class-DateTimePicker), [`DateTimePickerButton`](Class-DateTimePickerButton) · **Guide:** [Dates and Times](Dates-And-Times) · **Issue:** [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920) · **PR:** [!2714](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2714)
 
 **Needs:** [Add a `TimeSpan` class for durations](#add-a-timespan-class-for-durations)
 
@@ -214,7 +215,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 #### Add an event bus for broadcast events
 
-**State:** 🔵 Frozen · **ClassRef:** [`EventServer`](Class-EventServer) · **Guide:** [Broadcast Events](Broadcast-Events) · **Issue:** [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921) · **PR:** [!2636](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2636)
+**State:** 🟢 Released · **ClassRef:** [`EventServer`](Class-EventServer) · **Guide:** [Broadcast Events](Broadcast-Events) · **Issue:** [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921) · **PR:** [!2636](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2636)
 
 <a href="Broadcast-Events"><img src="images/Broadcast-Events/game-arena.png" alt="Sketch of the arena before and after two events: score, quest, boss bar and message have changed" width="100%"></a>
 
@@ -227,7 +228,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 #### Send notifications to nodes of the scene tree
 
-**State:** 🔵 Frozen · **ClassRef:** [`SceneNotificationServer`](Class-SceneNotificationServer) · **Guide:** [Scene Notifications](Scene-Notifications) · **Issue:** [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116) · **PR:** [!2637](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2637)
+**State:** 🟢 Released · **ClassRef:** [`SceneNotificationServer`](Class-SceneNotificationServer) · **Guide:** [Scene Notifications](Scene-Notifications) · **Issue:** [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116) · **PR:** [!2637](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2637)
 
 Night falls, and lamps, shops and animals react in their `_notification(what)`. A `SceneNotificationServer` gives the name `village/night` a number that nobody else has and sends it to all nodes, a subtree, a group or a class. A large sending can be spread over several frames. A tab in the debugger shows which nodes got it.
 
@@ -235,7 +236,7 @@ Night falls, and lamps, shops and animals react in their `_notification(what)`. 
 
 #### Add more specific values to the `Error` enum
 
-**State:** 🔵 Frozen · **ClassRef:** [`DataTableContainer`](Class-DataTableContainer), [`GlobalScope`](Class-GlobalScope), [`HTTPServer`](Class-HTTPServer), [`HTTPServerResponse`](Class-HTTPServerResponse), [`ResourceSaveResult`](Class-ResourceSaveResult), [`SQLiteSerializer`](Class-SQLiteSerializer), [`SaveRequest`](Class-SaveRequest), [`TransitionScreen`](Class-TransitionScreen) · **Guide:** [Specific errors](Specific-Errors) · **Issue:** [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) · **PR:** [!2633](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2633)
+**State:** 🟢 Released · **ClassRef:** [`DataTableContainer`](Class-DataTableContainer), [`GlobalScope`](Class-GlobalScope), [`HTTPServer`](Class-HTTPServer), [`HTTPServerResponse`](Class-HTTPServerResponse), [`ResourceSaveResult`](Class-ResourceSaveResult), [`SQLiteSerializer`](Class-SQLiteSerializer), [`SaveRequest`](Class-SaveRequest), [`TransitionScreen`](Class-TransitionScreen) · **Guide:** [Specific errors](Specific-Errors) · **Issue:** [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) · **PR:** [!2633](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2633)
 
 <a href="Specific-Errors"><img src="images/Specific-Errors/game-save-failed.png" alt="Four messages of a save menu, one for each cause" width="100%"></a>
 
@@ -255,7 +256,7 @@ Night falls, and lamps, shops and animals react in their `_notification(what)`. 
 
 #### Add a node-group tag bitmask next to string groups
 
-**State:** 🔵 Frozen · **ClassRef:** [`Node`](Class-Node), [`SceneTree`](Class-SceneTree) · **Guide:** [Node Tags](Node-Tags) · **Issue:** [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922) · **PR:** [!2632](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2632)
+**State:** 🟢 Released · **ClassRef:** [`Node`](Class-Node), [`SceneTree`](Class-SceneTree) · **Guide:** [Node Tags](Node-Tags) · **Issue:** [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922) · **PR:** [!2632](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2632)
 
 <a href="Node-Tags"><img src="images/Node-Tags/node-tags-inspector.png" alt="Sketch of the inspector: the Node Tags grid without tags, with tags, with its menu, without names, with all 64 squares, as a field of a script and read-only" width="100%"></a>
 
@@ -265,7 +266,7 @@ Every `Node` can carry up to 64 named tags, next to its string groups. One check
 
 #### Add one "app went to background" signal for all platforms
 
-**State:** 🔵 Frozen · **ClassRef:** [`ApplicationServer`](Class-ApplicationServer), [`DisplayServer`](Class-DisplayServer), [`Window`](Class-Window) · **Guide:** [App in the background](App-In-Background) · **Issue:** [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) · **PR:** [!2669](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2669)
+**State:** 🟢 Released · **ClassRef:** [`ApplicationServer`](Class-ApplicationServer), [`DisplayServer`](Class-DisplayServer), [`Window`](Class-Window) · **Guide:** [App in the background](App-In-Background) · **Issue:** [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) · **PR:** [!2669](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2669)
 
 <a href="App-In-Background"><img src="images/App-In-Background/game-phone.png" alt="Phone with the running level, the home screen and the pause menu after the return" width="100%"></a>
 
@@ -310,7 +311,7 @@ Data files load and save in the background in every format, with progress and ca
 
 #### Fix silent failures when reading `res://` files missing from the export
 
-**State:** 🔵 Frozen · **ClassRef:** · **Guide:** · **Issue:** [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) · **PR:** [!2725](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2725)
+**State:** 🟢 Released · **ClassRef:** · **Guide:** · **Issue:** [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948) · **PR:** [!2725](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2725)
 
 In the editor `res://credits.txt` opens, in the exported game the text is empty and the console says nothing. This is true for `FileAccess`, `ConfigFile` and `DirAccess`. New: the exported game prints one warning per missing file, with the reason and the fix.
 
@@ -349,7 +350,7 @@ A change in the Columns tab builds the table again. Today rules such as `UNIQUE`
 
 #### Make `HTTPRequest` and `HTTPResponse` usable as resources
 
-**State:** 🔵 Frozen · **ClassRef:** [`HTTPResponse`](Class-HTTPResponse) · **Guide:** [Saved HTTP responses](Saved-HTTP-Responses) · **Issue:** [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925) · **PR:** [!2663](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2663)
+**State:** 🟢 Released · **ClassRef:** [`HTTPResponse`](Class-HTTPResponse) · **Guide:** [Saved HTTP responses](Saved-HTTP-Responses) · **Issue:** [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925) · **PR:** [!2663](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2663)
 
 <a href="Saved-HTTP-Responses"><img src="images/Saved-HTTP-Responses/game.png" alt="Sketch of the game: the board online, offline with the saved list, without a file and with a broken file" width="100%"></a>
 
@@ -521,7 +522,7 @@ Screenshots of the [screenshot server](Screenshots) can show where they come fro
 
 #### Stream a video into a `DrawableTexture2D`
 
-**State:** 🔵 Frozen · **ClassRef:** [`VideoStreamPlayer`](Class-VideoStreamPlayer) · **Guide:** [Video On Many Surfaces](Video-On-Many-Surfaces) · **Issue:** [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) · **PR:** [!2667](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2667)
+**State:** 🟢 Released · **ClassRef:** [`VideoStreamPlayer`](Class-VideoStreamPlayer) · **Guide:** [Video On Many Surfaces](Video-On-Many-Surfaces) · **Issue:** [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951) · **PR:** [!2667](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2667)
 
 <a href="Video-On-Many-Surfaces"><img src="images/Video-On-Many-Surfaces/game-club.png" alt="Sketch of a club with the same music video on three TVs, on a billboard and in the menu" width="100%"></a>
 
@@ -754,7 +755,7 @@ Charts for data in a running game, for example money over time: lines and filled
 
 #### Use transition screens from tweens
 
-**State:** 🔵 Frozen · **ClassRef:** [`TransitionScreenTweener`](Class-TransitionScreenTweener), [`Tween`](Class-Tween) · **Guide:** [Tween Transitions](Tween-Transitions) · **Issue:** [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) · **PR:** [!2699](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2699)
+**State:** 🟢 Released · **ClassRef:** [`TransitionScreenTweener`](Class-TransitionScreenTweener), [`Tween`](Class-Tween) · **Guide:** [Tween Transitions](Tween-Transitions) · **Issue:** [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963) · **PR:** [!2699](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2699)
 
 <a href="Tween-Transitions"><img src="images/Tween-Transitions/game-leave-house.png" alt="Sketch of the player leaving the house: wipe to black, loading, the garden appears, and the steps of the tween below" width="100%"></a>
 
@@ -798,7 +799,7 @@ The carrots are ripe in four hours, and the player has closed the game. [`Device
 
 #### Add a range slider with two handles
 
-**State:** 🔵 Frozen · **ClassRef:** [`Interval`](Class-Interval), [`RangeSlider`](Class-RangeSlider) · **Guide:** [Range-Sliders](Range-Sliders) · **Issue:** [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) · **PR:** [!2715](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2715)
+**State:** 🟢 Released · **ClassRef:** [`Interval`](Class-Interval), [`RangeSlider`](Class-RangeSlider) · **Guide:** [Range-Sliders](Range-Sliders) · **Issue:** [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) · **PR:** [!2715](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2715)
 
 <a href="Range-Sliders"><img src="images/Range-Sliders/price-filter.png" alt="Sketch of a shop with a price filter: a slider with two handles, two number fields and six goods" width="100%"></a>
 
@@ -818,11 +819,22 @@ An inventory slot has to show an item, and the save file only knows the path of 
 
 ---
 
+#### Add `set_cached` methods for textures, sounds and videos
+
+**State:** 🟢 Released · **ClassRef:** [`TextureRect`](Class-TextureRect#set_cached_texture), [`AudioStreamPlayer`](Class-AudioStreamPlayer#set_cached_audio_stream), [`AudioStreamPlayer2D`](Class-AudioStreamPlayer2D#set_cached_audio_stream), [`AudioStreamPlayer3D`](Class-AudioStreamPlayer3D#set_cached_audio_stream), [`VideoStreamPlayer`](Class-VideoStreamPlayer#set_cached_video_stream) · **Guide:** [Cached resource paths](Cached-Resource-Paths) · **Issue:** [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123) · **PR:** [!3153](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/3153)
+
+A script often has only the path of an image, a sound or a film, and `load()` stops the game until the file is read. With one method each, [`TextureRect`](Class-TextureRect), [`AudioStreamPlayer`](Class-AudioStreamPlayer), [`AudioStreamPlayer2D`](Class-AudioStreamPlayer2D), [`AudioStreamPlayer3D`](Class-AudioStreamPlayer3D) and [`VideoStreamPlayer`](Class-VideoStreamPlayer) set the resource of a path only when it is loaded already. The method answers `true` when it was set, else nothing changes: an inventory shows the icons in memory at once and a placeholder in every other slot.
+
+- It starts no load and keeps nothing in memory.
+- A film file is still opened when it is set.
+
+---
+
 ### Parameters
 
 #### Add a `--user-dir` start parameter to choose the `user://` folder
 
-**State:** 🔵 Frozen · **ClassRef:** [`OS`](Class-OS) · **Guide:** [User Data Folder](User-Data-Folder) · **Issue:** [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949) · **PR:** [!2664](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2664)
+**State:** 🟢 Released · **ClassRef:** [`OS`](Class-OS) · **Guide:** [User Data Folder](User-Data-Folder) · **Issue:** [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949) · **PR:** [!2664](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2664)
 
 A start parameter `--user-dir <path>` sets the `user://` folder. Tests, also headless ones, can then use a custom user path and never write into the real data of a player.
 
@@ -830,7 +842,7 @@ A start parameter `--user-dir <path>` sets the `user://` folder. Tests, also hea
 
 #### Add an `ApplicationParameterServer` to read the start parameters
 
-**State:** 🔵 Frozen · **ClassRef:** [`ApplicationParameter`](Class-ApplicationParameter), [`ApplicationParameterServer`](Class-ApplicationParameterServer) · **Guide:** [Application Parameters](Application-Parameters) · **Issue:** [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) · **PR:** [!2716](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2716)
+**State:** 🟢 Released · **ClassRef:** [`ApplicationParameter`](Class-ApplicationParameter), [`ApplicationParameterServer`](Class-ApplicationParameterServer) · **Guide:** [Application Parameters](Application-Parameters) · **Issue:** [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551) · **PR:** [!2716](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2716)
 
 The engine forgets the start parameters it used itself, such as `--headless`. The server keeps all of them. A script asks with `has_parameter("headless")` or `get_value("level", 1)`, filters them, and formats them for a new start. The window "Run Instances" shows which parameters each game will get.
 
