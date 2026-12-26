@@ -292,11 +292,12 @@
 </details>
 
 <details>
-<summary><b>User interface</b> (3)</summary>
+<summary><b>User interface</b> (4)</summary>
 
 - [Flex container](Flex-Container)
 - [Container Separation](Container-Separation)
 - [Callable Server](Callable-Server)
+- [Images by path](Images-By-Path)
 
 </details>
 
