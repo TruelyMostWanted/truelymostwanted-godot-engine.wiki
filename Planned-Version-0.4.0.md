@@ -802,7 +802,7 @@ Short messages in your game with icon, color, lifetime and priority. Equal messa
 
 #### Send notifications of the device
 
-**State:** 🔵 Frozen · **ClassRef:** [`DeviceNotificationServer`](Class-DeviceNotificationServer) · **Guide:** [Device Notifications](Device-Notifications) · **Issue:** [#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`DeviceNotificationServer`](Class-DeviceNotificationServer) · **Guide:** [Device Notifications](Device-Notifications) · **Issue:** [#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115) · **PR:**
 
 <a href="Device-Notifications"><img src="images/Device-Notifications/phone-flow.png" alt="Sketch of a farm game on a phone: the game asks, a message comes while it is closed, a tap opens the field" width="100%"></a>
 
