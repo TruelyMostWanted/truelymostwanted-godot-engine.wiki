@@ -4,7 +4,7 @@
 > **CREATED IN:** Godot<br>
 > **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362) [!730](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/730) [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
+> **FEATURES:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362) [!730](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/730) [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 **Inherits:** [AudioStream](Class-AudioStream)
 
@@ -17,14 +17,16 @@
 
 1\. [Description](#description)<br>
 &emsp;1.1\. [Stream transitions](#stream-transitions)<br>
+&emsp;1.2\. [Next and previous track](#next-and-previous-track)<br>
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Property Descriptions](#property-descriptions)<br>
 &emsp;4.1\. [fade_time](#fade_time)<br>
 &emsp;4.2\. [loop](#loop)<br>
-&emsp;4.3\. [shuffle](#shuffle)<br>
-&emsp;4.4\. [stream_count](#stream_count)<br>
-&emsp;4.5\. [streams](#streams)<br>
+&emsp;4.3\. [loop_track](#loop_track)<br>
+&emsp;4.4\. [shuffle](#shuffle)<br>
+&emsp;4.5\. [stream_count](#stream_count)<br>
+&emsp;4.6\. [streams](#streams)<br>
 5\. [Method Descriptions](#method-descriptions)<br>
 &emsp;5.1\. [add_stream](#add_stream)<br>
 &emsp;5.2\. [find_stream](#find_stream)<br>
@@ -39,9 +41,7 @@
 &emsp;5.11\. [remove_stream](#remove_stream)<br>
 &emsp;5.12\. [set_list_stream](#set_list_stream)<br>
 6\. [Example](#example)<br>
-7\. [Guides](#guides)<br>
-8\. [Planned Changes](#planned-changes)<br>
-&emsp;8.1\. [Version 0.4.0](#version-040)
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -69,12 +69,61 @@ The tracks of a playlist can flow into each other. The player looks for an [Audi
 - **Edited while it plays:** transitions and lists are read when the playlist starts. Later edits count from its next start on.
 - **Other players of a playlist:** `AudioMixerServer` and playlists inside another stream use `fade_time`, as before.
 
+### Next and previous track
+
+A script can start the track again, go to the previous or next one, end the track, or go to any other. The calls are at the players, because one playlist can play in several of them: [`restart_track()`, `play_previous_track()`, `play_next_track()`, `finish_track()` and `play_track()`](Class-AudioStreamPlayer#next-and-previous-track). [`AudioStreamPlayerServer`](Class-AudioStreamPlayerServer#next-and-previous-track) has them for many players. One name is new: [`loop_track`](#loop_track). Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
+
+- **Does:** holds the tracks, and says if their order is random, if the list repeats and if one track repeats.
+- **Does not:** know which track plays. Each player has its own place in the list.
+
+| Property | Meaning for these calls |
+|---|---|
+| `loop` | On: next goes from the last track to the first one, and previous from the first to the last. Off: next and `finish_track()` end the list after its last track, and previous stops at the first one. |
+| `loop_track` (new) | On: the track that plays starts again at its end, and `finish_track()` starts it again at once. Next, previous and `play_track()` still go to another track, which then repeats. It wins over `loop`, and the round of `shuffle` stays. Changed while a track plays: counts at the end of this track. |
+| `shuffle` | Next and previous follow the order that is heard. The round before is remembered, so previous leads back into it. A restart keeps the order. |
+| `fade_time` | The old track fades out over it, if no transition is found. With 0, the old track is silent within 0.01 seconds, so nothing clicks. |
+| `streams` | Changing the list still stops the players that play it. The next call starts it again. |
+
+Members: [loop_track](#loop_track).
+
+- **Empty entries and streams without a length:** passed over in both directions. They do not count.
+- **A playlist in a playlist:** counts as one track. The calls go through the outer list.
+- **`AudioMixerServer`:** its `play_next()` and `play_previous()` go through the queue of a channel, not through a playlist in it.
+
+**GDScript**
+```gdscript
+var songs := preload("res://music/radio.tres") as AudioStreamPlaylist
+songs.loop = true
+$Radio.stream = songs
+$Radio.play_previous_track() # Nothing plays yet: starts with the first track.
+$Radio.play_previous_track() # Goes to the last track.
+```
+
+**C#**
+```csharp
+var songs = GD.Load<AudioStreamPlaylist>(path: "res://music/radio.tres");
+songs.Loop = true;
+var radio = GetNode<AudioStreamPlayer>(path: "Radio");
+radio.Stream = songs;
+radio.PlayPreviousTrack(); // Nothing plays yet: starts with the first track.
+radio.PlayPreviousTrack(); // Goes to the last track.
+```
+
+| Question | Decision |
+|---|---|
+| Is there a new setting for going around? | No. `loop` says already that the list has no end, and `shuffle` the random order. Films use the same names, with `loop_track` too. (decided by me, 2026-12-20) |
+| Is there a setting to repeat one track? | Yes, `loop_track`, default `false`, as for films. Both on: `loop_track` wins. (decided by me, 2026-12-20) |
+| How does one track repeat? | From its start without a fade. A fade of a track into itself sounds like an echo. (decided by the agent, 2026-12-20) |
+| Why `has_loop_track()`? | The getter of `loop` is `has_loop()`, so both read alike. (decided by the agent, 2026-12-20) |
+| Can a new random round begin with the track that plays? | Not after a call. Otherwise "next" would seem to do nothing. At the normal end of a track it stays as before. (decided by the agent, 2026-12-20) |
+
 ## Properties
 
 | Version | Type | Name |
 |---|---|---|
 | Godot | `float` | [fade_time](#fade_time) = `0.3` |
 | Godot | `bool` | [loop](#loop) = `true` |
+| 0.4.0 | `bool` | [loop_track](#loop_track) = `false` |
 | Godot | `bool` | [shuffle](#shuffle) = `false` |
 | Godot | `int` | [stream_count](#stream_count) |
 | 0.2.0 | `AudioStream[]` | [streams](#streams) = `[]` |
@@ -113,6 +162,14 @@ The fade does not change the timeline: [`AudioStream.get_length()`](Class-AudioS
 - `bool has_loop()`
 
 If `true`, the playlist will loop, otherwise the playlist will end when the last stream is finished.
+
+### loop_track
+
+`bool` **loop_track** = `false`
+- `void set_loop_track(value: bool)`
+- `bool has_loop_track()`
+
+If `true`, the track that plays starts again at its end, and `finish_track()` starts it again at once. Next, previous and `play_track()` still go to another track, which then repeats. It wins over `loop`, and the round of `shuffle` stays. Changed while a track plays: counts at the end of this track.
 
 ### shuffle
 `bool` **shuffle** = `false`
@@ -247,82 +304,3 @@ player->play();
 ## Guides
 
 - [Guide: 362-feature-audio-player-fades-playlist](Audio-Player-Fades-And-Playlists)
-
-## Planned Changes
-
-### Version 0.4.0
-
-Features: [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Frozen). When a feature is released, its rows and texts move into the sections above.
-
-#### Properties
-
-| Version | Type | Name |
-|---|---|---|
-| 0.4.0 | `bool` | [loop_track](#loop_track) = `false` |
-
-#### Property Descriptions
-
-##### loop_track
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
-
-`bool` **loop_track** = `false`
-- `void set_loop_track(value: bool)`
-- `bool has_loop_track()`
-
-If `true`, the track that plays starts again at its end, and `finish_track()` starts it again at once. Next, previous and `play_track()` still go to another track, which then repeats. It wins over `loop`, and the round of `shuffle` stays. Changed while a track plays: counts at the end of this track.
-
-#### Next and previous track
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
-
-A script can start the track again, go to the previous or next one, end the track, or go to any other. The calls are at the players, because one playlist can play in several of them: [`restart_track()`, `play_previous_track()`, `play_next_track()`, `finish_track()` and `play_track()`](Class-AudioStreamPlayer#next-and-previous-track). [`AudioStreamPlayerServer`](Class-AudioStreamPlayerServer#planned-changes) has them for many players. One name is new: [`loop_track`](#loop_track). Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
-
-- **Does:** holds the tracks, and says if their order is random, if the list repeats and if one track repeats.
-- **Does not:** know which track plays. Each player has its own place in the list.
-
-| Property | Meaning for these calls |
-|---|---|
-| `loop` | On: next goes from the last track to the first one, and previous from the first to the last. Off: next and `finish_track()` end the list after its last track, and previous stops at the first one. |
-| `loop_track` (new) | On: the track that plays starts again at its end, and `finish_track()` starts it again at once. Next, previous and `play_track()` still go to another track, which then repeats. It wins over `loop`, and the round of `shuffle` stays. Changed while a track plays: counts at the end of this track. |
-| `shuffle` | Next and previous follow the order that is heard. The round before is remembered, so previous leads back into it. A restart keeps the order. |
-| `fade_time` | The old track fades out over it, if no transition is found. With 0, the old track is silent within 0.01 seconds, so nothing clicks. |
-| `streams` | Changing the list still stops the players that play it. The next call starts it again. |
-
-Members: [loop_track](#loop_track).
-
-- **Empty entries and streams without a length:** passed over in both directions. They do not count.
-- **A playlist in a playlist:** counts as one track. The calls go through the outer list.
-- **`AudioMixerServer`:** its `play_next()` and `play_previous()` go through the queue of a channel, not through a playlist in it.
-
-**GDScript**
-```gdscript
-var songs := preload("res://music/radio.tres") as AudioStreamPlaylist
-songs.loop = true
-$Radio.stream = songs
-$Radio.play_previous_track() # Nothing plays yet: starts with the first track.
-$Radio.play_previous_track() # Goes to the last track.
-```
-
-**C#**
-```csharp
-var songs = GD.Load<AudioStreamPlaylist>(path: "res://music/radio.tres");
-songs.Loop = true;
-var radio = GetNode<AudioStreamPlayer>(path: "Radio");
-radio.Stream = songs;
-radio.PlayPreviousTrack(); // Nothing plays yet: starts with the first track.
-radio.PlayPreviousTrack(); // Goes to the last track.
-```
-
-| Question | Decision |
-|---|---|
-| Is there a new setting for going around? | No. `loop` says already that the list has no end, and `shuffle` the random order. Films use the same names, with `loop_track` too. (decided by me, 2026-12-20) |
-| Is there a setting to repeat one track? | Yes, `loop_track`, default `false`, as for films. Both on: `loop_track` wins. (decided by me, 2026-12-20) |
-| How does one track repeat? | From its start without a fade. A fade of a track into itself sounds like an echo. (decided by the agent, 2026-12-20) |
-| Why `has_loop_track()`? | The getter of `loop` is `has_loop()`, so both read alike. (decided by the agent, 2026-12-20) |
-| Can a new random round begin with the track that plays? | Not after a call. Otherwise "next" would seem to do nothing. At the normal end of a track it stays as before. (decided by the agent, 2026-12-20) |

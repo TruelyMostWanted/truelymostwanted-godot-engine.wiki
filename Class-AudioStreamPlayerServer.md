@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
-> **LAST UPDATED IN:** -<br>
+> **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927)
+> **FEATURES:** [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -20,6 +20,7 @@ Singleton that finds and controls all audio players of the running game.
 &emsp;4.1\. [playing_changed(player: `Node`, playing: `bool`)](#playing_changedplayer-node-playing-bool)<br>
 5\. [What Applies When](#what-applies-when)<br>
 &emsp;5.1\. [Patterns](#patterns)<br>
+&emsp;5.2\. [Next and previous track](#next-and-previous-track)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [execute](#execute)<br>
 &emsp;6.2\. [execute_commands](#execute_commands)<br>
@@ -41,8 +42,7 @@ Singleton that finds and controls all audio players of the running game.
 8\. [Example](#example)<br>
 9\. [Guides](#guides)<br>
 10\. [Planned Changes](#planned-changes)<br>
-&emsp;10.1\. [Next and previous track](#next-and-previous-track)<br>
-&emsp;10.2\. [Audio commands for playlists](#audio-commands-for-playlists)
+&emsp;10.1\. [Audio commands for playlists](#audio-commands-for-playlists)
 <!-- /toc -->
 
 ## Responsibility
@@ -107,6 +107,37 @@ A pattern says which players you mean. Upper and lower case matter, and the whol
 - With a `/`, the pattern is compared with the whole path and starts with `/`, `*` or `?`. An absolute `NodePath` works too: `find_player(radio.get_path())`.
 - **Invalid pattern:** an empty one, or one that can never fit, such as `House/Radio` (write `*/House/Radio`). It gives an error.
 
+### Next and previous track
+
+The five playlist calls of the players, for every player that fits a [pattern](#patterns). A radio in every room goes to the next song with one call. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
+
+Each one calls the method of the same name on every player that fits, in the order of [`get_players()`](#get_players), and returns on how many it worked. The [player](Class-AudioStreamPlayer#next-and-previous-track) goes through the list, each one at its own place in its own. One that plays nothing starts its playlist, as with its own call. A paused one counts, and its change comes when it goes on.
+
+On invalid input, nothing changes:
+
+| Input | Result |
+|---|---|
+| An invalid [pattern](#patterns), a negative `amount` | error, 0 |
+| `amount` is 0, or no player fits | 0, no error |
+| A player without a playlist as `stream` | passed over without an error, not counted, as a player without a stream at `play()` |
+| `index` outside the list of one player | the error of that player, it is not counted, the others change |
+
+**GDScript**
+```gdscript
+AudioStreamPlayerServer.play_next_track("*/House/Radio*") # Every radio in the house.
+```
+
+**C#**
+```csharp
+AudioStreamPlayerServer.PlayNextTrack(pattern: "*/House/Radio*"); // Every radio in the house.
+```
+
+| Question | Decision | Example |
+|---|---|---|
+| The calls of the players at the server too? | Yes, all five, by name, path or pattern. (decided by me, 2026-12-20) | `play_next_track("Radio*")` |
+| A server for speakers, or one for all? | No. Players stay here, speakers have none. (decided by me, 2026-12-20) | `find_players("*")` |
+| Why is a player without a list passed over? | `*` finds every player, also steps without a list. One error each would flood the log. (decided by the agent, 2026-12-20) | `AudioStreamPlayerServer.play_next_track("*")` |
+
 ## Method Descriptions
 
 ### execute
@@ -144,11 +175,6 @@ Returns the first player that fits, or `null` without an error if there is none.
 Returns every player that fits, or an empty array without an error. The array is a copy. An invalid pattern gives an error and an empty array.
 
 ### finish_track
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
-
 `int` **finish_track**(pattern: `String`)
 
 Calls `finish_track()` of every player that fits. Order, return value and invalid input: [Next and previous track](#next-and-previous-track).
@@ -189,41 +215,21 @@ Plays every player that fits from `from_position` in seconds, and returns how ma
 An invalid pattern or a negative `from_position` gives an error and 0.
 
 ### play_next_track
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
-
 `int` **play_next_track**(pattern: `String`, amount: `int` = 1)
 
 Calls `play_next_track()` of every player that fits. Order, return value and invalid input: [Next and previous track](#next-and-previous-track).
 
 ### play_previous_track
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
-
 `int` **play_previous_track**(pattern: `String`, amount: `int` = 1)
 
 Calls `play_previous_track()` of every player that fits. Order, return value and invalid input: [Next and previous track](#next-and-previous-track).
 
 ### play_track
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
-
 `int` **play_track**(pattern: `String`, index: `int`)
 
 Calls `play_track()` of every player that fits. Order, return value and invalid input: [Next and previous track](#next-and-previous-track).
 
 ### restart_track
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
-
 `int` **restart_track**(pattern: `String`)
 
 Calls `restart_track()` of every player that fits. Order, return value and invalid input: [Next and previous track](#next-and-previous-track).
@@ -246,7 +252,7 @@ Without another mark: decided by the agent, 2026-12-19.
 |---|---|---|
 | Why does a name find many players? | Every enemy has its own "Steps". `find_player()` gives only the first. (from the wiki notes of #927) | `AudioStreamPlayerServer.stop("Steps")` |
 | Why one pattern for name and path? | One method instead of two. The `/` tells them apart. | `find_players("*/House/*")` |
-| Why only four methods to control players? | These are the ones for many players at once. Anything else goes through the player or a command. #1577 plans five more for playlists, see [Planned changes](#planned-changes). | `for p in find_players("Radio*"): p.pitch_scale = 0.8` |
+| Why only four methods to control players? | These are the ones for many players at once. Anything else goes through the player or a command. Five more go through playlists, see [Next and previous track](#next-and-previous-track). | `for p in find_players("Radio*"): p.pitch_scale = 0.8` |
 | Where is `stop_all()`? | The pattern `*` does it. | `AudioStreamPlayerServer.stop("*", 1.0)` |
 | Why does "nothing found" give 0 and no error? | All enemies may be dead. | `if AudioStreamPlayerServer.stop("Steps") == 0:` |
 | Why get or add, not only add? | Back in the first level, the music would exist twice. The name is as `Dictionary.get_or_add()`. | `get_or_add_global_player(&"Music")` |
@@ -285,42 +291,6 @@ public void EndCutscene()
 - [Audio commands on players](Audio-Commands-On-Players)
 
 ## Planned Changes
-
-### Next and previous track
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
-
-The five playlist calls of the players, for every player that fits a [pattern](#patterns). A radio in every room goes to the next song with one call. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
-
-Each one calls the method of the same name on every player that fits, in the order of [`get_players()`](#get_players), and returns on how many it worked. The [player](Class-AudioStreamPlayer#next-and-previous-track) goes through the list, each one at its own place in its own. One that plays nothing starts its playlist, as with its own call. A paused one counts, and its change comes when it goes on.
-
-On invalid input, nothing changes:
-
-| Input | Result |
-|---|---|
-| An invalid [pattern](#patterns), a negative `amount` | error, 0 |
-| `amount` is 0, or no player fits | 0, no error |
-| A player without a playlist as `stream` | passed over without an error, not counted, as a player without a stream at `play()` |
-| `index` outside the list of one player | the error of that player, it is not counted, the others change |
-
-**GDScript**
-```gdscript
-AudioStreamPlayerServer.play_next_track("*/House/Radio*") # Every radio in the house.
-```
-
-**C#**
-```csharp
-AudioStreamPlayerServer.PlayNextTrack(pattern: "*/House/Radio*"); // Every radio in the house.
-```
-
-| Question | Decision | Example |
-|---|---|---|
-| The calls of the players at the server too? | Yes, all five, by name, path or pattern. (decided by me, 2026-12-20) | `play_next_track("Radio*")` |
-| A server for speakers, or one for all? | No. Players stay here, speakers have none. (decided by me, 2026-12-20) | `find_players("*")` |
-| Why is a player without a list passed over? | `*` finds every player, also steps without a list. One error each would flood the log. (decided by the agent, 2026-12-20) | `AudioStreamPlayerServer.play_next_track("*")` |
 
 ### Audio commands for playlists
 

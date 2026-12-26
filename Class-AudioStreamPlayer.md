@@ -4,7 +4,7 @@
 > **CREATED IN:** Godot<br>
 > **LAST UPDATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURES:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362) [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322) [!730](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/730) [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
+> **FEATURES:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362) [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322) [!730](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/730) [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 **Inherits:** [Node](Class-Node)
 
@@ -17,6 +17,7 @@ A node for audio playback.
 
 1\. [Description](#description)<br>
 &emsp;1.1\. [Stream transitions](#stream-transitions)<br>
+&emsp;1.2\. [Next and previous track](#next-and-previous-track)<br>
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
@@ -45,19 +46,24 @@ A node for audio playback.
 &emsp;6.1\. [crossfade_to](#crossfade_to)<br>
 &emsp;6.2\. [fade_in](#fade_in)<br>
 &emsp;6.3\. [fade_out](#fade_out)<br>
-&emsp;6.4\. [get_current_track_index](#get_current_track_index)<br>
-&emsp;6.5\. [get_current_track_stream](#get_current_track_stream)<br>
-&emsp;6.6\. [get_fade_gain](#get_fade_gain)<br>
-&emsp;6.7\. [get_playback_position](#get_playback_position)<br>
-&emsp;6.8\. [get_position_in_playlist](#get_position_in_playlist)<br>
-&emsp;6.9\. [get_stream_playback](#get_stream_playback)<br>
-&emsp;6.10\. [get_track_position](#get_track_position)<br>
-&emsp;6.11\. [has_stream_playback](#has_stream_playback)<br>
-&emsp;6.12\. [is_fading](#is_fading)<br>
-&emsp;6.13\. [play](#play)<br>
-&emsp;6.14\. [seek](#seek)<br>
-&emsp;6.15\. [stop](#stop)<br>
-&emsp;6.16\. [transition_to](#transition_to)<br>
+&emsp;6.4\. [finish_track](#finish_track)<br>
+&emsp;6.5\. [get_current_track_index](#get_current_track_index)<br>
+&emsp;6.6\. [get_current_track_stream](#get_current_track_stream)<br>
+&emsp;6.7\. [get_fade_gain](#get_fade_gain)<br>
+&emsp;6.8\. [get_playback_position](#get_playback_position)<br>
+&emsp;6.9\. [get_position_in_playlist](#get_position_in_playlist)<br>
+&emsp;6.10\. [get_stream_playback](#get_stream_playback)<br>
+&emsp;6.11\. [get_track_position](#get_track_position)<br>
+&emsp;6.12\. [has_stream_playback](#has_stream_playback)<br>
+&emsp;6.13\. [is_fading](#is_fading)<br>
+&emsp;6.14\. [play](#play)<br>
+&emsp;6.15\. [play_next_track](#play_next_track)<br>
+&emsp;6.16\. [play_previous_track](#play_previous_track)<br>
+&emsp;6.17\. [play_track](#play_track)<br>
+&emsp;6.18\. [restart_track](#restart_track)<br>
+&emsp;6.19\. [seek](#seek)<br>
+&emsp;6.20\. [stop](#stop)<br>
+&emsp;6.21\. [transition_to](#transition_to)<br>
 7\. [Example](#example)<br>
 8\. [Guides](#guides)<br>
 9\. [Planned Changes](#planned-changes)<br>
@@ -77,6 +83,63 @@ If you need to play audio at a specific position, use [AudioStreamPlayer2D](Clas
 [transition_to](#transition_to) changes to another stream as an [AudioStreamTransition](Class-AudioStreamTransition) describes it. It finds the transition in the list of the player, [transitions](#transitions), or in the list of the project. The tracks of an [AudioStreamPlaylist](Class-AudioStreamPlaylist#stream-transitions) use the same lists.
 
 `play()` uses no list and starts at once, as before. `crossfade_to()` and all other members stay as they are. Guide: [Stream transitions](Stream-Transitions).
+
+### Next and previous track
+
+With an [AudioStreamPlaylist](Class-AudioStreamPlaylist) as `stream`, the player can start the track again, go to the previous or the next one, end the track, or go to any other. The buttons of a music player: `[<] [<<] [>>] [>]`. The change sounds as at the end of a track. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
+
+- **Does:** takes the call, checks it, and starts the playlist if nothing plays.
+- **Does not:** hold the tracks, or say if the list or one track repeats (that is [AudioStreamPlaylist](Class-AudioStreamPlaylist#next-and-previous-track)), or say how a change sounds (that is [AudioStreamTransition](Class-AudioStreamTransition)).
+- **Data model:** [#1583](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1583), `PlaylistOrder` and `PlaylistChange`
+
+Members: [finish_track](#finish_track), [play_next_track](#play_next_track), [play_previous_track](#play_previous_track), [play_track](#play_track), [restart_track](#restart_track).
+
+**The change at a call:**
+
+- **Which one:** the transition that the playlist would use for these two tracks at the end of a track. If none is found, the new track starts at full volume, and the old one fades out over `fade_time`.
+- **Start:** at once, not near the end of the old track. A fade out takes at most the time that is left of the old track.
+- **No click:** with a cut, or with a `fade_time` of 0, the old track is silent within 0.01 seconds. Then the new one starts.
+- **At most two tracks:** if two sound already, the older one is silent within 0.01 seconds first.
+- **Back to a track that still fades out:** it gets loud again where it is. It does not start again.
+- **Paused:** with `stream_paused` or a paused game, the calls count, and the chosen track comes when the sound goes on.
+- **Other fades:** `fade_in()`, `fade_out()`, `crossfade_to()` and `transition_to()` of the player go on and count for the new track too.
+- **`transition_to()` waits, and the old playlist has ended already:** a call does nothing, without an error. The new stream comes.
+- **`max_polyphony` above 1:** the calls count for the playlist that was started last, as `get_current_track_index()` does.
+- **Signals:** `track_changed` when the new track starts to sound, also at `restart_track()`. The track information of the player then belongs to it. `stream_changed` and `fade_finished` do not come, and `is_fading()` does not change.
+- **`seek()` with `shuffle`:** it mixes the order again, as before. After it, there is no round before.
+
+Use them on the main thread. They work the same on all platforms, also on the web, where playlists are never played as samples.
+
+**GDScript**
+```gdscript
+$Music.play_next_track() # The next track.
+$Music.play_previous_track(2) # Two tracks back.
+$Music.play_track(0) # The first track of the list.
+$Music.restart_track() # The same track from its start.
+$Music.finish_track() # As at the end of the track.
+```
+
+**C#**
+```csharp
+var music = GetNode<AudioStreamPlayer>(path: "Music");
+music.PlayNextTrack(); // The next track.
+music.PlayPreviousTrack(amount: 2); // Two tracks back.
+music.PlayTrack(index: 0); // The first track of the list.
+music.RestartTrack(); // The same track from its start.
+music.FinishTrack(); // As at the end of the track.
+```
+
+| Question | Decision |
+|---|---|
+| Forward and back by an amount, and to any track? | Yes. (decided by me, 2026-12-20) |
+| What happens at the ends of the list? | With `loop`, it goes around in both directions. (decided by me, 2026-12-20) |
+| Repeat one track? | `loop_track` of the playlist, as the repeat-one button of a music player. It wins over `loop`. Next, previous and `play_track()` still go to another track. (decided by me, 2026-12-20) |
+| Why these names? | [VideoStreamPlayer](Class-VideoStreamPlayer#playlists) has the same ones. They begin the same, so the completion lists them together. (decided by the agent, 2026-12-20) |
+| Why at the player and not at the playlist? | The playlist is a file, and several players can play it at different places. (decided by the agent, 2026-12-20) |
+| Why no cut without a transition, as for films? | A cut in the middle of a song is heard. `fade_time` is there already. (decided by the agent, 2026-12-20) |
+| Does back start the same track again? | No, it goes to the track before. `restart_track()` [<] starts the same one again, `finish_track()` [>] ends it. (decided by me, 2026-12-20) |
+| Why does a restart not fade? | A fade of a track into itself sounds like an echo. 0.01 seconds is enough against a click. (decided by the agent, 2026-12-20) |
+| What does `finish_track()` do during a change? | The track that comes in counts as ended, as two quick calls of `play_next_track()`. (decided by the agent, 2026-12-20) |
 
 ## Properties
 
@@ -104,6 +167,7 @@ If you need to play audio at a specific position, use [AudioStreamPlayer2D](Clas
 | 0.2.0 | `void` | [crossfade_to](#crossfade_to)(stream: `AudioStream`, duration: `float`, curve: `AudioMixerServer.FadeCurve` = `3`) |
 | 0.2.0 | `void` | [fade_in](#fade_in)(duration: `float`, curve: `AudioMixerServer.FadeCurve` = `0`) |
 | 0.2.0 | `void` | [fade_out](#fade_out)(duration: `float`, curve: `AudioMixerServer.FadeCurve` = `0`, stop_at_end: `bool` = `true`) |
+| 0.4.0 | `void` | [finish_track](#finish_track)() |
 | 0.2.0 | `int` | [get_current_track_index](#get_current_track_index)() |
 | 0.2.0 | `AudioStream` | [get_current_track_stream](#get_current_track_stream)() |
 | 0.2.0 | `float` | [get_fade_gain](#get_fade_gain)() const |
@@ -114,6 +178,10 @@ If you need to play audio at a specific position, use [AudioStreamPlayer2D](Clas
 | Godot | `bool` | [has_stream_playback](#has_stream_playback)() |
 | 0.2.0 | `bool` | [is_fading](#is_fading)() const |
 | Godot | `void` | [play](#play)(from_position: `float` = `0.0`) |
+| 0.4.0 | `void` | [play_next_track](#play_next_track)(amount: `int` = 1) |
+| 0.4.0 | `void` | [play_previous_track](#play_previous_track)(amount: `int` = 1) |
+| 0.4.0 | `void` | [play_track](#play_track)(index: `int`) |
+| 0.4.0 | `void` | [restart_track](#restart_track)() |
 | Godot | `void` | [seek](#seek)(to_position: `float`) |
 | Godot | `void` | [stop](#stop)() |
 | 0.4.0 | `void` | [transition_to](#transition_to)(stream: `AudioStream`, transition: `AudioStreamTransition` = null) |
@@ -304,6 +372,20 @@ The fade gain multiplies the volume of the playbacks on top of `volume_db`, whic
 
 Lowers the fade gain to `0.0` over `duration` seconds and emits `fade_finished` at the end. If `stop_at_end` is `true`, playback stops when the fade ends; otherwise it keeps playing muted until `fade_in()` or `play()`. Does nothing if the player has no playback.
 
+### finish_track
+
+`void` **finish_track**()
+
+Ends the track that plays now. The playlist then does what it does at the end of a track: the change of the list to the next track, a new round with `shuffle`, the first track again with `loop`, or the end of the list.
+
+- **`loop_track` of the playlist is on:** the same track starts again from its start. The old sound is silent within 0.01 seconds first, and `track_changed` comes again.
+- **`loop` is off, at the last track:** it fades out over `fade_time`, then the player stops and emits `finished`, as in `play_next_track()`.
+- **During a change:** the track that comes in counts as ended. So two calls in a row go two tracks forward.
+- **Nothing plays:** the playlist starts with its first track. A paused playlist counts as playing.
+- **Paused:** the call counts, and the change comes when the sound goes on.
+
+On invalid input: a `stream` that is no playlist, a playlist without a track that can play, or a player outside the scene tree gives an error and changes nothing.
+
 ### get_current_track_index
 `int` **get_current_track_index**()
 
@@ -359,6 +441,51 @@ Returns `true` while a fade or the fade-out part of a crossfade is running.
 `void` **play**(from_position: `float` = `0.0`)
 
 Plays a sound from the beginning, or the given `from_position` in seconds.
+
+### play_next_track
+
+`void` **play_next_track**(amount: `int` = 1)
+
+Goes `amount` tracks forward in the order in which they really play.
+
+- **`loop` of the playlist is on:** after the last track comes the first one, also if `amount` is larger than the list. With `shuffle`, a new round starts there.
+- **`loop` is off:** after the last track the list is over. The track fades out over `fade_time`, then the player stops and emits `finished`.
+- **`loop_track` is on:** it still goes to the next track, and that one repeats then.
+- **Leads back to the same place in the list:** the track goes on, for example in a list with one track. If this happens only by chance with `shuffle`, the call goes one track further.
+- **During a change:** it counts from the track that comes in. So two calls in a row go two tracks forward.
+- **Nothing plays:** the playlist starts with its first track, whatever `amount` is. A paused playlist counts as playing.
+- **Tracks that cannot play:** empty entries and streams without a length are passed over, as before. They do not count.
+
+On invalid input: with 0, nothing changes. A negative `amount`, a playlist without a track that can play, a `stream` that is no playlist, or a player outside the scene tree gives an error and changes nothing.
+
+### play_previous_track
+
+`void` **play_previous_track**(amount: `int` = 1)
+
+Goes `amount` tracks back. With `shuffle`, these are the tracks that were heard before, also in the last round. A call to `play_next_track()` then goes forward through the same tracks again.
+
+- **`loop` is on:** before the first track comes the last one, also if `amount` is larger than the list.
+- **`loop` is off:** it stops at the first track. If that one plays already, it goes on.
+- **While the last track fades out at the end of the list:** it gets loud again.
+- All the rest is as in `play_next_track()`, also on invalid input.
+
+### play_track
+
+`void` **play_track**(index: `int`)
+
+Goes to the track at `index` of the playlist, as in [`AudioStreamPlaylist.streams`](Class-AudioStreamPlaylist#streams). If nothing plays, the playlist starts with this track. If the track at this place plays already, it goes on. With `shuffle`, the tracks of the round that were not heard yet still come. On invalid input: an index outside the list, a `stream` that is no playlist, or a player outside the scene tree gives an error and changes nothing. If the track at `index` cannot play, there is one error, and the next track comes.
+
+### restart_track
+
+`void` **restart_track**()
+
+Plays the track that plays now again from its start. The old sound is silent within 0.01 seconds, then the track starts. The order stays, also with `shuffle`, and `track_changed` comes again with the same index.
+
+- **During a change:** the track that comes in starts again. The old one still fades out.
+- **Nothing plays:** the playlist starts with its first track.
+- **Paused:** the call counts, and the track starts again when the sound goes on.
+
+On invalid input: the same as in `finish_track()`.
 
 ### seek
 `void` **seek**(to_position: `float`)
@@ -450,7 +577,7 @@ music->fade_in(2.0f);
 
 ### Version 0.4.0
 
-Features: [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Frozen), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen), [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123) (Planned). When a feature is released, its rows and texts move into the sections above.
+Features: [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen), [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123) (Planned). When a feature is released, its rows and texts move into the sections above.
 
 #### Methods
 
@@ -458,14 +585,7 @@ Features: [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-eng
 |---|---|---|
 | 0.4.0 | `Error` | [execute](#execute)(command: `AudioCommand`) |
 | 0.4.0 | `Error` | [execute_commands](#execute_commands)(commands: `AudioCommands`) |
-| 0.4.0 | `void` | [finish_track](#finish_track)() |
-| 0.4.0 | `void` | [play_next_track](#play_next_track)(amount: `int` = 1) |
-| 0.4.0 | `void` | [play_previous_track](#play_previous_track)(amount: `int` = 1) |
-| 0.4.0 | `void` | [play_track](#play_track)(index: `int`) |
-| 0.4.0 | `void` | [restart_track](#restart_track)() |
 | 0.4.0 | `bool` | [set_cached_audio_stream](#set_cached_audio_stream)(path: `String`) |
-
-#### Property Descriptions
 
 #### Method Descriptions
 
@@ -508,90 +628,6 @@ Runs all commands in order on this player. If one fails, the others still run. R
 
 Nothing waits: every command runs inside this call, one right after the other, also when the one before started a fade or a transition. So a list holds what happens at one moment. Example: [step 3 of the guide](Audio-Commands-On-Players#3-move-the-playlist).
 
-##### finish_track
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
-
-`void` **finish_track**()
-
-Ends the track that plays now. The playlist then does what it does at the end of a track: the change of the list to the next track, a new round with `shuffle`, the first track again with `loop`, or the end of the list.
-
-- **`loop_track` of the playlist is on:** the same track starts again from its start. The old sound is silent within 0.01 seconds first, and `track_changed` comes again.
-- **`loop` is off, at the last track:** it fades out over `fade_time`, then the player stops and emits `finished`, as in `play_next_track()`.
-- **During a change:** the track that comes in counts as ended. So two calls in a row go two tracks forward.
-- **Nothing plays:** the playlist starts with its first track. A paused playlist counts as playing.
-- **Paused:** the call counts, and the change comes when the sound goes on.
-
-On invalid input: a `stream` that is no playlist, a playlist without a track that can play, or a player outside the scene tree gives an error and changes nothing.
-
-##### play_next_track
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
-
-`void` **play_next_track**(amount: `int` = 1)
-
-Goes `amount` tracks forward in the order in which they really play.
-
-- **`loop` of the playlist is on:** after the last track comes the first one, also if `amount` is larger than the list. With `shuffle`, a new round starts there.
-- **`loop` is off:** after the last track the list is over. The track fades out over `fade_time`, then the player stops and emits `finished`.
-- **`loop_track` is on:** it still goes to the next track, and that one repeats then.
-- **Leads back to the same place in the list:** the track goes on, for example in a list with one track. If this happens only by chance with `shuffle`, the call goes one track further.
-- **During a change:** it counts from the track that comes in. So two calls in a row go two tracks forward.
-- **Nothing plays:** the playlist starts with its first track, whatever `amount` is. A paused playlist counts as playing.
-- **Tracks that cannot play:** empty entries and streams without a length are passed over, as before. They do not count.
-
-On invalid input: with 0, nothing changes. A negative `amount`, a playlist without a track that can play, a `stream` that is no playlist, or a player outside the scene tree gives an error and changes nothing.
-
-##### play_previous_track
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
-
-`void` **play_previous_track**(amount: `int` = 1)
-
-Goes `amount` tracks back. With `shuffle`, these are the tracks that were heard before, also in the last round. A call to `play_next_track()` then goes forward through the same tracks again.
-
-- **`loop` is on:** before the first track comes the last one, also if `amount` is larger than the list.
-- **`loop` is off:** it stops at the first track. If that one plays already, it goes on.
-- **While the last track fades out at the end of the list:** it gets loud again.
-- All the rest is as in `play_next_track()`, also on invalid input.
-
-##### play_track
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
-
-`void` **play_track**(index: `int`)
-
-Goes to the track at `index` of the playlist, as in [`AudioStreamPlaylist.streams`](Class-AudioStreamPlaylist#streams). If nothing plays, the playlist starts with this track. If the track at this place plays already, it goes on. With `shuffle`, the tracks of the round that were not heard yet still come. On invalid input: an index outside the list, a `stream` that is no playlist, or a player outside the scene tree gives an error and changes nothing. If the track at `index` cannot play, there is one error, and the next track comes.
-
-##### restart_track
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
-
-`void` **restart_track**()
-
-Plays the track that plays now again from its start. The old sound is silent within 0.01 seconds, then the track starts. The order stays, also with `shuffle`, and `track_changed` comes again with the same index.
-
-- **During a change:** the track that comes in starts again. The old one still fades out.
-- **Nothing plays:** the playlist starts with its first track.
-- **Paused:** the call counts, and the track starts again when the sound goes on.
-
-On invalid input: the same as in `finish_track()`.
-
 ##### set_cached_audio_stream
 
 > [!IMPORTANT]
@@ -624,66 +660,6 @@ if (click.SetCachedAudioStream(path: "res://sounds/click.ogg"))
     click.Play();
 }
 ```
-
-#### Next and previous track
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
-
-With an [AudioStreamPlaylist](Class-AudioStreamPlaylist) as `stream`, the player can start the track again, go to the previous or the next one, end the track, or go to any other. The buttons of a music player: `[<] [<<] [>>] [>]`. The change sounds as at the end of a track. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
-
-- **Does:** takes the call, checks it, and starts the playlist if nothing plays.
-- **Does not:** hold the tracks, or say if the list or one track repeats (that is [AudioStreamPlaylist](Class-AudioStreamPlaylist#next-and-previous-track)), or say how a change sounds (that is [AudioStreamTransition](Class-AudioStreamTransition)).
-- **Data model:** [#1583](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1583), `PlaylistOrder` and `PlaylistChange`
-
-Members: [finish_track](#finish_track), [play_next_track](#play_next_track), [play_previous_track](#play_previous_track), [play_track](#play_track), [restart_track](#restart_track).
-
-**The change at a call:**
-
-- **Which one:** the transition that the playlist would use for these two tracks at the end of a track. If none is found, the new track starts at full volume, and the old one fades out over `fade_time`.
-- **Start:** at once, not near the end of the old track. A fade out takes at most the time that is left of the old track.
-- **No click:** with a cut, or with a `fade_time` of 0, the old track is silent within 0.01 seconds. Then the new one starts.
-- **At most two tracks:** if two sound already, the older one is silent within 0.01 seconds first.
-- **Back to a track that still fades out:** it gets loud again where it is. It does not start again.
-- **Paused:** with `stream_paused` or a paused game, the calls count, and the chosen track comes when the sound goes on.
-- **Other fades:** `fade_in()`, `fade_out()`, `crossfade_to()` and `transition_to()` of the player go on and count for the new track too.
-- **`max_polyphony` above 1:** the calls count for the playlist that was started last, as `get_current_track_index()` does.
-- **Signals:** `track_changed` when the new track starts to sound, also at `restart_track()`. The track information of the player then belongs to it. `stream_changed` and `fade_finished` do not come, and `is_fading()` does not change.
-- **`seek()` with `shuffle`:** it mixes the order again, as before. After it, there is no round before.
-
-Use them on the main thread. They work the same on all platforms, also on the web, where playlists are never played as samples.
-
-**GDScript**
-```gdscript
-$Music.play_next_track() # The next track.
-$Music.play_previous_track(2) # Two tracks back.
-$Music.play_track(0) # The first track of the list.
-$Music.restart_track() # The same track from its start.
-$Music.finish_track() # As at the end of the track.
-```
-
-**C#**
-```csharp
-var music = GetNode<AudioStreamPlayer>(path: "Music");
-music.PlayNextTrack(); // The next track.
-music.PlayPreviousTrack(amount: 2); // Two tracks back.
-music.PlayTrack(index: 0); // The first track of the list.
-music.RestartTrack(); // The same track from its start.
-music.FinishTrack(); // As at the end of the track.
-```
-
-| Question | Decision |
-|---|---|
-| Forward and back by an amount, and to any track? | Yes. (decided by me, 2026-12-20) |
-| What happens at the ends of the list? | With `loop`, it goes around in both directions. (decided by me, 2026-12-20) |
-| Repeat one track? | `loop_track` of the playlist, as the repeat-one button of a music player. It wins over `loop`. Next, previous and `play_track()` still go to another track. (decided by me, 2026-12-20) |
-| Why these names? | [VideoStreamPlayer](Class-VideoStreamPlayer#playlists) has the same ones. They begin the same, so the completion lists them together. (decided by the agent, 2026-12-20) |
-| Why at the player and not at the playlist? | The playlist is a file, and several players can play it at different places. (decided by the agent, 2026-12-20) |
-| Why no cut without a transition, as for films? | A cut in the middle of a song is heard. `fade_time` is there already. (decided by the agent, 2026-12-20) |
-| Does back start the same track again? | No, it goes to the track before. `restart_track()` [<] starts the same one again, `finish_track()` [>] ends it. (decided by me, 2026-12-20) |
-| Why does a restart not fade? | A fade of a track into itself sounds like an echo. 0.01 seconds is enough against a click. (decided by the agent, 2026-12-20) |
-| What does `finish_track()` do during a change? | The track that comes in counts as ended, as two quick calls of `play_next_track()`. (decided by the agent, 2026-12-20) |
 
 #### Audio commands
 > [!IMPORTANT]

@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
 An audio player can go to the next song of a playlist, to the previous one, or to any other. It can also start the song again or end it. This page builds a radio for a game, with the four buttons of a music player `[<] [<<] [>>] [>]` and a list of songs. Every name is explained in [[Class-AudioStreamPlayer]] and [[Class-AudioStreamPlaylist]].
@@ -291,9 +291,9 @@ The C++ examples above use `call()`, `get()` and `connect()`. godot-cpp knows `r
 
 ## Example
 
-A radio with four songs, two buttons and a list, in GDScript and in C#.
+A radio with four songs, four buttons and a list, in GDScript and C#: [`minimal-test-projects/audio-playlist-navigation`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/audio-playlist-navigation)
 
-<!-- chapter 3: link to the folder audio-playlist-navigation in the test project -->
+All checks: [`unit-test-projects/audio-playlist-navigation`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/unit-test-projects/audio-playlist-navigation)
 
 ## Further
 
@@ -305,4 +305,13 @@ A radio with four songs, two buttons and a list, in GDScript and in C#.
 
 ## Measurements
 
-<!-- chapter 3: time from the call to the next song, playing list without a jump, one call with 64 songs, Expected | Measured -->
+Windows, own build of 2026-12-24, median of 5 runs:
+
+| What | Expected | Measured |
+|---|---|---|
+| One mix block of a list without a jump | 4.62 us, as before the feature | 4.66 us |
+| One call with 64 songs in a random order | first measurement | 8 us |
+| Gap when one song repeats, at 44100 Hz | 22.68 us, as between two songs before | 22.68 us |
+| Cut: from the call to `track_changed` | at most 25 ms | 6.9 ms, at most 13.8 ms |
+
+The time to the first sound itself was not measured.

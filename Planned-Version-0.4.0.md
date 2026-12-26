@@ -403,7 +403,7 @@ The player enters a fight, and the calm music turns into fight music. [`AudioStr
 
 <a href="Audio-Playlist-Navigation"><img src="images/Audio-Playlist-Navigation/game-radio.png" alt="Sketch of a radio in a game: a song plays, the next one after a press on Next, and a random order" width="100%"></a>
 
-Four buttons as on a music player, `[<] [<<] [>>] [>]`: start the song again, the previous one, the next one, end the song. One more call goes to any song of an [`AudioStreamPlaylist`](Class-AudioStreamPlaylist), and [`AudioStreamPlayerServer`](Class-AudioStreamPlayerServer#planned-changes) has all five for many players. With `loop` of the list, it goes around both ends, and a random order is followed as it was heard. The change sounds as at the end of a song, with the transitions of [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952), which comes first. Films get the same calls in [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564).
+Four buttons as on a music player, `[<] [<<] [>>] [>]`: start the song again, the previous one, the next one, end the song. One more call goes to any song of an [`AudioStreamPlaylist`](Class-AudioStreamPlaylist), and [`AudioStreamPlayerServer`](Class-AudioStreamPlayerServer#next-and-previous-track) has all five for many players. With `loop` of the list, it goes around both ends, and a random order is followed as it was heard. The change sounds as at the end of a song, with the transitions of [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952), which comes first. Films get the same calls in [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564).
 
 ---
 
