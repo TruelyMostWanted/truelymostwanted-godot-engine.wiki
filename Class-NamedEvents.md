@@ -49,7 +49,7 @@ It works the same on all platforms and on the web. Sending from another thread f
 
 | Version | Return | Signature |
 |---|---|---|
-| 0.4.0 | `void` | [emit](#emit)(sender: `Object` = null) |
+| 0.4.0 | `void` | [emit](#emit)(sender: `Object` = null) const |
 
 ## Property Descriptions
 
@@ -65,7 +65,7 @@ On invalid input: an empty entry is left out when the events are sent, because t
 ## Method Descriptions
 
 ### emit
-`void` **emit**(sender: `Object` = null)
+`void` **emit**(sender: `Object` = null) const
 
 Sends every event with [NamedEvent.emit](Class-NamedEvent#emit) and returns after all listeners ran. `sender` is what the listeners get as the sender.
 

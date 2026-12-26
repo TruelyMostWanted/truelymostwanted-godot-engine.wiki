@@ -51,7 +51,7 @@ It works the same on all platforms and on the web. Sending from another thread f
 
 | Version | Return | Signature |
 |---|---|---|
-| 0.4.0 | `void` | [emit](#emit)(sender: `Object` = null) |
+| 0.4.0 | `void` | [emit](#emit)(sender: `Object` = null) const |
 
 ## Property Descriptions
 
@@ -76,7 +76,7 @@ There is no invalid input here. A listener that wants another type gives an erro
 ## Method Descriptions
 
 ### emit
-`void` **emit**(sender: `Object` = null)
+`void` **emit**(sender: `Object` = null) const
 
 Sends the event through [EventServer.emit](Class-EventServer#emit) and returns after all listeners ran. `sender` is what the listeners get as the sender, `null` if there is none.
 
