@@ -59,6 +59,7 @@ A playlist is a small file. It names the films, it does not contain them. This i
 
 [resource]
 streams = Array[VideoStream]([ExtResource("1"), ExtResource("2"), ExtResource("3")])
+loop = false
 ```
 
 ## Use it
@@ -307,7 +308,7 @@ Choose `intro.tres` as **Video Path** of a [[Class-Cutscene]]. Turn **Loop** of 
 
 | What you see or hear | Why |
 |---|---|
-| "The film res://films/old_logo.webm cannot be opened. The playlist goes on with the next one." | The file is missing or broken. |
+| "The film res://films/old_logo.webm cannot be opened. The playlist goes on with the next one." | The file is missing or broken. The format of the film can add a line that says why. |
 | "Track 7 is not in the playlist, it has 3 films." | The number in `play_track()` starts at 0 and must be smaller than the number of films. |
 | "The amount must not be negative." | Use `play_previous_track()` to go back. |
 | A yellow line in the inspector | The film cannot play. The line says why. |
@@ -328,7 +329,7 @@ The C++ examples above use `call()` and `connect()`. godot-cpp knows `VideoStrea
 
 The intro with three films and the gallery with four buttons, in GDScript and in C#.
 
-<!-- chapter 3: link to the folder video-playlists in the test project -->
+Both are in the test project, in the folder [`video-playlists`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/video-playlists): `example_gd.tscn` and `example_cs.tscn` are the intro, `gallery_gd.tscn` and `gallery_cs.tscn` the gallery. In the gallery, the keys 1, 2 and 3 stand for a click on a title.
 
 ## Further
 
