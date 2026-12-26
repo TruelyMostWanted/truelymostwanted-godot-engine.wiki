@@ -139,7 +139,7 @@ A negative `fade_time` acts at once. `loop_mode` is not used, because the stream
 | 0.1.0 | `COMMAND_STOP_ALL` | 19 | Stops all channels. See [`AudioMixerServer.stop_all()`](Class-AudioMixerServer#stop_all). |
 | 0.4.0 | `COMMAND_RESTART_TRACK` | 20 | Plays the current track again from its start. On a channel: the current queue entry. |
 | 0.4.0 | `COMMAND_FINISH_TRACK` | 21 | Ends the current track; what comes then is as at its end. On a channel: the next queue entry, as at its end. |
-| 0.4.0 | `COMMAND_USE_TRANSITION` | 22 | Changes a player to `stream_path` with the [AudioStreamTransition](Class-AudioStreamTransition) at `transition_path`. See [`transition_to()`](Class-AudioStreamPlayer#transition_to). |
+| 0.4.0 | `COMMAND_USE_TRANSITION` | 22 | Changes a player to the stream at `stream_path`, with the transition file ([AudioStreamTransition](Class-AudioStreamTransition)) at `transition_path`. See [`transition_to()`](Class-AudioStreamPlayer#transition_to). |
 
 ### enum LoopMode
 
