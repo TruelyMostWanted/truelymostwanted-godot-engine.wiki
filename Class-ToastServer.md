@@ -44,7 +44,7 @@ Queue of the short messages in the running game, such as "Game saved".
 
 - **Does:** keeps the toasts in order, counts equal ones, and lets each one go when its time is over.
 - **Does not:** draw anything (that is [ToastView](Class-ToastView)), hold the text and look of a message (that is [ToastMessage](Class-ToastMessage)), or show messages of the device ([#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115)).
-- **Used by:** the user's scripts, [ToastView](Class-ToastView), [AchievementPopup](Class-AchievementPopup#planned-changes).
+- **Used by:** the user's scripts, [ToastView](Class-ToastView), [AchievementPopup](Class-AchievementPopup#properties).
 - **Data model:** [#1245](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1245), `ToastEntry`
 
 ## Description

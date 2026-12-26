@@ -48,7 +48,7 @@ Add it to your HUD, best in a `CanvasLayer`. Set its rectangle with anchors or a
 - **Several views:** the one that became visible last shows the toasts. If it goes or hides, the one before takes over.
 - **Mouse and touch:** see [closable](#closable). Toasts never take the focus of keyboard or gamepad.
 - **Less motion:** if the player asked for it, toasts appear without sliding. See [AccessibilitySettings](Class-AccessibilitySettings#reduce_motion).
-- **Reading aloud:** a screen reader says every new toast, an error at once. Without one, the player can switch on [speak_toasts](Class-AccessibilitySettings#planned-changes).
+- **Reading aloud:** a screen reader says every new toast, an error at once. Without one, the player can switch on [speak_toasts](Class-AccessibilitySettings#speak_toasts).
 - **Right to left:** in such a language, icon, stripe and `horizontal_alignment` are mirrored, like a `Label`.
 - **In the editor** it shows sample toasts. They are not saved and never in the game.
 
