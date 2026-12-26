@@ -125,14 +125,14 @@ The name that [`VideoCommands.find_command()`](Class-VideoCommands#find_command)
 - `void set_fade_time(value: float)`
 - `float get_fade_time()`
 
-Seconds for "Set Volume" to reach `volume_db`. 0 or less sets it at once.
+Seconds for "Set Volume" to reach `volume_db`. 0 or less sets it at once. A value that is not finite gives `ERR_INVALID_PARAMETER`.
 
 ### position
 `float` **position** = `0.0`
 - `void set_position(value: float)`
 - `float get_position()`
 
-Seconds from the start of the film, for "Play" and "Seek". A negative value counts as 0. A value past the end ends the film, as at its end.
+Seconds from the start of the film, for "Play" and "Seek". A negative value counts as 0. A value past the end ends the film, as at its end: the player emits `finished` or repeats the film, and a playlist goes on. A value that is not finite gives `ERR_INVALID_PARAMETER`.
 
 ### speed_scale
 `float` **speed_scale** = `1.0`
@@ -146,7 +146,7 @@ The speed for "Set Speed": 1.0 is normal, 0.5 is half. 0 or less is refused with
 - `void set_stream_path(value: String)`
 - `String get_stream_path()`
 
-The path of a [VideoStream](Class-VideoStream), for example a `.webm`, an `.ogv` or a [VideoStreamPlaylist](Class-VideoStreamPlaylist) `.tres`. Used by "Play" and "Transition To". A path that cannot be loaded as a `VideoStream` gives `ERR_FILE_NOT_FOUND` and changes nothing.
+The path of a [VideoStream](Class-VideoStream), for example a `.webm`, an `.ogv` or a [VideoStreamPlaylist](Class-VideoStreamPlaylist) `.tres`. Used by "Play" and "Transition To". A path that cannot be loaded as a `VideoStream`, or a film that cannot be opened, gives `ERR_FILE_NOT_FOUND` and changes nothing.
 
 ### track_index
 `int` **track_index** = `0`
@@ -167,7 +167,7 @@ The path of a [VideoStreamTransition](Class-VideoStreamTransition) for "Transiti
 - `void set_volume_db(value: float)`
 - `float get_volume_db()`
 
-The target volume of the film sound in dB for "Set Volume". Values below -80 dB count as -80 dB, as on the player. A value that is no number (NaN) is refused with `ERR_INVALID_PARAMETER`.
+The target volume of the film sound in dB for "Set Volume". Values below -80 dB, also minus infinity, count as -80 dB, as on the player. A value that is no number (NaN) or plus infinity is refused with `ERR_INVALID_PARAMETER`.
 
 ## Decisions
 

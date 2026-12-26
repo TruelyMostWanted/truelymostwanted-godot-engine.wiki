@@ -252,15 +252,15 @@ Runs `command` on this player at once and returns `OK`, or an error; on an error
 
 | Command | Runs | Error when |
 |---|---|---|
-| Play | `stream = load(stream_path)` if not empty, `play()`, then `stream_position = position` | the path is no film: `ERR_FILE_NOT_FOUND`; no stream at all: `ERR_UNCONFIGURED`; an empty playlist: `ERR_UNAVAILABLE` |
+| Play | `stream = load(stream_path)` if not empty, `play()`, then `stream_position = position` | the path is no film, the film cannot be opened, or the playlist is empty or has no film that can be opened: `ERR_FILE_NOT_FOUND`; no stream at all: `ERR_UNCONFIGURED`; a handler frees the player or takes it out of the tree before the new film starts: `ERR_UNAVAILABLE`, and the old film is over; `position` is not finite: `ERR_INVALID_PARAMETER` |
 | Stop, Pause, Resume | `stop()`, `paused = true`, `paused = false` | never |
-| Toggle | `stop()` if it plays or is paused, else `play()`: the film that is set, from its start. It uses no field of the command | no stream at all: `ERR_UNCONFIGURED`; an empty playlist: `ERR_UNAVAILABLE` |
+| Toggle | `stop()` if it plays or is paused, else `play()`: the film that is set, from its start. It uses no field of the command | no stream at all: `ERR_UNCONFIGURED`; no film that can be opened: `ERR_FILE_NOT_FOUND` |
 | Play Track | `play_track(track_index)` | no playlist: `ERR_UNAVAILABLE`; index outside, or an empty playlist: `ERR_INVALID_PARAMETER` |
 | Play Next, Play Previous | `play_next_track()`, `play_previous_track()` | no playlist, or an empty one: `ERR_UNAVAILABLE` |
 | Restart Track, Finish Track | `restart_track()`, `finish_track()` | no playlist, or an empty one: `ERR_UNAVAILABLE` |
-| Set Volume | moves `volume_db` to the value in `fade_time` seconds | `volume_db` of the command is no number (NaN): `ERR_INVALID_PARAMETER` |
+| Set Volume | moves `volume_db` to the value in `fade_time` seconds | `volume_db` of the command is no number (NaN) or plus infinity, or `fade_time` is not finite: `ERR_INVALID_PARAMETER` |
 | Set Speed | `speed_scale = speed_scale` of the command | 0 or less: `ERR_INVALID_PARAMETER` |
-| Seek | `stream_position = position` | nothing plays: `ERR_UNCONFIGURED` |
+| Seek | `stream_position = position`; past the end, the film ends as at its end | nothing plays: `ERR_UNCONFIGURED`; `position` is not finite: `ERR_INVALID_PARAMETER` |
 | Transition To | `transition_to(load(stream_path), load(transition_path) or null)` | empty or bad `stream_path`, a film that cannot be opened, an empty playlist, bad `transition_path`: `ERR_FILE_NOT_FOUND` |
 
 - **Set Volume:** the move starts where the volume stands now, also during another move, and ends exactly at the value. It steps every frame, without a click. It follows `process_mode`, as a `Tween`: in a pause it waits, unless the player runs in a pause. While no move runs, the player does no work for it. Setting `volume_db` by hand ends the move.
@@ -280,7 +280,7 @@ On invalid input: `null` or a `command` value outside the enum gives `ERR_INVALI
 
 Runs every command of the list in its order, at once, with `execute()`. If one fails, the others still run; it returns the first error, or `OK`. Two playlist commands in a row go two films, as two calls. On invalid input: `null` gives `ERR_INVALID_PARAMETER`; a `null` entry gives an error and is passed over.
 
-If a handler of a signal frees the player, the rest of the list does not run: one error names it, and the call returns the first error before it, or `ERR_UNCONFIGURED`.
+If a handler of a signal frees the player, the rest of the list does not run: one error names it, and the call returns the first error before it, or `ERR_UNCONFIGURED`. Use `queue_free()` in a handler, not `free()`: then the list runs to its end. A handler that changes the list does not change this run.
 
 ##### finish_track
 > [!IMPORTANT]
