@@ -204,7 +204,7 @@ private void OnRequestCompleted(long result, long code, string[] headers, byte[]
 
 A file on disk works the same way with `AnimatedImage.load_from_file("user://emotes/wave.gif")`.
 
-<!-- chapter 3: link the files of the test project -->
+Run it: [the example in the test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/931-feature-animated-images/minimal-test-projects/animated-images).
 
 ## If something is wrong
 
@@ -226,4 +226,9 @@ A file on disk works the same way with `AnimatedImage.load_from_file("user://emo
 
 ## Measurements
 
-<!-- chapter 3: memory and time per frame -->
+| What | Expected | Measured |
+|---|---|---|
+| Memory of a playing 480 x 270 animation with 10 frames | 1519 KiB (3 x 506) | 1018 KiB |
+| The same with 300 frames | 1519 KiB, as with 10 | 1018 KiB |
+
+Windows, editor debug build, without a window. CPU memory only: without a window the texture memory of the graphics card is not in the number. Time per frame: not measured.

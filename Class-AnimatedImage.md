@@ -61,8 +61,6 @@ If the file is broken after the first frame, the good frames stay and a warning 
 
 You can load and read frames on a thread. Do not use one object from two threads at the same time. On the web, files can be loaded from `user://` and from the exported game.
 
-**GDScript**
-
 ## Properties
 
 | Version | Type | Name |
@@ -108,7 +106,7 @@ Invalid input: an empty object, or frames that need more than 512 MiB, print an 
 ### get_frame_count
 `int` **get_frame_count**() const
 
-Returns the number of frames. A still picture has 1. Takes no input, so nothing can be invalid. An empty object returns 0.
+Returns the number of frames. A still picture has 1. An empty object returns 0.
 
 ### get_frame_duration
 `float` **get_frame_duration**(frame: `int`) const
@@ -125,17 +123,17 @@ Frames build on the ones before. One after the other is fast, going back reads f
 ### get_length
 `float` **get_length**() const
 
-Returns the time of one play in seconds: all frame times together. Takes no input, so nothing can be invalid. An empty object returns `0.0`.
+Returns the time of one play in seconds: all frame times together. An empty object returns `0.0`.
 
 ### get_loop_count
 `int` **get_loop_count**() const
 
-Returns how often the file wants to be played. `0` means forever, `1` means once. Takes no input, so nothing can be invalid. An empty object returns `0`.
+Returns how often the file wants to be played. `0` means forever, `1` means once. An empty object returns `0`.
 
 ### get_size
 `Vector2i` **get_size**() const
 
-Returns width and height in pixels. All frames have this size. Takes no input, so nothing can be invalid. An empty object returns `Vector2i(0, 0)`.
+Returns width and height in pixels. All frames have this size. An empty object returns `Vector2i(0, 0)`.
 
 ### load_from_buffer
 `AnimatedImage` **load_from_buffer**(buffer: `PackedByteArray`) static
@@ -188,6 +186,7 @@ await get_tree().create_timer(emote.get_length()).timeout
 
 ## Example
 
+**GDScript**
 ```gdscript
 var emote := AnimatedImage.load_from_file("user://emotes/wave.gif")
 if emote == null:

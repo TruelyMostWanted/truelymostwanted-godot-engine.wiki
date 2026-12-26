@@ -65,8 +65,6 @@ Only the current and the next frame are unpacked, so a long animation needs as m
 
 Use it on the main thread. Without threads, as on the web, frames are read on the main thread too.
 
-**GDScript**
-
 ## Properties
 
 | Version | Type | Name |
@@ -143,14 +141,14 @@ How often it plays. Change it at any time, it counts from the next end. Invalid 
 - `void set_mipmaps(value: bool)`
 - `bool has_mipmaps()`
 
-Makes smaller versions of every frame, so the picture does not flicker when it is far away in 3D or shown much smaller. Costs a third more memory and some time per frame. Takes `true` or `false`, so nothing can be invalid.
+Makes smaller versions of every frame, so the picture does not flicker when it is far away in 3D or shown much smaller. Costs a third more memory and some time per frame.
 
 ### paused
 `bool` **paused** = `false`
 - `void set_paused(value: bool)`
 - `bool is_paused()`
 
-Holds the current frame. `false` goes on from there. Takes `true` or `false`, so nothing can be invalid.
+Holds the current frame. `false` goes on from there.
 
 ### speed_scale
 `float` **speed_scale** = `1.0`
@@ -169,12 +167,12 @@ Creates a texture that plays this animation, with all other properties at their 
 ### is_playing
 `bool` **is_playing**() const
 
-Returns `true` while the frames go on. `false` before the first use, while `paused`, after the end, and for a single picture. A paused game does not change it. Takes no input, so nothing can be invalid.
+Returns `true` while the frames go on. `false` before the first use, while `paused`, after the end, and for a single picture. A paused game does not change it.
 
 ### restart
 `void` **restart**()
 
-Goes back to frame 0 and counts the plays anew. If `paused` is set, it shows frame 0 and waits. Takes no input, so nothing can be invalid. Without an image nothing happens.
+Goes back to frame 0 and counts the plays anew. If `paused` is set, it shows frame 0 and waits. Without an image nothing happens.
 
 ## Signal Descriptions
 
@@ -229,6 +227,7 @@ $Sprite2D.texture = explosion                                         # starts w
 
 ## Example
 
+**GDScript**
 ```gdscript
 var fire: AnimatedImageTexture = load("res://fire.gif")
 $Sprite2D.texture = fire

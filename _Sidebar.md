@@ -94,9 +94,10 @@
 </details>
 
 <details>
-<summary><b>Image, sound, video, font and scene files</b> (7)</summary>
+<summary><b>Image, sound, video, font and scene files</b> (8)</summary>
 
 - [Image files](Image-Files)
+- [Animated images](Animated-Images)
 - [Audio files](Audio-Files)
 - [Opus audio](Opus-Audio)
 - [Video files](Video-Files)
@@ -665,8 +666,10 @@
 </details>
 
 <details>
-<summary><b>Paths and files</b> (12)</summary>
+<summary><b>Paths and files</b> (14)</summary>
 
+- [AnimatedImage](Class-AnimatedImage)
+- [AnimatedImageTexture](Class-AnimatedImageTexture)
 - [DirAccess](Class-DirAccess)
 - [FilesManifest](Class-FilesManifest)
 - [FilesManifestServer](Class-FilesManifestServer)
