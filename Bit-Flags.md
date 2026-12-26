@@ -32,11 +32,15 @@ A `BitmaskEdit` lets the player switch several things on and off that your game 
 
 In a game, the control shows a check icon and a name per bit. If several towers are selected and differ, a bit shows a dash.
 
-![Sketch of the tower menu: one tower with Walkers and Swimmers on, and three towers where Walkers is mixed](images/Bit-Flags/game-tower-targets.png)
+![Cells with names: Walkers and Swimmers on, Flyers off, Bosses mixed](images/Bit-Flags/screenshot-cells-with-names.png)
 
 In the inspector, you click the start bits instead of typing a number:
 
-![Sketch of the inspector: cells for value and high_value, the list of names_setting and the warning in the scene dock](images/Bit-Flags/inspector-bitmask-edit.png)
+![Inspector with 128 bits: cells for value and for high_value, bits 64 and 70 on](images/Bit-Flags/screenshot-inspector-cells.png)
+
+If `names_setting` points to nothing, the scene dock shows a warning:
+
+![Scene dock with a yellow warning triangle beside the BitmaskEdit named Bits](images/Bit-Flags/screenshot-scene-dock-warning.png)
 
 ## Data model and files
 
