@@ -118,6 +118,8 @@ Silence is 0 in the spectrum and 0.5 in the waveform.
 | Web: the browser plays the sound as a sample | silence | one warning: set `playback_type` of the player to Stream |
 | Dedicated server: no frame is drawn | silence | none |
 
+On the web, a player with an `AudioStreamPolyphonic` gives no warning: pass `AudioServer.PLAYBACK_TYPE_STREAM` to `AudioStreamPlaybackPolyphonic.play_stream()` instead.
+
 ## Property Descriptions
 
 A value outside the named range or enum, infinite or not a number is an error, and the old value stays.
