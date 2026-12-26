@@ -35,7 +35,7 @@ The settings of a pad in a file: how it looks and what presses it.
 
 - **Does:** holds text, icon, color, shortcut, MIDI note and MIDI channel, so several pads can share them.
 - **Does not:** say what a press does (that is the pad, such as [AudioStreamPad](Class-AudioStreamPad)), or react to a press (that is [Pad](Class-Pad)).
-- **Used by:** [Pad](Class-Pad) and every class that extends it. Planned: `CallablePad` (#955) and `EventPad` (#1239).
+- **Used by:** [Pad](Class-Pad) and every class that extends it. [CallablePad](Class-CallablePad) and [EventPad](Class-EventPad).
 - **Data model:** [#1185](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1185), `PadConfig`.
 
 ## Description

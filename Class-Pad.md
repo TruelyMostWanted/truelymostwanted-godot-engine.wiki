@@ -36,7 +36,7 @@ A colored button that reacts on press, also to a MIDI note.
 
 - **Does:** turns a press by mouse, finger, key, gamepad or MIDI note into one press with a strength, and draws the look of every pad.
 - **Does not:** hold settings for several pads (that is [PadConfig](Class-PadConfig)), play sounds (that is [AudioStreamPad](Class-AudioStreamPad)) or run calls from a resource (that is [CallableButton](Class-CallableButton)).
-- **Used by:** [AudioStreamPad](Class-AudioStreamPad), the user's scripts and own pads. Planned: `CallablePad` (#955) and `EventPad` (#1239).
+- **Used by:** [AudioStreamPad](Class-AudioStreamPad), the user's scripts and own pads. [CallablePad](Class-CallablePad) and [EventPad](Class-EventPad).
 - **Data model:** [#1185](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1185), `Pad`.
 
 ## Description

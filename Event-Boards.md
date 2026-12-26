@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1239)
 
 An event board is a set of colored pads that tell your game what happens, without knowing who reacts. This page builds one for a game master: a dragon with a roar and a text, and a storm that goes on and off. Every name is explained in [[Class-EventPad]], [[Class-NamedEvents]] and [[Class-NamedEvent]]. How events work is in [[Broadcast-Events]].
