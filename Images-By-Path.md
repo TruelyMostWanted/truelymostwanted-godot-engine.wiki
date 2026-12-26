@@ -120,6 +120,8 @@ public void LoadSlot()
 
 > [!WARNING]
 > If you rename or move an image in an update, old save files still hold the old path. The slot then shows the question mark, and `save_slot()` would save the path of the question mark: `texture_path` always belongs to the image you see.
+>
+> A path inside a scene file (`res://hud.tscn::...`) loads only while that scene is loaded, so do not save it.
 
 ## Icons of the player
 
@@ -152,6 +154,18 @@ public void ShowModdedItem(string item)
 ```
 
 [Image files](Image-Files) lists the formats that work without an import.
+
+If the player changes the file while the game runs, setting the same path again keeps the old image from the cache. This line reads the file again and renews the image in every slot that shows it:
+
+**GDScript**
+```gdscript
+ResourceLoader.load("user://mods/sword.png", "", ResourceLoader.CACHE_MODE_REPLACE)
+```
+
+**C#**
+```csharp
+ResourceLoader.Load(path: "user://mods/sword.png", typeHint: "", cacheMode: ResourceLoader.CacheMode.Replace);
+```
 
 ## In an animation
 

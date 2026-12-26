@@ -72,9 +72,11 @@ Use a `RefTextureRect` when you have the path of an image, for example from a sa
 
 The path of the resource in `texture`. Setting it loads the `Texture2D` of this path and puts it into `texture`, in the same line of code. Reading it gives the `resource_path` of `texture`, also after `texture` was set directly. It is empty without a texture, and for a texture that has no path, such as a gradient made in code.
 
-A gradient made in the inspector has no path only until the scene is saved. Then it has one, `res://hud.tscn::GradientTexture2D_<id>`: the field shows it, and an empty path removes the gradient like any other texture.
+A gradient made in the inspector has no path only until the scene is saved. Then it has one, `res://hud.tscn::GradientTexture2D_<id>`: the field shows it, and an empty path removes the gradient like any other texture. Such a path loads only while that scene is loaded, so it does not belong in a save file.
 
 **To clear:** an empty path removes only a texture that has a path. A texture without one reads as `""` already, so setting `""` changes nothing. `texture = null` clears both.
+
+**When the file changes while the game runs:** setting the same path again keeps the cached image. `ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_REPLACE)` reads the file again and renews the image in every node that shows it.
 
 **On invalid input:** a path that is missing or is no `Texture2D` sets `texture` to `null`. The old image never stays. The Output shows one error:
 
