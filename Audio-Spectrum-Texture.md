@@ -36,7 +36,7 @@ Let a shader move to the sound that plays right now: bars behind a menu, the dis
 
 The 2D view shows example bars at once. Run the game, and they follow the music. The inspector of the texture shows what it hears:
 
-![The live preview in the inspector](images/Audio-Spectrum-Texture/inspector-live-preview.png)
+![The live preview in the inspector](images/Audio-Spectrum-Texture/inspector-live-preview-v2.png)
 
 This is what the template writes. In a shader of your own, do not add the hint `source_color` to the texture, it would change the values. Red is both sides, green the left and blue the right one.
 
@@ -185,7 +185,7 @@ public partial class BassLamp : OmniLight3D
 
 ## Example
 
-![A radio and a menu that move to the sound](images/Audio-Spectrum-Texture/game-radio-and-menu.png)
+![A radio and a menu that move to the sound](images/Audio-Spectrum-Texture/game-radio-and-menu-v2.png)
 
 ## Web
 
