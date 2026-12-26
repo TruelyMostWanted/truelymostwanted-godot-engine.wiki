@@ -317,7 +317,7 @@
 </details>
 
 <details>
-<summary><b>Game flow</b> (8)</summary>
+<summary><b>Game flow</b> (9)</summary>
 
 - [Time](Time)
 - [Scene Transitions](Scene-Transitions)
@@ -327,6 +327,7 @@
 - [Statistics](Statistics)
 - [Achievements](Achievements)
 - [Seeds](Seeds)
+- [Event Boards](Event-Boards)
 
 </details>
 
@@ -448,7 +449,7 @@
 </details>
 
 <details>
-<summary><b>Commands and cheats</b> (12)</summary>
+<summary><b>Commands and cheats</b> (15)</summary>
 
 - [CallableButton](Class-CallableButton)
 - [CallablePad](Class-CallablePad)
@@ -461,8 +462,11 @@
 - [CommandResult](Class-CommandResult)
 - [Commands](Class-Commands)
 - [CommandServer](Class-CommandServer)
+- [EventPad](Class-EventPad)
 - [NamedCall](Class-NamedCall)
 - [NamedCalls](Class-NamedCalls)
+- [NamedEvent](Class-NamedEvent)
+- [NamedEvents](Class-NamedEvents)
 
 </details>
 
