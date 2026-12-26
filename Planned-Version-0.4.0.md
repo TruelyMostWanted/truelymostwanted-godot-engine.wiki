@@ -332,11 +332,11 @@ The New Table window makes a table from one of your classes, by hand in a list, 
 
 #### Keep table rules when the SQLite dock rebuilds a table
 
-**State:** 🔵 Frozen · **Guide:** [SQLite Database Dock](SQLite-Database-Dock#planned-changes) · **Issue:** [#1617](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1617)
+**State:** 🔵 Frozen · **Guide:** [SQLite Database Dock](SQLite-Database-Dock#change-a-column-and-keep-the-rules) · **Issue:** [#1617](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1617)
 
 **Needs:** [Improve the Create Table window for SQLite](#improve-the-create-table-window-for-sqlite)
 
-<a href="SQLite-Database-Dock#planned-changes"><img src="images/Table-Rules/all-rules-stay.png" alt="Sketch of the SQLite Database dock: the question before a table is rebuilt says that all rules stay" width="100%"></a>
+<a href="SQLite-Database-Dock#change-a-column-and-keep-the-rules"><img src="images/Table-Rules/all-rules-stay.png" alt="Sketch of the SQLite Database dock: the question before a table is rebuilt says that all rules stay" width="100%"></a>
 
 A change in the Columns tab builds the table again. Today rules such as `UNIQUE`, `CHECK` and `FOREIGN KEY` get lost there. New: they stay, and a rule that cannot stay is named before anything changes.
 

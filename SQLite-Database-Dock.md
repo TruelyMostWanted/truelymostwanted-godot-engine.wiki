@@ -14,14 +14,13 @@ You have a `game.db` with items and players and want to look into it, fix a row,
 2\. [New Table](#new-table)<br>
 3\. [Rows tab](#rows-tab)<br>
 4\. [Columns tab](#columns-tab)<br>
+&emsp;4.1\. [Change a column and keep the rules](#change-a-column-and-keep-the-rules)<br>
+&emsp;4.2\. [Delete a column that a rule uses](#delete-a-column-that-a-rule-uses)<br>
+&emsp;4.3\. [When the dock refuses](#when-the-dock-refuses)<br>
+&emsp;4.4\. [Duplicate a table](#duplicate-a-table)<br>
+&emsp;4.5\. [Check a rule from a script](#check-a-rule-from-a-script)<br>
 5\. [Query tab](#query-tab)<br>
-6\. [Limits](#limits)<br>
-7\. [Planned changes](#planned-changes)<br>
-&emsp;7.1\. [Change a column and keep the rules](#change-a-column-and-keep-the-rules)<br>
-&emsp;7.2\. [Delete a column that a rule uses](#delete-a-column-that-a-rule-uses)<br>
-&emsp;7.3\. [When the dock refuses](#when-the-dock-refuses)<br>
-&emsp;7.4\. [Duplicate a table](#duplicate-a-table)<br>
-&emsp;7.5\. [Check a rule from a script](#check-a-rule-from-a-script)
+6\. [Limits](#limits)
 <!-- /toc -->
 
 ## Open a database
@@ -59,34 +58,11 @@ Fields: **Database**, **Table name**, **Columns from** (Empty, DataLayout file, 
 
 Add, rename, retype or delete columns. A change that rebuilds the table says what it costs, and unsaved rows are settled first.
 
-![Columns](images/SQLite-Database-Dock/sqlite-dock-columns.png)
-
-![Rebuild warning](images/SQLite-Database-Dock/sqlite-prompts.png)
+![Columns](images/SQLite-Database-Dock/sqlite-dock-columns-v2.png)
 
 ![Unsaved rows question](images/SQLite-Database-Dock/sqlite-prompts-2.png)
 
-## Query tab
-
-1. Type SQL. Press **Run**.
-2. Statements that change data ask first. `BEGIN` and `COMMIT` are respected.
-3. **History** brings back earlier statements.
-
-![Query](images/SQLite-Database-Dock/sqlite-dock-query.png)
-
-![BEGIN and COMMIT](images/SQLite-Database-Dock/sqlite-dock-query-begin-commit.png)
-
-## Limits
-
-- Databases in `res://` are read-only in the engine (the pack file system): the dock shows them read-only, and New Table refuses `res://` with a hint. Use `user://` to write.
-
-## Planned changes
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#1617](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1617)
-
-A change in the **Columns** tab keeps the rules of the table. The example is this table:
+Since 0.4.0 ([#1617](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1617)) a change that rebuilds a table keeps its rules. The example is this table:
 
 ```sql
 CREATE TABLE swords (
@@ -105,12 +81,12 @@ CREATE INDEX swords_shop ON swords (shop_id);
 2. The dock asks. "All rules stay." means that every rule, index and trigger is still there afterwards.
 3. Press **Rebuild Table**. **Cancel** changes nothing.
 
-![The question with All rules stay](images/Table-Rules/all-rules-stay.png)
+![The question with All rules stay](images/SQLite-Database-Dock/table-rules-all-stay.png)
 
 - The same question comes for a new key, not empty or default.
 - **Change Type...** shows it in its own dialog. `AUTOINCREMENT` needs one `INTEGER` key, so it cannot stay when `id` becomes `TEXT`.
 
-![Change Type names AUTOINCREMENT](images/Table-Rules/change-type.png)
+![Change Type names AUTOINCREMENT](images/SQLite-Database-Dock/table-rules-change-type.png)
 
 - Comments inside the `CREATE TABLE` are lost. The list names them.
 
@@ -120,17 +96,22 @@ CREATE INDEX swords_shop ON swords (shop_id);
 2. The list shows every rule, index and trigger of the table that uses the column.
 3. **Delete Column** removes the column and everything in the list. All other rules stay.
 
-![The list of rules that go with shop_id](images/Table-Rules/delete-column.png)
+![The list of rules that go with shop_id](images/SQLite-Database-Dock/table-rules-delete-column.png)
+
+> [!WARNING]
+> Deleting one column of a key of several columns drops the whole key, not only that column. The list names the key, and the dialog says before **Delete Column** that the table has no key afterwards. A `WITHOUT ROWID` table needs a key, so `WITHOUT ROWID` goes too and is named. Set a new key afterwards in the **Key** column.
 
 ### When the dock refuses
 
-- **Another part of the database needs the column**, for example a view. Change or delete that part in the **Query** tab first.
+- **Another part of the database needs the column**, for example a view, also one that reads the column through another view. Change or delete that part in the **Query** tab first.
 
-![A view and a trigger use price](images/Table-Rules/column-in-use.png)
+![A view and a trigger use price](images/SQLite-Database-Dock/table-rules-column-in-use.png)
 
 - **The dock does not understand the table**, for example a full-text search table. Use the **Query** tab for it.
 
-![A virtual table is refused](images/Table-Rules/not-understood.png)
+![A virtual table is refused](images/SQLite-Database-Dock/table-rules-not-understood.png)
+
+- **The dock cannot make a plan**, for example because a view of the database is already broken. The dialog gives the reason, and nothing is changed.
 
 - **The structure changed while the question was open**, for example because the game added a table. Start the change again.
 
@@ -162,4 +143,16 @@ if (db.Execute(sql: "INSERT INTO swords (name, price) VALUES ('Dawn', -5);") != 
 db.Close();
 ```
 
-<!-- chapter 3: screenshots of the running dock replace the mockups -->
+## Query tab
+
+1. Type SQL. Press **Run**.
+2. Statements that change data ask first. `BEGIN` and `COMMIT` are respected.
+3. **History** brings back earlier statements.
+
+![Query](images/SQLite-Database-Dock/sqlite-dock-query.png)
+
+![BEGIN and COMMIT](images/SQLite-Database-Dock/sqlite-dock-query-begin-commit.png)
+
+## Limits
+
+- Databases in `res://` are read-only in the engine (the pack file system): the dock shows them read-only, and New Table refuses `res://` with a hint. Use `user://` to write.
