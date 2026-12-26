@@ -199,7 +199,7 @@ player.Play();
 
 ### Version 0.4.0
 
-Features: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) (Released), [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564) (Planned), [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602) (Frozen), [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123) (Planned). When a feature is released, its rows and texts move into the sections above.
+Features: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) (Released), [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564) (Planned), [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602) (Released), [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123) (Planned). When a feature is released, its rows and texts move into the sections above.
 
 #### Properties
 
@@ -243,7 +243,7 @@ The own list of this player. It is asked before the list of the project setting 
 ##### execute
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
 
 `Error` **execute**(command: `VideoCommand`)
@@ -273,12 +273,14 @@ On invalid input: `null` or a `command` value outside the enum gives `ERR_INVALI
 ##### execute_commands
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
 
 `Error` **execute_commands**(commands: `VideoCommands`)
 
 Runs every command of the list in its order, at once, with `execute()`. If one fails, the others still run; it returns the first error, or `OK`. Two playlist commands in a row go two films, as two calls. On invalid input: `null` gives `ERR_INVALID_PARAMETER`; a `null` entry gives an error and is passed over.
+
+If a handler of a signal frees the player, the rest of the list does not run: one error names it, and the call returns the first error before it, or `ERR_UNCONFIGURED`.
 
 ##### finish_track
 > [!IMPORTANT]
@@ -566,7 +568,7 @@ introPlayer.FinishTrack(); // As at the end of the film.
 #### Video commands
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
 
 The player runs a [VideoCommand](Class-VideoCommand), or a whole [VideoCommands](Class-VideoCommands) list, as data. A TV remote, a cutscene track of an `AnimationPlayer` or a modder's file can so play, skip and fade films without a script of their own. The calls are named as on the audio players. Guide: [Video commands](Video-Commands).
@@ -581,7 +583,7 @@ Members: [execute](#execute), [execute_commands](#execute_commands).
 @export var scene_end: VideoCommands # voice_down, then to_credits
 
 func _on_end() -> void:
-	var error := $Film.execute_commands(scene_end)
+	var error: Error = $Film.execute_commands(scene_end)
 	if error != OK:
 		push_warning("The cutscene ended with %s." % error_string(error))
 ```

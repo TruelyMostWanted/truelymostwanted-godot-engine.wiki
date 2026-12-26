@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
 
 A video command is one film action as data: play, next film, lower the film sound. This page builds a TV remote and the end of a cutscene with commands on a `VideoStreamPlayer`. Every name is explained in [[Class-VideoCommand]], [[Class-VideoCommands]] and [[Class-VideoStreamPlayer]].
@@ -66,7 +66,7 @@ The same list as `.tres` writes `command` as a number, from 0 (Play) to 13 (Tran
 
 ### 1. Prepare the player
 
-Add a `VideoStreamPlayer` named `TV`. Choose a `VideoStreamPlaylist` with five films as **Stream** and turn **Autoplay** on. **Loop** of the playlist is on at the start, so the TV goes round. Add an `HBoxContainer` named `Remote` with four buttons: `Restart`, `Back`, `Next`, `End`.
+Add a `VideoStreamPlayer` named `TV`. Choose a `VideoStreamPlaylist` with five films as **Stream** and turn **Autoplay** on. **Loop** of the playlist is on at the start, so the TV goes round. For a crossfade from film to film, set **Transitions** of the player to a new `VideoStreamTransitions` with a new `VideoStreamTransition` as **Default Transition**; without one, the films cut. Add an `HBoxContainer` named `Remote` with four buttons: `Restart`, `Back`, `Next`, `End`.
 
 ### 2. Run one command per button
 
@@ -176,7 +176,7 @@ extends Node
 @export var scene_end: VideoCommands
 
 func _on_end() -> void:
-	var error := $Film.execute_commands(scene_end)
+	var error: Error = $Film.execute_commands(scene_end)
 	if error != OK:
 		push_warning("The cutscene ended with %s." % error_string(error))
 ```
@@ -221,19 +221,18 @@ void Cutscene::_on_end() {
 | "'Set Speed' needs a speed above 0, got 0." | Use "Pause" to stop the picture. |
 | The cutscene list never ends with `finished` | **Loop** of the playlist is on at the start. Turn it off for a cutscene. |
 | No button of the remote does anything, and the output names `deserialize_from_file_into` | `remote.csv` is missing or a row cannot be read. The list stays empty, so `find_command()` gives `null`. |
+| "The player 'TV' was freed by a signal of command 1. 2 more did not run." | A script that listens to a signal of the player, such as `playing_changed`, removed it. Use `queue_free()`: then the list runs to its end. |
 | A command does nothing and gives `ERR_UNCONFIGURED` | The player is not in the scene tree, or it has no stream. |
 
 ### C++ (GDExtension)
 
 The C++ examples use `call()`, `set()`, `connect()` and `ClassDBSingleton`. godot-cpp knows `VideoCommand`, `VideoCommands`, `execute()` and `execute_commands()` by name only if you regenerate `extension_api.json` with this engine. `Bar` and `Cutscene` are classes of your extension; `scene_end` is their member.
 
-<!-- chapter 3: embed of the C++ example -->
-
 ## Example
 
-A TV with a remote and a cutscene end, in GDScript and in C#.
+A TV with a remote and the end of a cutscene, in GDScript and in C#: [`minimal-test-projects/video-commands`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/video-commands)
 
-<!-- chapter 3: link to the folder video-commands in the test project -->
+All checks: [`unit-test-projects/video-commands`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/unit-test-projects/video-commands)
 
 ## Further
 

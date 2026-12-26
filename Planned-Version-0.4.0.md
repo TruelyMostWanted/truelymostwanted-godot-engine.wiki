@@ -555,7 +555,7 @@ A [`VideoStreamPlaylist`](Class-VideoStreamPlaylist) shows several films one aft
 
 #### Run video commands on a film player
 
-**State:** 🔵 Frozen · **ClassRef:** [`VideoCommand`](Class-VideoCommand), [`VideoCommands`](Class-VideoCommands) · **Guide:** [Video Commands](Video-Commands) · **Issue:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`VideoCommand`](Class-VideoCommand), [`VideoCommands`](Class-VideoCommands) · **Guide:** [Video Commands](Video-Commands) · **Issue:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602) · **PR:** [#2973](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2973)
 
 **Needs:** [Add `VideoStreamTransition` for changes between videos](#add-videostreamtransition-for-changes-between-videos), [Add `VideoStreamPlaylist` for videos one after the other](#add-videostreamplaylist-for-videos-one-after-the-other), [Run audio commands on a player or a speaker](#run-audio-commands-on-a-player-or-a-speaker)
 
