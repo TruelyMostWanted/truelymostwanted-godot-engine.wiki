@@ -296,13 +296,14 @@
 </details>
 
 <details>
-<summary><b>User interface</b> (5)</summary>
+<summary><b>User interface</b> (6)</summary>
 
 - [Flex container](Flex-Container)
 - [Container Separation](Container-Separation)
 - [Callable Server](Callable-Server)
 - [Images by path](Images-By-Path)
 - [Responsive Layouts](Responsive-Layouts)
+- [Charts](Charts)
 
 </details>
 
