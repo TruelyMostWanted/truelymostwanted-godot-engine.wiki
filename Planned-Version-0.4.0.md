@@ -543,7 +543,7 @@ One line of script changes a [`VideoStreamPlayer`](Class-VideoStreamPlayer) from
 
 #### Add `VideoStreamPlaylist` for videos one after the other
 
-**State:** 🔵 Frozen · **ClassRef:** [`VideoStreamPlaylist`](Class-VideoStreamPlaylist) · **Guide:** [Video Playlists](Video-Playlists) · **Issue:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`VideoStreamPlaylist`](Class-VideoStreamPlaylist) · **Guide:** [Video Playlists](Video-Playlists) · **Issue:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564) · **PR:**
 
 **Needs:** [Add `VideoStreamTransition` for changes between videos](#add-videostreamtransition-for-changes-between-videos)
 
