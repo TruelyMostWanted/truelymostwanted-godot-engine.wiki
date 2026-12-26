@@ -300,7 +300,7 @@ Today a [`BinaryLayout`](Class-BinaryLayout) file holds one record after the oth
 
 #### Load and save large data files in the background
 
-**State:** 🔵 Frozen · **ClassRef:** [`DataTableView`](Class-DataTableView), [`EditorSettings`](Class-EditorSettings), [`LoadRequest`](Class-LoadRequest) · **Guide:** [Load and save large data files in the background](Background-Data-Files) · **Issue:** [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`DataTableView`](Class-DataTableView), [`EditorSettings`](Class-EditorSettings), [`LoadRequest`](Class-LoadRequest) · **Guide:** [Load and save large data files in the background](Background-Data-Files) · **Issue:** [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919) · **PR:**
 
 <a href="Background-Data-Files"><img src="images/Background-Data-Files/game-loading.png" alt="Loading screen with a progress bar and Cancel, saving sign, message after an error" width="100%"></a>
 
