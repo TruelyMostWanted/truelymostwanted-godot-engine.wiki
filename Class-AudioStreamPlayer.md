@@ -646,7 +646,7 @@ music->fade_in(2.0f);
 
 ### Version 0.4.0
 
-Features: [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123) (Planned). When a feature is released, its rows and texts move into the sections above.
+Features: [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123) (Released). When a feature is released, its rows and texts move into the sections above.
 
 #### Methods
 
@@ -660,7 +660,7 @@ Features: [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-eng
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123)
 
 `bool` **set_cached_audio_stream**(path: `String`)

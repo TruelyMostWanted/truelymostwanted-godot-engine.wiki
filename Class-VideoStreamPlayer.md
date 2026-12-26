@@ -199,7 +199,7 @@ player.Play();
 
 ### Version 0.4.0
 
-Features: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) (Released), [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564) (Planned), [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602) (Released), [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123) (Planned). When a feature is released, its rows and texts move into the sections above.
+Features: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) (Released), [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564) (Planned), [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602) (Released), [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123) (Released). When a feature is released, its rows and texts move into the sections above.
 
 #### Properties
 
@@ -414,7 +414,7 @@ On invalid input: the same as in `finish_track()`.
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#3123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3123)
 
 `bool` **set_cached_video_stream**(path: `String`)
