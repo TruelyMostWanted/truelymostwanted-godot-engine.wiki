@@ -173,7 +173,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 #### Add a `TimeSpan` class for durations
 
-**State:** 🔵 Frozen · **ClassRef:** [`TimeSpan`](Class-TimeSpan), [`TimeSpanDialog`](Class-TimeSpanDialog), [`TimeSpanPicker`](Class-TimeSpanPicker), [`TimeSpanPickerButton`](Class-TimeSpanPickerButton) · **Guide:** [Durations](Durations) · **Issue:** [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966) · **PR:** [!2411](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2411)
+**State:** 🟢 Released · **ClassRef:** [`TimeSpan`](Class-TimeSpan), [`TimeSpanDialog`](Class-TimeSpanDialog), [`TimeSpanPicker`](Class-TimeSpanPicker), [`TimeSpanPickerButton`](Class-TimeSpanPickerButton) · **Guide:** [Durations](Durations) · **Issue:** [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966) · **PR:** [!2411](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2411)
 
 <a href="Durations"><img src="images/Durations/time-span-picker-states.png" alt="Drawing of the TimeSpanPicker: filled, empty, disabled, at the upper limit, at the lower limit, and negative" width="100%"></a>
 
@@ -202,7 +202,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 #### Add a `Stopwatch` class for performance measurement
 
-**State:** 🔵 Frozen · **ClassRef:** [`Stopwatch`](Class-Stopwatch) · **Guide:** [Measuring code](Measuring-Code) · **Issue:** [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) · **PR:** [!2712](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2712)
+**State:** 🟢 Released · **ClassRef:** [`Stopwatch`](Class-Stopwatch) · **Guide:** [Measuring code](Measuring-Code) · **Issue:** [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) · **PR:** [!2712](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2712)
 
 **Needs:** [Add a `TimeSpan` class for durations](#add-a-timespan-class-for-durations), [Add a `DateTime` class for dates and times](#add-a-datetime-class-for-dates-and-times)
 
@@ -245,7 +245,7 @@ Night falls, and lamps, shops and animals react in their `_notification(what)`. 
 
 #### Add queue and heap methods to `Array`
 
-**State:** 🔵 Frozen · **ClassRef:** [`Array`](Class-Array) · **Guide:** [Queues, stacks and priorities with Array](Array-Queues-And-Heaps) · **Issue:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) · **PR:** [!2697](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2697)
+**State:** 🟢 Released · **ClassRef:** [`Array`](Class-Array) · **Guide:** [Queues, stacks and priorities with Array](Array-Queues-And-Heaps) · **Issue:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) · **PR:** [!2697](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2697)
 
 <a href="Array-Queues-And-Heaps"><img src="images/Array-Queues-And-Heaps/game-battle.png" alt="Battle screen with the next turns, the waiting line at the gate and the best scores" width="100%"></a>
 
@@ -275,7 +275,7 @@ Every `Node` can carry up to 64 named tags, next to its string groups. One check
 
 #### Fix the crash at quit caused by static `Callable`s bound to nodes
 
-**State:** 🔵 Frozen · **ClassRef:** · **Guide:** · **Issue:** [#947](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/947) · **PR:**
+**State:** 🟢 Released · **ClassRef:** · **Guide:** · **Issue:** [#947](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/947) · **PR:**
 
 A static `Callable` bound to a node crashed the game while it closed (exit code 134). The research shows that a fix in Godot 4.8 solved it, so release 0.3.1 and later are fine. New is a check in the test project, in GDScript and C#, so it stays solved.
 
@@ -318,7 +318,7 @@ In the editor `res://credits.txt` opens, in the exported game the text is empty 
 
 #### Improve the Create Table window for SQLite
 
-**State:** 🔵 Frozen · **ClassRef:** [`DataMapperOptions`](Class-DataMapperOptions), [`SQLiteDatabase`](Class-SQLiteDatabase), [`SQLiteOptions`](Class-SQLiteOptions), [`SQLiteSerializer`](Class-SQLiteSerializer) · **Guide:** [Create SQLite tables](Create-SQLite-Tables) · **Issue:** [#1616](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1616) · **PR:** [!2929](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2929)
+**State:** 🟢 Released · **ClassRef:** [`DataMapperOptions`](Class-DataMapperOptions), [`SQLiteDatabase`](Class-SQLiteDatabase), [`SQLiteOptions`](Class-SQLiteOptions), [`SQLiteSerializer`](Class-SQLiteSerializer) · **Guide:** [Create SQLite tables](Create-SQLite-Tables) · **Issue:** [#1616](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1616) · **PR:** [!2929](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2929)
 
 <a href="Create-SQLite-Tables"><img src="images/Create-Table/list-from-class.png" alt="Sketch of the New Table window: columns from a class, a trash button per column, and the tabs Column List and Advanced" width="100%"></a>
 
@@ -332,7 +332,7 @@ The New Table window makes a table from one of your classes, by hand in a list, 
 
 #### Keep table rules when the SQLite dock rebuilds a table
 
-**State:** 🔵 Frozen · **ClassRef:** · **Guide:** [SQLite Database Dock](SQLite-Database-Dock#change-a-column-and-keep-the-rules) · **Issue:** [#1617](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1617) · **PR:** [!2967](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2967)
+**State:** 🟢 Released · **ClassRef:** · **Guide:** [SQLite Database Dock](SQLite-Database-Dock#change-a-column-and-keep-the-rules) · **Issue:** [#1617](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1617) · **PR:** [!2967](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2967)
 
 **Needs:** [Improve the Create Table window for SQLite](#improve-the-create-table-window-for-sqlite)
 
@@ -374,7 +374,7 @@ One server finds and controls every `AudioStreamPlayer`, `AudioStreamPlayer2D` a
 
 #### Let one `AudioStreamPlayer` play through many speakers
 
-**State:** 🔵 Frozen · **ClassRef:** [`AudioServer`](Class-AudioServer), [`AudioSpeaker`](Class-AudioSpeaker), [`AudioSpeaker2D`](Class-AudioSpeaker2D), [`AudioSpeaker3D`](Class-AudioSpeaker3D) · **Guide:** [Audio Speakers](Audio-Speakers) · **Issue:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926) · **PR:** [!2932](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2932)
+**State:** 🟢 Released · **ClassRef:** [`AudioServer`](Class-AudioServer), [`AudioSpeaker`](Class-AudioSpeaker), [`AudioSpeaker2D`](Class-AudioSpeaker2D), [`AudioSpeaker3D`](Class-AudioSpeaker3D) · **Guide:** [Audio Speakers](Audio-Speakers) · **Issue:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926) · **PR:** [!2932](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2932)
 
 A song plays once on an audio bus and comes out of as many speakers as you place, all exactly together. `AudioSpeaker2D` and `AudioSpeaker3D` have a place, `AudioSpeaker` is equally loud everywhere. While a speaker plays a bus, the bus is heard only through its speakers, and each bus can change that.
 
@@ -431,7 +431,7 @@ An [`AudioCommand`](Class-AudioCommand) runs right on an audio player or a speak
 
 #### Add a mute button node for games
 
-**State:** 🔵 Frozen · **ClassRef:** [`AudioBusMuteButton`](Class-AudioBusMuteButton) · **Guide:** [Audio Bus Mute Button](Audio-Bus-Mute-Button) · **Issue:** [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) · **PR:** [!2666](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2666)
+**State:** 🟢 Released · **ClassRef:** [`AudioBusMuteButton`](Class-AudioBusMuteButton) · **Guide:** [Audio Bus Mute Button](Audio-Bus-Mute-Button) · **Issue:** [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953) · **PR:** [!2666](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2666)
 
 <a href="Audio-Bus-Mute-Button"><img src="images/Audio-Bus-Mute-Button/game-audio-menu.png" alt="Sketch of an audio menu with sliders and mute buttons, and of one mute button alone in a game" width="100%"></a>
 
@@ -441,7 +441,7 @@ An [`AudioCommand`](Class-AudioCommand) runs right on an audio player or a speak
 
 #### Add a `Pad` base class and `AudioStreamPad` for soundboards
 
-**State:** 🔵 Frozen · **ClassRef:** [`AudioStreamPad`](Class-AudioStreamPad), [`Pad`](Class-Pad), [`PadConfig`](Class-PadConfig), [`SoundBank`](Class-SoundBank) · **Guide:** [Soundboards](Soundboards) · **Issue:** [#929](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/929) · **PR:** [!2918](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2918)
+**State:** 🟢 Released · **ClassRef:** [`AudioStreamPad`](Class-AudioStreamPad), [`Pad`](Class-Pad), [`PadConfig`](Class-PadConfig), [`SoundBank`](Class-SoundBank) · **Guide:** [Soundboards](Soundboards) · **Issue:** [#929](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/929) · **PR:** [!2918](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2918)
 
 <a href="Soundboards"><img src="images/Soundboards/game-soundboards.png" alt="Sketch of four boards: a drum kit, a board for a game master, a phone with two fingers and a board with two pages" width="100%"></a>
 
@@ -451,7 +451,7 @@ An [`AudioCommand`](Class-AudioCommand) runs right on an audio player or a speak
 
 #### Add a `CallablePad` that calls functions
 
-**State:** 🔵 Frozen · **ClassRef:** [`CallablePad`](Class-CallablePad) · **Guide:** [Action Boards](Action-Boards) · **Issue:** [#955](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955) · **PR:** [!2954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2954)
+**State:** 🟢 Released · **ClassRef:** [`CallablePad`](Class-CallablePad) · **Guide:** [Action Boards](Action-Boards) · **Issue:** [#955](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955) · **PR:** [!2954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2954)
 
 **Needs:** [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards)
 
@@ -589,7 +589,7 @@ A `SpriteLayer` draws thousands of sprites at free positions, for example a fore
 
 #### Share painted tile cells between `TileMapLayer` nodes
 
-**State:** 🔵 Frozen · **ClassRef:** [`TileMapCells`](Class-TileMapCells) · **Guide:** [Shared Tile Cells](Shared-Tile-Cells) · **Issue:** [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786) · **PR:** [!2889](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2889)
+**State:** 🟢 Released · **ClassRef:** [`TileMapCells`](Class-TileMapCells) · **Guide:** [Shared Tile Cells](Shared-Tile-Cells) · **Issue:** [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786) · **PR:** [!2889](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2889)
 
 <a href="Shared-Tile-Cells"><img src="images/Shared-Tile-Cells/shared-cells-viewport.png" alt="Walls painted in one layer get their shadow at once, until the layer is made unique" width="100%"></a>
 
@@ -638,7 +638,7 @@ The engine reads `.osm` and `.osm.pbf` files, and `OpenStreetMap2D` shows a part
 
 #### Add a guide for skill trees, quests, recipes and star maps
 
-**State:** 🔵 Frozen · **ClassRef:** · **Guide:** [Skill trees, quests and recipes](Skill-Trees-Quests-And-Recipes) · **Issue:** [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960) · **PR:**
+**State:** 🟢 Released · **ClassRef:** · **Guide:** [Skill trees, quests and recipes](Skill-Trees-Quests-And-Recipes) · **Issue:** [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960) · **PR:**
 
 The guide [Skill trees, quests and recipes](Skill-Trees-Quests-And-Recipes) shows with short scripts in GDScript and C# how skills need other skills, how a quest waits for two others, what raw materials a sword takes, and how to find the cheapest way on a map without positions. It uses [`FlowGraph`](Class-FlowGraph), `AStar2D` and data files as they are.
 
@@ -650,7 +650,7 @@ The guide [Skill trees, quests and recipes](Skill-Trees-Quests-And-Recipes) show
 
 #### Merge static 2D colliders into chunks for faster physics
 
-**State:** 🔵 Frozen · **ClassRef:** [`CollisionChunk2D`](Class-CollisionChunk2D) · **Guide:** [Collision Chunks](Collision-Chunks) · **Issue:** [#934](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934) · **PR:** [!2935](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2935)
+**State:** 🟢 Released · **ClassRef:** [`CollisionChunk2D`](Class-CollisionChunk2D) · **Guide:** [Collision Chunks](Collision-Chunks) · **Issue:** [#934](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934) · **PR:** [!2935](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2935)
 
 <a href="Collision-Chunks"><img src="images/Collision-Chunks/viewport-states.png" alt="Sketch of the 2D view: walls without a chunk, merged, with a door that stays single, an empty area and a chunk that is switched off" width="100%"></a>
 
@@ -853,7 +853,7 @@ Mark a function as a test: `@test` in GDScript, `[Test("Test Name")]` in C#. It 
 
 #### Fix misleading `class_name` errors in headless and check-only runs
 
-**State:** 🔵 Frozen · **ClassRef:** [`ProjectSettings`](Class-ProjectSettings) · **Guide:** [Command-Line Runs](Command-Line-Runs) · **Issue:** [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) · **PR:** [!2726](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2726)
+**State:** 🟢 Released · **ClassRef:** [`ProjectSettings`](Class-ProjectSettings) · **Guide:** [Command-Line Runs](Command-Line-Runs) · **Issue:** [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950) · **PR:** [!2726](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2726)
 
 Without the editor, nobody refreshes the list of `class_name` classes. A `--headless --script` run then reports misleading errors, and `--check-only` can miss a real one. Fix: every start without the editor reads the class names from all scripts first. An import is not needed for that.
 

@@ -64,7 +64,7 @@ Returns an image of the screen `screen` (see `DisplayServer.screen_get_image()`)
 ### capture_viewport
 `Image` **capture_viewport**(viewport: `Viewport` = `null`) const
 
-Returns the last rendered frame of `viewport` as an [Image](https://docs.godotengine.org/en/stable/classes/class_image.html), or of the main window if `viewport` is `null`. Works for [Window](https://docs.godotengine.org/en/stable/classes/class_window.html) and [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) (a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) is only rendered while its `SubViewport.render_target_update_mode` allows it). Returns `null` with an error if there is no image.
+Returns the last rendered frame of `viewport` as an [Image](https://docs.godotengine.org/en/stable/classes/class_image.html), or of the main window if `viewport` is `null`. Works for [Window](https://docs.godotengine.org/en/stable/classes/class_window.html) and [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) (a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) is only rendered while its `SubViewport.render_target_update_mode` allows it). Returns `null` with an error if there is no image. With HDR 2D the image already has the sRGB colors of the screen, so do not call `Image.linear_to_srgb()` on it.
 
 ### make_screenshot_path
 `String` **make_screenshot_path**() const
