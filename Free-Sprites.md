@@ -497,14 +497,14 @@ public override void _UnhandledKeyInput(InputEvent @event)
 
 ## Measurements
 
-10,000 sprites with one image file, where the row names no other number, renderer Forward+. "Nodes" are `Sprite2D` or `AnimatedSprite2D` nodes.
+10,000 sprites with one image file, where the row names no other number. "Nodes" are `Sprite2D` or `AnimatedSprite2D` nodes.
 
-"Without the renderer" is the frame of a run without a window (editor build, Windows 11, median of three rounds). The engine then skips sorting and drawing, so these numbers judge no expected value.
+Windows 11, editor build, AMD Ryzen 9 9900X, renderer Forward+, with a window, 2026-12-26. Median of three rounds.
 
-| Case | Expected | Measured |
-|---|---|---|
-| All stand still, time of the renderer | at most 0.5 ms, nodes 2.0 to 2.5 ms | not measured yet |
-| All stand still and are animated, whole frame | less than nodes, which are measured first | not measured yet. Without the renderer: nodes 0.7 to 1.0 ms, layer 1.7 to 2.0 ms |
-| All move, whole frame | at most 5 ms, a goal and not a promise, nodes 6.0 to 7.4 ms | not measured yet. Without the renderer: nodes 2.5 to 2.8 ms, layer 2.4 to 2.7 ms |
-| 10 % move, whole frame | no value yet, nodes are measured first | not measured yet. Without the renderer: nodes 0.2 to 0.3 ms, layer 0.4 to 0.5 ms |
-| 100,000 stand still | no value yet, nodes are measured first | not measured yet |
+| Case | Expected | Measured: nodes | `SpriteLayer` |
+|---|---|---|---|
+| All stand still, time of the renderer | at most 0.5 ms and a quarter of the nodes | 2.092 ms | 0.193 ms |
+| All stand still and are animated, whole frame | less than nodes | 2.765 ms | 0.489 ms |
+| All move, whole frame | at most 5 ms, a goal and not a promise | 6.940 ms | 3.029 ms |
+| 10 % move, whole frame | no value yet | 2.555 ms | 0.942 ms |
+| 100,000 stand still, whole frame | no value yet | not measured | 1.560 ms |
