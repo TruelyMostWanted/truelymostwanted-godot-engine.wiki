@@ -533,7 +533,7 @@ Screenshots of the [screenshot server](Screenshots) can show where they come fro
 
 #### Add a paint tool for `DrawableTexture2D`
 
-**State:** 🔵 Frozen · **ClassRef:** [`DrawableTexture2D`](Class-DrawableTexture2D), [`PaintBrush`](Class-PaintBrush), [`PaintCanvas`](Class-PaintCanvas), [`PaintEditor`](Class-PaintEditor), [`PaintLayer`](Class-PaintLayer), [`PaintLayerPanel`](Class-PaintLayerPanel), [`PaintPicture`](Class-PaintPicture), [`PaintStep`](Class-PaintStep), [`PaintToolbar`](Class-PaintToolbar) · **Guide:** [Paint-On-Textures](Paint-On-Textures) · **Issue:** [#940](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/940) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`DrawableTexture2D`](Class-DrawableTexture2D), [`PaintBrush`](Class-PaintBrush), [`PaintCanvas`](Class-PaintCanvas), [`PaintEditor`](Class-PaintEditor), [`PaintLayer`](Class-PaintLayer), [`PaintLayerPanel`](Class-PaintLayerPanel), [`PaintPicture`](Class-PaintPicture), [`PaintStep`](Class-PaintStep), [`PaintToolbar`](Class-PaintToolbar) · **Guide:** [Paint-On-Textures](Paint-On-Textures) · **Issue:** [#940](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/940) · **PR:**
 
 <a href="Paint-On-Textures"><img src="images/Paint-On-Textures/paint-window.png" alt="Sketch of the paint window with toolbar, canvas and layers, the dialog for a new picture and the message for float colors" width="100%"></a>
 
