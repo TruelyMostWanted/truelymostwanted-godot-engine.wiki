@@ -38,13 +38,11 @@ OpenStreetMap and OSM are trademarks of the OpenStreetMap Foundation, used here 
 
 In the game, with the source of the map in the lower right corner:
 
-![Sketch of the game: a van in the streets of Vaduz, and the same town from farther away](images/City-Maps/game-drive.png)
+![The game of the example: a van in an invented town, and the same town from farther away](images/City-Maps/game-drive.png)
 
 In the 2D view of the editor, as soon as the file is set:
 
-![Sketch of the editor: Scene dock, 2D view with the town, inspector of the OpenStreetMap2D](images/City-Maps/editor-2d-view.png)
-
-<!-- chapter 3: screenshots of an own small town instead of the sketches -->
+![The editor: Scene dock, 2D view with an invented town, inspector of the OpenStreetMap2D](images/City-Maps/editor-2d-view.png)
 
 ## Data model and files
 
@@ -205,7 +203,7 @@ The numbers change when you import the file again. In a save game, keep [`get_fe
 1. Click the node and open "Color Overrides" in the inspector. There are 15 [categories](Class-OpenStreetMap2D#enum-colorcategory).
 2. Tick the one you want to change and choose a color. Without the tick, the style decides again.
 
-![Sketch of the inspector with the group Color Overrides, and of a town before and after](images/City-Maps/color-overrides.png)
+![The inspector with the group Color Overrides, and a town before and after the color of water](images/City-Maps/color-overrides.png)
 
 Only this node changes. Wide rivers belong to Water, brooks to Rivers, so give both the same color. In code, also while the game runs:
 
@@ -258,7 +256,7 @@ void Game::end_flood() {
 3. Remove a rule to hide what it draws. Rules further down lie on top.
 4. Save the style as `night_style.tres`, so other maps can use it.
 
-![Sketch of three looks of the same town, and of a style in the inspector](images/City-Maps/looks.png)
+![A town by day and at night, and a style in the inspector](images/City-Maps/looks.png)
 
 | You want | Use |
 |---|---|
@@ -435,7 +433,7 @@ void Game::_process(double p_delta) {
 
 Footpaths disappear at this size, and the credit is shown only once in the window.
 
-![Sketch of a minimap, a map screen with schools, loading, an error and the credits page](images/City-Maps/game-panels.png)
+![A minimap, a map screen with schools, loading, an error and the credits page](images/City-Maps/game-panels.png)
 
 ### 11. Open a map of the player
 
@@ -539,11 +537,11 @@ The engine never loads maps from the internet. If your game does it by itself, u
 
 godot-cpp knows the new classes by name only if you regenerate `extension_api.json` with this engine. Until then, the node is a `Node2D` and the map is a `Resource`, as in the examples above.
 
-<!-- chapter 3: embed of the C++ example -->
+The C++ example: [`unit-test-projects/city-maps/native`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/unit-test-projects/city-maps/native).
 
 ## Example
 
-<!-- chapter 3: embed of the parcel game from the test project, with an invented town, GDScript and C# -->
+In GDScript and C#, with an invented town: [`minimal-test-projects/city-maps`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/city-maps).
 
 The parcel van from above, with a minimap, a night look and a credits page.
 
@@ -552,9 +550,16 @@ The parcel van from above, with a minimap, a night look and a credits page.
 - Works on Windows, Linux, macOS, Android, iOS and the web, with every renderer. On the web, files of the player come from `user://`, and reading goes on between the frames.
 - Within 20 km of the center, distances are less than 1 % wrong.
 - Not part of it: a control to move and zoom, maps from the internet, finding ways, and 3D. For roads drawn by hand, see [[Free-Paths-In-2D]].
-- The maps in the pictures: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+- The screenshots show an invented town. The maps in the drawings: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 - Issue: [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
 
 ## Measurements
 
-<!-- chapter 3: time to read 2 km from .osm and .osm.pbf, size of the map, time per frame while the camera moves -->
+Windows, editor build, the small invented town of the playtest. No baseline without a change was measured.
+
+| What | Expected | Measured |
+|---|---|---|
+| Longest frame while the camera moves | no visible jerk | 7.0 ms |
+| Longest frame with a new color every frame | no visible jerk | 8.2 ms |
+| Reading a square of 2 km from a file of 3.5 MB (`.osm.pbf`) | at most 0.2 s | not measured |
+| Data of a town of 2 km with 5,400 streets and areas | at most 1 MB | not measured |
