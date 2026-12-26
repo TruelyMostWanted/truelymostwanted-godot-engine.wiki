@@ -260,7 +260,7 @@ If `true`, the track that plays starts again at its end, and `finish_track()` st
 > **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
-The tracks of a playlist can flow into each other. The player looks for an [AudioStreamTransition](Class-AudioStreamTransition) between two tracks, in its own list and in the list of the project, in the order of [`transition_to()`](Class-AudioStreamPlayer#planned-changes). No name is new. Guide: [Stream transitions](Stream-Transitions).
+The tracks of a playlist can flow into each other. The player looks for an [AudioStreamTransition](Class-AudioStreamTransition) between two tracks, in the order of [`transition_to()`](Class-AudioStreamPlayer#transition_to). No name is new. Guide: [Stream transitions](Stream-Transitions#6-let-the-songs-of-a-playlist-flow-into-each-other).
 
 | Transition found | Old track | Next track |
 |---|---|---|
@@ -270,22 +270,14 @@ The tracks of a playlist can flow into each other. The player looks for an [Audi
 | none | as before, with `fade_time` | as before |
 
 - **Short tracks:** each fade takes at most half of the shorter of the two tracks. So at most two tracks sound together.
-- **Length:** the end of a track is `get_stream_length()`. A track with a loop of its own is played once, as before. A track without a known length, such as an `AudioStreamInteractive`, has no transition.
 - **Shuffle and loop:** the change from the last to the first track works like every other. Without `loop`, the last track just ends.
-- **Repeat one track:** with `loop_track`, a track starts again at its end, from its start and without a fade, as a stream with a loop of its own. No transition runs.
-- **The same track again:** it goes on as before, without a transition.
-- **`track_changed`:** comes when the next track starts to sound. The track information of the player then belongs to the next track.
-- **Other signals:** `stream_changed` and `fade_finished` do not come between tracks, and `is_fading()` stays `false`.
-- **Times:** `get_length()`, `get_stream_start_time()` and `get_stream_index_at()` stay as they are, without overlap. At a crossfade, the position in the playlist jumps forward by the overlap.
+- **No transition:** the same track again goes on as before, with `loop_track` from its start and without a fade. A track without a known length, such as an `AudioStreamInteractive`, has none either.
+- **A track with a loop of its own:** it is played once, as before.
+- **Signals:** `track_changed` comes when the next track starts to sound. The track information of the player then belongs to it. `stream_changed` and `fade_finished` do not come, and `is_fading()` stays `false`.
+- **Times:** the end of a track is `get_stream_length()`. `get_length()`, `get_stream_start_time()` and `get_stream_index_at()` stay without overlap, because the playlist does not know the list of its player. At a crossfade, the position in the playlist jumps forward by the overlap.
 - **Seek:** it ends a running change. In the last seconds of a track, the fade takes the time that is left.
 - **Edited while it plays:** transitions and lists are read when the playlist starts. Later edits count from its next start on.
 - **Other players of a playlist:** `AudioMixerServer` and playlists inside another stream use `fade_time`, as before.
-
-| Question | Decision |
-|---|---|
-| May the next song start before the old one ends? | Yes, but only if a transition was found. (decided by me, 2026-12-20) |
-| Why do the start times not get shorter? | The playlist does not know the list of its player. And `seek()` would mean another place for each player. (decided by the agent, 2026-12-20) |
-| Why is a fade cut to half of the shorter track? | Otherwise a third song could start while two still sound. (decided by the agent, 2026-12-20) |
 
 #### Next and previous track
 > [!IMPORTANT]
