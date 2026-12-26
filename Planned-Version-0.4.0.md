@@ -156,6 +156,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 - [#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115) [Send notifications of the device](#send-notifications-of-the-device)
 - [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946) [Add a `BitmaskEdit` control for bit flags](#add-a-bitmaskedit-control-for-bit-flags)
 - [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316) [Add a range slider with two handles](#add-a-range-slider-with-two-handles)
+- [#3047](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3047) [Add `RefTextureRect` to set a texture by its path](#add-reftexturerect-to-set-a-texture-by-its-path)
 
 ### Editor
 
@@ -803,6 +804,18 @@ The carrots are ripe in four hours, and the player has closed the game. [`Device
 <a href="Range-Sliders"><img src="images/Range-Sliders/price-filter.png" alt="Sketch of a shop with a price filter: a slider with two handles, two number fields and six goods" width="100%"></a>
 
 A slider with two handles, as shops use it to filter by price: the range goes from 0 € to 100,000 €, the handles pick 1,000 € to 25,000 €. [`HRangeSlider`](Class-HRangeSlider) lies, [`VRangeSlider`](Class-VRangeSlider) stands. `lower_value` and `upper_value` are the two handles, `min_value` and `max_value` stay the whole range. [`Interval`](Class-Interval) is the base for your own controls.
+
+---
+
+#### Add `RefTextureRect` to set a texture by its path
+
+**State:** 🔵 Frozen · **ClassRef:** [`RefTextureRect`](Class-RefTextureRect) · **Guide:** [Images by path](Images-By-Path) · **Issue:** [#3047](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3047) · **PR:**
+
+<a href="Images-By-Path"><img src="images/RefTextureRect/inspector-filled.png" alt="Sketch of the inspector: Texture Path holds the path of a sword, Texture and the 2D view show it" width="100%"></a>
+
+An inventory slot has to show an item, and the save file only knows the path of its image. [`RefTextureRect`](Class-RefTextureRect) is a `TextureRect` with one more property, `texture_path`: set it and the image is there at once, read it to know which file is shown.
+
+- It does not load in the background or from the internet.
 
 ---
 
