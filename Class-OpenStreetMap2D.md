@@ -45,26 +45,13 @@ Shows a map of a real place in a 2D scene.
 
 ## Description
 
-Add the node and drag a map file onto `map`. Use a [Camera2D](https://docs.godotengine.org/en/stable/classes/class_camera2d.html) to move and zoom. Inside a [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) with `clip_contents` it becomes a minimap or a map screen.
+Add the node and drag a map file onto [map](#map). Use a [Camera2D](https://docs.godotengine.org/en/stable/classes/class_camera2d.html) to move and zoom. Inside a [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) with `clip_contents` it becomes a minimap.
 
-- **The center** of the map is at the position of the node.
-- **The look** has a clear order, like the theme of a control:
-  1. Without a style, the built-in look counts. A [style](#style) of your own takes its place.
-  2. A color override at this node wins over both.
-- **Color overrides:** in the inspector, the group "Color Overrides" has one color for each [category](#enum-colorcategory), such as Water or Buildings. Off means that the style decides, and the color of the style is shown there. An override only changes a color. What is drawn, its order and its width stay with the style.
-- **Which category?** The rule that draws a feature decides. If it looks at `highway`, then `highway` = `primary` counts as a main road. A rule for another tag, such as `amenity` or `bridge`, has no category and keeps its color. An exception inside a category, such as a rule only for `landuse` = `cemetery`, is recolored too as long as Grass is ticked.
-- **Real theme overrides** exist only on `Control` and `Window`. A `Node2D` has no theme, so this node has its own group.
-- **The credit:** the data is free, but its source must be named. So the node shows [attribution](Class-OpenStreetMap#attribution) in the lower right corner of the part that is visible. It keeps its size at every zoom. It lies above everything else in the window, also above other canvas layers. A hidden node shows no credit.
-- **Speed:** only the visible part is prepared and drawn, in squares of 256 m. A square that comes into view for the first time may appear one or two frames later.
-
-Set its properties from the main thread only. It works the same on all platforms and on the web, with every renderer. It never uses the internet.
-
-The Scene dock shows a warning at the node in these cases:
-
-| Warning | Why |
-|---|---|
-| No `map` | Nothing is drawn. |
-| A map without features | Often the center is in a place the file does not have. |
+- **Center:** the center of the map is at the position of the node.
+- **Look:** the built-in one or your own [style](#style). A [color override](#set_color_override) at this node wins over both.
+- **Credit:** the source of the data is shown in the picture, see [attribution_visible](#attribution_visible).
+- **Speed:** only the visible part is prepared and drawn, in squares of 256 m. A new square may appear one or two frames later.
+- **Platforms:** the same on all, on the web and with every renderer. It never uses the internet. Set properties from the main thread only.
 
 ## Properties
 
@@ -89,6 +76,8 @@ The Scene dock shows a warning at the node in these cases:
 ## Enumerations
 
 ### enum ColorCategory
+
+The rule that draws a feature decides its category: if it looks at `highway`, then `highway` = `primary` counts as a main road. A rule for another tag, such as `amenity` or `bridge`, has no category and keeps its color. An exception inside a category, such as a rule only for `landuse` = `cemetery`, is recolored too as long as Grass is ticked.
 
 The exact tag values are in the table of the [built-in look](Class-OpenStreetMapStyle#description).
 
@@ -116,12 +105,16 @@ The exact tag values are in the table of the [built-in look](Class-OpenStreetMap
 ### attribution_visible
 `bool` **attribution_visible** = `true`
 
-Shows the credit of the map. Switch it off only if your game names the source in another place, such as a splash screen or the credits page. See [the rules of the data](City-Maps#the-rules-of-the-data).
+Shows the [attribution](Class-OpenStreetMap#attribution) of the map in the lower right corner of the visible part. It keeps its size at every zoom and lies above everything else in the window, also above other canvas layers. A hidden node shows no credit.
+
+The data is free, but its source must be named. Switch the credit off only if your game names it in another place, such as a splash screen or the credits page. See [the rules of the data](City-Maps#the-rules-of-the-data).
 
 ### map
 `OpenStreetMap` **map** = `null`
 
 The map to show. A map that is loaded again is drawn again by itself. On invalid input: `null` is allowed, then nothing is drawn.
+
+The Scene dock warns at the node without a map, and with a map without features: often its center is in a place the file does not have.
 
 ### pixels_per_meter
 `float` **pixels_per_meter** = `1.0`
@@ -131,14 +124,14 @@ How long a meter is. With 8, a car of 4 m is 32 pixels long. Use it instead of `
 ### style
 `OpenStreetMapStyle` **style** = `null`
 
-The look. Color overrides of the node stay when you change it. `null` uses the built-in one. The button "Create Style" in the inspector makes a copy of it that you can change.
+The look. `null` uses the built-in one; the button "Create Style" in the inspector makes a copy of it that you can change. Color overrides of the node stay when you change the style.
 
 ## Method Descriptions
 
 ### clear_color_override
 `void` **clear_color_override**(category: `ColorCategory`)
 
-Takes the override back. The style decides again. Without an override, nothing happens. On invalid input: a category that does not exist gives an error and changes nothing.
+Takes the override back, so the style decides again. Without an override, nothing happens. On invalid input: a category that does not exist gives an error and changes nothing.
 
 ### get_category_color
 `Color` **get_category_color**(category: `ColorCategory`) const
@@ -163,22 +156,29 @@ The place in the scene of a position on the map. It works without a map too. On 
 ### set_color_override
 `void` **set_color_override**(category: `ColorCategory`, color: `Color`)
 
-Gives everything of this category one color, only at this node. It is seen at once and can be called every frame, for example for a sunset. Saved scenes keep it. In the inspector and for `set()` each category is a property, such as `color_overrides/water` or `color_overrides/main_roads`, with `null` for off.
+Gives everything of this category one color, only at this node. It is seen at once and can be called every frame, for example for a sunset. Saved scenes keep it.
 
-An alpha of 0 hides the fill, but not the edge. To leave something out completely, remove its rule from the style. If the style does not draw the category, nothing is seen. On invalid input: a category that does not exist, or a color that is not finite, gives an error and changes nothing.
+- **Only the color changes.** What is drawn, its order and its width stay with the style. If the style does not draw the category, nothing is seen.
+- **Alpha 0** hides the fill, but not the edge. To leave something out completely, remove its rule from the style.
+- **Inspector:** the group "Color Overrides" has one color per [category](#enum-colorcategory). Off means that the style decides, and its color is shown there.
+- **As a property,** also for `set()`: `color_overrides/water` or `color_overrides/main_roads`, with `null` for off.
+
+On invalid input: a category that does not exist, or a color that is not finite, gives an error and changes nothing.
 
 ## Decisions
 
+Without another mark: decided by the agent, 2026-12-20.
+
 | Question | Decision | Example |
 |---|---|---|
-| Why are the simple colors at the node and not in the style? | A control does the same: the theme is shared, an override is for one node. In the style, a simple color and a rule would contradict each other. (decided by the agent, 2026-12-20) | `city.set_color_override(OpenStreetMap2D.COLOR_CATEGORY_WATER, Color.TEAL)` |
-| Why can a node not change widths? | Widths are the real ones in meters, so cars fit on the streets. Another width is another look, and that is a style. (decided by the agent, 2026-12-20) | `rule.width = 12.0` |
-| Why is `cemetery` grass and `pedestrian` a side street? | Fifteen categories fit into one look at the inspector. Finer differences are rules of a style. They are seen as long as the category is not ticked. (decided by the agent, 2026-12-20) | `rule.tag_values = ["cemetery"]` |
+| Why are the simple colors at the node and not in the style? | A control does the same: the theme is shared, an override is for one node. In the style, a simple color and a rule would contradict each other. Real theme overrides exist only on `Control` and `Window`. | `city.set_color_override(OpenStreetMap2D.COLOR_CATEGORY_WATER, Color.TEAL)` |
+| Why can a node not change widths? | Widths are the real ones in meters, so cars fit on the streets. Another width is another look, and that is a style. | `rule.width = 12.0` |
+| Why is `cemetery` grass and `pedestrian` a side street? | Fifteen categories fit into one look at the inspector. Finer differences are rules of a style, seen as long as the category is not ticked. | `rule.tag_values = ["cemetery"]` |
 | How do overrides follow day and night? | An override is a plain color. The script sets it again with fixed colors when night starts and ends, see [the guide](City-Maps#8-change-the-colors-at-night). (decided by me, 2026-12-22) | `city.set_color_override(OpenStreetMap2D.COLOR_CATEGORY_BACKGROUND, Color("#232733"))` |
-| How does the credit stay visible? | The node has a canvas layer of its own above all others. The visible part is the viewport, cut by every parent `Control` with `clip_contents`. Two nodes with the same text in one viewport: the larger visible part shows it. (decided by the agent, 2026-12-20) | `city.attribution_visible` |
-| Why is the credit on from the start? | A forgotten credit breaks the license of the data. Nobody should need to know that first. (decided by the agent, 2026-12-20) | `city.attribution_visible = false` |
-| Why no control that the player moves and zooms? | It is a feature of its own. A `Control` with `clip_contents` and a few lines do the same for now. (decided by the agent, 2026-12-20) | `$Panel/City.position += event.relative` |
-| Why are houses not solid? | Not every game needs it, and thousands of shapes cost time. The guide makes them where they are needed. (decided by the agent, 2026-12-20) | `polygon.polygon = city.map.get_feature_points(index)` |
+| How does the credit stay visible? | The node has a canvas layer of its own above all others. The visible part is the viewport, cut by every parent `Control` with `clip_contents`. Two nodes with the same text in one viewport: the larger visible part shows it. | `city.attribution_visible` |
+| Why is the credit on from the start? | A forgotten credit breaks the license of the data. | `city.attribution_visible = false` |
+| Why no control that the player moves and zooms? | It is a feature of its own. A `Control` with `clip_contents` and a few lines do the same for now. | `$Panel/City.position += event.relative` |
+| Why are houses not solid? | Not every game needs it, and thousands of shapes cost time. The guide makes them where they are needed. | `polygon.polygon = city.map.get_feature_points(index)` |
 
 ## Example
 
