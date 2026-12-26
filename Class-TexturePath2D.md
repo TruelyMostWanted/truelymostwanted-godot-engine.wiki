@@ -16,11 +16,12 @@ A texture that lies as a band along the [Path2D](https://docs.godotengine.org/en
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
 3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [autoscroll](#autoscroll)<br>
-&emsp;4.2\. [scroll_offset](#scroll_offset)<br>
-5\. [Decisions](#decisions)<br>
-6\. [Guides](#guides)
+4\. [What Applies When](#what-applies-when)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [autoscroll](#autoscroll)<br>
+&emsp;5.2\. [scroll_offset](#scroll_offset)<br>
+6\. [Decisions](#decisions)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -33,23 +34,15 @@ A texture that lies as a band along the [Path2D](https://docs.godotengine.org/en
 
 ## Description
 
-Add it as a child of a `Path2D` and choose a `texture`. The band has the shape of the path and follows every change of it, in the editor and in the game.
+Add it as a child of a `Path2D` and choose a `texture`. The band has the shape of the path and follows every change, in the editor and in the game.
 
-- **Texture:** with `texture_mode` Stretch it lies once from start to end. With Tile it repeats and keeps its proportions.
-- **Closed path:** if the path ends at its first point, the band is closed too. A repeated texture is stretched a little, so that it fits a whole number of times.
-- **Place:** its own transform counts from the path. Several bands can lie on one path.
-- **Bends:** if a bend is tighter than half the width, the inside of the band covers itself. That shows only with a transparent texture.
-- **Shader:** `UV.x` runs from 0 to 1 along the path with Stretch, `UV.y` from 0 to 1 across it. A texture is not needed. With Tile, `UV.x` counts the repeats.
-- **Cost:** the band is built once per frame at most, and not while it is hidden.
+- **Place:** its transform counts from the path. Several bands can lie on one path.
+- **Shader:** `UV.x` runs from 0 to 1 along the path with Stretch, `UV.y` from 0 to 1 across it, also without a texture.
+- **Cost:** built once per frame at most, not while hidden.
 
-Width, colors, texture, joints and caps come from `Line2D`. These work differently here:
+Width, colors (white by default), texture, joints and caps come from `Line2D`. A `width` that is not finite gives an error, and the old value stays.
 
-| Property of a parent class | Here |
-|---|---|
-| `points`, `closed` | Come from the path. Not shown and not saved. What a script writes there is lost with the next change. |
-| `texture_mode` | Default `LINE_TEXTURE_STRETCH` |
-| `default_color` | Default white, so the texture keeps its colors |
-| `texture_repeat` | Default `TEXTURE_REPEAT_ENABLED`, Tile needs it |
+Call it from the main thread. It works the same everywhere, also on the web.
 
 **GDScript**
 ```gdscript
@@ -71,16 +64,6 @@ band.Autoscroll = 64.0f;
 GetNode<Path2D>(path: "Belt").AddChild(node: band);
 ```
 
-The Scene dock shows a warning at the node in these cases:
-
-| Warning | What happens |
-|---|---|
-| The parent is not a `Path2D` | Nothing is drawn. |
-| The path has no curve, fewer than two points or no length | Nothing is drawn. |
-| `texture` is an `AtlasTexture` | The band shows the whole atlas. |
-
-None of them prints an error. Call it from the main thread. It works the same on all platforms and on the web.
-
 
 ## Properties
 
@@ -88,6 +71,29 @@ None of them prints an error. Call it from the main thread. It works the same on
 |---|---|---|
 | 0.4.0 | `float` | [autoscroll](#autoscroll) = `0.0` |
 | 0.4.0 | `float` | [scroll_offset](#scroll_offset) = `0.0` |
+
+These properties of a parent class work differently here:
+
+| Property | Here |
+|---|---|
+| `points`, `closed` | Come from the path. Not shown and not saved. What a script writes there is lost with the next change. |
+| `texture_mode` | Default `LINE_TEXTURE_STRETCH` |
+| `texture_repeat` | Default `TEXTURE_REPEAT_ENABLED`, Tile needs it |
+
+
+## What Applies When
+
+| When | What happens |
+|---|---|
+| `texture_mode` is Stretch | The texture lies once from start to end. |
+| `texture_mode` is Tile | It repeats and keeps its proportions. `UV.x` counts the repeats. |
+| The path ends at its first point | The band is closed too. A repeated texture is stretched a little, so that it fits a whole number of times. |
+| A bend is tighter than half the width | The inside of the band covers itself. That shows only with a transparent texture. |
+| The parent is not a `Path2D` | Nothing is drawn. Warning. |
+| The path has no curve, fewer than two points or no length | Nothing is drawn. Warning. |
+| `texture` is an `AtlasTexture` | The band shows the whole atlas. Warning. |
+
+"Warning" means: the Scene dock shows one at the node. None of these cases prints an error.
 
 
 ## Property Descriptions

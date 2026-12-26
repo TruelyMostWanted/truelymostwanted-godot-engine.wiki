@@ -15,23 +15,23 @@ A texture that lies as a flat band along the [Path3D](https://docs.godotengine.o
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-&emsp;2.1\. [A shader that faces the camera](#a-shader-that-faces-the-camera)<br>
 3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [autoscroll](#autoscroll)<br>
-&emsp;4.2\. [color](#color)<br>
-&emsp;4.3\. [color_gradient](#color_gradient)<br>
-&emsp;4.4\. [material](#material)<br>
-&emsp;4.5\. [mesh_alignment](#mesh_alignment)<br>
-&emsp;4.6\. [scroll_offset](#scroll_offset)<br>
-&emsp;4.7\. [shaded](#shaded)<br>
-&emsp;4.8\. [texture](#texture)<br>
-&emsp;4.9\. [tile_length](#tile_length)<br>
-&emsp;4.10\. [tiling_mode](#tiling_mode)<br>
-&emsp;4.11\. [width](#width)<br>
-&emsp;4.12\. [width_curve](#width_curve)<br>
-5\. [Decisions](#decisions)<br>
-6\. [Guides](#guides)
+4\. [What Applies When](#what-applies-when)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [autoscroll](#autoscroll)<br>
+&emsp;5.2\. [color](#color)<br>
+&emsp;5.3\. [color_gradient](#color_gradient)<br>
+&emsp;5.4\. [material](#material)<br>
+&emsp;5.5\. [mesh_alignment](#mesh_alignment)<br>
+&emsp;5.6\. [scroll_offset](#scroll_offset)<br>
+&emsp;5.7\. [shaded](#shaded)<br>
+&emsp;5.8\. [texture](#texture)<br>
+&emsp;5.9\. [tile_length](#tile_length)<br>
+&emsp;5.10\. [tiling_mode](#tiling_mode)<br>
+&emsp;5.11\. [width](#width)<br>
+&emsp;5.12\. [width_curve](#width_curve)<br>
+6\. [Decisions](#decisions)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -44,16 +44,13 @@ A texture that lies as a flat band along the [Path3D](https://docs.godotengine.o
 
 ## Description
 
-Add it as a child of a `Path3D` and choose a [texture](#texture). The band has the shape of the path and follows every change of it, in the editor and in the game.
+Add it as a child of a `Path3D` and choose a [texture](#texture). The band has the shape of the path and follows every change, in the editor and in the game. Visible from both sides.
 
-- **Direction:** a flat band lies on the up direction of the curve and leans with its tilt. With [mesh_alignment](#mesh_alignment) Billboard it turns to the camera.
 - **Place:** its own transform counts from the path. Move it up by a few centimeters, so that it does not flicker on the ground.
-- **Closed path:** the band is closed too. A repeated texture is stretched a little, so that it fits a whole number of times.
-- **Bends:** if a bend is tighter than half the width, the inside of the band covers itself. A hard corner gets longer at its outside, at most twice the width.
-- **Shader:** `UV.x` runs from 0 to 1 along the path with Stretch, `UV.y` from 0 to 1 across it. With Tile, `UV.x` counts the repeats.
-- **Cost:** the band is built once per frame at most, and not while it is hidden. `Curve3D.bake_interval` sets how fine it is.
+- **Shader:** `UV.x` runs from 0 to 1 along the path with Stretch, `UV.y` from 0 to 1 across it.
+- **Cost:** built once per frame at most, not while hidden. `Curve3D.bake_interval` sets how fine it is.
 
-Visible from both sides. Shadows, layers and the visibility range come from `GeometryInstance3D`.
+Call it from the main thread. It works the same everywhere, also on the web.
 
 **GDScript**
 ```gdscript
@@ -73,39 +70,6 @@ rails.TilingMode = LineBase3D.TilingModeEnum.ModeTile;
 rails.Width = 2.0f;
 rails.Position = new Vector3(x: 0.0f, y: 0.03f, z: 0.0f);
 GetNode<Path3D>(path: "Track").AddChild(node: rails);
-```
-
-The Scene dock shows a warning at the node in these cases:
-
-| Warning | What happens |
-|---|---|
-| The parent is not a `Path3D` | Nothing is drawn. |
-| The path has no curve, fewer than two points or no length | Nothing is drawn. |
-| `texture` is an `AtlasTexture` | The band shows the whole atlas. |
-| "Up Vector" is off in the curve, and the band is flat | The Y axis of the path is up. |
-| The band faces the camera, and it has an own `material` that is not a `ShaderMaterial` | The band has no width and cannot be seen. |
-
-None of them prints an error. Call it from the main thread. It works the same on all platforms and on the web.
-
-### A shader that faces the camera
-
-The built-in material can face the camera. With Billboard, a shader of your own needs this `vertex()`. `CUSTOM0` holds the direction of the path and the distance to the side:
-
-```glsl
-shader_type spatial;
-render_mode unshaded, cull_disabled, depth_draw_never;
-
-void vertex() {
-	vec3 camera = (inverse(MODELVIEW_MATRIX) * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
-	vec3 side = normalize(cross(VERTEX - camera, CUSTOM0.xyz));
-	VERTEX += CUSTOM0.w * side;
-	NORMAL = normalize(cross(CUSTOM0.xyz, side));
-}
-
-void fragment() {
-	ALBEDO = COLOR.rgb;
-	ALPHA = COLOR.a;
-}
 ```
 
 
@@ -129,6 +93,26 @@ void fragment() {
 Every property has a setter `set_<name>()` and a getter `get_<name>()`. The getter of `shaded` is `is_shaded()`.
 
 
+## What Applies When
+
+| When | What happens |
+|---|---|
+| `mesh_alignment` is Local | The band lies flat on the up direction of the curve and leans with its tilt. |
+| `mesh_alignment` is Billboard | The band turns to the camera. |
+| `tiling_mode` is Stretch | The texture lies once from start to end. |
+| `tiling_mode` is Tile | It repeats. `UV.x` counts the repeats. |
+| The path is closed | The band is closed too. A repeated texture is stretched a little, so that it fits a whole number of times. |
+| A bend is tighter than half the width | The inside of the band covers itself. |
+| A hard corner | It gets longer at its outside, at most twice the width. |
+| The parent is not a `Path3D` | Nothing is drawn. Warning. |
+| The path has no curve, fewer than two points or no length | Nothing is drawn. Warning. |
+| `texture` is an `AtlasTexture` | The band shows the whole atlas. Warning. |
+| "Up Vector" is off in the curve, and the band is flat | The Y axis of the path is up. Warning. |
+| The band faces the camera, and its own `material` is not a `ShaderMaterial` | The band has no width and cannot be seen. Warning. |
+
+"Warning" means: the Scene dock shows one at the node. None of these cases prints an error.
+
+
 ## Property Descriptions
 
 ### autoscroll
@@ -148,14 +132,31 @@ On invalid input: a color with a number that is not finite gives an error, and t
 ### color_gradient
 `Gradient` **color_gradient**
 
-Colors from the start to the end of the path, multiplied with [color](#color). `null` is allowed.
+Colors from the start to the end of the path, multiplied with [color](#color).
 
 ### material
 `Material` **material**
 
-Replaces the built-in material, and with it [texture](#texture) and [shaded](#shaded). The inspector hides both then, their values stay saved. `null` is allowed: the built-in material is used.
+Replaces the built-in material, and with it [texture](#texture) and [shaded](#shaded). The inspector hides both then, their values stay saved. With `null` the built-in material is used.
 
-A band that faces the camera needs a `ShaderMaterial`, see [A shader that faces the camera](#a-shader-that-faces-the-camera). With another material there is a warning in the Scene dock.
+A band that faces the camera needs a `ShaderMaterial` with this `vertex()`. `CUSTOM0` holds the direction of the path and the distance to the side:
+
+```glsl
+shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never;
+
+void vertex() {
+	vec3 camera = (inverse(MODELVIEW_MATRIX) * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+	vec3 side = normalize(cross(VERTEX - camera, CUSTOM0.xyz));
+	VERTEX += CUSTOM0.w * side;
+	NORMAL = normalize(cross(side, CUSTOM0.xyz));
+}
+
+void fragment() {
+	ALBEDO = COLOR.rgb;
+	ALPHA = COLOR.a;
+}
+```
 
 ### mesh_alignment
 `LineBase3D.MeshAlignment` **mesh_alignment** = `MESH_ALIGNMENT_LOCAL`
@@ -179,7 +180,7 @@ If `true`, lamps and the sun light the band. If `false`, it has the brightness o
 ### texture
 `Texture2D` **texture**
 
-The picture along the path. Its left side is at the start, its top side is on the left when you look along the path from above. Transparent parts are see-through. `null` is allowed: the band has only its color.
+The picture along the path. Its left side is at the start, its top side is on the left when you look along the path from above. Transparent parts are see-through. With `null` the band has only its color.
 
 ### tile_length
 `float` **tile_length** = `0.0`
@@ -205,7 +206,7 @@ On invalid input: a negative value counts as 0. A number that is not finite give
 ### width_curve
 `Curve` **width_curve**
 
-Width from the start to the end of the path, multiplied with [width](#width). `null` is allowed.
+Width from the start to the end of the path, multiplied with [width](#width).
 
 
 ## Decisions
