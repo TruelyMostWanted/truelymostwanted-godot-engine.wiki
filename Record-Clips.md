@@ -5,7 +5,7 @@
 > **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958)
 
-A player lands a crazy jump and wants to send it to a friend. This page adds a record key to a jump game: first one call, then a bar, a small GIF for the chat and the web. At the end you make a trailer in the editor. Related: [ClipRecorderServer](Class-ClipRecorderServer), [ClipRecordingOptions](Class-ClipRecordingOptions), [Screenshots](Screenshots), [WebM video](WebM-Video), [Animated images](Animated-Images).
+A player lands a crazy jump and wants to send it to a friend. This page adds a record key to a jump game. Related: [ClipRecorderServer](Class-ClipRecorderServer), [ClipRecordingOptions](Class-ClipRecordingOptions), [Screenshots](Screenshots), [WebM video](WebM-Video), [Animated images](Animated-Images).
 
 <!-- toc -->
 **Contents**
@@ -35,14 +35,11 @@ A player lands a crazy jump and wants to send it to a friend. This page adds a r
 | A trailer with perfect frames, and time does not matter | Movie Maker, see [Make a trailer in the editor](#make-a-trailer-in-the-editor) |
 | One picture | `ScreenshotServer`, see [Screenshots](Screenshots) |
 
-| Format | Good for | Sound |
-|---|---|---|
-| WebM | everything longer than a few seconds | yes |
-| GIF | chats and wikis, a few seconds | no |
+WebM has sound and suits longer clips. GIF has none and suits a few seconds in a chat or wiki.
 
 ## Where you see it
 
-The project settings are under **Project Settings > Display > Clips**. The section needs no change to start.
+The settings are under **Project Settings > Display > Clips**. You need to change nothing to start.
 
 ![Sketch of the project settings, Display > Clips, with file name, format, pictures per second, height, length, quality and sound](images/Record-Clips/project-settings.png)
 
@@ -56,15 +53,15 @@ A clip lands in the folder of the screenshots, **Display > Screenshots > Folder*
 user://screenshots/Clip 2026-12-22 14-03-09.webm
 ```
 
-- The name has the same placeholders as a screenshot: `{year}`, `{month}`, `{day}`, `{hour}`, `{minute}`, `{second}`, `{millisecond}`, `{unix}`, `{project}`.
-- No clip is overwritten. The next one with the same name gets ` (2)`.
+- The name has the placeholders of a screenshot: `{year}`, `{month}`, `{day}`, `{hour}`, `{minute}`, `{second}`, `{millisecond}`, `{unix}`, `{project}`.
+- No clip is overwritten: the next one with the same name gets ` (2)`.
 - While it is written, the file ends with `.part`.
 
 ## Use it
 
 ### 1. Record with one key
 
-Add an action `record_clip` in the Input Map and give it the key R. The first press starts, the second one stops.
+Add an action `record_clip` in the Input Map with the key R. The first press starts, the second stops.
 
 **GDScript**
 ```gdscript
@@ -95,31 +92,19 @@ public override void _UnhandledInput(InputEvent @event)
 }
 ```
 
-**C++ (GDExtension)**
-```cpp
-void JumpGame::_unhandled_input(const Ref<InputEvent> &p_event) {
-	ClipRecorderServer *recorder = ClipRecorderServer::get_singleton();
-	if (p_event->is_action_pressed("record_clip")) {
-		if (recorder->is_recording()) {
-			recorder->stop_recording();
-		} else {
-			recorder->start_recording();
-		}
-	}
-}
-```
-
-After 60 seconds the clip stops by itself and is saved. Change this with **Max Length**.
+After 60 seconds the clip stops by itself and is saved (**Max Length**).
 
 ### 2. Leave the bar out of the clip
 
-The clip shows the whole window, with every menu in it. To keep a bar out, put the game into a `SubViewport` and record only this one:
+The clip shows the whole window. To keep a bar out, record only a `SubViewport` with the game:
 
 - `ClipExample` (VBoxContainer)
   - `Game` (SubViewportContainer), **Stretch** on
     - `View` (SubViewport): your game
   - `Bar` (HBoxContainer)
     - `Status` (Label), `Show` (Button), `Download` (Button), `Record` (Button)
+  - `Player` (VideoStreamPlayer)
+  - `Preview` (TextureRect), for the GIF preview of step 5 (needs #931)
 
 **GDScript**
 ```gdscript
@@ -135,12 +120,13 @@ ClipRecorderServer.StartRecording(viewport: GetNode<SubViewport>(path: "Game/Vie
 
 ![Sketch of the jump game in six states: ready, recording, saving, saved, failed, saved on the web](images/Record-Clips/game.png)
 
-After the stop, the last pictures are still being written. So wait for the signal before you open the file. This is the script of the scene from step 2, with the key from step 1:
+Wait for `recording_saved` before you open the file. This is the script of the scene from step 2. It replaces the code of step 1 and needs the functions of steps 4, 5 and 6:
 
 **GDScript**
 ```gdscript
 extends VBoxContainer
 
+# Step 3: show what happens.
 @onready var status: Label = $Bar/Status
 @onready var show_button: Button = $Bar/Show
 @onready var download_button: Button = $Bar/Download
@@ -159,8 +145,14 @@ func _ready() -> void:
 	ClipRecorderServer.state_changed.connect(_on_state_changed)
 	ClipRecorderServer.recording_saved.connect(_on_recording_saved)
 	ClipRecorderServer.recording_failed.connect(_on_recording_failed)
+	# Step 5: show every saved clip.
+	ClipRecorderServer.recording_saved.connect(show_clip)
+	# As in the mockup: the text of a failed clip is red.
+	ClipRecorderServer.recording_failed.connect(_color_failed_text)
+	ClipRecorderServer.state_changed.connect(_clear_last_clip)
 
 
+# Step 1: record with one key.
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("record_clip"):
 		_on_record_pressed()
@@ -178,7 +170,9 @@ func _on_record_pressed() -> void:
 		return
 	show_button.hide()
 	download_button.hide()
-	if ClipRecorderServer.start_recording($Game/View) != OK:
+	# Step 2: only the game. A browser records no SubViewport as WebM, so the web starts the GIF of step 4.
+	var error: Error = start_chat_gif() if OS.has_feature("web") else ClipRecorderServer.start_recording($Game/View)
+	if error != OK:
 		status.text = "No clip possible"
 
 
@@ -204,16 +198,24 @@ func _on_show_pressed() -> void:
 	OS.shell_show_in_file_manager(ProjectSettings.globalize_path(clip_path))
 
 
-func _on_download_pressed() -> void:
-	pass  # step 6
+func _color_failed_text(_path: String, _error: Error) -> void:
+	status.add_theme_color_override("font_color", Color("ff9d9d"))
+
+
+## A new clip takes the red color and the preview of the last one away.
+func _clear_last_clip(state: ClipRecorderServer.State) -> void:
+	if state == ClipRecorderServer.STATE_RECORDING:
+		status.remove_theme_color_override("font_color")
+		$Player.stream = null
 ```
 
 **C#**
 ```csharp
 using Godot;
 
-public partial class ClipExample : VBoxContainer
+public partial class Example : VBoxContainer
 {
+    // Step 3: show what happens.
     private Label _status;
     private Button _showButton;
     private Button _downloadButton;
@@ -235,6 +237,11 @@ public partial class ClipExample : VBoxContainer
         ClipRecorderServer.StateChanged += OnStateChanged;
         ClipRecorderServer.RecordingSaved += OnRecordingSaved;
         ClipRecorderServer.RecordingFailed += OnRecordingFailed;
+        // Step 5: show every saved clip.
+        ClipRecorderServer.RecordingSaved += ShowClip;
+        // As in the mockup: the text of a failed clip is red.
+        ClipRecorderServer.RecordingFailed += ColorFailedText;
+        ClipRecorderServer.StateChanged += ClearLastClip;
     }
 
     public override void _ExitTree()
@@ -242,8 +249,12 @@ public partial class ClipExample : VBoxContainer
         ClipRecorderServer.StateChanged -= OnStateChanged;
         ClipRecorderServer.RecordingSaved -= OnRecordingSaved;
         ClipRecorderServer.RecordingFailed -= OnRecordingFailed;
+        ClipRecorderServer.RecordingSaved -= ShowClip;
+        ClipRecorderServer.RecordingFailed -= ColorFailedText;
+        ClipRecorderServer.StateChanged -= ClearLastClip;
     }
 
+    // Step 1: record with one key.
     public override void _UnhandledInput(InputEvent @event)
     {
         if (@event.IsActionPressed(action: "record_clip"))
@@ -270,7 +281,11 @@ public partial class ClipExample : VBoxContainer
         }
         _showButton.Hide();
         _downloadButton.Hide();
-        if (ClipRecorderServer.StartRecording(viewport: GetNode<SubViewport>(path: "Game/View")) != Error.Ok)
+        // Step 2: only the game. A browser records no SubViewport as WebM, so the web starts the GIF of step 4.
+        Error error = OS.HasFeature(tagName: "web")
+            ? StartChatGif()
+            : ClipRecorderServer.StartRecording(viewport: GetNode<SubViewport>(path: "Game/View"));
+        if (error != Error.Ok)
         {
             _status.Text = "No clip possible";
         }
@@ -304,31 +319,47 @@ public partial class ClipExample : VBoxContainer
         OS.ShellShowInFileManager(fileOrDirPath: ProjectSettings.GlobalizePath(path: _clipPath));
     }
 
-    private void OnDownloadPressed()
+    private void ColorFailedText(string path, Error error)
     {
-        // Step 6.
+        _status.AddThemeColorOverride(name: "font_color", color: new Color("ff9d9d"));
+    }
+
+    // A new clip takes the red color and the preview of the last one away.
+    private void ClearLastClip(ClipRecorderServer.State state)
+    {
+        if (state == ClipRecorderServer.State.Recording)
+        {
+            _status.RemoveThemeColorOverride(name: "font_color");
+            GetNode<VideoStreamPlayer>(path: "Player").Stream = null;
+        }
     }
 }
 ```
 
-To throw the running clip away, call `cancel_recording()`. No file stays.
+`cancel_recording()` throws the running clip away. No file stays.
 
 ### 4. A small GIF for the chat
 
-Create a [ClipRecordingOptions](Class-ClipRecordingOptions) in the FileSystem dock, save it as `chat_gif.tres` and set **Format** to GIF. `0` means that the value fits the format.
+Create a [ClipRecordingOptions](Class-ClipRecordingOptions) in the FileSystem dock, save it as `resources/chat_gif.tres` and set **Format** to GIF. `0` means that the value fits the format.
 
 ![Sketch of the Inspector with new options, with a small GIF and with a tooltip](images/Record-Clips/inspector.png)
 
 **GDScript**
 ```gdscript
-var chat_gif: ClipRecordingOptions = load("res://chat_gif.tres")
-ClipRecorderServer.start_recording($Game/View, chat_gif)
+# Step 4: a small GIF for the chat.
+func start_chat_gif() -> Error:
+	var chat_gif: ClipRecordingOptions = load("res://resources/chat_gif.tres")
+	return ClipRecorderServer.start_recording($Game/View, chat_gif)
 ```
 
 **C#**
 ```csharp
-var chatGif = GD.Load<ClipRecordingOptions>(path: "res://chat_gif.tres");
-ClipRecorderServer.StartRecording(viewport: GetNode<SubViewport>(path: "Game/View"), options: chatGif);
+// Step 4: a small GIF for the chat.
+private Error StartChatGif()
+{
+    var chatGif = GD.Load<ClipRecordingOptions>(path: "res://resources/chat_gif.tres");
+    return ClipRecorderServer.StartRecording(viewport: GetNode<SubViewport>(path: "Game/View"), options: chatGif);
+}
 ```
 
 - A WebM without sound: turn **Record Audio** off.
@@ -336,12 +367,13 @@ ClipRecorderServer.StartRecording(viewport: GetNode<SubViewport>(path: "Game/Vie
 
 ### 5. Show the clip in the game
 
-A clip is a normal file. The picture nodes are yours.
+A clip is a normal file. The preview of a GIF needs `AnimatedImage` of [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931). Until it is there, leave that branch out.
 
 **GDScript**
 ```gdscript
 func show_clip(path: String) -> void:
 	if path.get_extension() == "gif":
+		# Needs AnimatedImage (#931).
 		$Preview.texture = AnimatedImageTexture.create_from_animated_image(AnimatedImage.load_from_file(path))
 	else:
 		$Player.stream = load(path)
@@ -354,6 +386,7 @@ private void ShowClip(string path)
 {
     if (path.GetExtension() == "gif")
     {
+        // Needs AnimatedImage (#931).
         AnimatedImage image = AnimatedImage.LoadFromFile(path: path);
         GetNode<TextureRect>(path: "Preview").Texture = AnimatedImageTexture.CreateFromAnimatedImage(animatedImage: image);
     }
@@ -368,16 +401,18 @@ private void ShowClip(string path)
 
 ### 6. In a web export
 
-A browser game cannot put a file on the desktop. Let the player download it. This fills the function of the `Download` button from step 3:
+A browser game cannot put a file on the desktop, so the player downloads it:
 
 **GDScript**
 ```gdscript
+# Step 6: in a web export.
 func _on_download_pressed() -> void:
 	JavaScriptBridge.download_buffer(FileAccess.get_file_as_bytes(clip_path), clip_path.get_file())
 ```
 
 **C#**
 ```csharp
+// Step 6: in a web export.
 private void OnDownloadPressed()
 {
     byte[] bytes = FileAccess.GetFileAsBytes(path: _clipPath);
@@ -385,13 +420,13 @@ private void OnDownloadPressed()
 }
 ```
 
-- **GIF:** works as everywhere, also for a `SubViewport`. In the scene of step 3, start with the options of step 4. It is written between two game frames, so keep it small and short.
-- **WebM:** the browser records it. It takes the whole game, so call `start_recording()` without a `SubViewport`. Some browsers write `.mp4` instead. The path in `recording_saved` has the right ending. This engine cannot play an `.mp4`, the download works.
+- **GIF:** works as everywhere, also for a `SubViewport`, so the script of step 3 starts the GIF on the web. It is written between two game frames: keep it small and short.
+- **WebM:** the browser records the whole game, so call `start_recording()` without a `SubViewport`. Some browsers write `.mp4` instead. The path in `recording_saved` has the right ending. This engine cannot play an `.mp4`, the download works.
 - Ask `is_format_supported()` first and hide the button if the browser cannot do it.
 
 ## Make a trailer in the editor
 
-Movie Maker makes the game wait for every picture, so nothing is left out.
+Movie Maker makes the game wait for every picture.
 
 ![Sketch of the project settings, Editor > Movie Writer, the file dialog and the Movie Maker button](images/Record-Clips/movie-maker.png)
 
@@ -405,7 +440,7 @@ Movie Maker makes the game wait for every picture, so nothing is left out.
 
 ## Example
 
-The jump game from above: the bar, the GIF for the chat, the preview and the download button are in the folder `record-clips/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing).
+The jump game from above is in the folder `record-clips/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing).
 
 <!-- chapter 3: embed the example -->
 
