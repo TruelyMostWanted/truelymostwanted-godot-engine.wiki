@@ -5,7 +5,7 @@
 > **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961)
 
-A collision chunk turns many small boxes into a few large ones, so physics has less to do and nothing bumps at the seams. You keep building with single plates and blocks. This page does it for a dungeon. Every name is explained in [[Class-CollisionChunk3D]]. For 2D, see [[Collision-Chunks]].
+A collision chunk turns many small boxes into a few large ones, so physics has less to do and nothing bumps at the seams. You keep building with single plates and blocks, here for a dungeon. Every name is explained in [[Class-CollisionChunk3D]]. For 2D, see [[Collision-Chunks]].
 
 <!-- toc -->
 **Contents**
@@ -46,11 +46,12 @@ A collision chunk turns many small boxes into a few large ones, so physics has l
 
 ## Data model and files
 
-- There is no extra file. The scene holds the node with its size and its list of groups.
-  - `Level` (Node3D)
-    - `Walls` (Node3D)
-      - `Plate1`, `Plate2`, `Door` (StaticBody3D)
-    - `CollisionChunk3D`
+There is no extra file. The scene:
+
+- `Level` (Node3D)
+  - `Walls` (Node3D)
+    - `Plate1`, `Plate2`, `Door` (StaticBody3D)
+  - `CollisionChunk3D`
 
 ## Use it
 
@@ -61,19 +62,19 @@ Only pieces with a `BoxShape3D` are merged. To give a mesh a box:
 - **In a scene:** select the `MeshInstance3D`, open **Mesh > Create Collision Shape...** and take "Bounding Box".
 - **In an imported scene:** open the import settings of the file, turn on "Physics" for the mesh and set "Shape Type" to "Box".
 
-Use snapping when you place the pieces. Gaps up to 1 mm are closed, larger ones stay open.
+Place the pieces with snapping: only gaps up to 1 mm are closed.
 
 ### 2. Add the chunk
 
 1. Add a `CollisionChunk3D` to the node that holds all walls, here `Level`.
 2. Drag the handles until the area covers the walls. The center of a wall has to be inside.
-3. The merged boxes appear at once. They follow every change.
+3. The merged boxes appear at once.
 
 For a large level, put several chunks side by side. A wall on the border belongs to one of them.
 
 ### 3. See what stayed single
 
-Select the chunk. The inspector shows how many shapes are left and which walls stayed single. A click on a name selects the wall.
+Select the chunk. The inspector lists the walls that stayed single. A click on a name selects the wall.
 
 ![Sketch of the inspector with numbers and reasons, and of the warning in the Scene dock](images/Collision-Chunks-3D/inspector-and-warnings.png)
 
@@ -90,7 +91,7 @@ Select the chunk. The inspector shows how many shapes are left and which walls s
 
 ### 4. Merge walls by group
 
-A step on wood sounds different from a step on stone. Your walls are in groups for that. So far they stay single, because the chunk does not know if your game needs the group.
+A step on wood sounds different from a step on stone, so your walls are in groups. They stay single until you list the groups:
 
 1. Select the chunk and open "Collider Groups".
 2. Click "Add Element" for each group and type its name, here `wood` and `stone`. The field suggests the global groups of the project.
@@ -100,11 +101,9 @@ A step on wood sounds different from a step on stone. Your walls are in groups f
 
 ![Sketch of the inspector with two groups, with a misspelled name, and of the warning in the Scene dock](images/Collision-Chunks-3D/groups-inspector.png)
 
-- Walls without a group are merged as before.
-- A wall in a group that is not in the list stays single, also a wall in two listed groups.
-- A wall with a script stays single, also in a listed group.
+Walls without a group are merged as before. The other reasons of step 3 still count, also in a listed group.
 
-With a script, for example when the level is made by code:
+In code, for example when a script makes the level:
 
 **GDScript**
 ```gdscript
@@ -139,7 +138,7 @@ void Level::merge_floors() {
 
 ### 5. Find out what was hit
 
-Ask for the group, as with single walls. It makes no difference if the wall is merged:
+Ask for the group. It works the same for merged and single walls:
 
 **GDScript**
 ```gdscript
@@ -257,7 +256,7 @@ void Level::paint_wood(const Color &p_color) {
 
 ### 6. Break, move and add walls
 
-A wall that you free or move leaves the chunk by itself. No invisible wall stays. New walls work at once with their own collider. Call `bake()` to merge them too:
+A wall that you free or move leaves the chunk by itself. New walls keep their own collider until you call `bake()`:
 
 **GDScript**
 ```gdscript
@@ -295,14 +294,14 @@ void Level::build_wall(const Vector3 &p_at) {
 
 ### 7. Compare
 
-Turn off "Enabled" and run the game again. Every wall has its own collider then. Compare "Physics Process" in the debugger under Monitors. "Collision Pairs" of "Physics 3D" works only with Godot Physics, Jolt shows 0 there.
+Turn off "Enabled", run the game again and compare "Physics Process" in the debugger under Monitors. "Collision Pairs" of "Physics 3D" works only with Godot Physics, Jolt shows 0 there.
 
 ### When something goes wrong
 
 | What you see | Why |
 |---|---|
 | A warning at the chunk: nothing is merged | No wall has its center in the area, the walls are not below the parent of the chunk, or all stayed single. |
-| Walls of an imported level stay single | Their shapes are triangle meshes. Set "Shape Type" to "Box" in the import settings. |
+| Walls of an imported level stay single | Their shapes are triangle meshes, see step 1. |
 | A script no longer finds the wall it hit | The wall is merged. List its group to find the group, or give the wall a script to find the wall. |
 | `add_collision_exception_with()` no longer works for a wall | The wall is merged. Give it a group that is not in the list, then it stays single. |
 | A door gets stuck at its wall | The joint was added after the chunk was built. Call `bake()`. |
@@ -315,7 +314,7 @@ Turn off "Enabled" and run the game again. Every wall has its own collider then.
 
 ### C++ (GDExtension)
 
-The C++ examples above reach the chunk with `is_class()`, `set()` and `call()`. godot-cpp knows `CollisionChunk3D` by name only if you regenerate `extension_api.json` with this engine.
+godot-cpp knows `CollisionChunk3D` by name only if you regenerate `extension_api.json` with this engine. Until then use `is_class()`, `set()` and `call()`, as above.
 
 <!-- chapter 3: embed of the C++ example -->
 
@@ -325,12 +324,11 @@ The C++ examples above reach the chunk with `is_class()`, `set()` and `call()`. 
 
 ## Further
 
-- Chunks work on Windows, Linux, macOS, Android, iOS and the web, also without threads.
-- Godot Physics and Jolt give the same merged boxes.
-- The chunk is built when the level starts. That costs a little time, on the web and on phones more than on a PC.
+- Works on Windows, Linux, macOS, Android, iOS and the web, with the same boxes in Godot Physics and Jolt.
+- The chunk is built when the level starts. That costs a little time, more on the web and on phones.
 - A seam stays where two chunks or two groups meet, and where two merged boxes meet.
-- One more group costs nearly nothing. Many borders between groups cost, because they add shapes. Large fields of one group are better than a colorful mix.
-- Related: [[Class-CollisionChunk3D]], [[Collision-Chunks]], [GridMap](https://docs.godotengine.org/en/stable/classes/class_gridmap.html)
+- Borders between groups add shapes. Large fields of one group are better than a colorful mix.
+- Related: [[Collision-Chunks]], [GridMap](https://docs.godotengine.org/en/stable/classes/class_gridmap.html)
 - Issue: #961
 
 ## Measurements
