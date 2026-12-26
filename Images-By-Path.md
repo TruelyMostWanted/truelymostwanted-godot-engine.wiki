@@ -27,12 +27,12 @@ Your inventory slot should show the item from the save file, and the save file o
 
 The sword is there at once, in **Texture** too. It also works the other way: drop another image on **Texture**, and **Texture Path** shows its path.
 
-<!-- picture: Scene dock and Inspector, a RefTextureRect with the path of the sword, the sword in the 2D view -->
+![Sketch of the Scene dock, the 2D view and the inspector: Texture Path holds the path of the sword, Texture and the 2D view show it](images/RefTextureRect/inspector-filled.png)
 
 Undo brings back the image from before. If you place the scene in another scene and change the image there, the revert arrow brings back the image of the scene.
 
 > [!NOTE]
-> A gradient you make in **Texture** has no path, so **Texture Path** stays empty. Clicking into the empty field and out again does not remove the gradient.
+> A gradient you make in **Texture** has no path until you save the scene, so **Texture Path** stays empty. Clicking into the empty field and out again does not remove the gradient. After saving, the field shows `res://hud.tscn::GradientTexture2D_<id>`, and emptying it removes the gradient.
 
 ## Show an item from a script
 
@@ -77,7 +77,7 @@ public void ClearSlot()
 
 Ten slots with the same path share one image in memory.
 
-<!-- picture: Inspector and Output after a wrong path, both fields empty, one error with the path -->
+![Sketch of the inspector before and after a wrong path: Texture Path and Texture are empty, the Output shows one error with the path](images/RefTextureRect/wrong-path.png)
 
 > [!TIP]
 > A big image stops the game for a moment while it loads. Load it before with [ResourceLoader](Class-ResourceLoader) and keep it in a variable, then setting the path takes no time.
@@ -170,7 +170,7 @@ Two things work in the editor and fail in the exported game:
 |---|---|
 | `Cannot set texture_path: "res://icons/swrd.png" does not exist or is not a Texture2D.` | The path has a typo, or the file is a sound or a scene. |
 | The slot is empty only in the exported game | See [In the exported game](#in-the-exported-game). |
-| `texture_path = ""` does not remove a gradient | The gradient has no path, so nothing changes. Use `texture = null`. |
+| `texture_path = ""` does not remove a gradient | The gradient is not saved in a scene yet and has no path, so nothing changes. `texture = null` always works. |
 | `texture_path` is not in the `.tscn` file | This is right. The scene saves `texture`, and the path comes from it. |
 
 ## Further

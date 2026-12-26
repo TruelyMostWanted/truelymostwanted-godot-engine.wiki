@@ -59,8 +59,8 @@ Use a `RefTextureRect` when you have the path of an image, for example from a sa
 | a known `uid://`, or `"icons/sword.png"` | the sword | `"res://icons/sword.png"` | none |
 | `"user://mods/sword.png"`, a file of the player, never imported | the sword | `"user://mods/sword.png"` | none |
 | the path it already has | stays | the same | none |
-| `""`, and the texture has a path | `null` | `""` | none |
-| `""`, and the texture has no path | **stays** | `""` | none |
+| `""`, and the texture has a path, also one inside a saved scene | `null` | `""` | none |
+| `""`, and the texture has no path, such as a new gradient | **stays** | `""` | none |
 | a missing file, or no `Texture2D` (a sound, a scene) | `null` | `""` | one, with the path |
 
 ## Property Descriptions
@@ -71,6 +71,8 @@ Use a `RefTextureRect` when you have the path of an image, for example from a sa
 - `String get_texture_path()`
 
 The path of the resource in `texture`. Setting it loads the `Texture2D` of this path and puts it into `texture`, in the same line of code. Reading it gives the `resource_path` of `texture`, also after `texture` was set directly. It is empty without a texture, and for a texture that has no path, such as a gradient made in code.
+
+A gradient made in the inspector has no path only until the scene is saved. Then it has one, `res://hud.tscn::GradientTexture2D_<id>`: the field shows it, and an empty path removes the gradient like any other texture.
 
 **To clear:** an empty path removes only a texture that has a path. A texture without one reads as `""` already, so setting `""` changes nothing. `texture = null` clears both.
 
