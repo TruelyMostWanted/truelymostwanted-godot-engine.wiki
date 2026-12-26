@@ -8,7 +8,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-Points and the connections between them, as drawn for a [PathGraph2D](Class-PathGraph2D).
+Points in 2D space and the connections between them.
 
 <!-- toc -->
 **Contents**
