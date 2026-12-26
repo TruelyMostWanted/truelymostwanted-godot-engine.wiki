@@ -8,9 +8,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-Guide: [Load Requests](Load-Requests).
-
-One request for everything that loads: resources, the files of a [FilesManifest](Class-FilesManifest), [Preloads](Class-Preloads) and custom steps, with progress events.
+One request for everything that loads: resources, the files of a [FilesManifest](Class-FilesManifest), [Preloads](Class-Preloads), scenes and spawned nodes built in slices, and custom steps, with progress events.
 
 <!-- toc -->
 **Contents**
@@ -72,19 +70,12 @@ One request for everything that loads: resources, the files of a [FilesManifest]
 
 ## Description
 
-A `LoadRequest` starts loads and reports their progress with signals instead of polling. A request made with `LoadRequest.new()` is a group: `add_resource()`, `add_manifest()`, `add_preloads()`, `add_custom()` and `add_request()` add steps to it, and every step is again a `LoadRequest`. `start()` starts all steps; steps added to a running request start at once.
+A `LoadRequest` starts loads and reports their progress with signals instead of polling.
 
-The progress is event-driven: `changed` is emitted only after a file finished, a loader finished a load step inside a file (a sub-resource of a text or binary resource), a custom unit completed (`complete_unit()`), or a value such as `status_text` was set. Workers never emit: the events are collected and applied on the main thread, so each request emits `changed` at most once per message queue flush, even when a thousand files finish in one frame. Steps are updated before their group, so a group always sees the final state of its steps.
-
-**Units and weights:** `get_completed_count()` and `get_total_count()` count files and custom units, for example "12 / 40 files". `get_ratio()` also includes the load steps inside a file that is still loading. How the steps of a group share its bar is chosen with `weight_mode`: `WEIGHT_MODE_COUNT` (the real units of all steps together), `WEIGHT_MODE_PROFILE` (the measured durations of the last run, see `timing_profile`) or `WEIGHT_MODE_CUSTOM` (the `weight` of each step). `weigh_files_by_size` lets large files take a larger part of their step.
-
-**Dependencies:** a resource step lists the external resources of the file (recursively, from the file headers) when it starts and counts each one that is not cached yet as one more file. They load with the main file as their own load tasks and carry progress only: whether a broken dependency fails the main file is decided by the main load, the same on every platform. The files are collected on a worker task (with threads) or in the first frame slice of the step (without threads), never blocking `start()`.
-
-
-
-**Note:** Without thread support (the default Web export) the files load on the main thread, one file per frame, so the progress moves per file and the page keeps drawing. A single large file is still one blocking step.
-
-**Note:** Add steps, call `start()` and `cancel()`, and set properties on the main thread. `complete_unit()` may be called from any thread.
+- **Group:** a request made with `LoadRequest.new()`. The `add_*()` methods add steps, each again a `LoadRequest`. `start()` starts them all; a step added to a running request starts at once.
+- **Progress:** [changed()](#changed) tells when, [get_ratio](#get_ratio) how far, [weight_mode](#weight_mode) how the steps share the bar.
+- **Main thread:** add steps, call `start()` and `cancel()` and set properties there. `complete_unit()` may be called from any thread.
+- **Without threads** (the default Web export): the files load on the main thread, one per frame, so the page keeps drawing. A single large file is one blocking step.
 
 ## Properties
 
@@ -135,7 +126,14 @@ The progress is event-driven: `changed` is emitted only after a file finished, a
 
 ### changed()
 
-Emitted on the main thread after a unit or a load step of this request or one of its steps completed, a step was added or left, or a value was set. At most once per flush of the message queue.
+Emitted on the main thread, at most once per flush of the message queue, after one of these happened in this request or one of its steps:
+
+- a file finished, or a load step inside it (a sub-resource of a text or binary resource)
+- a custom unit completed
+- a step was added or left
+- a value such as `status_text` was set
+
+Steps are updated before their group, so a group sees their final state.
 
 ### failed(error: `Error`)
 
@@ -162,7 +160,7 @@ Emitted when `start()` moves the request from idle or finished to running.
 | 0.3.0 | `KIND_CUSTOM` | 4 | Units of game code, see `add_custom()`. |
 | 0.3.0 | `KIND_SCENE` | 5 | A scene loaded and built in slices, see `add_scene()`. |
 | 0.3.0 | `KIND_SPAWN` | 6 | Instances of a scene added in slices, see `add_spawn()`. |
-| 0.3.0 | `KIND_MAX` | 7 | Represents the size of the `Kind` enum. |
+| 0.3.0 | `KIND_MAX` | 7 | Size of the enum. |
 
 ### enum State
 
@@ -173,7 +171,7 @@ Emitted when `start()` moves the request from idle or finished to running.
 | 0.3.0 | `STATE_FINISHED` | 2 | Every unit and every step is done. |
 | 0.3.0 | `STATE_FAILED` | 3 | A file of this request or one of its steps failed, see `get_error()`. |
 | 0.3.0 | `STATE_CANCELED` | 4 | Canceled with `cancel()`. |
-| 0.3.0 | `STATE_MAX` | 5 | Represents the size of the `State` enum. |
+| 0.3.0 | `STATE_MAX` | 5 | Size of the enum. |
 
 ### enum WeightMode
 
@@ -182,7 +180,7 @@ Emitted when `start()` moves the request from idle or finished to running.
 | 0.3.0 | `WEIGHT_MODE_COUNT` | 0 | The real units of all steps together: 80 files and 20 custom units give the files 80% of the bar. |
 | 0.3.0 | `WEIGHT_MODE_PROFILE` | 1 | Each step weighs its duration of the last run, read from `timing_profile`. While a step has no measured duration, the counts decide (`WEIGHT_MODE_COUNT`). |
 | 0.3.0 | `WEIGHT_MODE_CUSTOM` | 2 | Each step weighs its `weight`. |
-| 0.3.0 | `WEIGHT_MODE_MAX` | 3 | Represents the size of the `WeightMode` enum. |
+| 0.3.0 | `WEIGHT_MODE_MAX` | 3 | Size of the enum. |
 
 ## Property Descriptions
 
@@ -191,14 +189,16 @@ Emitted when `start()` moves the request from idle or finished to running.
 - `void set_indeterminate(value: bool)`
 - `bool is_indeterminate()`
 
-If `true`, the progress has no meaningful ratio right now, for example the place in a queue. A bar can show an indeterminate state then, like `ProgressBar.indeterminate`.
+If `true`, the progress has no meaningful ratio right now, for example the place in a queue. A bar can then show an indeterminate state, like `ProgressBar.indeterminate`.
 
 ### keep_finished_steps
 `bool` **keep_finished_steps** = `true`
 - `void set_keep_finished_steps(value: bool)`
 - `bool is_keep_finished_steps()`
 
-If `false`, a step leaves this group when it finishes; its units, weight and duration stay with the group, so the counts, `get_ratio()` and `timing_profile` stay complete. Use it for a long-lived group that streams in the background: add a step and call `start()` whenever something is needed; the group emits `started` and `finished` again for each burst.
+If `false`, a step leaves this group when it finishes. Its units, weight and duration stay with the group, so the counts, `get_ratio()` and `timing_profile` stay complete.
+
+Use it for a long-lived group that streams in the background: add a step and call `start()` whenever something is needed. The group emits `started` and `finished` again for each burst.
 
 ### status_text
 `String` **status_text** = `""`
@@ -212,14 +212,17 @@ A text for the player, for example "Streaming assets". See `get_current_status_t
 - `void set_timing_profile(value: String)`
 - `String get_timing_profile()`
 
-A [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html) path for the durations of the steps of this group. When the group finishes, the duration of each step is saved in milliseconds under its name in the section `durations`; with `WEIGHT_MODE_PROFILE` the next run reads it at `start()` and weights the steps by these durations, so the bar moves at an even pace. The profile is only written to `user://` paths (the one place that is writable on every platform); other paths, for example a profile shipped in `res://`, are only read.
+The path of a [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html) with the durations of the steps of this group.
+
+- **Written** when the group finishes: milliseconds per step name in the section `durations`. Only to `user://` paths, the one place that is writable on every platform. Other paths, for example a profile shipped in `res://`, are only read.
+- **Read** at `start()` with `WEIGHT_MODE_PROFILE`: the steps weigh their durations, so the bar moves at an even pace.
 
 ### weigh_files_by_size
 `bool` **weigh_files_by_size** = `false`
 - `void set_weigh_files_by_size(value: bool)`
 - `bool is_weigh_files_by_size()`
 
-If `true`, the files of a step share it by their size in bytes (the imported file for imported resources), so a large file takes more of the bar than a small one. Applies to the steps of this request and of all its steps when they start. The units (`get_completed_count()`) stay files. The sizes are read with the file list, off the main thread when threads exist.
+If `true`, the files of a step share it by their size in bytes (the imported file for imported resources). Applies to the steps of this request and of all its steps when they start. The units of `get_completed_count()` stay files. The sizes are read with the file list, off the main thread when threads exist.
 
 ### weight
 `float` **weight** = `1.0`
@@ -233,47 +236,58 @@ The share of this step in its group when the group uses `WEIGHT_MODE_CUSTOM`. Th
 - `void set_weight_mode(value: WeightMode)`
 - `WeightMode get_weight_mode()`
 
-How the steps of this group share its progress.
+How the steps of this group share its progress, see [WeightMode](#enum-weightmode).
 
 ## Method Descriptions
 
 ### add_custom
 `LoadRequest` **add_custom**(name: `StringName`, total: `int` = `1`)
 
-Adds a custom step named `name` with `total` units and returns it (`KIND_CUSTOM`). Game code completes its units with `complete_unit()` or `set_completed_count()`, for example when a server answered or a navigation mesh was baked. It is finished when `get_completed_count()` reaches `get_total_count()`; a step with a total of `0` does not finish until a total is set. Fails if this request is not a group or a step with this name exists.
+Adds a custom step named `name` with `total` units and returns it (`KIND_CUSTOM`). Game code completes its units with `complete_unit()` or `set_completed_count()`, for example when a server answered. The step is finished when `get_completed_count()` reaches `get_total_count()`; with a total of `0` it does not finish until a total is set.
+
+Fails if this request is not a group or a step with this name exists.
 
 ### add_manifest
 `LoadRequest` **add_manifest**(manifest: `FilesManifest`, name: `StringName` = `&""`)
 
-Adds a step that loads every file of `manifest` (see [`ResourceLoader.get_manifest_paths()`](Class-ResourceLoader#get_manifest_paths)) and returns it (`KIND_MANIFEST`). Each file is one unit; the files are resolved when the step starts. Without `name` the step is named after the path of the manifest. Get the loaded resources with `get_resources()` or `get_resource()`.
+Adds a step that loads every file of `manifest` (see [`ResourceLoader.get_manifest_paths()`](Class-ResourceLoader#get_manifest_paths)) and returns it (`KIND_MANIFEST`). Each file is one unit; the files are resolved when the step starts. Without `name` the step is named after the path of the manifest. Get the resources with `get_resources()` or `get_resource()`.
 
 ### add_preloads
 `LoadRequest` **add_preloads**(preloads: `Preloads`, name: `StringName` = `&""`)
 
-Adds a step that loads `preloads` into the [ResourceDatabase](Class-ResourceDatabase) and returns it (`KIND_PRELOADS`): its direct resources are stored when the step starts, each file of its paths and manifests is one unit, and after the last file the keys are applied and [`ResourceDatabase.preload_finished`](Class-ResourceDatabase#preload_finishedpreloads-preloads-error-error) is emitted, like [`ResourceDatabase.preload_from()`](Class-ResourceDatabase#preload_from).
+Adds a step that loads `preloads` into the [ResourceDatabase](Class-ResourceDatabase) and returns it (`KIND_PRELOADS`), like [`ResourceDatabase.preload_from()`](Class-ResourceDatabase#preload_from).
+
+- Its direct resources are stored when the step starts.
+- Each file of its paths and manifests is one unit.
+- After the last file the keys are applied and [`ResourceDatabase.preload_finished`](Class-ResourceDatabase#preload_finishedpreloads-preloads-error-error) is emitted.
 
 ### add_request
 `LoadRequest` **add_request**(request: `LoadRequest`, name: `StringName` = `&""`)
 
-Adds an existing `request` as a step and returns it, for example a request that another system built. With `name` the step is renamed. Fails if `request` is already a step of another request, or if it would contain itself.
+Adds an existing `request` as a step and returns it, for example one that another system built. With `name` the step is renamed. Fails if `request` is already a step of another request, or if it would contain itself.
 
 ### add_resource
 `LoadRequest` **add_resource**(path: `String`, type_hint: `String` = `""`, name: `StringName` = `&""`)
 
-Adds a step that loads the resource at `path` with its dependencies and returns it (`KIND_RESOURCE`). The file and each dependency that is not cached yet are one unit each; the load steps inside a file move `get_ratio()` while it loads. Without `name` the step is named after `path`. Get the resource with `get_resource()`.
+Adds a step that loads the resource at `path` with its dependencies and returns it (`KIND_RESOURCE`). Without `name` the step is named after `path`. Get the resource with `get_resource()`.
+
+- **Units:** the file, and each dependency that is not cached yet. The load steps inside a file move `get_ratio()`.
+- **Dependencies:** the external resources of the file, listed recursively from the file headers when the step starts: on a worker task, without threads in the first frame slice of the step. `start()` never blocks.
+- **Broken dependency:** dependencies load as their own tasks and carry progress only. Whether a broken one fails the main file is decided by the main load, the same on every platform.
 
 ### add_scene
 `LoadRequest` **add_scene**(path: `String`, parent: `Node` = `null`, name: `StringName` = `&""`)
 
-Adds a step that loads the scene at `path` like `add_resource()` (with its dependencies), then builds its nodes in slices on the main thread, and returns it (`KIND_SCENE`). Each frame builds as many nodes as fit into `ProjectSettings.application/run/load_request_frame_budget_msec`; an instanced sub-scene, and in an inherited scene the whole base scene, is built in one go as one node. Signal connections, groups and node path properties are set up after the last node, exactly as `PackedScene.instantiate()` does. If `parent` is given, the root is added to it with one [`Node.add_child()`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-method-add-child) when it is built, so [`Node._enter_tree()`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-private-method-enter-tree) and [`Node._ready()`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-private-method-ready) of all its nodes run in that frame: this last step gets a frame of its own and takes about as long as building the nodes did. For a large scene, split it into smaller scenes or add its many repeated nodes with `add_spawn()`, which adds them to the tree spread over several frames. Without a parent the root stays outside the tree: get it with `get_node()` and add or free it yourself, as with a node from `PackedScene.instantiate()`.
+Adds a step that loads the scene at `path` like `add_resource()`, then builds its nodes in slices on the main thread, and returns it (`KIND_SCENE`).
 
-`get_completed_count()` counts the files loaded and the nodes built; the node count is known once the file is loaded. In `get_ratio()` building is one more unit after the files, filled by the nodes.
+- **Slices:** each frame builds as many nodes as fit into `ProjectSettings.application/run/load_request_frame_budget_msec`. An instanced sub-scene, and in an inherited scene the whole base scene, is built in one go as one node. Signal connections, groups and node path properties are set up after the last node, exactly as `PackedScene.instantiate()` does.
+- **With `parent`:** the root is added to it with one [`Node.add_child()`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-method-add-child), so [`Node._enter_tree()`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-private-method-enter-tree) and [`Node._ready()`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-private-method-ready) of all nodes run in that frame. This last step gets a frame of its own and takes about as long as building the nodes did. Split a large scene into smaller ones, or add its repeated nodes with `add_spawn()`.
+- **Without `parent`:** the root stays outside the tree. Get it with `get_node()` and add or free it yourself.
+- **Units:** `get_completed_count()` counts the files loaded and the nodes built; the node count is known once the file is loaded. In `get_ratio()` building is one more unit after the files, filled by the nodes.
 
 **GDScript**
 ```gdscript
-var request := LoadRequest.new()
 var arena := request.add_scene("res://battle/arena.tscn", $World, &"arena")
-arena.status_text = "Building the arena"
 request.start()
 await request.finished
 var root: Node = arena.get_node()
@@ -281,30 +295,33 @@ var root: Node = arena.get_node()
 
 **C#**
 ```csharp
-var request = new LoadRequest();
 LoadRequest arena = request.AddScene(path: "res://battle/arena.tscn", parent: GetNode(path: "World"), name: "arena");
-arena.StatusText = "Building the arena";
 request.Finished += () => GD.Print("Built: ", arena.GetNode().Name);
 request.Start();
 ```
 
-Fails with `ERR_INVALID_DATA` if the file is not a [PackedScene](https://docs.godotengine.org/en/stable/classes/class_packedscene.html), with `ERR_CANT_CREATE` if the scene cannot be built, and with `ERR_DOES_NOT_EXIST` if `parent` was freed before the root was added (the built nodes are freed then). `cancel()` while the nodes are built frees them at once. When the game quits while nodes are built, they are freed with the [SceneTree](Class-SceneTree).
+| Case | What happens |
+|---|---|
+| The file is not a [PackedScene](https://docs.godotengine.org/en/stable/classes/class_packedscene.html) | fails with `ERR_INVALID_DATA` |
+| The scene cannot be built | fails with `ERR_CANT_CREATE` |
+| `parent` was freed before the root was added | fails with `ERR_DOES_NOT_EXIST`, the built nodes are freed |
+| `cancel()` while nodes are built | they are freed at once |
+| The game quits while nodes are built | they are freed with the [SceneTree](Class-SceneTree) |
 
 ### add_spawn
 `LoadRequest` **add_spawn**(scene: `PackedScene`, count: `int`, parent: `Node`, setup: `Callable` = `Callable()`, name: `StringName` = `&""`)
 
-Adds a step that instantiates `scene` `count` times in slices on the main thread and adds each instance to `parent`, and returns it (`KIND_SPAWN`). Each instance is one unit. `setup` is called as `setup(node, index)` before the instance is added, so it can be placed before its [`Node._ready()`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-private-method-ready) runs; a `setup` that cannot be called with these two arguments prints one error and fails the step with `ERR_INVALID_PARAMETER`. Use it for many nodes at once, for example units, props or bullets of a pool: unlike `add_scene()`, the nodes enter the tree spread over several frames.
+Adds a step that instantiates `scene` `count` times in slices on the main thread, adds each instance to `parent`, and returns it (`KIND_SPAWN`). Each instance is one unit. Use it for many nodes, for example units, props or bullets of a pool: unlike with `add_scene()`, they enter the tree spread over several frames.
+
+`setup` is called as `setup(node, index)` before the instance is added, so before its [`Node._ready()`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-private-method-ready). One that cannot be called with these two arguments prints one error and fails the step with `ERR_INVALID_PARAMETER`.
 
 **GDScript**
 ```gdscript
 func _place(node: Node3D, index: int) -> void:
 	node.position = Vector3(index % 100, 0.0, floorf(index / 100.0))
 
-func _deploy() -> void:
-	var request := LoadRequest.new()
-	request.add_spawn(preload("res://units/soldier.tscn"), 5000, $World/Units, _place).status_text = "Deploying units"
-	request.start()
-	await request.finished
+func _deploy(request: LoadRequest) -> void:
+	request.add_spawn(preload("res://units/soldier.tscn"), 5000, $World/Units, _place)
 ```
 
 **C#**
@@ -314,12 +331,10 @@ private void Place(Node3D node, int index)
 	node.Position = new Vector3(x: index % 100, y: 0, z: index / 100);
 }
 
-private void Deploy()
+private void Deploy(LoadRequest request)
 {
-	var request = new LoadRequest();
 	var soldier = GD.Load<PackedScene>(path: "res://units/soldier.tscn");
-	request.AddSpawn(scene: soldier, count: 5000, parent: GetNode(path: "World/Units"), setup: Callable.From<Node3D, int>(Place)).StatusText = "Deploying units";
-	request.Start();
+	request.AddSpawn(scene: soldier, count: 5000, parent: GetNode(path: "World/Units"), setup: Callable.From<Node3D, int>(Place));
 }
 ```
 
@@ -333,17 +348,25 @@ Cancels this request and all its steps: `get_state()` becomes `STATE_CANCELED` a
 ### complete_unit
 `void` **complete_unit**(count: `int` = `1`)
 
-Completes `count` units of a custom step (see `add_custom()`), up to `get_total_count()`. On the main thread the count changes at once; from another thread it is applied on the main thread with the next flush. Fails on steps that are not custom.
+Completes `count` units of a custom step, up to `get_total_count()`. On the main thread the count changes at once; from another thread it is applied on the main thread with the next flush. Fails on steps that are not custom.
 
 ### get_completed_count
 `int` **get_completed_count**() const
 
-Returns the completed units: the files loaded (and failed) of a resource, manifest or preloads step, the completed units of a custom step, the sum over the steps of a group (steps that left the group with `keep_finished_steps` off included).
+Returns the completed units:
+
+| Kind | Units |
+|---|---|
+| Resource, manifest, preloads | the files loaded, and the failed ones |
+| Scene | the files loaded and the nodes built |
+| Spawn | the instances added |
+| Custom | its completed units |
+| Group | the sum over its steps, also those that left with `keep_finished_steps` off |
 
 ### get_current_status_text
 `String` **get_current_status_text**() const
 
-Returns the `status_text` of the deepest running step (see `get_current_step()`) that has one, otherwise the own `status_text`. Use it for a single status line over several steps.
+Returns the `status_text` of the deepest running step (see `get_current_step()`) that has one, otherwise the own one: a single status line for several steps.
 
 ### get_current_step
 `LoadRequest` **get_current_step**() const
@@ -353,27 +376,31 @@ Returns the first step that is not finished, failed or canceled, or `null` if th
 ### get_error
 `Error` **get_error**() const
 
-Returns the first error of this request or one of its steps, or `OK`. It is set when the request fails (see `failed`).
+Returns the first error of this request or one of its steps, or `OK`. It is set when the request fails.
 
 ### get_kind
 `Kind` **get_kind**() const
 
-Returns what this request loads: `KIND_GROUP` for a request made with `LoadRequest.new()`, otherwise the kind of the step.
+Returns what this request loads, see [Kind](#enum-kind).
 
 ### get_name
 `StringName` **get_name**() const
 
-Returns the name of this step inside its group. Names are unique within a group; `get_step()` finds a step by its name, and `timing_profile` stores the durations under it.
+Returns the name of this step, unique within its group. `get_step()` finds the step by it, and `timing_profile` stores the duration under it.
 
 ### get_node
 `Node` **get_node**() const
 
-Returns the root of the scene built by a scene step (see `add_scene()`) once the step finished, or `null` before, after a failure, for other steps, or when the root was freed.
+Returns the root of the scene built by `add_scene()` once the step finished. `null` before, after a failure, for other steps, or when the root was freed.
 
 ### get_ratio
 `float` **get_ratio**() const
 
-Returns the progress from `0.0` to `1.0`. For a group it is weighted by `weight_mode`; for a resource, manifest or preloads step it includes the load steps inside files that are still loading. It is `1.0` exactly when the request is finished, and it never goes back while the request runs: once `changed` reported a value, later steps or totals do not lower it. Changing `weight_mode` or a `weight` starts over from the new value. Canceled steps count as complete for their group. A request without units returns `0.0` until it is finished.
+Returns the progress from `0.0` to `1.0`, for a group weighted by `weight_mode`. A resource, manifest or preloads step includes the load steps inside files that are still loading.
+
+- It is `1.0` exactly when the request is finished. Without units it is `0.0` until then.
+- It never goes back while the request runs: once `changed` reported a value, later steps or totals do not lower it. Changing `weight_mode` or a `weight` starts over from the new value.
+- Canceled steps count as complete for their group.
 
 ### get_resource
 `Resource` **get_resource**(path: `String`) const
@@ -383,7 +410,7 @@ Returns the loaded resource of `path` from this request or one of its steps, or 
 ### get_resources
 `Dictionary` **get_resources**() const
 
-Returns all loaded resources of this request and its steps as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) from path to [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html). Files that failed and dependencies are left out.
+Returns all loaded resources of this request and its steps, from path to [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html). Files that failed and dependencies are left out.
 
 ### get_state
 `State` **get_state**() const
@@ -403,7 +430,7 @@ Returns the steps of this group in the order they were added.
 ### get_total_count
 `int` **get_total_count**() const
 
-Returns the total units: the files of a resource (with its dependencies), manifest or preloads step once its files are collected, the units of a custom step, the sum over the steps of a group (steps that left the group included). The files of a step are collected after `start()`, off the main thread where threads exist, so the total of a file step is `0` until the next flush.
+Returns the total units of the kinds in [get_completed_count](#get_completed_count): the nodes of a scene once its file is loaded, the `count` of a spawn step. The files of a step are collected after `start()`, off the main thread where threads exist, so the total of a file step is `0` until the next flush.
 
 ### is_finished
 `bool` **is_finished**() const
@@ -418,7 +445,7 @@ Returns `true` if `get_state()` is `STATE_RUNNING`.
 ### set_completed_count
 `void` **set_completed_count**(count: `int`)
 
-Sets the completed units of a custom step (see `add_custom()`), clamped to `get_total_count()`. Main thread only; fails on steps that are not custom.
+Sets the completed units of a custom step, clamped to `get_total_count()`. Main thread only; fails on steps that are not custom.
 
 ### set_total_count
 `void` **set_total_count**(count: `int`)
@@ -428,7 +455,9 @@ Sets the total units of a custom step, for example once the server told how many
 ### start
 `void` **start**()
 
-Starts this request and its steps: `get_state()` is `STATE_RUNNING` when it returns. Does nothing while it runs. A finished group runs again for the steps added since, and emits `started` again (background streaming, see `keep_finished_steps`): its `get_ratio()` starts over from `0.0`, while `get_completed_count()` and `get_total_count()` keep the steps that left in earlier runs. A finished file or custom step does not run again. `finished` follows with the next flush, also when there is nothing to load.
+Starts this request and its steps: `get_state()` is `STATE_RUNNING` when it returns. Does nothing while it runs. `finished` follows with the next flush, also when there is nothing to load.
+
+A finished group runs again for the steps added since and emits `started` again. Its `get_ratio()` starts over from `0.0`, while `get_completed_count()` and `get_total_count()` keep the steps that left in earlier runs. A finished file or custom step does not run again.
 
 ## Example
 **GDScript**
@@ -512,13 +541,7 @@ Milliseconds per frame this request may use to build objects. 0 uses the project
 - **Does:** runs one load or save in the background, shows its progress, cancels it.
 - **Does not:** read or write a format (the serializers and deserializers do) or show a bar ([LoadRequestObserver](Class-LoadRequestObserver) does).
 
-Members: [frame_budget_msec](#frame_budget_msec), `KIND_DATA_READ` and `KIND_DATA_WRITE` (in [enum Kind](#enum-kind)).
-
-| Change | Before | After |
-|---|---|---|
-| `KIND_MAX` | 7 | 9 |
-
-The values 0 to 6 stay.
+`KIND_MAX` changes from 7 to 9. The values 0 to 6 stay.
 
 **`get_result()`**: the [DataResult](Class-DataResult) of a data request, with error, text and line. `null` while it runs, after `cancel()` and for other kinds.
 
@@ -542,7 +565,7 @@ These calls keep their names and return such a request, already running:
 | Scene change | goes on, also without a variable that holds it | goes on |
 | Game quits | stops | the engine waits until the file is written |
 
-YAML, TOML, INI and XML files are read in one piece. Their progress moves only while objects are built, and on the web the frame may stop for a moment. JSON, CSV and binary files load in small steps there.
+YAML, TOML, INI and XML files are read in one piece: their progress moves only while objects are built, and on the web the frame may stop for a moment. JSON, CSV and binary files load in small steps there.
 
 `build_on_worker` of the options works in every format: objects are built on the worker, except nodes and classes with an own converter.
 
@@ -558,7 +581,7 @@ YAML, TOML, INI and XML files are read in one piece. Their progress moves only w
 | Other calls on a SQLite database during a request | `ERR_BUSY` until it is done or rolled back |
 | `cancel()` after the end | nothing |
 
-`finished` and `failed` never come inside the call itself, so there is time to connect them. If nothing is connected to `failed`, the error is printed in the console. `cancel()` sends neither of them.
+`finished` and `failed` never come inside the call itself, so there is time to connect them. If nothing is connected to `failed`, the error is printed in the console. `cancel()` sends neither.
 
 **GDScript**
 ```gdscript
@@ -581,6 +604,8 @@ request.Failed += error => GD.Print(request.GetResult().GetErrorMessage());
 ```
 
 ##### Decisions
-- **How does one load get more time?** A property of the request, so every format has it without a new option. (decided by the agent, 2026-12-19)
-- **Is there a limit for the pause at the start of a save?** Not yet: the baseline is measured first (REQ-24 of [#866](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/866)). (decided by the agent, 2026-12-19)
-- **May a third save replace the second?** No, all run in order. A game that saves faster than the disk writes gets a warning at 8 waiting saves. (decided by the agent, 2026-12-19)
+All decided by the agent, 2026-12-19.
+
+- **How does one load get more time?** A property of the request, so every format has it without a new option.
+- **Is there a limit for the pause at the start of a save?** Not yet: the baseline is measured first (REQ-24 of [#866](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/866)).
+- **May a third save replace the second?** No, all run in order. A game that saves faster than the disk writes gets a warning at 8 waiting saves.
