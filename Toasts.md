@@ -44,15 +44,13 @@ A toast is a short message that goes away by itself, such as "Game saved". `Toas
 
 ## Where you see it
 
-On the desktop the messages stand between the blocks of the HUD, on a phone below them:
+On the desktop the messages stand between the blocks of the HUD, on a phone below them. The example on the desktop:
 
-![Sketch of the farm game: toasts between the blocks of the HUD on the desktop and below the HUD on a phone](images/Toasts/game-farm.png)
+![The farm game with four toasts between the blocks of the HUD](images/Toasts/shot-farm.png)
 
 A message has one of four kinds. Each has its own icon and color:
 
-![Sketch of toasts: four kinds, title, repeated, own icon, long text, right to left, high contrast, achievement, own scene](images/Toasts/toast-states.png)
-
-<!-- chapter 3: screenshot images/Toasts/toasts-in-game.png -->
+![Toasts in high contrast, with long texts, with an own scene and as an achievement](images/Toasts/shot-states.png)
 
 ## Data model and files
 
@@ -76,7 +74,7 @@ duration = TimeSpan(0, 0, 0, 6, 0)
 2. It fills its parent. Drag it to the free room between your blocks, or set its anchors.
 3. Choose `Horizontal Alignment` and `Vertical Alignment`. The sample messages show place and look.
 
-![Sketch of the 2D editor with sample toasts, the inspector of ToastView and a warning in the scene dock](images/Toasts/editor-toast-view.png)
+![The 2D editor with three sample toasts and the inspector of ToastView](images/Toasts/shot-editor.png)
 
 Add one to every scene that has its own HUD. Messages survive the change of the scene.
 
@@ -203,7 +201,7 @@ private void OnConnectionBack()
 
 `persistent` keeps the message until you close it. The player can click it away too.
 
-![Sketch of the queue: three places taken, an important message comes, one is over, held during a cutscene](images/Toasts/toast-queue.png)
+![Three places taken, then an important message takes the place of the oldest](images/Toasts/shot-queue.png)
 
 ### 5. Change a message while it shows
 
@@ -342,12 +340,14 @@ private void OnToastClosed(ToastMessage toast, ToastServer.CloseReason reason)
 
 Switch on `Show As Toast` in your `AchievementPopup`. The popup stays hidden and sends each achievement as a message. See [[Achievements]].
 
-![Sketch of a toast as a file, the project settings for toasts and AchievementPopup with Show As Toast](images/Toasts/inspector-toast-message.png)
+![The inspector of AchievementPopup with Show As Toast on](images/Toasts/shot-achievement-popup.png)
 
 ### 10. Give it your look
 
 - **Colors, fonts, background:** theme items of `ToastView`, for all in your project theme or for one view in `Theme Overrides`. With high contrast, the colors of the player win.
-- **A scene of your own:** put a script on the `ToastView`.
+- **A scene of your own:** put a script on the `ToastView`, and one on your scene.
+
+The `ToastView` says which messages get the scene:
 
 ```gdscript
 # farm_toasts.gd
@@ -359,7 +359,7 @@ func _create_toast_control(toast: ToastMessage) -> Control:
 	if toast.kind != ToastMessage.KIND_INFO:
 		return null  # the usual look
 	var control := CARROT_TOAST.instantiate()
-	control.get_node("Text").text = toast.text
+	control.toast = toast
 	return control
 ```
 
@@ -369,7 +369,7 @@ using Godot;
 
 public partial class FarmToasts : ToastView
 {
-    private static readonly PackedScene CarrotToast = GD.Load<PackedScene>(path: "res://ui/carrot_toast.tscn");
+    private static readonly PackedScene CarrotScene = GD.Load<PackedScene>(path: "res://ui/carrot_toast.tscn");
 
     public override Control _CreateToastControl(ToastMessage toast)
     {
@@ -377,9 +377,63 @@ public partial class FarmToasts : ToastView
         {
             return null;  // the usual look
         }
-        var control = CarrotToast.Instantiate<Control>();
-        control.GetNode<Label>(path: "Text").Text = toast.Text;
+        var control = CarrotScene.Instantiate<CarrotToast>();
+        control.Toast = toast;
         return control;
+    }
+}
+```
+
+The scene `carrot_toast.tscn` is a `PanelContainer` with a `Label` called `Text`. Its script shows the counter: harvest 12 carrots quickly, and "+12" stands below the text.
+
+```gdscript
+# carrot_toast.gd
+extends PanelContainer
+
+var toast: ToastMessage
+
+func _ready() -> void:
+	ToastServer.toast_repeated.connect(_on_toast_repeated)
+	_show_count(ToastServer.get_repeat_count(toast))
+
+func _on_toast_repeated(repeated: ToastMessage, count: int) -> void:
+	if repeated == toast:
+		_show_count(count)
+
+func _show_count(count: int) -> void:
+	$Text.text = toast.text if count < 2 else "%s\n+%d" % [toast.text, count]
+```
+
+```csharp
+// CarrotToast.cs
+using Godot;
+
+public partial class CarrotToast : PanelContainer
+{
+    public ToastMessage Toast { get; set; }
+
+    public override void _Ready()
+    {
+        ToastServer.ToastRepeated += OnToastRepeated;
+        ShowCount(count: ToastServer.GetRepeatCount(toast: Toast));
+    }
+
+    public override void _ExitTree()
+    {
+        ToastServer.ToastRepeated -= OnToastRepeated;
+    }
+
+    private void OnToastRepeated(ToastMessage toast, long count)
+    {
+        if (toast == Toast)
+        {
+            ShowCount(count: count);
+        }
+    }
+
+    private void ShowCount(long count)
+    {
+        GetNode<Label>(path: "Text").Text = count < 2 ? Toast.Text : $"{Toast.Text}\n+{count}";
     }
 }
 ```
@@ -406,6 +460,8 @@ public override void _Ready()
 ```
 
 The start values for the whole project are in Project Settings > GUI > Toasts. See [[Accessibility-Settings]] for saving the options of the player.
+
+![The project settings of GUI > Toasts with Default Duration 4 s and Max Waiting Count 20](images/Toasts/shot-project-settings.png)
 
 ### 12. Send from a thread
 
@@ -436,17 +492,31 @@ private void LoadLevel()  // runs in a thread
 | Some messages never come | More than 20 were waiting | Give them a higher priority, or raise `gui/toasts/max_waiting_count` |
 | A click does not reach the game | A message is in front of it | Switch off `Closable` |
 
-![Sketch of the script editor with the kinds, and of the errors and warnings](images/Toasts/script-and-messages.png)
-
 ### C++ (GDExtension)
 
-<!-- chapter 3: embed the C++ example -->
+A GDExtension calls the same names. This block is not compiled by the test project.
+
+```cpp
+#include <godot_cpp/classes/toast_message.hpp>
+#include <godot_cpp/classes/toast_server.hpp>
+
+using namespace godot;
+
+void save_game() {
+    ToastServer::get_singleton()->push_text("Game saved", ToastMessage::KIND_SUCCESS);
+
+    Ref<ToastMessage> toast;
+    toast.instantiate();
+    toast->set_title("Storage almost full");
+    toast->set_text("Only 8 of 100 places are free.");
+    toast->set_kind(ToastMessage::KIND_WARNING);
+    ToastServer::get_singleton()->push_toast(toast);
+}
+```
 
 ## Example
 
 The farm of this page is a scene in the test project, in GDScript and in C#.
-
-<!-- chapter 3: link to res://toasts/ -->
 
 ## Further
 
@@ -458,4 +528,8 @@ The farm of this page is a scene in the test project, in GDScript and in C#.
 
 ## Measurements
 
-<!-- chapter 3: frame time without messages, 10,000 messages in one frame, Expected | Measured -->
+| Check | Expected | Measured |
+|---|---|---|
+| Frame time without messages | as in a build without toasts | not measured yet |
+| 10,000 equal messages in one frame | less than 16.67 ms | not measured yet |
+| 10,000 different messages in one frame | less than 16.67 ms | not measured yet |
