@@ -557,7 +557,7 @@ First notes and diagrams: [Audio speakers and video textures](Planned-Version-0.
 
 #### Add `VideoStreamTransition` for changes between videos
 
-**State:** 🔵 Frozen · **ClassRef:** [`VideoStreamTransition`](Class-VideoStreamTransition), [`VideoStreamTransitionRule`](Class-VideoStreamTransitionRule), [`VideoStreamTransitions`](Class-VideoStreamTransitions) · **Guide:** [Video Transitions](Video-Transitions) · **Issue:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`VideoStreamTransition`](Class-VideoStreamTransition), [`VideoStreamTransitionRule`](Class-VideoStreamTransitionRule), [`VideoStreamTransitions`](Class-VideoStreamTransitions) · **Guide:** [Video Transitions](Video-Transitions) · **Issue:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) · **PR:**
 
 <a href="Video-Transitions"><img src="images/Video-Transitions/game-films.png" alt="Sketch of two TVs in a room that change the channel together with a wipe" width="100%"></a>
 
