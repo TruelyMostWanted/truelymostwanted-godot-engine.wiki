@@ -40,7 +40,7 @@ A `SpriteLayer` draws thousands of sprites at free positions. Each one stands in
 | Thousands of equal things where the order does not matter, such as snow | `MultiMeshInstance2D` or particles |
 | A few dozen sprites | `Sprite2D`, it is simpler |
 
-What you gain depends on movement. A crowd that stands still costs almost nothing. A crowd that moves has to be sorted again in every frame, so it gains little.
+A crowd that stands still costs almost nothing. A crowd that moves is sorted again in every frame, so it gains little.
 
 ## Where you see it
 
@@ -67,12 +67,12 @@ Trees and soldiers have layers of their own, because only the soldiers move. Bot
 
 ### 1. Put the images into one file
 
-Each change of the image costs a draw call. With one image file there is no change.
+Each change of the image file costs a draw call. This matters most on the web and on old phones.
 
 1. Select all images in the FileSystem dock.
 2. In the Import dock, choose `TextureAtlas` under "Import As", set an "Atlas File" and click "Reimport".
 
-A finished sheet works too: cut it with a [`SpriteSheet`](Sprite-Sheet). This step matters most on the web and on old phones.
+A finished sheet works too: cut it with a [`SpriteSheet`](Sprite-Sheet).
 
 ### 2. Create the layer
 
@@ -80,7 +80,7 @@ A finished sheet works too: cut it with a [`SpriteSheet`](Sprite-Sheet). This st
 2. Turn on "Y Sort Enabled" in `World` and in `Ground`. The new layer has it already.
 3. Select the layer. In the Inspector, choose "New SpriteSet" in the field "Sprite Set".
 4. Drag the images into the Sprite Layer dock. Each one becomes an entry.
-5. For the soldier, drag his `SpriteFrames` with the animations `walk` and `attack`. His entry plays in the dock.
+5. For the soldier, drag his `SpriteFrames` with the animations `walk` and `attack`. Turn the loop of `attack` off there, otherwise it never ends.
 
 ![Sketch of the Sprite Layer dock in all states](images/Free-Sprites/dock.png)
 
@@ -90,16 +90,17 @@ Click on an entry. The Inspector shows its values, and a cross shows the point w
 
 ![Sketch of the Inspector with the layer and an entry, and of the warnings in the Scene dock](images/Free-Sprites/inspector.png)
 
-- "Origin Ratio" `(0.5, 1)` is the middle of the lower edge. Most images need no change.
-- Is there a shadow below the feet? Then take `(0.5, 0.9)`.
-- For something flat that everyone walks on, such as a carpet, set "Y Sort Origin" to a negative number.
+- "Origin Ratio" `(0.5, 1)` is the middle of the lower edge. With a shadow below the feet, take `(0.5, 0.9)`.
+- "Y Sort Origin": a negative number for something flat that everyone walks on, such as a carpet. The tiles of `Ground` are flat too: set theirs in the `TileSet`, the example uses `-5000`.
 - "Size" draws the figure larger or smaller than its image, "Material" gives it a shader.
 - "Name" is the name that `find_entry()` looks for, such as `oak`.
+
+A node such as `Player` is sorted at its own position. Move its image up until the feet are there.
 
 ### 4. Place and scatter
 
 - **Place:** choose an entry and click into the 2D view. With snap, the feet jump to the grid. X and Y flip the figure.
-- **Scatter:** choose several entries with Ctrl+click, take the brush and draw. Trees and stones appear at random.
+- **Scatter:** choose several entries with Ctrl+click, take the brush and draw. They appear at random.
 - **Select:** drag a rectangle, then move, copy or delete.
 - **Undo:** works for every step. One stroke of the brush is one step.
 
@@ -140,40 +141,11 @@ public partial class World : Node2D
 }
 ```
 
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/node2d.hpp>
-#include <godot_cpp/classes/resource.hpp>
-#include <godot_cpp/variant/utility_functions.hpp>
-
-using namespace godot;
-
-class World : public Node2D {
-	GDCLASS(World, Node2D)
-
-protected:
-	static void _bind_methods() {}
-
-public:
-	void _ready() override {
-		Node *trees = get_node<Node>("Trees");
-		Ref<Resource> sprite_set = trees->get("sprite_set");
-		Ref<Resource> forest = trees->get("placed_sprites");
-		int oak = sprite_set->call("find_entry", "oak");
-		PackedVector2Array positions;
-		for (int i = 0; i < 5000; i++) {
-			positions.push_back(Vector2(UtilityFunctions::randf() * 4000.0, UtilityFunctions::randf() * 4000.0).round());
-		}
-		forest->call("add_sprites", positions, oak);
-	}
-};
-```
-
-On whole pixels, the order is exact. Between two pixels, it is exact to 1 pixel.
+`round()` puts the trees on whole pixels, where the order is exact. Between two pixels, it is exact to 1 pixel.
 
 ### 6. Let an army walk
 
-Keep the numbers and the positions, and move all soldiers with one call:
+Keep the numbers and the positions, and move all soldiers with one call. `poison()` takes the place of a soldier in the list: he walks half as fast, and his legs move half as fast too.
 
 **GDScript**
 ```gdscript
@@ -183,6 +155,7 @@ extends SpriteLayer
 var soldiers := PackedInt32Array()
 var positions := PackedVector2Array()
 
+
 func _ready() -> void:
 	for i in 500:
 		positions.append(Vector2((i % 25) * 20, (i / 25) * 24))
@@ -190,9 +163,14 @@ func _ready() -> void:
 	for soldier in soldiers:
 		placed_sprites.set_sprite_animation(soldier, &"walk", -randf())
 
+
+func poison(index: int) -> void:
+	set_sprite_animation_speed(soldiers[index], 0.5)
+
+
 func _process(delta: float) -> void:
 	for i in positions.size():
-		positions[i].x += 40.0 * delta
+		positions[i].x += 40.0 * delta * placed_sprites.get_sprite_animation_speed(soldiers[i])
 	placed_sprites.set_sprite_positions(soldiers, positions)
 ```
 
@@ -203,7 +181,7 @@ using Godot;
 public partial class Army : SpriteLayer
 {
     private int[] _soldiers;
-    private readonly Vector2[] _positions = new Vector2[500];
+    private Vector2[] _positions = new Vector2[500];
 
     public override void _Ready()
     {
@@ -218,111 +196,30 @@ public partial class Army : SpriteLayer
         }
     }
 
+    public void Poison(int index)
+    {
+        SetSpriteAnimationSpeed(sprite: _soldiers[index], speed: 0.5);
+    }
+
     public override void _Process(double delta)
     {
         for (int i = 0; i < _positions.Length; i++)
         {
-            _positions[i].X += 40.0f * (float)delta;
+            double speed = PlacedSprites.GetSpriteAnimationSpeed(sprite: _soldiers[i]);
+            _positions[i].X += (float)(40.0 * delta * speed);
         }
         PlacedSprites.SetSpritePositions(sprites: _soldiers, positions: _positions);
     }
 }
 ```
 
-**C++ (GDExtension)**
-```cpp
-// A Node2D that is the parent of the layer "Army".
-class ArmyWalk : public Node2D {
-	GDCLASS(ArmyWalk, Node2D)
-
-	Ref<Resource> army;
-	PackedInt32Array soldiers;
-	PackedVector2Array positions;
-
-protected:
-	static void _bind_methods() {}
-
-public:
-	void _ready() override {
-		Node *layer = get_node<Node>("Army");
-		army = layer->get("placed_sprites");
-		Ref<Resource> sprite_set = layer->get("sprite_set");
-		for (int i = 0; i < 500; i++) {
-			positions.push_back(Vector2((i % 25) * 20, (i / 25) * 24));
-		}
-		soldiers = army->call("add_sprites", positions, sprite_set->call("find_entry", "soldier"));
-		for (int soldier : soldiers) {
-			army->call("set_sprite_animation", soldier, "walk", -UtilityFunctions::randf());
-		}
-	}
-
-	void _process(double delta) override {
-		Vector2 *write = positions.ptrw();
-		for (int i = 0; i < positions.size(); i++) {
-			write[i].x += 40.0 * delta;
-		}
-		army->call("set_sprite_positions", soldiers, positions);
-	}
-};
-```
-
-The different start times keep the army from walking in step. How fast the soldiers walk on the spot is set in their `SpriteFrames`, as for an `AnimatedSprite2D`: FPS per animation and a duration per frame.
-
-A poisoned soldier walks half as fast, and his legs move half as fast too. Call `poison()` with his place in the list, and let `_process()` use his speed:
-
-**GDScript**
-```gdscript
-# Army.gd, _process() replaces the one above
-func poison(index: int) -> void:
-	set_sprite_animation_speed(soldiers[index], 0.5)
-
-func _process(delta: float) -> void:
-	for i in positions.size():
-		positions[i].x += 40.0 * delta * placed_sprites.get_sprite_animation_speed(soldiers[i])
-	placed_sprites.set_sprite_positions(soldiers, positions)
-```
-
-**C#**
-```csharp
-// Army.cs, _Process() replaces the one above
-public void Poison(int index)
-{
-    SetSpriteAnimationSpeed(sprite: _soldiers[index], speed: 0.5);
-}
-
-public override void _Process(double delta)
-{
-    for (int i = 0; i < _positions.Length; i++)
-    {
-        double speed = PlacedSprites.GetSpriteAnimationSpeed(sprite: _soldiers[i]);
-        _positions[i].X += (float)(40.0 * delta * speed);
-    }
-    PlacedSprites.SetSpritePositions(sprites: _soldiers, positions: _positions);
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-// ArmyWalk, _process() replaces the one above
-void ArmyWalk::poison(int p_index) {
-	get_node<Node>("Army")->call("set_sprite_animation_speed", soldiers[p_index], 0.5);
-}
-
-void ArmyWalk::_process(double delta) {
-	Vector2 *write = positions.ptrw();
-	for (int i = 0; i < positions.size(); i++) {
-		double speed = army->call("get_sprite_animation_speed", soldiers[i]);
-		write[i].x += 40.0 * delta * speed;
-	}
-	army->call("set_sprite_positions", soldiers, positions);
-}
-```
-
-With `1.0` he is healthy again, with `0.0` he stands still. The picture never jumps.
+- The different start times keep the army from walking in step.
+- How fast the legs move at speed `1.0` is set in the `SpriteFrames`, as for an `AnimatedSprite2D`.
+- With speed `1.0` a soldier is healthy again, with `0.0` he stands still. The picture never jumps.
 
 ### 7. Click on a soldier
 
-The front soldier under the mouse attacks. When the animation is over, he walks on:
+The front soldier under the mouse attacks. When the animation is over, he walks on.
 
 **GDScript**
 ```gdscript
@@ -330,12 +227,14 @@ The front soldier under the mouse attacks. When the animation is over, he walks 
 func _enter_tree() -> void:
 	animation_finished.connect(_on_animation_finished)
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		var soldier := get_sprite_at(get_local_mouse_position())
 		if soldier != -1:
 			placed_sprites.set_sprite_modulate(soldier, Color.ORANGE)
 			play_sprite(soldier, &"attack")
+
 
 func _on_animation_finished(soldier: int) -> void:
 	placed_sprites.set_sprite_modulate(soldier, Color.WHITE)
@@ -370,42 +269,18 @@ private void OnAnimationFinished(long soldier)
 }
 ```
 
-**C++ (GDExtension)**
-```cpp
-// Added to ArmyWalk, with "layer" kept as a member (Node2D *). Also needs <godot_cpp/classes/input_event_mouse_button.hpp>.
-void ArmyWalk::_enter_tree() {
-	layer = get_node<Node2D>("Army");
-	layer->connect("animation_finished", callable_mp(this, &ArmyWalk::_on_animation_finished));
-}
-
-void ArmyWalk::_unhandled_input(const Ref<InputEvent> &p_event) {
-	Ref<InputEventMouseButton> button = p_event;
-	if (button.is_valid() && button->is_pressed()) {
-		int soldier = layer->call("get_sprite_at", layer->get_local_mouse_position());
-		if (soldier != -1) {
-			army->call("set_sprite_modulate", soldier, Color("orange"));
-			layer->call("play_sprite", soldier, "attack");
-		}
-	}
-}
-
-void ArmyWalk::_on_animation_finished(int p_soldier) {
-	army->call("set_sprite_modulate", p_soldier, Color("white"));
-	layer->call("play_sprite", p_soldier, "walk");
-}
-```
-
-`remove_sprite()` removes a soldier who has fallen, and his number is not used again. For a selection box, take `get_sprites_in_rect()`. For "attack", turn the loop off in `SpriteFrames`, otherwise it never ends.
+For a selection box, take [`get_sprites_in_rect()`](Class-SpriteLayer#get_sprites_in_rect). [`remove_sprite()`](Class-PlacedSprites#remove_sprite) removes a soldier who has fallen, and his number is not used again. Take him out of `soldiers` and `positions` too, otherwise `set_sprite_positions()` moves nobody.
 
 ### 8. Turn a part of the map off
 
-1. In the Inspector, set "First Quadrant" to `(0, 0, 400, 250)`. Every quadrant is now 400 x 250 pixels.
-2. Turn them on and off in code:
+In the Inspector, set "First Quadrant" to `(0, 0, 400, 250)`. Every quadrant is now 400 x 250 pixels. Turn them on and off in code:
 
 **GDScript**
 ```gdscript
+# Added to World.gd
 func hide_fog(position_in_fog: Vector2) -> void:
 	$Trees.set_quadrant_enabled($Trees.get_quadrant_at(position_in_fog), false)
+
 
 func show_start_area() -> void:
 	$Trees.set_quadrants_enabled(Rect2i(0, 0, 4, 4), true)
@@ -413,6 +288,7 @@ func show_start_area() -> void:
 
 **C#**
 ```csharp
+// Added to World.cs
 public void HideFog(Vector2 positionInFog)
 {
     var trees = GetNode<SpriteLayer>(path: "Trees");
@@ -425,29 +301,21 @@ public void ShowStartArea()
 }
 ```
 
-**C++ (GDExtension)**
-```cpp
-void World::hide_fog(const Vector2 &p_position_in_fog) {
-	Node *trees = get_node<Node>("Trees");
-	trees->call("set_quadrant_enabled", trees->call("get_quadrant_at", p_position_in_fog), false);
-}
-
-void World::show_start_area() {
-	get_node<Node>("Trees")->call("set_quadrants_enabled", Rect2i(0, 0, 4, 4), true);
-}
-```
-
-A figure belongs to the quadrant where it stands and is hidden as a whole. Its number and its animation go on. The numbering can swap X and Y or run backwards, as described in [TileSet Coordinate Axes](TileSet-Coordinate-Axes).
+- A figure belongs to the quadrant where it stands and is hidden as a whole. Its number and its animation go on.
+- Set "First Quadrant" first: a later change turns all quadrants on again.
+- A block of more than 1024 x 1024 quadrants is not saved as a whole. Turn it off again after loading, see [`disabled_quadrants`](Class-SpriteLayer#disabled_quadrants).
+- The numbering can swap X and Y or run backwards, see [TileSet Coordinate Axes](TileSet-Coordinate-Axes).
 
 ### 9. Save the army
 
-`sprite_data` holds all sprites as bytes. Keep the clock next to it, so that running animations go on at the same place:
+`sprite_data` holds all sprites as bytes. Keep the clock next to it, so that running animations go on at the same place.
 
 **GDScript**
 ```gdscript
 # Added to Army.gd
 func save_army() -> Dictionary:
 	return {"sprites": placed_sprites.sprite_data, "time": animation_time}
+
 
 func load_army(data: Dictionary) -> void:
 	placed_sprites.sprite_data = data["sprites"]
@@ -460,7 +328,7 @@ func load_army(data: Dictionary) -> void:
 
 **C#**
 ```csharp
-// Added to Army.cs. "_positions" may no longer be readonly.
+// Added to Army.cs
 public Godot.Collections.Dictionary SaveArmy()
 {
     return new Godot.Collections.Dictionary { { "sprites", PlacedSprites.SpriteData }, { "time", AnimationTime } };
@@ -479,25 +347,7 @@ public void LoadArmy(Godot.Collections.Dictionary data)
 }
 ```
 
-**C++ (GDExtension)**
-```cpp
-Dictionary ArmyWalk::save_army() const {
-	Dictionary data;
-	data["sprites"] = army->get("sprite_data");
-	data["time"] = layer->get("animation_time");
-	return data;
-}
-
-void ArmyWalk::load_army(const Dictionary &p_data) {
-	army->set("sprite_data", p_data["sprites"]);
-	layer->set("animation_time", p_data["time"]);
-	soldiers = army->call("get_sprite_ids");
-	positions.clear();
-	for (int soldier : soldiers) {
-		positions.push_back(army->call("get_sprite_position", soldier));
-	}
-}
-```
+If the loaded time is past the end of an animation that plays once, its last frame is shown and `animation_finished` does not come, see [`animation_time`](Class-SpriteLayer#animation_time).
 
 ### When something goes wrong
 
@@ -513,15 +363,128 @@ void ArmyWalk::load_army(const Dictionary &p_data) {
 
 ### C++ (GDExtension)
 
-The C++ examples reach the layer and its lists with `call()`, `get()`, `set()` and `connect()`. godot-cpp knows `SpriteLayer`, `PlacedSprites` and `SpriteSet` by name only if you regenerate `extension_api.json` with this engine. Register `World` and `ArmyWalk` in your extension like any other class.
+godot-cpp knows `SpriteLayer`, `PlacedSprites` and `SpriteSet` by name only if you regenerate `extension_api.json` with this engine. Without that, reach them with `call()`, `get()`, `set()` and `connect()`. All steps above work this way, here step 6:
 
-<!-- chapter 3: embed of the C++ example -->
+```cpp
+#include <godot_cpp/classes/node2d.hpp>
+#include <godot_cpp/classes/resource.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+// The parent of the layer "Army". Register it in your extension like any other class.
+class ArmyWalk : public Node2D {
+	GDCLASS(ArmyWalk, Node2D)
+
+	Ref<Resource> army;
+	PackedInt32Array soldiers;
+	PackedVector2Array positions;
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		Node *layer = get_node<Node>("Army");
+		army = layer->get("placed_sprites");
+		Ref<Resource> sprite_set = layer->get("sprite_set");
+		for (int i = 0; i < 500; i++) {
+			positions.push_back(Vector2((i % 25) * 20, (i / 25) * 24));
+		}
+		soldiers = army->call("add_sprites", positions, sprite_set->call("find_entry", "soldier"));
+		for (int soldier : soldiers) {
+			army->call("set_sprite_animation", soldier, "walk", -UtilityFunctions::randf());
+		}
+	}
+
+	void _process(double delta) override {
+		Vector2 *write = positions.ptrw();
+		for (int i = 0; i < positions.size(); i++) {
+			double speed = army->call("get_sprite_animation_speed", soldiers[i]);
+			write[i].x += 40.0 * delta * speed;
+		}
+		army->call("set_sprite_positions", soldiers, positions);
+	}
+};
+```
+
+Signals: `layer->connect("animation_finished", callable_mp(this, &ArmyWalk::_on_animation_finished))`, with a method that takes an `int`.
 
 ## Example
 
-<!-- chapter 3: embed of the forest from the test project, GDScript and C# -->
+The forest from above, with 5,000 trees, 500 soldiers and a player who walks between them. `Army` has the code of steps 6, 7 and 9. `World` has the code of steps 5 and 8, and the part below. `Player` has a `Sprite2D`, a `CollisionShape2D` and a `Camera2D`.
 
-The forest from above, with 5,000 trees, 500 soldiers and a player who walks between them.
+Add these actions in **Project > Project Settings > Input Map**:
+
+| Action | Key | What happens |
+|---|---|---|
+| `forest_left`, `forest_right`, `forest_up`, `forest_down` | A, D, W, S | The player walks |
+| `forest_hide_fog` | F | The quadrant around the player is turned off |
+| `forest_show_start_area` | G | The first 16 quadrants are turned on |
+| `forest_poison` | P | The first soldier is poisoned |
+| `forest_save`, `forest_load` | K, L | The army is saved, and loaded again |
+
+**GDScript**
+```gdscript
+# Added to World.gd
+var _saved_army: Dictionary
+
+
+func _physics_process(_delta: float) -> void:
+	$Player.velocity = Input.get_vector(&"forest_left", &"forest_right", &"forest_up", &"forest_down") * 120.0
+	$Player.move_and_slide()
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"forest_hide_fog"):
+		hide_fog($Player.position)
+	elif event.is_action_pressed(&"forest_show_start_area"):
+		show_start_area()
+	elif event.is_action_pressed(&"forest_poison"):
+		$Army.poison(0)
+	elif event.is_action_pressed(&"forest_save"):
+		_saved_army = $Army.save_army()
+	elif event.is_action_pressed(&"forest_load") and not _saved_army.is_empty():
+		$Army.load_army(_saved_army)
+```
+
+**C#**
+```csharp
+// Added to World.cs
+private Godot.Collections.Dictionary _savedArmy = new();
+
+public override void _PhysicsProcess(double delta)
+{
+    var player = GetNode<CharacterBody2D>("Player");
+    player.Velocity = Input.GetVector("forest_left", "forest_right", "forest_up", "forest_down") * 120.0f;
+    player.MoveAndSlide();
+}
+
+public override void _UnhandledKeyInput(InputEvent @event)
+{
+    var army = GetNode<Army>("Army");
+    if (@event.IsActionPressed("forest_hide_fog"))
+    {
+        HideFog(GetNode<CharacterBody2D>("Player").Position);
+    }
+    else if (@event.IsActionPressed("forest_show_start_area"))
+    {
+        ShowStartArea();
+    }
+    else if (@event.IsActionPressed("forest_poison"))
+    {
+        army.Poison(0);
+    }
+    else if (@event.IsActionPressed("forest_save"))
+    {
+        _savedArmy = army.SaveArmy();
+    }
+    else if (@event.IsActionPressed("forest_load") && _savedArmy.Count > 0)
+    {
+        army.LoadArmy(_savedArmy);
+    }
+}
+```
 
 ## Further
 
@@ -534,4 +497,12 @@ The forest from above, with 5,000 trees, 500 soldiers and a player who walks bet
 
 ## Measurements
 
-<!-- chapter 3: Expected | Measured, with nodes and with a layer: standing, animated and moving (goal for 10,000 moving: 5 ms per frame), 1,000 to 100,000 sprites -->
+10,000 sprites with one image file, where the row names no other number, renderer Forward+. "Nodes" are `Sprite2D` or `AnimatedSprite2D` nodes.
+
+| Case | Expected | Measured |
+|---|---|---|
+| All stand still, time of the renderer | at most 0.5 ms, nodes 2.0 to 2.5 ms | not measured yet |
+| All stand still and are animated, whole frame | less than nodes, which are measured first | not measured yet |
+| All move, whole frame | at most 5 ms, a goal and not a promise, nodes 6.0 to 7.4 ms | not measured yet |
+| 10 % move, whole frame | no value yet, nodes are measured first | not measured yet |
+| 100,000 stand still | no value yet, nodes are measured first | not measured yet |
