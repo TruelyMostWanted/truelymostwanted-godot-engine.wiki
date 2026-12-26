@@ -125,7 +125,7 @@ The player gives the shader these three uniforms. The hints and the name `progre
 
 | In the shader | What it is |
 |---|---|
-| `uniform sampler2D old_picture : hint_blit_source0;` | Picture of the old film. Transparent if nothing played before. |
+| `uniform sampler2D old_picture : hint_blit_source0;` | Picture of the old film, also the last one of a film that has ended. Transparent if none is visible. |
 | `uniform sampler2D new_picture : hint_blit_source1;` | Picture of the new film. |
 | `uniform float progress;` | 0.0 at the start, 1.0 at the end. It counts down if the change is turned around. |
 

@@ -425,7 +425,7 @@ Changes from the film that plays to `stream`. With `null` as `transition`, the f
 
 **Which film plays**
 
-- **Nothing plays:** only rules without an old film fit. The new film comes in at once, without a fade out.
+- **Nothing plays:** only rules without an old film fit. The new film comes in at once, without a fade out. If the last picture of an earlier film is still visible, a crossfade or an own shader starts from it.
 - **The same film again:** it goes on and does not start again.
 - **A third film during a change:** the picture of that moment stands still and becomes the old picture. Both films end, and their sound is silent within 0.1 seconds. So never more than two films are decoded. If nothing of the change is visible yet, because the second film still waits for its first picture, the old film plays on and only the second one is dropped.
 - **Back to the old film during a change:** the change runs backwards with the transition it started with, or cuts if the call says `MODE_CUT`. With `MODE_FADE_OUT_IN`, the old film is closed once only the color is visible. After that it counts as a third film and starts from the beginning.
