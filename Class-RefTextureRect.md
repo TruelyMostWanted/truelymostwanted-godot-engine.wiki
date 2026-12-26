@@ -57,6 +57,7 @@ Use a `RefTextureRect` when you have the path of an image, for example from a sa
 |---|---|---|---|
 | `"res://icons/sword.png"` | the sword | `"res://icons/sword.png"` | none |
 | a known `uid://`, or `"icons/sword.png"` | the sword | `"res://icons/sword.png"` | none |
+| `"user://mods/sword.png"`, a file of the player, never imported | the sword | `"user://mods/sword.png"` | none |
 | the path it already has | stays | the same | none |
 | `""`, and the texture has a path | `null` | `""` | none |
 | `""`, and the texture has no path | **stays** | `""` | none |
