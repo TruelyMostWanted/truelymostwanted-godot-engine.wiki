@@ -47,18 +47,13 @@ Writes info lines, such as version, graphics card and level, into a saved pictur
 
 ## Description
 
-Switch it on with [enabled](#enabled) or in the project settings. From then on, every picture of `ScreenshotServer.take_screenshot()` and `take_screen_screenshot()` has a dark box with white lines. The box is only in the picture. The player never sees them on the screen.
+Switch it on with [enabled](#enabled) or in the project settings. From then on, every picture of `ScreenshotServer.take_screenshot()` and `take_screen_screenshot()` has a dark box with white lines. The player never sees them on the screen.
 
-- **Lines of the engine:** [text](#text), with placeholders.
-- **Lines of the game:** [line_set](#line_set), below the others, in the order in which they were added.
-- **Look:** [layout](#layout) is a box or one line from left to right, in one of four corners ([corner](#corner)). Or a [scene](#scene) of your own with logo, font and colors.
-- **Size:** the letters are 16 pixels high if the shorter side of the picture has 720 pixels. They grow and shrink with it, but never below 8 pixels.
-- **Long text:** a line that is too wide goes on in the next one. With one line from left to right, a new row starts between two values. The box covers at most two thirds of the height. What does not fit is left out, and the last line ends with dots.
-- **Font of box and line:** the built-in font. Letters that it does not have come from the font of the project, then from the system. The web has no fonts of the system.
+- **Lines:** those of the engine come from [text](#text), those of the game from [line_set](#line_set), below the others.
+- **Look:** a box or one line ([layout](#layout)) in a [corner](#corner), or a [scene](#scene) of your own.
 - **Clean picture:** `ScreenshotServer.capture_viewport()` and `save_screenshot()` never add lines.
-
-Call everything on the main thread, because a line can call a method of the game. It works the same on all platforms. [draw_overlay](#draw_overlay) and [make_overlay_text](#make_overlay_text) also work without a window. Only a scene needs one, without it you get the box.
-
+- **Main thread only,** because a line can call a method of the game.
+- **Platforms:** the same on all. [draw_overlay](#draw_overlay) and [make_overlay_text](#make_overlay_text) also work without a window. Only a scene needs one, without it you get the box.
 
 ## Properties
 
@@ -115,7 +110,13 @@ If `true`, `ScreenshotServer.take_screenshot()` and `take_screen_screenshot()` d
 - `void set_layout(value: Layout)`
 - `Layout get_layout()`
 
-A box with one value per row, or one line from left to right. A line that is too long for the picture goes on in the next row. The six values of the engine need two rows in a picture of 1280 x 720. If you want only one, take values out of [text](#text). On invalid input: an unknown number gives an error and changes nothing.
+A box with one value per row, or one line from left to right.
+
+- **Too wide:** the text goes on in the next row, with `LAYOUT_LINE` between two values. The six values of the engine need two rows in a picture of 1280 x 720. If you want only one, take values out of [text](#text).
+- **Too high:** the box covers at most two thirds of the height. What does not fit is left out, and the last line ends with dots.
+- **Font:** the built-in one. Letters that it does not have come from the font of the project, then from the system. The web has no fonts of the system.
+
+On invalid input: an unknown number gives an error and changes nothing.
 
 ### scene
 `PackedScene` **scene** = `null`
@@ -124,28 +125,21 @@ A box with one value per row, or one line from left to right. A line that is too
 
 A scene of your own that is drawn over the picture instead of box and line. [text](#text), [layout](#layout), [corner](#corner) and [text_scale](#text_scale) do not count then. `null` brings the box back.
 
-- **Root:** a `Control` or a `Node2D`. A `Control` gets the size of the picture, so it can put something in every place.
+- **Root:** a `Control` or a `Node2D`. A `Control` gets the size of the picture.
 - **Size:** the shorter side of the picture has 720 units. So a scene made for 1280 x 720 looks the same in 4K. An upright phone gives 720 x 1280.
 - **Values:** in the `text` of every `Label` and `RichTextLabel`, the placeholders of [text](#text) are filled in before `_ready()`. Two more work here: `{lines}` stands for all lines of the game, and the name of a line stands for its value, such as `{Level}`. A name of the engine, such as `{gpu}`, goes first. A script can ask [get_value](#get_value).
 - **Life:** the engine makes the scene for one picture and frees it afterwards. `_ready()` runs, `_process()` does not. An animation shows its first moment. It works in a paused game.
 - **Unseen:** it is never on the screen of the player, and the call returns as without a scene. `RenderingServer.frame_post_draw` is emitted one more time.
 
-| Invalid input | What happens |
+Invalid input is reported once, and the box is drawn:
+
+| Invalid input | Report |
 |---|---|
-| The file of the project setting is missing or broken | Error, once. The box is drawn |
-| The root is something else, such as a `Node3D` | Error, once. The box is drawn |
-| There is no window (headless), or the picture is too large for the graphics card | Warning, once. The box is drawn |
-| The scene itself takes a screenshot | Warning, once. That picture gets the box |
+| The file of the project setting is missing or broken, or the root is something else, such as a `Node3D` | Error |
+| There is no window (headless), or the picture is too large for the graphics card | Warning |
+| The scene itself takes a screenshot | Warning. That picture gets the box |
 
-**GDScript**
-```gdscript
-ScreenshotOverlayServer.scene = preload("res://overlay_farm.tscn")
-```
-
-**C#**
-```csharp
-ScreenshotOverlayServer.Scene = GD.Load<PackedScene>(path: "res://overlay_farm.tscn");
-```
+Example: [Screenshot Overlays](Screenshot-Overlays).
 
 ### text
 `String` **text**
@@ -190,14 +184,16 @@ On invalid input: an unknown placeholder stays in the line as it was typed, so y
 - `void set_text_scale(value: float)`
 - `float get_text_scale()`
 
-Makes the letters of box and line larger or smaller, from 0.5 to 4. It does not count for a [scene](#scene). On invalid input: another number or `NAN` gives an error and changes nothing.
+Makes the letters of box and line larger or smaller, from 0.5 to 4. At 1 they are 16 pixels high if the shorter side of the picture has 720 pixels. They grow and shrink with it, but never below 8 pixels. It does not count for a [scene](#scene).
+
+On invalid input: another number or `NAN` gives an error and changes nothing.
 
 ## Method Descriptions
 
 ### draw_overlay
 `Error` **draw_overlay**(image: `Image`)
 
-Draws the lines on `image` and changes it. It does not look at [enabled](#enabled), because you ask for it yourself. Calling it twice draws two boxes on top of each other. Returns `OK`, also if there is no line to draw. Size and format of the image stay the same. If it has mipmaps, they are made again. With a [scene](#scene), an image with HDR colors loses what is brighter than white.
+Draws the lines on `image` and changes it. It does not look at [enabled](#enabled). Calling it twice draws two boxes on top of each other. Returns `OK`, also if there is no line to draw. Size and format of the image stay the same. If it has mipmaps, they are made again. With a [scene](#scene), an image with HDR colors loses what is brighter than white.
 
 | Invalid input | What happens |
 |---|---|
@@ -209,23 +205,9 @@ Draws the lines on `image` and changes it. It does not look at [enabled](#enable
 ### get_value
 `String` **get_value**(name: `String`) const
 
-Returns one value as text, for a script in your [scene](#scene). `name` is a placeholder without braces, such as `"gpu"`, or the name of a line of the game, such as `"Level"`. While a picture is made, all calls give the same values as the picture.
+Returns one value as text, for a script in your [scene](#scene), see [Screenshot Overlays](Screenshot-Overlays). `name` is a placeholder without braces, such as `"gpu"`, or the name of a line of the game, such as `"Level"`. While a picture is made, all calls give the same values as the picture.
 
-On invalid input: an unknown name gives an empty text, without an error. A line of the game may be missing, for example in the main menu.
-
-**GDScript**
-```gdscript
-func _ready() -> void:
-	$WebIcon.visible = ScreenshotOverlayServer.get_value("os") == "Web"
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    GetNode<TextureRect>(path: "WebIcon").Visible = ScreenshotOverlayServer.GetValue(name: "os") == "Web";
-}
-```
+On invalid input: an unknown name gives an empty text, without an error.
 
 ### line_remove
 `void` **line_remove**(name: `String`)
@@ -240,7 +222,7 @@ Removes all lines of the game. The lines of [text](#text) stay. No input is inva
 ### line_set
 `void` **line_set**(name: `String`, value: `Variant`)
 
-Adds the line "name: value". If the name exists, only its value changes and it keeps its place. Names are compared exactly, so "Seed" and "seed" are two lines.
+Adds the line "name: value" below the others. If the name exists, only its value changes and it keeps its place. Names are compared exactly, so "Seed" and "seed" are two lines.
 
 - **A value**, such as a text, a number or a `Vector2`, is turned into text at once.
 - **A `Callable`** without parameters is called each time a picture or a text is made. Its result is the value. If it returns `null` or an empty text, the line is left out of this picture. If its object is gone, the line is removed without an error.
@@ -262,34 +244,26 @@ ScreenshotOverlayServer.LineSet(name: "Position", value: Callable.From(func: () 
 ### make_overlay_text
 `String` **make_overlay_text**()
 
-Returns all lines as they would be in a picture now, also if [enabled](#enabled) is off. Lines that are too long or too many are not cut. Use it for a bug form. No input is invalid.
-
-**GDScript**
-```gdscript
-$Info.text = ScreenshotOverlayServer.make_overlay_text()
-```
-
-**C#**
-```csharp
-_info.Text = ScreenshotOverlayServer.MakeOverlayText();
-```
+Returns all lines as they would be in a picture now, for example for a bug form. Works also if [enabled](#enabled) is off. Lines that are too long or too many are not cut. No input is invalid.
 
 ## Decisions
 
+Without another mark: decided by the agent, 2026-12-20.
+
 | Question | Decision | Example |
 |---|---|---|
-| Why not in `ScreenshotServer`? | Taking a picture and writing on it are two jobs. You can also draw on a picture from elsewhere. (decided by the agent, 2026-12-20) | `ScreenshotOverlayServer.draw_overlay(minimap)` |
-| Why `line_set` and not `set_line`? | All calls for a line start the same, so the completion lists them together. (decided by the agent, 2026-12-20) | `line_set`, `line_remove`, `line_remove_all` |
-| Why one method for adding and changing? | A level that starts again does not have to ask whether the line is there. (decided by the agent, 2026-12-20) | `line_set("Level", "Cave")` |
-| Why are own lines placeholders only in a scene? | In box and line they come by themselves. A scene has to know where. (decided by the agent, 2026-12-20) | `{Level}` in a `Label` |
-| Why are the colors of the box fixed? | White on this box has a contrast of at least 10 to 1 on every background. A scene has its own colors. (decided by the agent, 2026-12-20) | `scene` |
+| Why not in `ScreenshotServer`? | Taking a picture and writing on it are two jobs. You can also draw on a picture from elsewhere. | `ScreenshotOverlayServer.draw_overlay(minimap)` |
+| Why `line_set` and not `set_line`? | All calls for a line start the same, so the completion lists them together. | `line_set`, `line_remove`, `line_remove_all` |
+| Why one method for adding and changing? | A level that starts again does not have to ask whether the line is there. | `line_set("Level", "Cave")` |
+| Why are own lines placeholders only in a scene? | In box and line they come by themselves. A scene has to know where. | `{Level}` in a `Label` |
+| Why are the colors of the box fixed? | White on this box has a contrast of at least 10 to 1 on every background. A scene has its own colors. | `scene` |
 | Why four corners and no free place? | Box and line have four corners. A scene can be anywhere. (decided by me, 2026-12-20) | `corner = CORNER_TOP_RIGHT` |
 | Why box, line and scene? | The box works at once, the line covers less, a scene looks like the game. (decided by me, 2026-12-20) | `layout = LAYOUT_LINE` |
-| Why does the scene get its values as placeholders? | So it needs no script. (decided by the agent, 2026-12-20) | `{cpu}, {ram}` |
-| Why is a new scene made for each picture? | It cannot show old values, and it costs nothing between two pictures. (decided by the agent, 2026-12-20) | `_ready()` runs each time |
+| Why does the scene get its values as placeholders? | So it needs no script. | `{cpu}, {ram}` |
+| Why is a new scene made for each picture? | It cannot show old values, and it costs nothing between two pictures. | `_ready()` runs each time |
 | What is in the default text? | Title, engine, processor, graphics card, memory, date and time, in this order. The system is only a placeholder. (decided by me, 2026-12-20) | `{os}` |
-| Why is the version of the graphics driver missing? | The first question for it can take seconds, and the game would stand still. (decided by the agent, 2026-12-20) | `line_set("Driver", driver_version)`, asked in a thread |
-| Why is there no placeholder for the device model? | On a computer it is the mainboard. Add it yourself if you need it on phones. (decided by the agent, 2026-12-20) | `line_set("Device", OS.get_model_name())` |
+| Why is the version of the graphics driver missing? | The first question for it can take seconds, and the game would stand still. | `line_set("Driver", driver_version)`, asked in a thread |
+| Why is there no placeholder for the device model? | On a computer it is the mainboard. Add it yourself if you need it on phones. | `line_set("Device", OS.get_model_name())` |
 
 ## Example
 **GDScript**
