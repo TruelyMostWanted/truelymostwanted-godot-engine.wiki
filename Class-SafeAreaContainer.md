@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **LAST UPDATED IN:** -<br>
-> **STATUS:** 🟢 Released<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURES:** [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962)
 
 **Inherits:** [Container](https://docs.godotengine.org/en/stable/classes/class_container.html)
