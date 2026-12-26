@@ -755,7 +755,7 @@ Give a color a name such as `ink`, with one color for light, one for dark and on
 
 #### Add a chart control that draws data points as a graph
 
-**State:** 🔵 Frozen · **ClassRef:** [`AxisChart`](Class-AxisChart), [`BarChart`](Class-BarChart), [`Chart`](Class-Chart), [`ChartAxis`](Class-ChartAxis), [`ChartLegend`](Class-ChartLegend), [`ChartSeries`](Class-ChartSeries), [`LineChart`](Class-LineChart), [`LineChartEdit`](Class-LineChartEdit), [`PieChart`](Class-PieChart), [`RadarChart`](Class-RadarChart), [`ScatterChart`](Class-ScatterChart) · **Guide:** [Charts](Charts) · **Issue:** [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`AxisChart`](Class-AxisChart), [`BarChart`](Class-BarChart), [`Chart`](Class-Chart), [`ChartAxis`](Class-ChartAxis), [`ChartLegend`](Class-ChartLegend), [`ChartSeries`](Class-ChartSeries), [`LineChart`](Class-LineChart), [`LineChartEdit`](Class-LineChartEdit), [`PieChart`](Class-PieChart), [`RadarChart`](Class-RadarChart), [`ScatterChart`](Class-ScatterChart) · **Guide:** [Charts](Charts) · **Issue:** [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937) · **PR:**
 
 <a href="Charts"><img src="images/Charts/game-more-charts.png" alt="Sketch of four charts: damage and healing as areas, weapons as points, income as a ring with the sum in the middle, two heroes as a radar chart" width="100%"></a>
 
