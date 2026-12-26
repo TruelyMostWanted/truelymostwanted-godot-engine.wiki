@@ -36,7 +36,7 @@ The server does not know when I am done. A node knows it, because `_draw()` ends
 
 ### Version 0.4.0
 
-Features: [#935](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/935) (Frozen), [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011) (Planned). When a feature is released, its rows and texts move into the sections above.
+Features: [#935](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/935) (Frozen), [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011) (Frozen). When a feature is released, its rows and texts move into the sections above.
 
 #### Methods
 
@@ -70,7 +70,7 @@ Closes the batch of `item` and sends the collected shapes.
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
 
 `void` **sky_set_blend**(sky: `RID`, material: `RID`, weight: `float`)
@@ -155,7 +155,7 @@ public partial class Stars : Node2D
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
 
 **Not to be confused with:**

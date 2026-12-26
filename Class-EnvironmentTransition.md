@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
 > **LAST UPDATED IN:** -<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURES:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
@@ -81,7 +81,7 @@ On invalid input: an unknown number gives an error and changes nothing.
 - `void set_duration(value: float)`
 - `float get_duration()`
 
-Seconds from the old look to the new one. With `0.0` it is a cut: the new look shows in the same frame, with no error. On invalid input: a negative time or `NAN` gives one error line and changes nothing.
+Seconds from the old look to the new one. With `0.0` it is a cut: the new look shows in the same frame, with no error. On invalid input: a negative time, `NAN` or infinity gives one error line and changes nothing.
 
 ### ease
 `Tween.EaseType` **ease** = `2`

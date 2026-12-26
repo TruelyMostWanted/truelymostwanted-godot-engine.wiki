@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **CREATED IN:** Godot<br>
 > **LAST UPDATED IN:** -<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURES:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
 
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
@@ -32,7 +32,7 @@ Sets the look of a whole world: sky, fog, light and effects. This page lists onl
 
 ### Version 0.4.0
 
-Features: [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011) (Planned). When a feature is released, its rows and texts move into the sections above.
+Features: [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011) (Frozen). When a feature is released, its rows and texts move into the sections above.
 
 #### Methods
 
@@ -54,7 +54,7 @@ Features: [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-eng
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
 
 `Environment` **get_displayed_environment**() const
@@ -67,7 +67,7 @@ On invalid input: nothing can be wrong, it has no parameter.
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
 
 `bool` **is_transitioning**() const
@@ -80,7 +80,7 @@ On invalid input: nothing can be wrong, it has no parameter.
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
 
 `void` **transition_to**(environment: `Environment`, transition: `EnvironmentTransition` = null)
@@ -153,6 +153,7 @@ On invalid input: `null` as `environment`, or a node outside the scene tree, giv
 - **The sky of the user** is never changed: the mix sits on a working sky of this node. Another world with the same `Sky` sees no mix.
 - **Rotation, energy and field of view** are values of the look: both skies turn together.
 - **Radiance size:** the one of the sky that comes.
+- **A sky with no material** counts as black.
 
 **What it costs.** Estimates, targets in [#3013](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3013).
 
@@ -216,7 +217,7 @@ public void EndStorm()
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
 
 Emitted once when a change has ended. `environment` is the look that is shown then, `null` when it was taken away by hand.
@@ -243,7 +244,7 @@ It is always the last step: the property `environment` is that look already, [is
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#3011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3011)
 
 ##### Responsibility
