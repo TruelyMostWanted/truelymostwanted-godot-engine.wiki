@@ -637,7 +637,7 @@ The guide [Skill trees, quests and recipes](Skill-Trees-Quests-And-Recipes) show
 
 #### Merge static 2D colliders into chunks for faster physics
 
-**State:** 🔵 Frozen · **Guide:** [Collision Chunks](Collision-Chunks) · **Issue:** [#934](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934)
+**State:** 🔵 Frozen · **ClassRef:** [`CollisionChunk2D`](Class-CollisionChunk2D) · **Guide:** [Collision Chunks](Collision-Chunks) · **Issue:** [#934](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934) · **PR:** [!2935](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/2935)
 
 <a href="Collision-Chunks"><img src="images/Collision-Chunks/viewport-states.png" alt="Sketch of the 2D view: walls without a chunk, merged, with a door that stays single, an empty area and a chunk that is switched off" width="100%"></a>
 
