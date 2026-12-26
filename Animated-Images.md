@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931)
 
 Put a GIF or an animated PNG into your project and it moves: in menus, on sprites and in 3D. Related: [AnimatedImageTexture](Class-AnimatedImageTexture), [AnimatedImage](Class-AnimatedImage), [WebM video](WebM-Video).
@@ -204,7 +204,7 @@ private void OnRequestCompleted(long result, long code, string[] headers, byte[]
 
 A file on disk works the same way with `AnimatedImage.load_from_file("user://emotes/wave.gif")`.
 
-Run it: [the example in the test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/931-feature-animated-images/minimal-test-projects/animated-images).
+Run it: [the example in the test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/animated-images).
 
 ## If something is wrong
 
