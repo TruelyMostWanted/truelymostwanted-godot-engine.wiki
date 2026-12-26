@@ -592,7 +592,7 @@ Use them on the main thread. They work the same on all platforms, also on the we
 
 `void` **transition_to**(stream: `AudioStream`, transition: `AudioStreamTransition` = null)
 
-As in [AudioStreamPlayer](Class-AudioStreamPlayer#transition_to), also on invalid input. Both streams keep the place, the distance and the bus of the area.
+As in [AudioStreamPlayer](Class-AudioStreamPlayer#transition_to), also on invalid input. Both streams keep the place, the distance and the bus of the area. A new stream starts in the next physics frame, as with `play()`.
 
 #### Stream transitions
 

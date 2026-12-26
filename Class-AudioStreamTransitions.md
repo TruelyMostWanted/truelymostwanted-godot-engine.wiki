@@ -71,7 +71,7 @@ The project setting `audio/transitions/default_list` holds a `.tres` or `.res` f
 |---|---|
 | It is empty, the default | The project has no list. |
 | The first change or playlist needs the list | It is loaded, without the music that it names. |
-| The file is missing or is no `AudioStreamTransitions` | There is one error, and everything works as without a list. |
+| The file is missing or is no `AudioStreamTransitions` | There is one error, and everything works as without a list. A broken file may give several: the loader names the broken line, then our own error follows. |
 | The game is exported | The list is in every export, also in one of selected scenes or resources only. |
 | You leave the file out yourself | It is missing in the export: with the exclude filter in every mode, or by removing the file in the modes "Export all resources in the project except resources checked below" and "Export as dedicated server". |
 
