@@ -369,7 +369,7 @@ A change in the Columns tab builds the table again. Today rules such as `UNIQUE`
 
 #### Add an `AudioStreamPlayerServer` to manage all players
 
-**State:** 🔵 Frozen · **ClassRef:** [`AudioStreamPlayerServer`](Class-AudioStreamPlayerServer) · **Guide:** [Controlling All Audio Players](Controlling-All-Audio-Players) · **Issue:** [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`AudioStreamPlayerServer`](Class-AudioStreamPlayerServer) · **Guide:** [Controlling All Audio Players](Controlling-All-Audio-Players) · **Issue:** [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) · **PR:**
 
 <a href="Controlling-All-Audio-Players"><img src="images/Controlling-All-Audio-Players/game-two-levels.png" alt="Sketch of the game: forest, cutscene without steps, cave and back in the forest, with the same music" width="100%"></a>
 

@@ -257,7 +257,7 @@ C++ (GDExtension): see [Audio-Commands](Audio-Commands).
 
 ### Version 0.4.0
 
-Features: [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) (Frozen), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen). When a feature is released, its rows and texts move into the sections above.
+Features: [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) (Released), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Frozen). When a feature is released, its rows and texts move into the sections above.
 
 #### Properties
 
@@ -303,7 +303,7 @@ On invalid input: a file that is missing or is no `AudioStreamTransition` gives 
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927)
 
 No new member, and saved files stay as they are. A command can also run on audio players, with [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute). `AudioMixerServer.execute()` does the same as before.
