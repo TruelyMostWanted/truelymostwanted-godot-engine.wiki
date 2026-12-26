@@ -200,6 +200,7 @@ On invalid input:
 
 - `page` beyond the rows found so far: an error, the page stays.
 - A broken row: `STATE_ERROR`, the error names the line. The rows read before stay in `get_table()`.
+- A `null` or another value that is no object between the rows of a JSON file is a broken row too, not the end of the file.
 - `sort()` or `filter()` while the file is counted: `ERR_BUSY`, as today.
 - YAML, TOML, INI, XML or a JSON file without a list at the top: `open()` returns `ERR_UNAVAILABLE`, as today.
 

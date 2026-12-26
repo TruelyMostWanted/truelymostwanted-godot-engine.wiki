@@ -223,6 +223,7 @@ Editor Settings, Data Files: one number per format, see [[Class-EditorSettings]]
 | What you see | Why | What to do |
 |---|---|---|
 | `items` is empty after the call | the load still runs | use it in `finished` |
+| `ERR_INVALID_DATA`, "does not fit the type" | a converter returns an object of another class than the target holds | return the class of the target; the target keeps its old values |
 | `ERR_BUSY` from `serialize_to_file()` | a background save writes the same file | use `request_serialize_to_file()`, it waits |
 | The bar stays at 0, then jumps | a YAML, TOML, INI or XML file is read in one piece | use JSON, CSV or binary for large data |
 | `ERR_BUSY` from a call on a SQLite database | a load or save holds the database | wait for `finished` or `failed` |
