@@ -32,7 +32,7 @@ Arrange menus and controls. Choose a guide below.
 
 - [Add charts that show data in a running game](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937)
 - [Add a range slider with two handles](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316)
-- [Add a container that adapts its layout to the screen size](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962)
+- [Add a container that adapts its layout to the screen size](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962) · Guide: [Responsive Layouts](Responsive-Layouts)
 - [Add named color tokens with light, dark and high-contrast variants](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938)
 - [Add toast notifications](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
 - [Add a BitmaskEdit control for bit flags](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946)

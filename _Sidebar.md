@@ -292,12 +292,13 @@
 </details>
 
 <details>
-<summary><b>User interface</b> (4)</summary>
+<summary><b>User interface</b> (5)</summary>
 
 - [Flex container](Flex-Container)
 - [Container Separation](Container-Separation)
 - [Callable Server](Callable-Server)
 - [Images by path](Images-By-Path)
+- [Responsive Layouts](Responsive-Layouts)
 
 </details>
 
@@ -842,12 +843,15 @@
 </details>
 
 <details>
-<summary><b>User interface</b> (4)</summary>
+<summary><b>User interface</b> (7)</summary>
 
 - [Container separation properties](Class-Container-Separation-Properties)
 - [FlexContainer](Class-FlexContainer)
 - [Pad](Class-Pad)
 - [PadConfig](Class-PadConfig)
+- [ResponsiveContainer](Class-ResponsiveContainer)
+- [ResponsiveRule](Class-ResponsiveRule)
+- [SafeAreaContainer](Class-SafeAreaContainer)
 
 </details>
 

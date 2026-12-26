@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962)
 
 One menu for every screen: a row on a desktop, a column on a phone, and nothing under the notch. This page builds a title screen and an inventory. Every name is explained in [[Class-ResponsiveContainer]], [[Class-ResponsiveRule]] and [[Class-SafeAreaContainer]].
@@ -29,7 +29,8 @@ One menu for every screen: a row on a desktop, a column on a phone, and nothing 
 &emsp;3.10\. [10. Test sizes you do not have](#10-test-sizes-you-do-not-have)<br>
 &emsp;3.11\. [When something goes wrong](#when-something-goes-wrong)<br>
 &emsp;3.12\. [C++ (GDExtension)](#c-gdextension)<br>
-4\. [Further](#further)
+4\. [Further](#further)<br>
+5\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## When to use it
@@ -399,4 +400,11 @@ godot-cpp knows the three classes by name only if you regenerate `extension_api.
 - Issue: [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962)
 
 <!-- chapter 3: section Example before Further: embed of the title screen from the test project, GDScript and C# -->
-<!-- chapter 3: section Measurements at the end: time to resize a row with 100 children, without and with 10 rules -->
+## Measurements
+
+Editor build of the engine, Windows 11, headless, median of three runs. The runs differ by more than the result.
+
+| Case | Expected | Measured |
+|---|---|---|
+| Resize 1000 times, 100 children: 10 rules against the same row without rules | at most +10 % | -0.8 % (30.9 ms against 31.1 ms) |
+| A frame in which nothing changes: 50 `SafeAreaContainer` against none | no difference beyond the noise | 0.004 ms and 0.004 ms |
