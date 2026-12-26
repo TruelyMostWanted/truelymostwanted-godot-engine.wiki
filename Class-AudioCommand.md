@@ -283,7 +283,7 @@ On invalid input: a file that is missing or is no `AudioStreamTransition` gives 
 - `void set_volume_db(value: float)`
 - `float get_volume_db()`
 
-The channel volume in dB for `COMMAND_SET_VOLUME`, or the extra volume of a `COMMAND_PLAY_ONE_SHOT`.
+The channel volume in dB for `COMMAND_SET_VOLUME`, or the extra volume of a `COMMAND_PLAY_ONE_SHOT`. Minus infinity is silence. For `COMMAND_SET_VOLUME`, plus infinity, no number (NaN), or a `fade_time` that is not finite gives `ERR_INVALID_PARAMETER` and changes nothing.
 
 ## Example
 
