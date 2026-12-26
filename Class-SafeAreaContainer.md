@@ -10,6 +10,10 @@
 
 A container that keeps its children away from the notch, round corners and system bars of a phone.
 
+**Not to be confused with:**
+- [MarginContainer](https://docs.godotengine.org/en/stable/classes/class_margincontainer.html): keeps a fixed distance. Put one inside for 16 pixels on every device.
+- `DisplayServer.get_display_safe_area()`: only returns the free part of the screen and moves nothing.
+
 <!-- toc -->
 **Contents**
 
@@ -19,43 +23,31 @@ A container that keeps its children away from the notch, round corners and syste
 4\. [Methods](#methods)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [SafeSide](#safeside)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [safe_sides](#safe_sides)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [get_safe_margin](#get_safe_margin)<br>
-8\. [Decisions](#decisions)<br>
-9\. [Example](#example)<br>
+6\. [What Applies When](#what-applies-when)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [safe_sides](#safe_sides)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [get_safe_margin](#get_safe_margin)<br>
+9\. [Decisions](#decisions)<br>
 10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
 
 - **Does:** gives its children the part of its rectangle that nothing covers.
-- **Does not:** choose a layout (that is [ResponsiveContainer](Class-ResponsiveContainer)) or add a fixed distance (that is `MarginContainer`).
+- **Does not:** choose a layout (that is [ResponsiveContainer](Class-ResponsiveContainer)).
 - **Used by:** every screen of a phone game. [ToastView](Class-ToastView) does the same for toasts.
 - **Data model:** [#1340](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1340), `SafeAreaContainer`
 
 ## Description
 
-Put everything the player has to read or tap into it, and leave the background outside. The sketches are in the mockup [#1338](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1338).
+Put everything the player has to read or tap into it, and leave the background outside.
 
-- **Only what overlaps:** a side moves only as far as the container reaches into the covered strip. A dialog in the middle of the screen does not move. A second container inside the first adds nothing.
-- **Children:** each gets the whole free part, like in a `MarginContainer`.
+- **Only what overlaps:** a side moves only as far as the container reaches into the covered strip. A dialog in the middle does not move, and a second container inside the first adds nothing.
+- **Children:** each gets the whole free part.
 - **New values:** when the window is resized or moved and when the device is turned, also upside down.
-- **A window inside the game and a `SubViewport`:** always 0.
-- **Use it without rotation** and not inside a `ScrollContainer`, because the distance would change while scrolling.
-
-| Platform | Distance |
-|---|---|
-| Android, iOS | notch, round corners and visible system bars |
-| macOS | the notch, if the window covers it |
-| Windows, Linux | 0. A taskbar does not count |
-| Web | 0. The browser does not report a notch and keeps a normal page beside it |
-
-Like every control, use it only on the main thread.
-
-**Try it without a phone:** set the project setting `debug/safe_area/test_margins`, a `Vector4i` with the pixels of the window at the left, top, right and bottom. The 2D editor shows the strip while the container is selected. It also counts in a game that you start from the editor on a computer, never on a phone and never in an exported game. Negative numbers count as 0.
-
+- **Not** with rotation and not inside a `ScrollContainer`: the distance would change while scrolling.
+- Use it only on the main thread.
 
 ## Properties
 
@@ -79,6 +71,19 @@ Like every control, use it only on the main thread.
 | 0.4.0 | `SAFE_SIDE_TOP` | 2 | Keep clear of the top edge. |
 | 0.4.0 | `SAFE_SIDE_RIGHT` | 4 | Keep clear of the right edge. |
 | 0.4.0 | `SAFE_SIDE_BOTTOM` | 8 | Keep clear of the bottom edge. |
+
+## What Applies When
+
+| Where | Distance |
+|---|---|
+| Android, iOS | notch, round corners and visible system bars |
+| macOS | the notch, if the window covers it |
+| Windows, Linux | 0. A taskbar does not count |
+| Web | 0. The browser does not report a notch |
+| A window inside the game, a `SubViewport` | always 0 |
+| 2D editor, and a game started from it on a computer | the project setting `debug/safe_area/test_margins`, never on a phone or in an exported game |
+
+The setting is a `Vector4i` with the pixels of the window at the left, top, right and bottom. Negative numbers count as 0. The 2D editor shows the strip while the container is selected. [The guide](Responsive-Layouts) tries it step by step.
 
 ## Property Descriptions
 
@@ -110,33 +115,13 @@ float left = GetNode<SafeAreaContainer>(path: "Safe").GetSafeMargin(side: Side.L
 
 ## Decisions
 
-| Question | Decision | Example |
-|---|---|---|
-| Why not a part of `ResponsiveContainer`? | Screens without rules need it too. One job per class. (decided by the agent, 2026-12-20) | a title picture with one button |
-| What about a project with its own `class_name SafeAreaContainer`? | It gets an error and has to rename its class. A few public projects have one. The name stays, because it is the usual word. (decided by the agent, 2026-12-20) | `class_name MySafeArea` |
-| Why only the overlap? | It works anywhere on the screen, also twice. (decided by the agent, 2026-12-20) | a dialog in the middle |
-| Why no own margin? | `MarginContainer` does that. Put one inside. (decided by the agent, 2026-12-20) | 16 pixels on every device |
-| Why a setting for the test notch, not a property? | A forgotten property would be saved in the scene and reach the players. (decided by the agent, 2026-12-20) | `debug/safe_area/test_margins` |
+| Question | Decision |
+|---|---|
+| Why not a part of `ResponsiveContainer`? | Screens without rules need it too. |
+| What about a project with its own `class_name SafeAreaContainer`? | It gets an error and has to rename its class. The name stays, because it is the usual word. |
+| Why only the overlap? | It works anywhere on the screen, also twice. |
+| Why a setting for the test notch, not a property? | A forgotten property would be saved in the scene and reach the players. |
 
-## Example
-**GDScript**
-```gdscript
-@onready var safe: SafeAreaContainer = $Safe
-
-func _ready() -> void:
-	# The list may go down to the edge of the screen.
-	safe.safe_sides = SafeAreaContainer.SAFE_SIDE_LEFT | SafeAreaContainer.SAFE_SIDE_TOP | SafeAreaContainer.SAFE_SIDE_RIGHT
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    // The list may go down to the edge of the screen.
-    var safe = GetNode<SafeAreaContainer>(path: "Safe");
-    safe.SafeSides = SafeAreaContainer.SafeSide.Left | SafeAreaContainer.SafeSide.Top | SafeAreaContainer.SafeSide.Right;
-}
-```
 ## Guides
 
-- [Responsive layouts](Responsive-Layouts)
+- [Responsive layouts](Responsive-Layouts): the examples in GDScript, C# and C++
