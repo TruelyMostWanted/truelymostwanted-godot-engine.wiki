@@ -525,6 +525,7 @@ The engine never loads maps from the internet. If your game does it by itself, u
 | What you see | Why | What to do |
 |---|---|---|
 | A red cross at the file, "more than 2000000 points" | The whole file is too large. | Set center and size in the import dock. |
+| A red cross at the file, "too many tags or parts" | The file has far more tags or parts than a real map of this size. | Set a smaller size. Raise "Max Points" only if you trust the file. |
 | "Nothing found around ..." | The center is outside of the file, or latitude and longitude are mixed up. | The message names the area of the file. |
 | The sea looks like land | The file only has the coastline, not the sea. | Draw the sea by hand, as a blue `Polygon2D` along the coast. |
 | A forest around the town is missing | None of its points is inside the square. | Choose a larger size. |

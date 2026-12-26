@@ -73,6 +73,11 @@ Parts that are missing in the file are no error. Every file cuts through a borde
 
 Reads a file and returns the map. The game waits until it is done. Without `options`, the whole file is read. On invalid input: prints the error and returns `null`.
 
+A file that would cost far more memory or time than a real map is refused too, by all three calls:
+
+- Too many tags or parts for [max_points](Class-OSMOptions#max_points): `ERR_OUT_OF_MEMORY`.
+- A tag longer than 1 MB, more than 100 elements inside each other, more than 1,048,576 texts or groups in one block, or an area with far too many borders and holes: `ERR_FILE_CORRUPT`.
+
 ### request_deserialize_from_file_into
 `LoadRequest` **request_deserialize_from_file_into**(path: `String`, target: `OpenStreetMap`, options: `OSMOptions` = `null`) static
 

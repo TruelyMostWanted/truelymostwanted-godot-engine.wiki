@@ -112,7 +112,7 @@ The data is free, but its source must be named. Switch the credit off only if yo
 ### map
 `OpenStreetMap` **map** = `null`
 
-The map to show. A map that is loaded again is drawn again by itself. On invalid input: `null` is allowed, then nothing is drawn.
+The map to show. A map that is loaded again is drawn again by itself. The old picture stays until the new one is ready. A hidden node, and a map without features, are cleared at once. On invalid input: `null` is allowed, then nothing is drawn.
 
 The Scene dock warns at the node without a map, and with a map without features: often its center is in a place the file does not have.
 
@@ -124,7 +124,7 @@ How long a meter is. With 8, a car of 4 m is 32 pixels long. Use it instead of `
 ### style
 `OpenStreetMapStyle` **style** = `null`
 
-The look. `null` uses the built-in one; the button "Create Style" in the inspector makes a copy of it that you can change. Color overrides of the node stay when you change the style.
+The look. `null` uses the built-in one; the button "Create Style" in the inspector makes a copy of it that you can change. Color overrides of the node stay when you change the style. After a change of widths or of what is drawn, the old picture stays until the new one is ready. New colors alone are seen at once.
 
 ## Method Descriptions
 

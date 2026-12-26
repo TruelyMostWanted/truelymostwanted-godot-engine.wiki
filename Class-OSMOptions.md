@@ -65,7 +65,11 @@ East or west, in degrees from -180 to 180. On invalid input: as for [center_lati
 ### max_points
 `int` **max_points** = `2000000`
 
-Reading stops with an error when the map gets more points than this. 2,000,000 points need about 34 MB. Raise it only if you know the memory of your players. On invalid input: a number below 1 is kept, and reading gives `ERR_INVALID_PARAMETER`.
+Reading stops with an error when the map gets more points than this. 2,000,000 points need about 34 MB. Raise it only if you know the memory of your players.
+
+Tags and parts are limited with it, so a small harmful file cannot fill the memory. Tags, members of areas and, with a `size`, the places and lines inside the square may each be 2 x `max_points` + 40,000. The texts of the tags may have about four times as many characters. Above that, reading stops with `ERR_OUT_OF_MEMORY` too.
+
+On invalid input: a number below 1 is kept, and reading gives `ERR_INVALID_PARAMETER`.
 
 ### size
 `Vector2` **size** = `Vector2(0, 0)`

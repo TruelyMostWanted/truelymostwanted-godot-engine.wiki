@@ -67,7 +67,7 @@ East or west, in degrees from -180 to 180. On invalid input: as for [center_lati
 ### max_points
 `int` **max_points** = `2000000`
 
-Reading stops with an error when the map gets more points than this. 2,000,000 points need about 34 MB. Raise it only if you know the memory of your players. On invalid input: a number below 1 stops the import with an error.
+Reading stops with an error when the map gets more points than this. 2,000,000 points need about 34 MB. Raise it only if you know the memory of your players. Tags and parts are limited with it, see [OSMOptions.max_points](Class-OSMOptions#max_points). On invalid input: a number below 1 stops the import with an error.
 
 ### size
 `Vector2` **size** = `Vector2(0, 0)`
