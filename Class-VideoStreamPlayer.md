@@ -199,7 +199,7 @@ player.Play();
 
 ### Version 0.4.0
 
-Features: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) (Frozen), [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564) (Planned), [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602) (Frozen). When a feature is released, its rows and texts move into the sections above.
+Features: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417) (Released), [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564) (Planned), [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602) (Frozen). When a feature is released, its rows and texts move into the sections above.
 
 #### Properties
 
@@ -228,7 +228,7 @@ Features: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-eng
 ##### transitions
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
 
 `VideoStreamTransitions` **transitions** = `null`
@@ -319,7 +319,7 @@ Returns the current film: an entry of the playlist, or `stream` itself for other
 ##### is_transitioning
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
 
 `bool` **is_transitioning**() const
@@ -410,7 +410,7 @@ On invalid input: the same as in `finish_track()`.
 ##### transition_to
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
 
 `void` **transition_to**(stream: `VideoStream`, transition: `VideoStreamTransition` = null)
@@ -445,7 +445,7 @@ On invalid input: `null` as `stream`, a film that cannot be opened, or a player 
 #### Transitions
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
 
 The player opens the new film while the old one plays, and mixes both pictures and both sounds as a [VideoStreamTransition](Class-VideoStreamTransition) describes it. `play()` asks no list and starts at once, as before. All other members stay as they are. Guide: [Video transitions](Video-Transitions).

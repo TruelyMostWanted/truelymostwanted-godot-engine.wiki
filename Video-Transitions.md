@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
+> **STATUS:** 🟢 Released<br>
 > **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
 
 With one line of script, a TV in your game changes the channel, without an empty frame. A `VideoStreamTransition` says how it looks: at once, as a crossfade, through a color, or with your own shader. Every name is explained in [[Class-VideoStreamTransition]], [[Class-VideoStreamTransitionRule]], [[Class-VideoStreamTransitions]] and [[Class-VideoStreamPlayer]].
