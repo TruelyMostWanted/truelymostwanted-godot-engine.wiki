@@ -112,11 +112,11 @@ On invalid input: `null` as `environment`, or a node outside the scene tree, giv
 |---|---|
 | `float`, `Color`, `ssr_max_steps` | Mixes by the weight. `ssr_max_steps` is rounded: 32 and 64 are 48 at half of the weight. |
 | A list, any other on/off value, a texture: tonemapper, fog mode, background mode, reflections, color correction | Switches. |
-| `sky_custom_fov`, `fog_depth_end` | Mix by the weight. If one look has 0, the 0 counts as the value of the current [Camera3D](https://docs.godotengine.org/en/stable/classes/class_camera3d.html) in every frame: its vertical field of view, its far distance. With no current camera, or for the field of view one without perspective, the value switches. |
+| `sky_custom_fov`, `fog_depth_end` | Mix by the weight. If one look has 0, the 0 counts as the value of the current [Camera3D](https://docs.godotengine.org/en/stable/classes/class_camera3d.html) in every frame: its vertical field of view, its far distance. With no current camera, or for the field of view one whose projection is not Perspective (Orthogonal, Frustum), the value switches. |
 | `background_camera_feed_id`, `background_canvas_max_layer` | Switch: they name something. |
 | On/off of fog, volumetric fog, glow, SSAO, SSIL | Stays on while the strength moves to or from 0, see below. |
 | Adjustments | As an effect: brightness, contrast and saturation move to or from 1.0. |
-| On/off of SDFGI, and of glow in the blend mode Replace | Switches: strength 0 is black there, not off. `sdfgi_energy` mixes if SDFGI is on in both looks. |
+| On/off of SDFGI, and of glow in the blend mode Replace | Switches: strength 0 is black there, not off. With SDFGI on in one look only, `sdfgi_energy` is the one of that look all the time, but `sdfgi_bounce_feedback`, `sdfgi_normal_bias` and `sdfgi_probe_bias` still mix. |
 | SDFGI: cascades, cell size, Y scale, occlusion | Switch. |
 | Glow map | In one look only: it stays set while `glow_map_strength` moves to or from 0. One map to another: switches. |
 | Sky rotation | Turns the short way: from 350 to 10 degrees over 0. |
@@ -145,7 +145,7 @@ On invalid input: `null` as `environment`, or a node outside the scene tree, giv
 |---|---|
 | Two skies | Mix by the weight, in the background and in the light they give, in every renderer. Clouds keep moving, and skies drawn at half or quarter resolution fade as softly (Forward+ and Mobile, Compatibility has no such passes). |
 | The same `Sky` | Nothing is mixed. |
-| A plain color (Color, Clear Color) and a sky | Fade as two skies. The first frame differs by at most 2 of 255 per channel from the frame before. |
+| A plain color (Color, Clear Color) and a sky | Fade as two skies. The first frame differs by at most 2 of 255 per channel from the frame before. On the side of a plain color with the ambient source Background, `ambient_light_sky_contribution` counts as 1.0. |
 | Color and Clear Color | The color mixes, with no sky. The default clear color of the `RenderingServer` is read in every frame. |
 | Canvas, Keep or Camera Feed in one of them | The background switches, its sky too. |
 | No sky as background, but both take their light from one | The light mixes. |

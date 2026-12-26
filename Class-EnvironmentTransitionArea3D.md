@@ -103,7 +103,7 @@ So an inner place stands below its outer place, as a later sibling or a child, a
 
 In the `WorldEnvironment` of the world of the area, for every camera of that world. A camera with its own `Environment` shows no change.
 
-If the world has no `WorldEnvironment` with an `Environment`, the area adds one to the current scene, as an internal node. It starts at the look that was shown, see [transition_to](Class-WorldEnvironment#transition_to). It stays when the area is removed, and goes with the scene. For an area in a viewport with a world of its own, it is added to that viewport.
+If the world has no `WorldEnvironment` with an `Environment`, the area adds one to the current scene, as an internal node. It starts at the look that was shown, see [transition_to](Class-WorldEnvironment#transition_to). It stays when the area is removed, and goes with the scene. For an area in a viewport with a world of its own, or with no current scene, it is added to that viewport.
 
 ### Which warnings does the editor show?
 
