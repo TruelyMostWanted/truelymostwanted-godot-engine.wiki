@@ -112,6 +112,7 @@ On invalid input: `null` as `environment`, or a node outside the scene tree, giv
 |---|---|
 | `float`, `Color`, `ssr_max_steps` | Mixes by the weight. `ssr_max_steps` is rounded: 32 and 64 are 48 at half of the weight. |
 | A list, any other on/off value, a texture: tonemapper, fog mode, background mode, reflections, color correction | Switches. |
+| `sky_custom_fov`, `fog_depth_end` | Mix by the weight. If one look has 0, the 0 counts as the value of the current [Camera3D](https://docs.godotengine.org/en/stable/classes/class_camera3d.html) in every frame: its vertical field of view, its far distance. With no current camera, or for the field of view one without perspective, the value switches. |
 | `background_camera_feed_id`, `background_canvas_max_layer` | Switch: they name something. |
 | On/off of fog, volumetric fog, glow, SSAO, SSIL | Stays on while the strength moves to or from 0, see below. |
 | Adjustments | As an effect: brightness, contrast and saturation move to or from 1.0. |
