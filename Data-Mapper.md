@@ -65,6 +65,8 @@
 | Enum | name in lower case without the shared prefix: `heavy_armor` | the same |
 | Flags | list of names | names in one text |
 | Color | `#rrggbbaa`; an HDR color as `r`, `g`, `b`, `a` | the same |
+| `TimeSpan` | text: `04:00:00` | the same |
+| `DateTime` | text in UTC: `2026-12-24T17:30:00Z` | the same |
 | `Vector2` and other values with parts | record of its parts | XML: child element. INI and flat tables: `grid_size.x` |
 | List of simple values | list | one text: `a,"b,c"`, quoted like a CSV line |
 | `PackedVector2Array` and other lists of parts | list of records | one text: `0 0,16 0` |
