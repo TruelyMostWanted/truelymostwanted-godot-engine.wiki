@@ -515,7 +515,7 @@ Send MIDI to devices. MIDI input exists as `InputEventMIDI`, the output is missi
 
 #### Add support for animated PNG (APNG) and GIF
 
-**State:** 🔵 Frozen · **ClassRef:** [`AnimatedImage`](Class-AnimatedImage), [`AnimatedImageTexture`](Class-AnimatedImageTexture) · **Guide:** [Animated images](Animated-Images) · **Issue:** [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931) · **PR:**
+**State:** 🟢 Released · **ClassRef:** [`AnimatedImage`](Class-AnimatedImage), [`AnimatedImageTexture`](Class-AnimatedImageTexture) · **Guide:** [Animated images](Animated-Images) · **Issue:** [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931) · **PR:**
 
 <a href="Animated-Images"><img src="images/Animated-Images/game.png" alt="Chat with emotes" width="100%"></a>
 
