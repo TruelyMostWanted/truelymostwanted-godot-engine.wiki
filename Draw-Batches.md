@@ -151,7 +151,7 @@ public:
 };
 ```
 
-All shapes of the map now share one draw call.
+All shapes of the map now share one draw call (not measured in a window yet).
 
 ### 3. Draw text after the shapes
 
@@ -165,7 +165,7 @@ func _draw() -> void:
 		draw_circle(star, 6.0, Color.GOLD)
 	draw_batch_end()
 	for i in stars.size():
-		draw_string(ThemeDB.fallback_font, stars[i] + Vector2(12, 5), "Star %d" % i)
+		draw_string(ThemeDB.fallback_font, stars[i] + Vector2(12, 5), "Star %d" % i, HORIZONTAL_ALIGNMENT_LEFT, -1, 10)
 ```
 
 **C#**
@@ -177,7 +177,7 @@ public override void _Draw()
         DrawCircle(position: star, radius: 6.0f, color: Colors.Gold);
     DrawBatchEnd();
     for (int i = 0; i < _stars.Length; i++)
-        DrawString(font: ThemeDB.FallbackFont, pos: _stars[i] + new Vector2(x: 12, y: 5), text: $"Star {i}");
+        DrawString(font: ThemeDB.FallbackFont, pos: _stars[i] + new Vector2(x: 12, y: 5), text: $"Star {i}", fontSize: 10);
 }
 ```
 
@@ -191,7 +191,7 @@ void StarMap::_draw() {
 	}
 	call("draw_batch_end");
 	for (int i = 0; i < stars.size(); i++) {
-		draw_string(ThemeDB::get_singleton()->get_fallback_font(), stars[i] + Vector2(12, 5), "Star " + String::num_int64(i));
+		draw_string(ThemeDB::get_singleton()->get_fallback_font(), stars[i] + Vector2(12, 5), "Star " + String::num_int64(i), HORIZONTAL_ALIGNMENT_LEFT, -1, 10);
 	}
 }
 ```
@@ -268,10 +268,17 @@ The star map from above, with a switch for the batch and the number of draw call
 ## Further
 
 - Drawing without nodes: [[Class-RenderingServer]] has the same two calls.
-- Works on Windows, Linux, macOS, Android, iOS and the web, with every renderer.
+- Made for Windows, Linux, macOS, Android, iOS and the web, with every renderer. Tested so far: Windows, without a window.
 - A batch holds the shapes of one node. It does not join several nodes.
 - Issue: [#935](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/935)
 
 ## Measurements
+
+| Star map, draw calls | Expected | Measured |
+|---|---|---|
+| Without a batch | about 1500 | 1504 |
+| With a batch | far fewer | not measured yet |
+
+Times are not measured yet ([#1314](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1314)).
 
 <!-- chapter 3: draw calls and times with and without a batch -->

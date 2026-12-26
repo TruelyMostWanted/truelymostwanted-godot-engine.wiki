@@ -51,7 +51,7 @@ Features: [#935](https://github.com/TruelyMostWanted/truelymostwanted-godot-engi
 ##### canvas_item_batch_start
 `void` **canvas_item_batch_start**(item: `RID`)
 
-Opens a batch for `item`. Shapes that are added to it are collected until [canvas_item_batch_end](#canvas_item_batch_end), and are not visible before that.
+Opens a batch for `item`. Shapes that are added to it are collected until [canvas_item_batch_end](#canvas_item_batch_end), and are not visible before that. A shape that cannot join sends the shapes before it at once.
 
 - Inside an open batch: allowed, each start needs its own end.
 - Each canvas item has its own batch. Several can be open at the same time.
@@ -62,7 +62,7 @@ Opens a batch for `item`. Shapes that are added to it are collected until [canva
 
 Closes the batch of `item` and sends the collected shapes.
 
-- Forgotten: the collected shapes stay invisible. Only nodes close their batch by themselves.
+- Forgotten: the shapes still collected stay invisible. Only nodes close their batch by themselves.
 - No open batch, or `item` is not a canvas item: prints an error, the picture stays.
 - `canvas_item_clear()` and `free_rid()` throw an open batch away, without an error.
 
@@ -100,7 +100,7 @@ On invalid input: a `weight` outside of `0.0` to `1.0` is held at the nearer end
 - **Data model:** [#1258](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1258), `CanvasItemBatch`.
 
 ##### Description
-In a node, use [draw_batch_start](Class-CanvasItem#draw_batch_start) instead. The calls here are for canvas items that I create myself. Which shapes join is listed in [CanvasItem](Class-CanvasItem#description). Works on the web.
+In a node, use [draw_batch_start](Class-CanvasItem#draw_batch_start) instead. The calls here are for canvas items that I create myself. Which shapes join is listed in [CanvasItem](Class-CanvasItem#description). Made for the web too, not tested there yet.
 
 **GDScript**
 ```gdscript

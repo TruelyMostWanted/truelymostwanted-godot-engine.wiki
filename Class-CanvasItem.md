@@ -107,7 +107,7 @@ Shapes between [draw_batch_start](#draw_batch_start) and [draw_batch_end](#draw_
 |---|---|
 | `draw_rect()`, `draw_circle()`, `draw_ellipse()`, `draw_polygon()`, `draw_colored_polygon()`, and `draw_primitive()` with 3 or 4 points | Join |
 | `draw_line()`, `draw_dashed_line()`, `draw_multiline()`, `draw_polyline()`, `draw_arc()`, `draw_ellipse_arc()` and unfilled shapes, with a width | Join |
-| The same without a width (thin lines) | Join each other, but not the shapes above |
+| The same without a width (thin lines), and `draw_primitive()` with 2 points | Join each other, but not the shapes above |
 | `draw_style_box()` with `StyleBoxFlat` or `StyleBoxLine` | Join |
 | Everything with a texture, text, `draw_mesh()`, `draw_multimesh()`, `draw_animation_slice()` | Drawn on their own, in order. The shapes after them start a new draw call |
 | `draw_set_transform()`, `draw_set_transform_matrix()` | Work for each shape, without a new draw call |
@@ -116,7 +116,7 @@ Shapes between [draw_batch_start](#draw_batch_start) and [draw_batch_end](#draw_
 - One batch holds the shapes of one node.
 - All shapes of a batch are drawn, also those outside the screen.
 - A shader on the node sees the same colors and UVs. Two values differ: `VERTEX_ID` counts through the whole batch, and `VERTEX` already contains `draw_set_transform()`.
-- Like all drawing, only on the main thread. Works on the web.
+- Like all drawing, only on the main thread. Made for the web too, not tested there yet.
 
 **GDScript**
 ```gdscript
